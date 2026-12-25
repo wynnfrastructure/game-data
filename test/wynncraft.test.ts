@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { z } from 'zod'
-import { DATASETS } from '../src/datasets.ts'
+import { brokenReferences, checkShape, unusualChanges } from '../src/checks.ts'
+import { DATASETS, type Lookup, type Row } from '../src/datasets.ts'
 import { ENDPOINTS, unknownFields, wynncraft, type Read } from '../src/wynncraft.ts'
 import { temporaryFolder } from './example.ts'
 
@@ -123,4 +124,52 @@ test('a reward with a tier goes by its shown name, and one without by its intern
       ['Twig', undefined, 'Twig'],
     ],
   )
+})
+
+const lootOf = async (rewards: object[], gear: object[]) => {
+  const pool = { name: 'Camp', internalName: 'camp', type: 'CAMP', rewards }
+  const dataset = DATASETS.find(({ name }) => name === 'loot')
+  assert.ok(dataset)
+  const lookup: Lookup = (file) => (file === 'items/gear' ? gear : []) as Row[]
+  const built = await build('loot', new Map([[ENDPOINTS.lootPools, [pool]]]), { 'items/gear': gear })
+  return { dataset, rows: checkShape(dataset, built ?? {}).rows, lookup }
+}
+const reward = { type: 'ITEM', amount: 1, always: false }
+
+test('a reward that points nowhere is noticed, unless Wynncraft never describes it', async () => {
+  const rewards = [
+    { ...reward, name: 'Warp', tier: 'FABLED' },
+    { ...reward, name: 'Nonsense' },
+    { ...reward, name: 'Tol Rune' },
+    { ...reward, name: 'Blue Ward', type: 'WARD' },
+    { ...reward, name: 'Blue Hat', type: 'HAT' },
+  ]
+  const { dataset, ...after } = await lootOf(rewards, [{ id: 'Warp', name: 'Warp', tier: 'mythic' }])
+  const [problem] = brokenReferences(dataset, after)
+  assert.match(problem ?? '', /exist: camp -> HAT Blue Hat \(no tier\), camp -> ITEM Warp \(FABLED\), camp -> ITEM Nonsense \(no tier\)$/)
+})
+
+test('loot that loses its item is noticed, although the item is already gone', async () => {
+  const rewards = [{ ...reward, name: 'Warp', tier: 'MYTHIC' }]
+  const before = await lootOf(rewards, [{ id: 'Warp', name: 'Warp', tier: 'mythic' }])
+  const after = await lootOf(rewards, [])
+  assert.match(brokenReferences(after.dataset, after, { ...before, lookup: after.lookup }).join(), /Warp \(MYTHIC\)/)
+})
+
+test('loot pools that lose half of their rewards wait', async () => {
+  const all = Array.from({ length: 12 }, (_, index) => ({ ...reward, name: `${index} Rune` }))
+  const { dataset, rows } = await lootOf(all, [])
+  const shrinkTo = async (count: number) => {
+    const after = await lootOf(all.slice(0, count), [])
+    return unusualChanges(dataset, rows, after.rows, { pools: { added: [], removed: [], changed: { camp: {} } } })
+  }
+  assert.deepEqual(await shrinkTo(7), [])
+  assert.match((await shrinkTo(6)).join(), /rewards in camp \(12 before, 6 now\)/)
+  assert.match((await shrinkTo(0)).join(), /rewards in camp \(12 before, 0 now\)/)
+})
+
+test('a marker without a place is refused', () => {
+  const marker = { name: 'Shop', icon: 'shop.png', x: '1', y: '-2', z: 3 }
+  assert.deepEqual(ENDPOINTS.markers.schema.parse([marker]), [{ ...marker, x: 1, y: -2 }])
+  for (const x of [null, '', ' ']) assert.equal(ENDPOINTS.markers.schema.safeParse([{ ...marker, x }]).success, false)
 })

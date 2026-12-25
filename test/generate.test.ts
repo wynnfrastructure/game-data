@@ -84,6 +84,15 @@ test('a new field from Wynncraft waits', async (context) => {
   assert.match(answer.text, /\[\]\.colour/)
 })
 
+test('a new field waits even when nothing else changed', async (context) => {
+  const root = await temporaryFolder(context)
+  await started(root)
+  const again = (accept: boolean) =>
+    run(root, example({ pebbles: pebbles(100) }), { newFields: ['/pebbles: [].colour'], accept })
+  assert.equal((await again(false)).outcome, 'waiting')
+  assert.equal((await again(true)).outcome, 'unchanged')
+})
+
 test('a new broken reference waits, but only until someone accepts it', async (context) => {
   const root = await temporaryFolder(context)
   await started(root)
@@ -110,15 +119,46 @@ test('a wrong shape, a repeated ID and an empty file are blocked, even when acce
   assert.equal(await manifest(root), undefined)
 })
 
-test('data that returns to an older state points back at the older folder', async (context) => {
+test('data that returns to an older state is a new version that says what changed', async (context) => {
   const root = await temporaryFolder(context)
   await started(root)
-  const first = (await manifest(root))?.current
+  const first = (await manifest(root))?.current ?? ''
   await run(root, example({ pebbles: pebbles(99) }))
   const second = (await manifest(root))?.current
-  assert.equal((await run(root, example({ pebbles: pebbles(100) }), { gameVersion: '1.2.4' })).outcome, 'written')
-  assert.equal((await manifest(root))?.current, first)
-  assert.deepEqual((await manifest(root))?.versions, [second, first])
+  assert.equal((await run(root, example({ pebbles: pebbles(100) }))).outcome, 'written')
+  const third = `${first}-2`
+  assert.deepEqual((await manifest(root))?.versions, [first, second, third])
+  const changelog = JSON.parse(await readFile(join(root, 'pebbles/v1', third, 'changelog.json'), 'utf8'))
+  assert.equal(changelog.from, second)
+  assert.deepEqual(changelog.files['pebbles.json'].added, ['pebble-99'])
+  assert.equal((await run(root, example({ pebbles: pebbles(100) }))).outcome, 'unchanged')
+  assert.deepEqual(await damagedFiles(root, example({})), [])
+})
+
+test('a small group that disappears from a large file waits', async (context) => {
+  const root = await temporaryFolder(context)
+  await started(root)
+  const answer = await run(root, example({ pebbles: pebbles(100).slice(4) }))
+  assert.equal(answer.outcome, 'waiting')
+  assert.match(answer.text, /light \(4 before, 0 now\)/)
+})
+
+test('a field that empties in a few rows waits', async (context) => {
+  const root = await temporaryFolder(context)
+  const noted = (from: number) => pebbles(100, (index) => (index >= from ? { note: 'round' } : {}))
+  await run(root, example({ pebbles: noted(0) }))
+  const answer = await run(root, example({ pebbles: noted(5) }))
+  assert.equal(answer.outcome, 'waiting')
+  assert.match(answer.text, /field note \(100 before, 95 now\)/)
+})
+
+test('changing more than half of a small file waits, and changing half does not', async (context) => {
+  const root = await temporaryFolder(context)
+  await run(root, example({ pebbles: pebbles(6) }))
+  const changed = (count: number) =>
+    example({ pebbles: pebbles(6, (index) => (index < count ? { note: 'round' } : {})) })
+  assert.equal((await run(root, changed(4))).outcome, 'waiting')
+  assert.equal((await run(root, changed(3))).outcome, 'written')
 })
 
 test('a changed file in a published version is noticed', async (context) => {
@@ -135,4 +175,5 @@ test('the game version comes from the titles of the news', () => {
   assert.equal(newestGameVersion(titles), '2.2.7_10')
   assert.equal(newestGameVersion([...titles, 'Changelog for Update 2.2.10']), '2.2.10')
   assert.throws(() => newestGameVersion(['Double XP Weekend']))
+  assert.equal(newestGameVersion(['Double XP Weekend'], ['2.2.7_5']), '2.2.7_5')
 })

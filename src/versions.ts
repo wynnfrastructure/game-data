@@ -40,6 +40,9 @@ export const contentHash = (files: Record<string, string>) =>
       .join(''),
   ).slice(0, 8)
 
+/** The hash in a version's name. A number after it means that the data came back to that state. */
+export const hashOf = (version: string) => /-([0-9a-f]{8})(?:-\d+)?$/.exec(version)?.[1]
+
 export const render = (dataset: Dataset, rows: Rows) =>
   Object.fromEntries(
     Object.entries(dataset.files).map(([name, file]) => [
@@ -104,7 +107,7 @@ export async function readCurrent(root: string, dataset: Dataset): Promise<Publi
 }
 
 /** Writes beside the target first, so a crash never leaves half a file or half a version. */
-async function replace(target: string, write: (temporary: string) => Promise<unknown>) {
+export async function replace(target: string, write: (temporary: string) => Promise<unknown>) {
   const temporary = `${target}.unfinished`
   await rm(temporary, { recursive: true, force: true })
   await write(temporary)
@@ -154,7 +157,7 @@ export async function writeVersion(root: string, dataset: Dataset, next: NewVers
     fetchedAt: next.fetchedAt,
     notice: NOTICE,
     files: await Promise.all([...Object.keys(next.files), 'changelog.json'].map(describe)),
-    versions: [...earlier.filter((version) => version !== next.version), next.version],
+    versions: [...earlier, next.version],
   }
   await replace(join(folder, 'manifest.json'), (temporary) => writeFile(temporary, `${format(manifest)}\n`))
 }
@@ -172,10 +175,12 @@ export async function damagedFiles(root: string, dataset: Dataset): Promise<stri
       problems.push(`${file.path} doesn't match the manifest`)
   }
   for (const version of current.manifest.versions) {
-    const names = (await readdir(join(folder, version)).catch(() => [])).filter((name) => name !== 'changelog.json')
+    const names = (await readdir(join(folder, version)).catch(() => [])).filter(
+      (name) => name.endsWith('.json') && name !== 'changelog.json',
+    )
     const contents = await Promise.all(names.map((name) => readFile(join(folder, version, name), 'utf8')))
     const hash = contentHash(Object.fromEntries(names.map((name, index) => [name, contents[index] ?? ''])))
-    if (!version.endsWith(`-${hash}`)) problems.push(`${version} was changed after it was published`)
+    if (hashOf(version) !== hash) problems.push(`${version} was changed after it was published`)
   }
   return problems
 }

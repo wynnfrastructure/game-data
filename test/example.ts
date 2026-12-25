@@ -26,13 +26,13 @@ export const pebbles = (count: number, change: (index: number) => Row = () => ({
 export const example = (rows: Rows, more: Partial<Dataset> = {}): Dataset => ({
   name: 'pebbles',
   version: 'v1',
-  about: 'Invented',
   files: {
     pebbles: {
       about: 'Invented',
       schema: Pebble,
       sources: [],
       key: (row) => row.id,
+      groups: (row) => [row.weight < 4 ? 'light' : 'heavy'],
       references: (row) => row.touches.map((id: string) => ({ file: 'pebbles/pebbles', id })),
     },
   },

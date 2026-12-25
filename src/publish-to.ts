@@ -2,7 +2,7 @@ import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, relative } from 'node:path'
 import { DATASETS } from './datasets.ts'
 import { problemsIn } from './validate.ts'
-import { DATA } from './versions.ts'
+import { DATA, folderOf, readCurrent, replace } from './versions.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const isManifest = (path: string) => basename(path) === 'manifest.json'
@@ -14,6 +14,19 @@ export const inPublishOrder = (paths: string[]) =>
 async function filesIn(folder: string): Promise<string[]> {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true })
   return entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
+}
+
+/** Only what the manifests list, so leftovers of a crash stay here. */
+async function versionedFiles(data: string): Promise<string[]> {
+  const files: string[] = []
+  for (const dataset of DATASETS) {
+    const folder = folderOf(data, dataset)
+    const current = await readCurrent(data, dataset)
+    if (!current) continue
+    for (const version of current.manifest.versions) files.push(...(await filesIn(join(folder, version))))
+    files.push(join(folder, 'manifest.json'))
+  }
+  return files.filter((file) => file.endsWith('.json')).map((file) => relative(data, file))
 }
 
 /** Version folders never change, so they can be kept for a year. Manifests can't. Any website may read both. */
@@ -38,13 +51,13 @@ export async function publish(data: string, target: string): Promise<string[]> {
     if (theirs?.equals(ours)) return
     if (theirs && isPermanent) throw new Error(`${path} is already published with other content`)
     await mkdir(dirname(to), { recursive: true })
-    await copyFile(from, to)
+    await replace(to, (temporary) => copyFile(from, temporary))
     published.push(path)
   }
   for (const folder of ['schemas', 'types'])
     for (const file of await filesIn(join(ROOT, folder))) await put(file, relative(ROOT, file), false)
   await writeFile(join(target, '_headers'), HEADERS)
-  for (const path of inPublishOrder((await filesIn(data)).map((file) => relative(data, file))))
+  for (const path of inPublishOrder(await versionedFiles(data)))
     await put(join(data, path), path, !isManifest(path))
   return published
 }

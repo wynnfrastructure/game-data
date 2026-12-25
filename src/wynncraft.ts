@@ -195,12 +195,14 @@ const abilityTree = z.object({
   ),
 })
 
+/** Markers have their coordinates as text. */
+const coordinate = z.union([z.number(), z.string().regex(/^-?\d+(\.\d+)?$/)]).transform(Number)
 const marker = z.object({
   name: z.string(),
   icon: z.string(),
-  x: z.coerce.number(),
-  y: z.coerce.number(),
-  z: z.coerce.number(),
+  x: coordinate,
+  y: coordinate,
+  z: coordinate,
 })
 
 const gatheringNode = place.extend({
@@ -219,6 +221,8 @@ const activity = z.object({
   length: z.string().nullable(),
   requirements: z.array(requirement).nullable(),
 })
+/** Time trials have several lines of lore. */
+export type UpstreamActivity = Omit<z.infer<typeof activity>, 'lore'> & { lore: string | string[] | null }
 
 const worldEvent = activity.extend({
   rewardPerLevel: z.record(z.string(), z.array(z.string())).nullable(),

@@ -52,11 +52,11 @@ Things that hold in every file:
 
 - **`id` is what to store.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
 - **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
-- **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A list or a group of values is always there, and can be empty.
-- **Bonuses are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`.
+- **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
+- **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. Bonuses of sets are plain numbers, because they never vary.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name.
-- **In `pools.json`, `file` and `id`** say where a reward is described. Keys, powders and emeralds have neither, because Wynncraft doesn't describe them anywhere. Raids show the rewards for the highest level.
+- **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. Raids show the rewards for the highest level.
 
 ## Versions
 
@@ -68,7 +68,7 @@ items/v1/2.2.7_5-22fe6f05/gear.json
 ```
 
 - **`v1` is the form of the data.** New fields can appear in it at any time. Removing or changing one makes a `v2`, and `v1` keeps working for 90 days. Each dataset has its own.
-- **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. A folder never changes once it is there, so you can keep it for as long as you like.
+- **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When data goes back to how it was before, the name ends in `-2`, `-3` and so on. A folder never changes once it is there, so you can keep it for as long as you like.
 
 Each folder has a `changelog.json` with what was added, removed and changed since the version before.
 
@@ -97,9 +97,10 @@ New data goes in by itself, unless a check stops it:
 | What it finds | What happens |
 |---|---|
 | A file loses 5% of its rows or more | Waits for a person |
-| More than a quarter of a file is new or changed. Not for loot, which rotates | Waits for a person |
+| A group in a file, such as mythic gear, or the rows that have some field, shrinks by 5% (by half for loot) or disappears. Losing one or two rows of a group is fine | Waits for a person |
+| More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set or ability that doesn't exist | Waits for a person |
+| Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
 If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first.
@@ -108,7 +109,7 @@ If you looked and the change is right, run the same command with `--accept`. A f
 
 ### On GitHub
 
-The workflow "Generate data" does the same. Start it by hand, or turn on the schedule inside it. It opens a pull request with what changed and what to look at. When the repository variable `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request.
+The workflow "Generate data" does the same. Start it by hand, or turn on the schedule inside it. It opens a pull request with what changed and what to look at. When the repository variable `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when Wynncraft takes the change back.
 
 GitHub has to be allowed to open pull requests: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
 

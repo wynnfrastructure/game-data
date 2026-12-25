@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { cp, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import files from 'node:fs/promises'
+import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
@@ -39,4 +41,31 @@ test('damaged data is not published', async (context) => {
   const current = await readCurrent(copy, dataset)
   await rm(join(folderOf(copy, dataset), current?.manifest.files[0]?.path ?? ''))
   await assert.rejects(publish(copy, await temporaryFolder(context)), /Nothing was published/)
+})
+
+test('leftovers of a crash are not published', async (context) => {
+  const copy = await temporaryFolder(context)
+  await cp(DATA, copy, { recursive: true })
+  await mkdir(join(copy, 'items/v1/1.0-00000000.unfinished'))
+  await writeFile(join(copy, 'items/v1/1.0-00000000.unfinished/gear.json'), '[')
+  const [dataset] = DATASETS
+  assert.ok(dataset)
+  await writeFile(join(folderOf(copy, dataset), (await readCurrent(copy, dataset))?.manifest.current ?? '', '.DS_Store'), '')
+  const published = await publish(copy, await temporaryFolder(context))
+  assert.deepEqual(published.filter((path) => /unfinished|DS_Store/.test(path)), [])
+})
+
+test('a publish that was cut off can run again', async (context) => {
+  const target = await temporaryFolder(context)
+  const { copyFile } = files
+  const copying = context.mock.method(files, 'copyFile', async (from: string, to: string) => {
+    if (!to.includes('gear.json')) return copyFile(from, to)
+    await writeFile(to, '[')
+    throw new Error('The disk is full')
+  })
+  syncBuiltinESMExports()
+  await assert.rejects(publish(DATA, target), /disk is full/)
+  copying.mock.restore()
+  syncBuiltinESMExports()
+  assert.match((await publish(DATA, target)).at(-1) ?? '', /manifest\.json$/)
 })

@@ -2,10 +2,14 @@ import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
-import { compareRows, contentHash, DATA, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
+import { compareRows, contentHash, DATA, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
 
 export type Outcome = 'unchanged' | 'written' | 'waiting' | 'blocked'
+/** Exit codes. When both happen, they add up. */
+const BLOCKED = 1
+const WAITING = 2
+
 interface Options {
   root: string
   accept?: boolean
@@ -14,13 +18,13 @@ interface Options {
 }
 
 /** Wynncraft's API doesn't name the game version, but its news does. */
-export function newestGameVersion(titles: string[]): string {
+export function newestGameVersion(titles: string[], published: string[] = []): string {
   const number = /^Changelog for (?:Update|Hotfix) (\d+(?:\.\d+)+(?:_\d+)?)|^(\d+(?:\.\d+)+) is OUT/i
   const versions = titles.flatMap((title) => {
     const match = number.exec(title)
     return match ? [match[1] ?? match[2] ?? ''] : []
   })
-  const newest = versions.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
+  const newest = [...versions, ...published].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
   if (!newest) throw new Error('No game version found in the titles of the Wynncraft news')
   return newest
 }
@@ -53,11 +57,18 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const current = await readCurrent(root, dataset)
   const files = render(dataset, rows)
   const hash = contentHash(files)
-  if (current?.manifest.current.endsWith(`-${hash}`))
-    return { outcome: 'unchanged', text: report(dataset, `still ${current.manifest.current}`) }
+  const newFields = source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`)
+  const asReasons = (found: string[]) => found.map((line) => `- **Look at this:** ${line}`)
+  if (current && hashOf(current.manifest.current) === hash)
+    return {
+      outcome: newFields.length > 0 && !options.accept ? 'waiting' : 'unchanged',
+      text: report(dataset, `still ${current.manifest.current}`, asReasons(newFields)),
+    }
 
   const label = dataset.rotates ? source.fetchedAt().slice(0, 10) : gameVersion
-  const version = current?.manifest.versions.find((name) => name.endsWith(`-${hash}`)) ?? `${label}-${hash}`
+  const taken = current?.manifest.versions ?? []
+  let version = `${label}-${hash}`
+  for (let time = 2; taken.includes(version); time++) version = `${label}-${hash}-${time}`
   const changes = Object.fromEntries(
     Object.entries(dataset.files).flatMap(([name, file]) => {
       const change = compareRows(file, current?.rows[name] ?? [], rows[name] ?? [])
@@ -66,16 +77,16 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
     }),
   )
   const waiting = [
-    ...source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`),
+    ...newFields,
     ...brokenReferences(
       dataset,
       { rows, lookup: lookupWith(rows) },
       current && { rows: current.rows, lookup: lookupWith() },
     ),
-    ...unusualChanges(dataset, current?.rows ?? {}, changes),
+    ...unusualChanges(dataset, current?.rows ?? {}, rows, changes),
   ]
   const summary = current ? countChanges(changes) : ['- The first version']
-  const reasons = waiting.map((line) => `- **Look at this:** ${line}`)
+  const reasons = asReasons(waiting)
   if (waiting.length > 0 && !options.accept)
     return { outcome: 'waiting', text: report(dataset, `${version} waits for a person`, [...summary, ...reasons]) }
 
@@ -107,7 +118,11 @@ async function main() {
   if (unknown.length > 0) throw new Error(`No such dataset: ${unknown.join(', ')}`)
 
   const { results } = await wynncraft(values.answers).read(ENDPOINTS.articles)
-  const gameVersion = newestGameVersion(Object.values(results).map(({ title }) => title))
+  const published = await Promise.all(DATASETS.map((dataset) => readCurrent(DATA, dataset)))
+  const gameVersion = newestGameVersion(
+    Object.values(results).map(({ title }) => title),
+    published.flatMap((current) => (current ? [current.manifest.gameVersion] : [])),
+  )
   const outcomes: Outcome[] = []
   for (const dataset of DATASETS) {
     if (positionals.length > 0 && !positionals.includes(dataset.name)) continue
@@ -124,7 +139,7 @@ async function main() {
     console.log(text)
     if (values.report) await appendFile(values.report, `${text}\n`)
   }
-  process.exitCode = outcomes.includes('blocked') ? 1 : outcomes.includes('waiting') ? 2 : 0
+  process.exitCode = (outcomes.includes('blocked') ? BLOCKED : 0) + (outcomes.includes('waiting') ? WAITING : 0)
 }
 
 if (import.meta.main) await main()
