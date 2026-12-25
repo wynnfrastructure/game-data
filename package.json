@@ -1,0 +1,26 @@
+{
+  "name": "game-data",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "validate": "node src/validate.ts",
+    "publish-to": "node src/publish-to.ts",
+    "schemas": "node src/write-schemas.ts",
+    "typecheck": "tsc",
+    "test": "node --test 'test/*.test.ts'",
+    "check": "npm run typecheck && npm test && npm run validate"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

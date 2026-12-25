@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/LootPool"
+  },
+  "description": "The rewards of each lootrun camp and raid",
+  "$defs": {
+    "LootPool": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key, the same as in camps.json and raids.json"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "description": "CAMP or RAID"
+        },
+        "rewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reward"
+          },
+          "description": "What a player at the highest level can get. Raids give lower levels something else"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "rewards"
+      ]
+    },
+    "Reward": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "ITEM, TOME, ASPECT, INGREDIENT, WARD or CURRENCY"
+        },
+        "name": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "Where the reward is described, such as \"items/gear\""
+        },
+        "id": {
+          "type": "string",
+          "description": "Its ID in that file. Missing for things Wynncraft doesn't list, such as keys"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "always": {
+          "type": "boolean",
+          "description": "Given without any luck or choice"
+        },
+        "shiny": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "amount",
+        "always"
+      ]
+    }
+  }
+}

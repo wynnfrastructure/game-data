@@ -1,0 +1,444 @@
+import { z } from 'zod'
+
+const describe = <Schema extends z.ZodType>(schema: Schema, description: string) =>
+  schema.describe(description) as Schema
+const text = (description: string) => describe(z.string(), description)
+const number = (description: string) => describe(z.number(), description)
+
+const Text = z
+  .object({
+    text: z.string(),
+    color: text('Like #ffaa00').optional(),
+    bold: z.boolean().optional(),
+    italic: z.boolean().optional(),
+    underline: z.boolean().optional(),
+    strikethrough: z.boolean().optional(),
+    font: text(
+      'Only for text that needs another Wynncraft font, such as the icons in "common"',
+    ).optional(),
+  })
+  .meta({ id: 'Text', description: 'A piece of text in one style. Join every `text` for the plain text' })
+
+const Stat = z
+  .object({ min: z.number(), max: z.number(), raw: z.number() })
+  .meta({
+    id: 'Stat',
+    description:
+      'For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. ' +
+      'For weapon damage, min and max are the range. All three are equal when the value never varies',
+  })
+const stats = (description: string) => describe(z.record(z.string(), Stat), description)
+
+const Icon = z
+  .object({
+    format: text('"attribute" for a Minecraft item with model data, "skin" for a player head'),
+    value: z.union([
+      text('The skin ID of a player head'),
+      z.object({
+        id: text('The Minecraft item'),
+        name: z.string(),
+        customModelData: z.union([
+          z.number(),
+          z.object({ rangeDispatch: z.array(z.number()), select: z.array(z.string()).optional() }),
+        ]),
+      }),
+    ]),
+  })
+  .meta({ id: 'Icon' })
+
+const Range = z.object({ min: z.number(), max: z.number() }).meta({ id: 'Range' })
+const Place = z.object({ x: z.number(), y: z.number(), z: z.number() }).meta({ id: 'Place' })
+
+const itemId = text("Wynncraft's internal name. It stays the same when the shown name changes")
+const itemName = text('The name shown in the game. Two items can share one')
+const icon = Icon
+const level = number('The combat level it needs')
+const restriction = text('Such as "untradable"').optional()
+const dropRestriction = text('Where it drops, such as "normal", "lootchest" or "never"')
+const allowCraftsman = z.boolean().optional()
+const identifications = stats('The bonuses it gives, by name')
+
+const DropSource = z
+  .object({
+    types: describe(z.array(z.string()), 'Such as "raid" or "merchant"'),
+    name: z.string().optional(),
+    event: z.string().optional(),
+    location: Place.extend({ radius: z.number().optional() }).optional(),
+  })
+  .meta({ id: 'DropSource' })
+
+export const Gear = z
+  .object({
+    id: itemId,
+    name: itemName,
+    type: text('weapon, armour or accessory'),
+    subType: text('Such as "bow", "helmet" or "ring"'),
+    tier: z.string(),
+    level,
+    class: text('The only class that can use it').optional(),
+    quest: text('The quest it needs').optional(),
+    skillPoints: describe(z.record(z.string(), z.number()), 'The skill points it needs'),
+    attackSpeed: z.string().optional(),
+    averageDps: z.number().optional(),
+    powderSlots: z.number().optional(),
+    elements: z.array(z.string()),
+    base: stats('Damage, health and defences before any bonus'),
+    identifications,
+    identified: describe(z.boolean(), 'True when it needs no identifying'),
+    majorIds: describe(z.record(z.string(), z.array(Text)), 'What each major ID does, by name'),
+    sets: describe(z.array(z.string()), 'IDs in sets.json'),
+    restriction,
+    dropRestriction,
+    dropSource: DropSource.optional(),
+    allowCraftsman,
+    lore: z.array(Text),
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Gear', description: 'A weapon, a piece of armour or an accessory' })
+
+export const Tool = z
+  .object({
+    id: itemId,
+    name: itemName,
+    subType: text('axe, pickaxe, rod or scythe'),
+    tier: z.string(),
+    level: number('The gathering level it needs'),
+    gatheringSpeed: z.number(),
+    durability: z.number(),
+    restriction,
+    dropRestriction,
+    allowCraftsman,
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Tool', description: 'A gathering tool' })
+
+const EnemyDrop = z
+  .object({
+    name: text('The enemy'),
+    locations: describe(
+      z.array(Place.extend({ radius: z.number() })),
+      "Empty when Wynncraft doesn't say where",
+    ),
+  })
+  .meta({ id: 'EnemyDrop' })
+
+export const Ingredient = z
+  .object({
+    id: itemId,
+    name: itemName,
+    tier: text('TIER_0 to TIER_3, the stars it has'),
+    level: number('The crafting level it needs'),
+    skills: describe(z.array(z.string()), 'The professions that can use it'),
+    identifications,
+    itemOnly: describe(z.record(z.string(), z.number()), 'Changes to crafted gear only'),
+    consumableOnly: describe(z.record(z.string(), z.number()), 'Changes to food, potions and scrolls only'),
+    positionModifiers: describe(
+      z.record(z.string(), z.number()),
+      'How much stronger, in percent, it makes ingredients around it',
+    ),
+    droppedBy: z.array(EnemyDrop),
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Ingredient' })
+
+export const Material = z
+  .object({
+    id: itemId,
+    name: itemName,
+    subType: text('The profession that gathers it'),
+    level: number('The gathering level it needs'),
+    chances: describe(z.record(z.string(), z.number()), 'The chance of each tier, as Wynncraft gives it'),
+    lore: z.array(Text),
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Material', description: 'A refined gathering material, used in recipes' })
+
+export const Recipe = z
+  .object({
+    id: itemId,
+    type: text('What it makes, such as "boots" or "food"'),
+    skill: text('The profession that crafts it'),
+    level: Range,
+    materials: z.array(z.object({ material: text('An ID in materials.json'), amount: z.number() })),
+    healthOrDamage: describe(Range, 'Missing for rings, bracelets and necklaces').optional(),
+    durability: describe(Range, '1000 is one point. Only for gear').optional(),
+    duration: describe(Range, 'In seconds. Only for food, potions and scrolls').optional(),
+    basicDuration: describe(Range, 'The duration when no ingredient is used').optional(),
+    xp: z.number(),
+  })
+  .meta({ id: 'Recipe' })
+
+export const ItemSet = z
+  .object({
+    id: text('The name of the set'),
+    parts: describe(z.array(z.string()), 'IDs in gear.json'),
+    bonuses: describe(
+      z.record(
+        z.string(),
+        z.object({
+          majorIds: z.array(z.string()),
+          identifications: z.record(z.string(), z.number()),
+        }),
+      ),
+      'The total bonus, by how many parts are worn',
+    ),
+  })
+  .meta({ id: 'ItemSet' })
+
+export const Tome = z
+  .object({
+    id: itemId,
+    name: itemName,
+    subType: text('Such as "weapon_tome"'),
+    tier: z.string(),
+    level,
+    identifications,
+    restriction,
+    dropRestriction,
+    dropSource: DropSource.optional(),
+    allowCraftsman,
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Tome' })
+
+export const Charm = z
+  .object({
+    id: itemId,
+    name: itemName,
+    tier: z.string(),
+    level,
+    base: stats('What it always gives'),
+    identifications,
+    restriction,
+    dropRestriction,
+    allowCraftsman,
+    emblem: z.string(),
+    icon,
+  })
+  .meta({ id: 'Charm' })
+
+const className = text('archer, assassin, mage, shaman or warrior')
+
+export const Ability = z
+  .object({
+    id: text("Wynncraft's own key for the ability"),
+    name: z.string(),
+    class: className,
+    archetype: text('The archetype it counts towards, an ID in archetypes.json').optional(),
+    cost: number('Ability points'),
+    requires: z.object({
+      abilities: describe(z.array(z.string()), 'IDs of abilities that must be unlocked'),
+      archetype: z.object({ id: z.string(), amount: z.number() }).optional(),
+      combatLevel: z.number().optional(),
+    }),
+    links: describe(z.array(z.string()), 'IDs of the abilities it is joined to in the tree'),
+    blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it"),
+    page: z.number(),
+    position: describe(z.object({ x: z.number(), y: z.number() }), 'On its page: x 1 to 9, y 1 to 6'),
+    description: z.array(Text),
+    icon,
+  })
+  .meta({ id: 'Ability', description: 'One ability in a class tree' })
+
+export const Archetype = z
+  .object({
+    id: text("Wynncraft's own key for the archetype"),
+    name: z.string(),
+    class: className,
+    description: z.array(Text),
+    shortDescription: z.array(Text),
+    icon,
+  })
+  .meta({ id: 'Archetype' })
+
+export const Aspect = z
+  .object({
+    id: text("Wynncraft's own key for the aspect"),
+    name: z.string(),
+    class: className,
+    rarity: z.string(),
+    tiers: z.array(
+      z.object({
+        threshold: number('How many of this aspect the tier needs'),
+        description: z.array(Text),
+      }),
+    ),
+    icon,
+  })
+  .meta({ id: 'Aspect' })
+
+export const Marker = z
+  .object({ name: z.string(), icon: z.string(), x: z.number(), y: z.number(), z: z.number() })
+  .meta({ id: 'Marker', description: 'A place on the official map' })
+
+export const GatheringNode = z
+  .object({
+    resource: text('Such as "COPPER"'),
+    type: text('NODE, WALL or CORNER'),
+    level: number('The gathering level it needs'),
+    x: z.number(),
+    y: z.number(),
+    z: z.number(),
+    angle: z.number(),
+  })
+  .meta({ id: 'GatheringNode' })
+
+const Requirement = z
+  .object({ type: text('Such as "COMBAT_LEVEL" or "QUEST"'), value: z.union([z.string(), z.number()]) })
+  .meta({ id: 'Requirement' })
+
+const activity = {
+  id: text("Wynncraft's own key"),
+  name: z.string(),
+  lore: z.string().optional(),
+  difficulty: z.string().optional(),
+  level: z.number().optional(),
+  length: z.string().optional(),
+  requirements: z.array(Requirement),
+}
+
+export const WorldEvent = z
+  .object({
+    ...activity,
+    rewardsByLevel: describe(
+      z.record(z.string(), z.array(z.string())),
+      'Reward text, by the level from which it applies',
+    ),
+    locations: z.array(
+      z.object({
+        event: Place.optional(),
+        spawn: Place.optional(),
+        reward: Place.optional(),
+        radius: z.number().optional(),
+        spawnRadius: z.number().optional(),
+      }),
+    ),
+  })
+  .meta({ id: 'WorldEvent' })
+
+export const Camp = z
+  .object({ ...activity, location: Place.optional() })
+  .meta({ id: 'Camp', description: 'A lootrun camp. What it drops is in loot/v1' })
+
+export const Raid = z
+  .object({
+    ...activity,
+    location: describe(
+      Place,
+      "As Wynncraft gives it: inside the raid. The entrance is in markers.json, with the raid's name",
+    ).optional(),
+  })
+  .meta({ id: 'Raid', description: 'What it drops is in loot/v1' })
+
+export const TimeTrial = z
+  .object({
+    ...activity,
+    subtitle: z.string().optional(),
+    region: z.string().optional(),
+    location: Place.optional(),
+    mounts: z.array(z.string()),
+    timeLimit: number('Seconds').optional(),
+    checkpoints: z.number(),
+    medals: z.array(
+      z.object({
+        name: z.string(),
+        requiredTime: number('Seconds').optional(),
+        experience: z.number(),
+        emeralds: Range,
+        chests: z.array(
+          z.object({
+            amount: Range,
+            items: z.array(
+              z.object({
+                name: z.string(),
+                type: z.string(),
+                tier: z.string().optional(),
+                amount: z.number(),
+              }),
+            ),
+          }),
+        ),
+      }),
+    ),
+    dailyRewards: z.object({
+      experience: z.number(),
+      emeralds: Range,
+      traits: z.array(z.object({ trait: z.string(), limit: z.number().optional() })),
+    }),
+    rewards: describe(z.array(z.string()), 'Reward text from the Content Book'),
+  })
+  .meta({ id: 'TimeTrial' })
+
+export const LootPool = z
+  .object({
+    id: text("Wynncraft's own key, the same as in camps.json and raids.json"),
+    name: z.string(),
+    type: text('CAMP or RAID'),
+    rewards: describe(
+      z.array(
+        z
+          .object({
+            type: text('ITEM, TOME, ASPECT, INGREDIENT, WARD or CURRENCY'),
+            name: z.string(),
+            file: text('Where the reward is described, such as "items/gear"').optional(),
+            id: text("Its ID in that file. Missing for things Wynncraft doesn't list, such as keys").optional(),
+            tier: z.string().optional(),
+            amount: z.number(),
+            always: describe(z.boolean(), 'Given without any luck or choice'),
+            shiny: z.boolean().optional(),
+          })
+          .meta({ id: 'Reward' }),
+      ),
+      'What a player at the highest level can get. Raids give lower levels something else',
+    ),
+  })
+  .meta({ id: 'LootPool' })
+
+export const Manifest = z
+  .object({
+    dataset: z.string(),
+    current: text('The newest version, and the name of its folder'),
+    gameVersion: text('The newest game version Wynncraft had announced when this was fetched'),
+    fetchedAt: z.string(),
+    notice: z.string(),
+    files: z.array(
+      z.object({
+        path: text('Seen from this manifest'),
+        size: number('Bytes'),
+        sha256: z.string(),
+        rows: z.number().optional(),
+        sources: describe(z.array(z.string()), 'The Wynncraft addresses it was made from').optional(),
+      }),
+    ),
+    versions: describe(z.array(z.string()), 'Every version still served, oldest first'),
+  })
+  .meta({ id: 'Manifest' })
+export type Manifest = z.infer<typeof Manifest>
+
+const side = z.unknown().optional()
+export const Changelog = z
+  .object({
+    from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
+    to: z.string(),
+    files: describe(
+      z.record(
+        z.string(),
+        z.object({
+          added: z.array(z.string()),
+          removed: z.array(z.string()),
+          changed: describe(
+            z.record(z.string(), z.record(z.string(), z.object({ from: side, to: side }))),
+            'By ID, then by field. A missing "from" or "to" means the field was not there',
+          ),
+        }),
+      ),
+      'By file. Files that stayed the same are left out',
+    ),
+  })
+  .meta({ id: 'Changelog' })
+export type Changelog = z.infer<typeof Changelog>

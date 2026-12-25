@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Gear"
+  },
+  "description": "Weapons, armour and accessories",
+  "$defs": {
+    "Gear": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game. Two items can share one"
+        },
+        "type": {
+          "type": "string",
+          "description": "weapon, armour or accessory"
+        },
+        "subType": {
+          "type": "string",
+          "description": "Such as \"bow\", \"helmet\" or \"ring\""
+        },
+        "tier": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number",
+          "description": "The combat level it needs"
+        },
+        "class": {
+          "type": "string",
+          "description": "The only class that can use it"
+        },
+        "quest": {
+          "type": "string",
+          "description": "The quest it needs"
+        },
+        "skillPoints": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "The skill points it needs"
+        },
+        "attackSpeed": {
+          "type": "string"
+        },
+        "averageDps": {
+          "type": "number"
+        },
+        "powderSlots": {
+          "type": "number"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "base": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Stat"
+          },
+          "description": "Damage, health and defences before any bonus"
+        },
+        "identifications": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Stat"
+          },
+          "description": "The bonuses it gives, by name"
+        },
+        "identified": {
+          "type": "boolean",
+          "description": "True when it needs no identifying"
+        },
+        "majorIds": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Text"
+            }
+          },
+          "description": "What each major ID does, by name"
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs in sets.json"
+        },
+        "restriction": {
+          "type": "string",
+          "description": "Such as \"untradable\""
+        },
+        "dropRestriction": {
+          "type": "string",
+          "description": "Where it drops, such as \"normal\", \"lootchest\" or \"never\""
+        },
+        "dropSource": {
+          "$ref": "#/$defs/DropSource"
+        },
+        "allowCraftsman": {
+          "type": "boolean"
+        },
+        "lore": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "emblem": {
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "subType",
+        "tier",
+        "level",
+        "skillPoints",
+        "elements",
+        "base",
+        "identifications",
+        "identified",
+        "majorIds",
+        "sets",
+        "dropRestriction",
+        "lore",
+        "emblem",
+        "icon"
+      ],
+      "description": "A weapon, a piece of armour or an accessory"
+    },
+    "Stat": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "raw": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "raw"
+      ],
+      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies"
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "description": "Like #ffaa00"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "strikethrough": {
+          "type": "boolean"
+        },
+        "font": {
+          "type": "string",
+          "description": "Only for text that needs another Wynncraft font, such as the icons in \"common\""
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "description": "A piece of text in one style. Join every `text` for the plain text"
+    },
+    "DropSource": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Such as \"raid\" or \"merchant\""
+        },
+        "name": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ]
+        }
+      },
+      "required": [
+        "types"
+      ]
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "\"attribute\" for a Minecraft item with model data, \"skin\" for a player head"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "The skin ID of a player head"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The Minecraft item"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customModelData": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "rangeDispatch": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rangeDispatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "customModelData"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "value"
+      ]
+    }
+  }
+}

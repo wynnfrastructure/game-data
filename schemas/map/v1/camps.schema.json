@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Camp"
+  },
+  "description": "Lootrun camps",
+  "$defs": {
+    "Camp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lore": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "length": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          }
+        },
+        "location": {
+          "$ref": "#/$defs/Place"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "requirements"
+      ],
+      "description": "A lootrun camp. What it drops is in loot/v1"
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"COMBAT_LEVEL\" or \"QUEST\""
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ]
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  }
+}

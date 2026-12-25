@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Raid"
+  },
+  "description": "Raids",
+  "$defs": {
+    "Raid": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lore": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "length": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          }
+        },
+        "location": {
+          "description": "As Wynncraft gives it: inside the raid. The entrance is in markers.json, with the raid's name",
+          "$ref": "#/$defs/Place"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "requirements"
+      ],
+      "description": "What it drops is in loot/v1"
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"COMBAT_LEVEL\" or \"QUEST\""
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ]
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  }
+}

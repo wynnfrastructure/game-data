@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Material"
+  },
+  "description": "Refined gathering materials",
+  "$defs": {
+    "Material": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game. Two items can share one"
+        },
+        "subType": {
+          "type": "string",
+          "description": "The profession that gathers it"
+        },
+        "level": {
+          "type": "number",
+          "description": "The gathering level it needs"
+        },
+        "chances": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "The chance of each tier, as Wynncraft gives it"
+        },
+        "lore": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "emblem": {
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subType",
+        "level",
+        "chances",
+        "lore",
+        "emblem",
+        "icon"
+      ],
+      "description": "A refined gathering material, used in recipes"
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "description": "Like #ffaa00"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "strikethrough": {
+          "type": "boolean"
+        },
+        "font": {
+          "type": "string",
+          "description": "Only for text that needs another Wynncraft font, such as the icons in \"common\""
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "description": "A piece of text in one style. Join every `text` for the plain text"
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "\"attribute\" for a Minecraft item with model data, \"skin\" for a player head"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "The skin ID of a player head"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The Minecraft item"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customModelData": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "rangeDispatch": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rangeDispatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "customModelData"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "value"
+      ]
+    }
+  }
+}

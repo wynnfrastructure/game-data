@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { z } from 'zod'
+import { DATASETS } from '../src/datasets.ts'
+import { ENDPOINTS, unknownFields, wynncraft, type Read } from '../src/wynncraft.ts'
+import { temporaryFolder } from './example.ts'
+
+const answers = (body: unknown, status = 200) => async () => Response.json(body as object, { status })
+const pebble = { url: 'https://api.wynncraft.com/v3/pebbles', schema: z.array(z.object({ id: z.string() })) }
+
+test('unknown fields are found at any depth and listed once', () => {
+  const sent = [{ id: 'a', deep: { known: 1, extra: 2 } }, { id: 'b', deep: { known: 1, extra: 3 } }]
+  assert.deepEqual(unknownFields(sent, [{ id: 'a', deep: { known: 1 } }, { id: 'b', deep: { known: 1 } }]), [
+    '[].deep.extra',
+  ])
+})
+
+test('an answer is asked for once, and kept answers are used again', async (context) => {
+  const folder = await temporaryFolder(context)
+  const fetching = context.mock.method(globalThis, 'fetch', answers([{ id: 'a', colour: 'red' }]))
+  const first = wynncraft(folder)
+  assert.deepEqual(await first.read(pebble), [{ id: 'a' }])
+  await first.read(pebble)
+  const second = wynncraft(folder)
+  await second.read(pebble)
+  assert.equal(fetching.mock.callCount(), 1)
+  assert.deepEqual(second.newFields, ['/pebbles: [].colour'])
+  assert.equal(second.fetchedAt(), first.fetchedAt())
+})
+
+test('nothing that identifies anyone is sent', async (context) => {
+  const fetching = context.mock.method(globalThis, 'fetch', answers([]))
+  await wynncraft().read(pebble)
+  const [url, options] = fetching.mock.calls[0]?.arguments ?? []
+  assert.equal(url, pebble.url)
+  assert.deepEqual(Object.keys(options ?? {}), ['signal'])
+})
+
+test('an error page and another shape stop the run', async (context) => {
+  context.mock.method(globalThis, 'fetch', answers({}, 404))
+  await assert.rejects(wynncraft().read(pebble), /HTTP 404/)
+  context.mock.method(globalThis, 'fetch', answers({ error: 'none' }))
+  await assert.rejects(wynncraft().read(pebble), /changed its shape/)
+})
+
+const icon = { format: 'skin', value: 'abc' }
+const base = { emblem: 'square', icon, requirements: { level: 1 } }
+const build = async (name: string, bodies: Map<unknown, unknown>, files: Record<string, object[]> = {}) => {
+  const read: Read = async ({ url, schema }) =>
+    schema.parse([...bodies].find(([endpoint]) => (endpoint as { url: string }).url === url)?.[1]) as never
+  const dataset = DATASETS.find((one) => one.name === name)
+  return dataset?.build(read, (file) => (files[file] ?? []) as never)
+}
+
+test('items are sorted into files, with every stat in one form', async () => {
+  const sword = { ...base, internalName: 'Old Twig', displayName: 'Twig', type: 'weapon', subType: 'wand', tier: 'rare' }
+  const rows = await build(
+    'items',
+    new Map<unknown, unknown>([
+      [
+        ENDPOINTS.items,
+        [
+          { ...sword, dropRestriction: 'never', identifications: { thorns: 3, damage: { min: 1, raw: 2, max: 3 } } },
+          {
+            ...base,
+            internalName: 'Moss',
+            displayName: 'Moss',
+            type: 'ingredient',
+            tier: 'TIER_1',
+            requirements: { level: 4, skills: ['cooking', 'alchemism'] },
+            itemOnlyIDs: {},
+            consumableOnlyIDs: {},
+            ingredientPositionModifiers: {},
+            droppedBy: [
+              { name: 'Slug', coords: [1, 2, 3, 4] },
+              { name: 'Bug', coords: false },
+              { name: 'Ant', coords: [[9, 9, 9, 1], [1, 1, 1, 1]] },
+            ],
+          },
+        ],
+      ],
+      [ENDPOINTS.recipes, []],
+      [ENDPOINTS.sets, {}],
+    ]),
+  )
+  assert.equal(rows?.gear?.[0]?.id, 'Old Twig')
+  assert.equal(rows?.gear?.[0]?.name, 'Twig')
+  assert.deepEqual(rows?.gear?.[0]?.identifications, {
+    damage: { min: 1, raw: 2, max: 3 },
+    thorns: { min: 3, max: 3, raw: 3 },
+  })
+  assert.deepEqual(rows?.ingredients?.[0]?.skills, ['alchemism', 'cooking'])
+  assert.deepEqual(rows?.ingredients?.[0]?.droppedBy, [
+    { name: 'Ant', locations: [{ x: 1, y: 1, z: 1, radius: 1 }, { x: 9, y: 9, z: 9, radius: 1 }] },
+    { name: 'Bug', locations: [] },
+    { name: 'Slug', locations: [{ x: 1, y: 2, z: 3, radius: 4 }] },
+  ])
+})
+
+test('a reward with a tier goes by its shown name, and one without by its internal name', async () => {
+  const reward = { type: 'ITEM', amount: 1, always: false }
+  const rewards = [
+    { ...reward, name: 'Twig', tier: 'FABLED' },
+    { ...reward, name: 'Twig' },
+    { ...reward, name: 'Stick', tier: 'MYTHIC' },
+    { ...reward, name: 'Rusty Key' },
+  ]
+  const gear = [
+    { id: 'Twig', name: 'Branch', tier: 'unique' },
+    { id: 'Twig2', name: 'Twig', tier: 'fabled' },
+    { id: 'Stick', name: 'Stick', tier: 'mythic' },
+    { id: 'Masterwork Stick', name: 'Stick', tier: 'mythic' },
+  ]
+  const pool = { name: 'Camp', internalName: 'camp', type: 'CAMP', rewards }
+  const rows = await build('loot', new Map([[ENDPOINTS.lootPools, [pool]]]), { 'items/gear': gear })
+  const found = rows?.pools?.[0]?.rewards as { name: string; tier?: string; id?: string }[]
+  assert.deepEqual(
+    found.map(({ name, tier, id }) => [name, tier, id]),
+    [
+      ['Twig', 'FABLED', 'Twig2'],
+      ['Stick', 'MYTHIC', 'Stick'],
+      ['Rusty Key', undefined, undefined],
+      ['Twig', undefined, 'Twig'],
+    ],
+  )
+})

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Tool"
+  },
+  "description": "Gathering tools",
+  "$defs": {
+    "Tool": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game. Two items can share one"
+        },
+        "subType": {
+          "type": "string",
+          "description": "axe, pickaxe, rod or scythe"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number",
+          "description": "The gathering level it needs"
+        },
+        "gatheringSpeed": {
+          "type": "number"
+        },
+        "durability": {
+          "type": "number"
+        },
+        "restriction": {
+          "type": "string",
+          "description": "Such as \"untradable\""
+        },
+        "dropRestriction": {
+          "type": "string",
+          "description": "Where it drops, such as \"normal\", \"lootchest\" or \"never\""
+        },
+        "allowCraftsman": {
+          "type": "boolean"
+        },
+        "emblem": {
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subType",
+        "tier",
+        "level",
+        "gatheringSpeed",
+        "durability",
+        "dropRestriction",
+        "emblem",
+        "icon"
+      ],
+      "description": "A gathering tool"
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "\"attribute\" for a Minecraft item with model data, \"skin\" for a player head"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "The skin ID of a player head"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The Minecraft item"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customModelData": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "rangeDispatch": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rangeDispatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "customModelData"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "value"
+      ]
+    }
+  }
+}

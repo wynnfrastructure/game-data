@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/Changelog",
+  "$defs": {
+    "Changelog": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "description": "The version before this one, or null for the first",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "type": "string"
+        },
+        "files": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "added": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "removed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "changed": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "from": {},
+                      "to": {}
+                    }
+                  }
+                },
+                "description": "By ID, then by field. A missing \"from\" or \"to\" means the field was not there"
+              }
+            },
+            "required": [
+              "added",
+              "removed",
+              "changed"
+            ]
+          },
+          "description": "By file. Files that stayed the same are left out"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "files"
+      ]
+    }
+  }
+}

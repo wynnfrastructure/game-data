@@ -1,0 +1,496 @@
+import type { z } from 'zod'
+import * as shapes from './schemas.ts'
+import { parseText, plainText } from './text.ts'
+import { CLASSES, ENDPOINTS } from './wynncraft.ts'
+import type * as from from './wynncraft.ts'
+
+export type Row = Record<string, unknown>
+export type Rows = Record<string, Row[]>
+/** Finds the rows of another file, such as "items/gear". */
+export type Lookup = (file: string) => Row[]
+export interface Reference {
+  file: string
+  id: string
+}
+
+export interface DataFile {
+  about: string
+  schema: z.ZodType
+  sources: from.Endpoint[]
+  /** What makes a row the same row in the next version. */
+  key: (row: any) => string
+  references?: (row: any) => Reference[]
+}
+
+export interface Dataset {
+  name: string
+  version: string
+  about: string
+  /** Rotating data is new every time, so changed rows are no reason to stop. */
+  rotates?: boolean
+  files: Record<string, DataFile>
+  build: (read: from.Read, lookup: Lookup) => Promise<Rows>
+}
+
+const byId = (row: { id: string }) => row.id
+const compare = (a: string | number, b: string | number) => (a < b ? -1 : a > b ? 1 : 0)
+const sorted = <Value extends string>(values: Value[] = []) => [...values].sort(compare)
+
+function mapValues<From, To>(record: Record<string, From> | undefined, change: (value: From) => To) {
+  const entries = Object.entries(record ?? {}).sort(([a], [b]) => compare(a, b))
+  return Object.fromEntries(entries.map(([key, value]) => [key, change(value)]))
+}
+
+/** Drops null, so a value that isn't there is always simply missing. */
+function present<Value>(value: Value | null | undefined) {
+  return value ?? undefined
+}
+
+const stats = (values?: from.UpstreamStats) =>
+  mapValues(values, (value) => (typeof value === 'number' ? { min: value, max: value, raw: value } : value))
+const same = <Value>(value: Value) => value
+const range = ({ minimum = 0, maximum = 0 }) => ({ min: minimum, max: maximum })
+
+function dropSource(source: from.UpstreamTome['dropMeta']) {
+  if (!source) return undefined
+  const [x, y, z, radius] = source.coordinates ?? []
+  return {
+    types: [source.type].flat(),
+    name: source.name,
+    event: source.event,
+    location: source.coordinates && { x, y, z, radius },
+  }
+}
+
+function enemyDrops(droppedBy: from.UpstreamIngredient['droppedBy'] = []) {
+  return droppedBy
+    .map(({ name, coords }) => {
+      const spots = !coords ? [] : typeof coords[0] === 'number' ? [coords as number[]] : (coords as number[][])
+      return {
+        name,
+        locations: spots
+          .map(([x = 0, y = 0, z = 0, radius = 0]) => ({ x, y, z, radius }))
+          .sort((a, b) => a.x - b.x || a.y - b.y || a.z - b.z || a.radius - b.radius),
+      }
+    })
+    .sort((a, b) => compare(a.name, b.name) || compare(JSON.stringify(a), JSON.stringify(b)))
+}
+
+type FoundItem = from.UpstreamGear | from.UpstreamTool | from.UpstreamTome | from.UpstreamCharm
+const listed = (item: FoundItem | from.UpstreamIngredient | from.UpstreamMaterial) => ({
+  id: item.internalName,
+  name: item.displayName,
+  level: item.requirements.level,
+  emblem: item.emblem,
+  icon: item.icon,
+})
+const found = (item: FoundItem) => ({
+  ...listed(item),
+  tier: item.tier,
+  restriction: item.restriction,
+  dropRestriction: item.dropRestriction,
+  allowCraftsman: item.allowCraftsman,
+})
+
+const GEAR_TYPES = new Set<string>(['weapon', 'armour', 'accessory'])
+const SKILL_POINTS = ['strength', 'dexterity', 'intelligence', 'defence', 'agility'] as const
+
+const gear = (item: from.UpstreamGear) => ({
+  ...found(item),
+  type: item.type,
+  subType: item.subType,
+  class: item.requirements.classRequirement,
+  quest: item.requirements.quest,
+  skillPoints: Object.fromEntries(
+    SKILL_POINTS.flatMap((skill) => {
+      const points = item.requirements[skill]
+      return points ? [[skill, points]] : []
+    }),
+  ),
+  attackSpeed: item.attackSpeed,
+  averageDps: item.averageDps,
+  powderSlots: item.powderSlots,
+  elements: item.elements ?? [],
+  base: stats(item.base),
+  identifications: stats(item.identifications),
+  identified: item.identified ?? false,
+  majorIds: mapValues(item.majorIds, parseText),
+  sets: sorted(item.sets),
+  dropSource: dropSource(item.dropMeta),
+  lore: parseText(item.lore ?? ''),
+})
+const tool = (item: from.UpstreamTool) => ({
+  ...found(item),
+  subType: item.subType,
+  gatheringSpeed: item.gatheringSpeed,
+  durability: item.durability,
+})
+const tome = (item: from.UpstreamTome) => ({
+  ...found(item),
+  subType: item.subType,
+  identifications: stats(item.identifications),
+  dropSource: dropSource(item.dropMeta),
+})
+const charm = (item: from.UpstreamCharm) => ({
+  ...found(item),
+  base: stats(item.base),
+  identifications: stats(item.identifications),
+})
+const ingredient = (item: from.UpstreamIngredient) => ({
+  ...listed(item),
+  tier: item.tier,
+  skills: sorted(item.requirements.skills),
+  identifications: stats(item.identifications),
+  itemOnly: mapValues(item.itemOnlyIDs, same),
+  consumableOnly: mapValues(item.consumableOnlyIDs, same),
+  positionModifiers: mapValues(item.ingredientPositionModifiers, same),
+  droppedBy: enemyDrops(item.droppedBy),
+})
+const material = (item: from.UpstreamMaterial) => ({
+  ...listed(item),
+  subType: item.subType,
+  chances: mapValues(item.chances, same),
+  lore: parseText(item.lore),
+})
+
+const items: Dataset = {
+  name: 'items',
+  version: 'v1',
+  about: 'Gear, crafting, sets, tomes, charms and tools',
+  files: {
+    gear: {
+      about: 'Weapons, armour and accessories',
+      schema: shapes.Gear,
+      sources: [ENDPOINTS.items],
+      key: byId,
+      references: (row) => row.sets.map((id: string) => ({ file: 'items/sets', id })),
+    },
+    tools: { about: 'Gathering tools', schema: shapes.Tool, sources: [ENDPOINTS.items], key: byId },
+    ingredients: {
+      about: 'Crafting ingredients and the enemies that drop them',
+      schema: shapes.Ingredient,
+      sources: [ENDPOINTS.items],
+      key: byId,
+    },
+    materials: {
+      about: 'Refined gathering materials',
+      schema: shapes.Material,
+      sources: [ENDPOINTS.items],
+      key: byId,
+    },
+    recipes: {
+      about: 'Crafting recipes',
+      schema: shapes.Recipe,
+      sources: [ENDPOINTS.recipes],
+      key: byId,
+      references: (row) =>
+        row.materials.map(({ material }: { material: string }) => ({ file: 'items/materials', id: material })),
+    },
+    sets: {
+      about: 'Item sets and their bonuses',
+      schema: shapes.ItemSet,
+      sources: [ENDPOINTS.sets],
+      key: byId,
+      references: (row) => row.parts.map((id: string) => ({ file: 'items/gear', id })),
+    },
+    tomes: { about: 'Tomes', schema: shapes.Tome, sources: [ENDPOINTS.items], key: byId },
+    charms: { about: 'Charms', schema: shapes.Charm, sources: [ENDPOINTS.items], key: byId },
+  },
+  async build(read) {
+    const all = await read(ENDPOINTS.items)
+    const recipes = await read(ENDPOINTS.recipes)
+    const sets = await read(ENDPOINTS.sets)
+    return {
+      gear: all.filter((item): item is from.UpstreamGear => GEAR_TYPES.has(item.type)).map(gear),
+      tools: all.filter((item) => item.type === 'tool').map(tool),
+      ingredients: all.filter((item) => item.type === 'ingredient').map(ingredient),
+      materials: all.filter((item) => item.type === 'material').map(material),
+      tomes: all.filter((item) => item.type === 'tome').map(tome),
+      charms: all.filter((item) => item.type === 'charm').map(charm),
+      recipes: recipes.map((recipe) => ({
+        id: recipe.internalName,
+        type: recipe.type,
+        skill: recipe.skill,
+        level: range(recipe.level),
+        materials: recipe.materials.map(({ item, amount }) => ({ material: item, amount })),
+        healthOrDamage: recipe.healthOrDamage.maximum === undefined ? undefined : range(recipe.healthOrDamage),
+        durability: recipe.durability && range(recipe.durability),
+        duration: recipe.duration && range(recipe.duration),
+        basicDuration: recipe.basicDuration && range(recipe.basicDuration),
+        xp: recipe.xp,
+      })),
+      sets: Object.entries(sets).map(([id, { parts, bonuses }]) => ({
+        id,
+        parts: sorted(parts),
+        bonuses: mapValues(bonuses, ({ major, minor }) => ({
+          majorIds: sorted(major),
+          identifications: mapValues(minor, same),
+        })),
+      })),
+    }
+  },
+}
+
+/** Names of abilities that no longer exist but that Wynncraft still sends as links or locks. */
+const GONE_ABILITIES = new Set([
+  '', ' ', 'bladeStorm', 'boomerang', 'darkArts', 'fluidHealing', 'goombaStomp', 'maskRotation', 'powershots',
+  'radiantDevotee', 'ridicule', 'seance', 'sharpHealing', 'timelock', 'warscreamGrade3',
+])
+
+/** An ability's description names its archetype on a line of its own, such as "Trapper Archetype". */
+const archetypeIn = (description: string[], archetypes: { id: string; name: string }[]) => {
+  const lines = plainText(description).split('\n').map((line) => line.trim())
+  return archetypes.find(({ name }) => lines.includes(`${name} Archetype`))?.id
+}
+
+async function buildAbilities(read: from.Read): Promise<Rows> {
+  const rows = { abilities: [] as Row[], archetypes: [] as Row[], aspects: [] as Row[] }
+  for (const name of CLASSES) {
+    const tree = await read(ENDPOINTS.abilityTree(name))
+    const archetypes = Object.entries(tree.archetypes).map(([id, archetype]) => ({
+      id,
+      name: plainText(archetype.name),
+      class: name,
+      description: parseText(archetype.description),
+      shortDescription: parseText(archetype.shortDescription),
+      icon: archetype.icon,
+    }))
+    const nodes = Object.values(tree.pages).flatMap(Object.entries<(typeof tree.pages)[string][string]>)
+    const known = (links: string[] | null) => sorted((links ?? []).filter((id) => !GONE_ABILITIES.has(id) || nodes.some(([key]) => key === id)))
+    const isLinkedFrom = (id: string) => nodes.filter(([, node]) => node.links?.includes(id)).map(([key]) => key)
+    rows.archetypes.push(...archetypes)
+    rows.abilities.push(
+      ...nodes.map(([id, node]) => {
+        const { ABILITY_POINTS, NODE, ARCHETYPE, COMBAT_LEVEL } = node.requirements
+        return {
+          id,
+          name: plainText(node.name),
+          class: name,
+          archetype: archetypeIn(node.description, archetypes),
+          cost: ABILITY_POINTS,
+          requires: {
+            abilities: sorted(NODE),
+            archetype: ARCHETYPE && { id: ARCHETYPE.name, amount: ARCHETYPE.amount },
+            combatLevel: COMBAT_LEVEL,
+          },
+          links: known([...new Set([...(node.links ?? []), ...isLinkedFrom(id)])]),
+          blocks: known(node.locks),
+          page: node.page,
+          position: node.coordinates,
+          description: parseText(node.description),
+          icon: node.icon,
+        }
+      }),
+    )
+    const aspects = await read(ENDPOINTS.aspects(name))
+    rows.aspects.push(
+      ...aspects.map((aspect) => ({
+        id: aspect.internalName,
+        name: aspect.name,
+        class: aspect.requiredClass,
+        rarity: aspect.rarity,
+        tiers: Object.values(aspect.tiers).map(({ threshold, description }) => ({
+          threshold,
+          description: parseText(description),
+        })),
+        icon: aspect.icon,
+      })),
+    )
+  }
+  return rows
+}
+
+const abilities: Dataset = {
+  name: 'abilities',
+  version: 'v1',
+  about: 'Ability trees and aspects of the five classes',
+  files: {
+    abilities: {
+      about: 'Every ability in the five class trees',
+      schema: shapes.Ability,
+      sources: CLASSES.map(ENDPOINTS.abilityTree),
+      key: byId,
+      references: (row) => [
+        ...[...row.requires.abilities, ...row.links, ...row.blocks].map((id) => ({ file: 'abilities/abilities', id })),
+        ...[row.archetype, row.requires.archetype?.id]
+          .filter(Boolean)
+          .map((id) => ({ file: 'abilities/archetypes', id })),
+      ],
+    },
+    archetypes: {
+      about: 'The three archetypes of each class',
+      schema: shapes.Archetype,
+      sources: CLASSES.map(ENDPOINTS.abilityTree),
+      key: byId,
+    },
+    aspects: {
+      about: 'Aspects and what each tier does',
+      schema: shapes.Aspect,
+      sources: CLASSES.map(ENDPOINTS.aspects),
+      key: byId,
+    },
+  },
+  build: buildAbilities,
+}
+
+interface UpstreamActivity {
+  internalName: string
+  name: string
+  lore: string | string[] | null
+  difficulty: string | null
+  level: number | null
+  length: string | null
+  requirements: Row[] | null
+}
+const activity = (row: UpstreamActivity) => ({
+  id: row.internalName,
+  name: row.name,
+  lore: row.lore === null ? undefined : [row.lore].flat().join('\n'),
+  difficulty: present(row.difficulty),
+  level: present(row.level),
+  length: present(row.length),
+  requirements: row.requirements ?? [],
+})
+/** Wynncraft lists some places several times. */
+const distinct = <Place>(places: Place[]) =>
+  [...new Map(places.map((place) => [JSON.stringify(place), place])).values()]
+const at = ({ x, y, z }: { x: number; y: number; z: number }) => `${x},${y},${z}`
+
+const map: Dataset = {
+  name: 'map',
+  version: 'v1',
+  about: 'Places on the map',
+  files: {
+    markers: {
+      about: 'Shops, crafting stations, quests and other icons on the official map',
+      schema: shapes.Marker,
+      sources: [ENDPOINTS.markers],
+      key: (row) => `${row.name} ${row.icon} ${at(row)}`,
+    },
+    'gathering-nodes': {
+      about: 'Every ore, tree, crop and fish',
+      schema: shapes.GatheringNode,
+      sources: [ENDPOINTS.gatheringNodes],
+      key: (row) => `${row.resource} ${row.type} ${at(row)}`,
+    },
+    'world-events': {
+      about: 'World events, without their next start time',
+      schema: shapes.WorldEvent,
+      sources: [ENDPOINTS.worldEvents],
+      key: byId,
+    },
+    'time-trials': {
+      about: 'Mount time trials with their medals and rewards',
+      schema: shapes.TimeTrial,
+      sources: [ENDPOINTS.timeTrials],
+      key: byId,
+    },
+    camps: { about: 'Lootrun camps', schema: shapes.Camp, sources: [ENDPOINTS.camps], key: byId },
+    raids: { about: 'Raids', schema: shapes.Raid, sources: [ENDPOINTS.raids], key: byId },
+  },
+  async build(read) {
+    const place = (row: UpstreamActivity & { location: Row | null }) => ({
+      ...activity(row),
+      location: present(row.location),
+    })
+    return {
+      markers: distinct(await read(ENDPOINTS.markers)),
+      'gathering-nodes': distinct(await read(ENDPOINTS.gatheringNodes)),
+      'world-events': (await read(ENDPOINTS.worldEvents)).map((event) => ({
+        ...activity(event),
+        rewardsByLevel: event.rewardPerLevel ?? {},
+        locations: event.location.map((spot) =>
+          Object.fromEntries(Object.entries(spot).filter(([, value]) => value !== null)),
+        ),
+      })),
+      'time-trials': (await read(ENDPOINTS.timeTrials)).map((trial) => ({
+        ...place(trial),
+        subtitle: present(trial.subtitle),
+        region: present(trial.region),
+        mounts: trial.mounts,
+        timeLimit: present(trial.timeLimit),
+        checkpoints: trial.checkpoints,
+        medals: trial.medals.map((medal) => ({
+          ...medal,
+          requiredTime: present(medal.requiredTime),
+          chests: medal.chests.map((chest) => ({
+            amount: chest.amount,
+            items: chest.items.map((item) => ({ ...item, tier: present(item.tier) })),
+          })),
+        })),
+        dailyRewards: {
+          ...trial.rewards.daily,
+          traits: trial.rewards.daily.traits.map(({ trait, limit }) => ({ trait, limit: present(limit) })),
+        },
+        rewards: trial.rewards.content,
+      })),
+      camps: (await read(ENDPOINTS.camps)).map(place),
+      raids: (await read(ENDPOINTS.raids)).map(place),
+    }
+  },
+}
+
+const REWARD_FILES: Record<string, string[]> = {
+  ITEM: ['items/gear', 'items/charms'],
+  TOME: ['items/tomes'],
+  ASPECT: ['abilities/aspects'],
+  INGREDIENT: ['items/ingredients'],
+}
+
+/** Wynncraft names a reward by its shown name when it gives a tier, and by its internal name when it doesn't. */
+function describedIn(reward: from.UpstreamReward, lookup: Lookup): Reference | undefined {
+  for (const file of REWARD_FILES[reward.type] ?? []) {
+    const rows = lookup(file)
+    const tier = reward.tier?.toLowerCase()
+    const named = rows.filter((row) => row.name === reward.name && (row.tier ?? row.rarity) === tier)
+    const row = tier
+      ? (named.find((row) => row.id === reward.name) ?? (named.length === 1 ? named[0] : undefined))
+      : rows.find((row) => row.id === reward.name)
+    if (row) return { file, id: String(row.id) }
+  }
+  return undefined
+}
+
+const loot: Dataset = {
+  name: 'loot',
+  version: 'v1',
+  about: 'What lootrun camps and raids drop now. It rotates',
+  rotates: true,
+  files: {
+    pools: {
+      about: 'The rewards of each lootrun camp and raid',
+      schema: shapes.LootPool,
+      sources: [ENDPOINTS.lootPools],
+      key: byId,
+      // Keys, powders and emeralds have no tier, and Wynncraft doesn't describe them anywhere.
+      references: (row: z.infer<typeof shapes.LootPool>) =>
+        row.rewards
+          .filter((reward) => reward.id || reward.tier)
+          .map((reward) => ({
+            file: reward.file ?? REWARD_FILES[reward.type]?.[0] ?? reward.type,
+            id: reward.id ?? reward.name,
+          })),
+    },
+  },
+  async build(read, lookup) {
+    const pools = await read(ENDPOINTS.lootPools)
+    const order = (reward: from.UpstreamReward) =>
+      [reward.type, reward.tier, reward.name, reward.shiny, reward.amount, reward.always].join('|')
+    return {
+      pools: pools.map((pool) => ({
+        id: pool.internalName,
+        name: pool.name,
+        type: pool.type,
+        rewards: pool.rewards
+          .toSorted((a, b) => compare(order(a), order(b)))
+          .map((reward) => ({ ...reward, tier: present(reward.tier), ...describedIn(reward, lookup) })),
+      })),
+    }
+  },
+}
+
+/** Loot comes last, because it points at items and aspects. */
+export const DATASETS: Dataset[] = [items, abilities, map, loot]
+
+export const sortRows = (file: DataFile, rows: Row[]) =>
+  rows.toSorted((a, b) => compare(file.key(a), file.key(b)))

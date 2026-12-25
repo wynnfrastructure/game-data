@@ -1,0 +1,251 @@
+// Written by "npm run schemas". Change src/schemas.ts instead.
+
+export type Charm = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  tier: string
+  /** The combat level it needs */
+  level: number
+  /** What it always gives */
+  base: Record<string, Stat>
+  /** The bonuses it gives, by name */
+  identifications: Record<string, Stat>
+  /** Such as "untradable" */
+  restriction?: string
+  /** Where it drops, such as "normal", "lootchest" or "never" */
+  dropRestriction: string
+  allowCraftsman?: boolean
+  emblem: string
+  icon: Icon
+}
+
+export type DropSource = {
+  /** Such as "raid" or "merchant" */
+  types: Array<string>
+  name?: string
+  event?: string
+  location?: {
+    x: number
+    y: number
+    z: number
+    radius?: number
+  }
+}
+
+export type EnemyDrop = {
+  /** The enemy */
+  name: string
+  /** Empty when Wynncraft doesn't say where */
+  locations: Array<{
+    x: number
+    y: number
+    z: number
+    radius: number
+  }>
+}
+
+/** A weapon, a piece of armour or an accessory */
+export type Gear = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  /** weapon, armour or accessory */
+  type: string
+  /** Such as "bow", "helmet" or "ring" */
+  subType: string
+  tier: string
+  /** The combat level it needs */
+  level: number
+  /** The only class that can use it */
+  class?: string
+  /** The quest it needs */
+  quest?: string
+  /** The skill points it needs */
+  skillPoints: Record<string, number>
+  attackSpeed?: string
+  averageDps?: number
+  powderSlots?: number
+  elements: Array<string>
+  /** Damage, health and defences before any bonus */
+  base: Record<string, Stat>
+  /** The bonuses it gives, by name */
+  identifications: Record<string, Stat>
+  /** True when it needs no identifying */
+  identified: boolean
+  /** What each major ID does, by name */
+  majorIds: Record<string, Array<Text>>
+  /** IDs in sets.json */
+  sets: Array<string>
+  /** Such as "untradable" */
+  restriction?: string
+  /** Where it drops, such as "normal", "lootchest" or "never" */
+  dropRestriction: string
+  dropSource?: DropSource
+  allowCraftsman?: boolean
+  lore: Array<Text>
+  emblem: string
+  icon: Icon
+}
+
+export type Icon = {
+  /** "attribute" for a Minecraft item with model data, "skin" for a player head */
+  format: string
+  value: string | {
+    /** The Minecraft item */
+    id: string
+    name: string
+    customModelData: number | {
+      rangeDispatch: Array<number>
+      select?: Array<string>
+    }
+  }
+}
+
+export type Ingredient = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  /** TIER_0 to TIER_3, the stars it has */
+  tier: string
+  /** The crafting level it needs */
+  level: number
+  /** The professions that can use it */
+  skills: Array<string>
+  /** The bonuses it gives, by name */
+  identifications: Record<string, Stat>
+  /** Changes to crafted gear only */
+  itemOnly: Record<string, number>
+  /** Changes to food, potions and scrolls only */
+  consumableOnly: Record<string, number>
+  /** How much stronger, in percent, it makes ingredients around it */
+  positionModifiers: Record<string, number>
+  droppedBy: Array<EnemyDrop>
+  emblem: string
+  icon: Icon
+}
+
+export type ItemSet = {
+  /** The name of the set */
+  id: string
+  /** IDs in gear.json */
+  parts: Array<string>
+  /** The total bonus, by how many parts are worn */
+  bonuses: Record<string, {
+    majorIds: Array<string>
+    identifications: Record<string, number>
+  }>
+}
+
+/** A refined gathering material, used in recipes */
+export type Material = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  /** The profession that gathers it */
+  subType: string
+  /** The gathering level it needs */
+  level: number
+  /** The chance of each tier, as Wynncraft gives it */
+  chances: Record<string, number>
+  lore: Array<Text>
+  emblem: string
+  icon: Icon
+}
+
+export type Range = {
+  min: number
+  max: number
+}
+
+export type Recipe = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** What it makes, such as "boots" or "food" */
+  type: string
+  /** The profession that crafts it */
+  skill: string
+  level: Range
+  materials: Array<{
+    /** An ID in materials.json */
+    material: string
+    amount: number
+  }>
+  /** Missing for rings, bracelets and necklaces */
+  healthOrDamage?: Range
+  /** 1000 is one point. Only for gear */
+  durability?: Range
+  /** In seconds. Only for food, potions and scrolls */
+  duration?: Range
+  /** The duration when no ingredient is used */
+  basicDuration?: Range
+  xp: number
+}
+
+/** For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies */
+export type Stat = {
+  min: number
+  max: number
+  raw: number
+}
+
+/** A piece of text in one style. Join every `text` for the plain text */
+export type Text = {
+  text: string
+  /** Like #ffaa00 */
+  color?: string
+  bold?: boolean
+  italic?: boolean
+  underline?: boolean
+  strikethrough?: boolean
+  /** Only for text that needs another Wynncraft font, such as the icons in "common" */
+  font?: string
+}
+
+export type Tome = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  /** Such as "weapon_tome" */
+  subType: string
+  tier: string
+  /** The combat level it needs */
+  level: number
+  /** The bonuses it gives, by name */
+  identifications: Record<string, Stat>
+  /** Such as "untradable" */
+  restriction?: string
+  /** Where it drops, such as "normal", "lootchest" or "never" */
+  dropRestriction: string
+  dropSource?: DropSource
+  allowCraftsman?: boolean
+  emblem: string
+  icon: Icon
+}
+
+/** A gathering tool */
+export type Tool = {
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
+  id: string
+  /** The name shown in the game. Two items can share one */
+  name: string
+  /** axe, pickaxe, rod or scythe */
+  subType: string
+  tier: string
+  /** The gathering level it needs */
+  level: number
+  gatheringSpeed: number
+  durability: number
+  /** Such as "untradable" */
+  restriction?: string
+  /** Where it drops, such as "normal", "lootchest" or "never" */
+  dropRestriction: string
+  allowCraftsman?: boolean
+  emblem: string
+  icon: Icon
+}

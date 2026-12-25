@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Marker"
+  },
+  "description": "Shops, crafting stations, quests and other icons on the official map",
+  "$defs": {
+    "Marker": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "icon",
+        "x",
+        "y",
+        "z"
+      ],
+      "description": "A place on the official map"
+    }
+  }
+}

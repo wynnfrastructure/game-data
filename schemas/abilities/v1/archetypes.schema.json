@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Archetype"
+  },
+  "description": "The three archetypes of each class",
+  "$defs": {
+    "Archetype": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key for the archetype"
+        },
+        "name": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string",
+          "description": "archer, assassin, mage, shaman or warrior"
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "shortDescription": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "class",
+        "description",
+        "shortDescription",
+        "icon"
+      ]
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "description": "Like #ffaa00"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "strikethrough": {
+          "type": "boolean"
+        },
+        "font": {
+          "type": "string",
+          "description": "Only for text that needs another Wynncraft font, such as the icons in \"common\""
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "description": "A piece of text in one style. Join every `text` for the plain text"
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "\"attribute\" for a Minecraft item with model data, \"skin\" for a player head"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "The skin ID of a player head"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The Minecraft item"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customModelData": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "rangeDispatch": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rangeDispatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "customModelData"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "value"
+      ]
+    }
+  }
+}

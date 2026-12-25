@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/WorldEvent"
+  },
+  "description": "World events, without their next start time",
+  "$defs": {
+    "WorldEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lore": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "length": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          }
+        },
+        "rewardsByLevel": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "Reward text, by the level from which it applies"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "$ref": "#/$defs/Place"
+              },
+              "spawn": {
+                "$ref": "#/$defs/Place"
+              },
+              "reward": {
+                "$ref": "#/$defs/Place"
+              },
+              "radius": {
+                "type": "number"
+              },
+              "spawnRadius": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "requirements",
+        "rewardsByLevel",
+        "locations"
+      ]
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"COMBAT_LEVEL\" or \"QUEST\""
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ]
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  }
+}

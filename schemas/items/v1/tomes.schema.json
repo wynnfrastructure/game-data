@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Tome"
+  },
+  "description": "Tomes",
+  "$defs": {
+    "Tome": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game. Two items can share one"
+        },
+        "subType": {
+          "type": "string",
+          "description": "Such as \"weapon_tome\""
+        },
+        "tier": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number",
+          "description": "The combat level it needs"
+        },
+        "identifications": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Stat"
+          },
+          "description": "The bonuses it gives, by name"
+        },
+        "restriction": {
+          "type": "string",
+          "description": "Such as \"untradable\""
+        },
+        "dropRestriction": {
+          "type": "string",
+          "description": "Where it drops, such as \"normal\", \"lootchest\" or \"never\""
+        },
+        "dropSource": {
+          "$ref": "#/$defs/DropSource"
+        },
+        "allowCraftsman": {
+          "type": "boolean"
+        },
+        "emblem": {
+          "type": "string"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subType",
+        "tier",
+        "level",
+        "identifications",
+        "dropRestriction",
+        "emblem",
+        "icon"
+      ]
+    },
+    "Stat": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "raw": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "raw"
+      ],
+      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies"
+    },
+    "DropSource": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Such as \"raid\" or \"merchant\""
+        },
+        "name": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z"
+          ]
+        }
+      },
+      "required": [
+        "types"
+      ]
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "\"attribute\" for a Minecraft item with model data, \"skin\" for a player head"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "The skin ID of a player head"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The Minecraft item"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "customModelData": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "rangeDispatch": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "select": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "rangeDispatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "customModelData"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "value"
+      ]
+    }
+  }
+}

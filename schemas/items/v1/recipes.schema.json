@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Recipe"
+  },
+  "description": "Crafting recipes",
+  "$defs": {
+    "Recipe": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "type": {
+          "type": "string",
+          "description": "What it makes, such as \"boots\" or \"food\""
+        },
+        "skill": {
+          "type": "string",
+          "description": "The profession that crafts it"
+        },
+        "level": {
+          "$ref": "#/$defs/Range"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "material": {
+                "type": "string",
+                "description": "An ID in materials.json"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "material",
+              "amount"
+            ]
+          }
+        },
+        "healthOrDamage": {
+          "description": "Missing for rings, bracelets and necklaces",
+          "$ref": "#/$defs/Range"
+        },
+        "durability": {
+          "description": "1000 is one point. Only for gear",
+          "$ref": "#/$defs/Range"
+        },
+        "duration": {
+          "description": "In seconds. Only for food, potions and scrolls",
+          "$ref": "#/$defs/Range"
+        },
+        "basicDuration": {
+          "description": "The duration when no ingredient is used",
+          "$ref": "#/$defs/Range"
+        },
+        "xp": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "skill",
+        "level",
+        "materials",
+        "xp"
+      ]
+    },
+    "Range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    }
+  }
+}

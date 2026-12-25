@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/Manifest",
+  "$defs": {
+    "Manifest": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string",
+          "description": "The newest version, and the name of its folder"
+        },
+        "gameVersion": {
+          "type": "string",
+          "description": "The newest game version Wynncraft had announced when this was fetched"
+        },
+        "fetchedAt": {
+          "type": "string"
+        },
+        "notice": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Seen from this manifest"
+              },
+              "size": {
+                "type": "number",
+                "description": "Bytes"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "number"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The Wynncraft addresses it was made from"
+              }
+            },
+            "required": [
+              "path",
+              "size",
+              "sha256"
+            ]
+          }
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every version still served, oldest first"
+        }
+      },
+      "required": [
+        "dataset",
+        "current",
+        "gameVersion",
+        "fetchedAt",
+        "notice",
+        "files",
+        "versions"
+      ]
+    }
+  }
+}

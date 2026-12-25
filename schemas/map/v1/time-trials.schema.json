@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/TimeTrial"
+  },
+  "description": "Mount time trials with their medals and rewards",
+  "$defs": {
+    "TimeTrial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lore": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "length": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          }
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Place"
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timeLimit": {
+          "type": "number",
+          "description": "Seconds"
+        },
+        "checkpoints": {
+          "type": "number"
+        },
+        "medals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "requiredTime": {
+                "type": "number",
+                "description": "Seconds"
+              },
+              "experience": {
+                "type": "number"
+              },
+              "emeralds": {
+                "$ref": "#/$defs/Range"
+              },
+              "chests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "$ref": "#/$defs/Range"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "tier": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "type",
+                          "amount"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "amount",
+                    "items"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "experience",
+              "emeralds",
+              "chests"
+            ]
+          }
+        },
+        "dailyRewards": {
+          "type": "object",
+          "properties": {
+            "experience": {
+              "type": "number"
+            },
+            "emeralds": {
+              "$ref": "#/$defs/Range"
+            },
+            "traits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "trait": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "trait"
+                ]
+              }
+            }
+          },
+          "required": [
+            "experience",
+            "emeralds",
+            "traits"
+          ]
+        },
+        "rewards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Reward text from the Content Book"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "requirements",
+        "mounts",
+        "checkpoints",
+        "medals",
+        "dailyRewards",
+        "rewards"
+      ]
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"COMBAT_LEVEL\" or \"QUEST\""
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ]
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "Range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    }
+  }
+}

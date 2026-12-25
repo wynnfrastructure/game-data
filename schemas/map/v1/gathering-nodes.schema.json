@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/GatheringNode"
+  },
+  "description": "Every ore, tree, crop and fish",
+  "$defs": {
+    "GatheringNode": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "description": "Such as \"COPPER\""
+        },
+        "type": {
+          "type": "string",
+          "description": "NODE, WALL or CORNER"
+        },
+        "level": {
+          "type": "number",
+          "description": "The gathering level it needs"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "resource",
+        "type",
+        "level",
+        "x",
+        "y",
+        "z",
+        "angle"
+      ]
+    }
+  }
+}

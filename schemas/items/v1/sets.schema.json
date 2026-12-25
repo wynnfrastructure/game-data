@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/ItemSet"
+  },
+  "description": "Item sets and their bonuses",
+  "$defs": {
+    "ItemSet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The name of the set"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs in gear.json"
+        },
+        "bonuses": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "majorIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "identifications": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "majorIds",
+              "identifications"
+            ]
+          },
+          "description": "The total bonus, by how many parts are worn"
+        }
+      },
+      "required": [
+        "id",
+        "parts",
+        "bonuses"
+      ]
+    }
+  }
+}

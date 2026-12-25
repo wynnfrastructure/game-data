@@ -1,0 +1,65 @@
+import { mkdir, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+import { z } from 'zod'
+import { DATASETS } from './datasets.ts'
+import { Changelog, Manifest } from './schemas.ts'
+
+type Schema = z.core.JSONSchema.JSONSchema
+
+/** "input" leaves out additionalProperties: false, because new fields can appear at any time. */
+const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { io: 'input' }) as Schema
+
+const comment = (schema: Schema, indent: string) => (schema.description ? `${indent}/** ${schema.description} */\n` : '')
+
+/** Writes the part of JSON Schema that these files use as a TypeScript type. */
+export function typeOf(schema: Schema, indent = ''): string {
+  if (schema.$ref) return schema.$ref.split('/').at(-1) ?? 'unknown'
+  if (schema.allOf?.length === 1) return typeOf(schema.allOf[0] as Schema, indent)
+  if (schema.anyOf) return schema.anyOf.map((option) => typeOf(option as Schema, indent)).join(' | ')
+  if (schema.type === 'array') return `Array<${typeOf(schema.items as Schema, indent)}>`
+  if (schema.type === 'object' && schema.properties) {
+    const inner = `${indent}  `
+    const fields = Object.entries(schema.properties).map(([name, value]) => {
+      const field = value as Schema
+      const optional = schema.required?.includes(name) ? '' : '?'
+      return `${comment(field, inner)}${inner}${name}${optional}: ${typeOf(field, inner)}\n`
+    })
+    return `{\n${fields.join('')}${indent}}`
+  }
+  if (schema.type === 'object') return `Record<string, ${typeOf(schema.additionalProperties as Schema, indent)}>`
+  if (schema.type) return [schema.type].flat().join(' | ')
+  if (Object.keys(schema).some((key) => key !== 'description')) throw new Error(`No type for ${JSON.stringify(schema)}`)
+  return 'unknown'
+}
+
+function typesFile(schemas: z.ZodType[]): string {
+  const named = Object.assign({}, ...schemas.map((schema) => jsonSchema(z.array(schema)).$defs)) as Record<string, Schema>
+  const types = Object.entries(named)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([name, schema]) => `${comment(schema, '')}export type ${name} = ${typeOf(schema)}\n`)
+  return `// Written by "npm run schemas". Change src/schemas.ts instead.\n\n${types.join('\n')}`
+}
+
+/** Every schema and type file, by its path in the repository. */
+export function schemaFiles(): Record<string, string> {
+  const asFile = (schema: Schema) => `${JSON.stringify(schema, null, 2)}\n`
+  const files: Record<string, string> = {
+    'schemas/manifest.schema.json': asFile(jsonSchema(Manifest)),
+    'schemas/changelog.schema.json': asFile(jsonSchema(Changelog)),
+    'types/manifest.d.ts': typesFile([Manifest, Changelog]),
+  }
+  for (const { name, version, files: dataFiles } of DATASETS) {
+    for (const [file, { schema, about }] of Object.entries(dataFiles))
+      files[`schemas/${name}/${version}/${file}.schema.json`] = asFile(jsonSchema(z.array(schema).describe(about)))
+    files[`types/${name}-${version}.d.ts`] = typesFile(Object.values(dataFiles).map(({ schema }) => schema))
+  }
+  return files
+}
+
+if (import.meta.main) {
+  for (const [path, content] of Object.entries(schemaFiles())) {
+    const target = join(import.meta.dirname, '..', path)
+    await mkdir(dirname(target), { recursive: true })
+    await writeFile(target, content)
+  }
+}
