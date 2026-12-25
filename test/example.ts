@@ -6,11 +6,22 @@ import { z } from 'zod'
 import type { Dataset, Row, Rows } from '../src/datasets.ts'
 import type { Source } from '../src/wynncraft.ts'
 
-const Pebble = z.object({ id: z.string(), weight: z.number(), touches: z.array(z.string()) })
+const Pebble = z.object({
+  id: z.string(),
+  weight: z.number(),
+  touches: z.array(z.string()),
+  note: z.string().optional(),
+})
 
-/** Invented rows named pebble-0, pebble-1 and so on. */
+/** Invented rows named pebble-0, pebble-1 and so on, each with a note that isn't there. */
 export const pebbles = (count: number, change: (index: number) => Row = () => ({})): Row[] =>
-  Array.from({ length: count }, (_, index) => ({ id: `pebble-${index}`, weight: index, touches: [], ...change(index) }))
+  Array.from({ length: count }, (_, index) => ({
+    id: `pebble-${index}`,
+    weight: index,
+    touches: [],
+    note: undefined,
+    ...change(index),
+  }))
 
 export const example = (rows: Rows, more: Partial<Dataset> = {}): Dataset => ({
   name: 'pebbles',

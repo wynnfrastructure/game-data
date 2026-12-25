@@ -11,7 +11,7 @@ const some = (values: string[]) =>
   values.slice(0, 5).join(', ') + (values.length > 5 ? ` and ${values.length - 5} more` : '')
 const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(1)}%`
 
-/** Checks each row against its schema and gives back the rows with their fields in a fixed order. */
+/** Checks each row against its schema and gives back the rows as a file holds them, with their fields in a fixed order. */
 export function checkShape(dataset: Dataset, rows: Rows): { rows: Rows; blocked: string[] } {
   const blocked: string[] = []
   const checked: Rows = {}
@@ -21,7 +21,7 @@ export function checkShape(dataset: Dataset, rows: Rows): { rows: Rows; blocked:
       blocked.push(`${name}.json doesn't match its schema: ${z.prettifyError(parsed.error).slice(0, 600)}`)
       continue
     }
-    checked[name] = parsed.data as Row[]
+    checked[name] = JSON.parse(JSON.stringify(parsed.data)) as Row[]
     const seen = new Set<string>()
     const twice = checked[name].map(file.key).filter((key) => seen.has(key) || !seen.add(key))
     if (checked[name].length === 0) blocked.push(`${name}.json is empty`)
