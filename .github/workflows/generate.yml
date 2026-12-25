@@ -10,6 +10,8 @@ permissions:
 concurrency: generate
 jobs:
   generate:
+    # Another branch would carry its own commits into main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -38,21 +40,35 @@ jobs:
         if: vars.COMMIT_PASSING_DATA == 'true'
         run: git push origin HEAD:main
       - name: Open a pull request for whatever is left
+        env:
+          # 0 is fine, 1 is blocked, 2 is waiting and 3 is both.
+          CODE: ${{ steps.passing.outputs.code }}
         run: |
-          if [ "${{ steps.passing.outputs.code }}" = 2 ]; then
-            npm run generate -- --accept --answers "$RUNNER_TEMP/answers"
+          if [ "$CODE" -ge 2 ]; then
+            npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ "$CODE" = 3 ]
             npm run validate
             git add data
-            git commit -m 'chore(data): update from Wynncraft that a person has to check'
+            git diff --cached --quiet || git commit -m 'chore(data): update from Wynncraft that a person has to check'
           fi
+          open=$(gh pr list --head data-update --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
           git fetch origin main
-          if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then exit 0; fi
+          if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then
+            if [ "$CODE" != 0 ]; then
+              echo '::error::Nothing to update, but something needs a person. See the summary.'
+              exit 1
+            fi
+            if [ -n "$open" ]; then
+              gh pr close "$open" --delete-branch --comment 'Closed, because Wynncraft no longer sends these changes.'
+            fi
+            exit 0
+          fi
           git push --force origin HEAD:data-update
-          if [ "$(gh pr list --head data-update --state open --json number --jq length)" = 0 ]; then
+          if [ -z "$open" ]; then
             gh pr create --head data-update --title 'chore(data): update from Wynncraft' --body-file "$RUNNER_TEMP/report.md"
           else
-            gh pr edit data-update --body-file "$RUNNER_TEMP/report.md"
+            gh pr edit "$open" --body-file "$RUNNER_TEMP/report.md"
           fi
       - name: Fail when something was blocked
-        if: steps.passing.outputs.code == '1'
+        if: steps.passing.outputs.code == '1' || steps.passing.outputs.code == '3'
         run: exit 1
