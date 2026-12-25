@@ -1,0 +1,71 @@
+{
+  "dataset": "items",
+  "current": "2.2.7_5-22fe6f05",
+  "gameVersion": "2.2.7_5",
+  "fetchedAt": "2026-12-25T00:50:51.242Z",
+  "notice": "Names and data belong to Wynncraft. This is not an official Wynncraft file.",
+  "files": [
+    {
+      "path": "2.2.7_5-22fe6f05/gear.json",
+      "size": 6478791,
+      "sha256": "bb740ce6153638fedd139a41beac263480fac2f318446a607a14396ad66b8554",
+      "rows": 5502,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/tools.json",
+      "size": 24295,
+      "sha256": "fa177a044ab7df1f48641930feac3306c3590b22cadc210000daa33df90aa179",
+      "rows": 52,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/ingredients.json",
+      "size": 1784917,
+      "sha256": "4f1be7abd7094de313b380546d1827bdc80af0f7741f6f3984d34036a992b951",
+      "rows": 973,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/materials.json",
+      "size": 162901,
+      "sha256": "5099223a31ff50cd8c8357dff47e9dd383f520b9459a21535f046b716aaf4e30",
+      "rows": 112,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/recipes.json",
+      "size": 258340,
+      "sha256": "070e50ec9f13be367eb997648fc21c11f46be2817c93cb8249b0dd69c1fbb629",
+      "rows": 720,
+      "sources": ["https://api.wynncraft.com/v3/item/recipe/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/sets.json",
+      "size": 46460,
+      "sha256": "e2c0e595bdef8197bb7fc1600ff9ab7bf457560bf1c7c485703a579624905bdf",
+      "rows": 73,
+      "sources": ["https://api.wynncraft.com/v3/item/sets"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/tomes.json",
+      "size": 115705,
+      "sha256": "2f0de2380a2ca987210cf4780c4697b10319bdc13ad41e9e60f0e1385b1a84ef",
+      "rows": 172,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/charms.json",
+      "size": 2450,
+      "sha256": "cf888766bb746c57759e07e6cbb5c5429c2c6496466ae5c75746f3e668e81338",
+      "rows": 4,
+      "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
+    },
+    {
+      "path": "2.2.7_5-22fe6f05/changelog.json",
+      "size": 62,
+      "sha256": "0fa82da8fb43bd98cc05f61f4e6a77c4654b032c621670d0297cb321e7948d24"
+    }
+  ],
+  "versions": ["2.2.7_5-22fe6f05"]
+}

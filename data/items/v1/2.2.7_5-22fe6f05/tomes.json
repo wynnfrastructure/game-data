@@ -1,0 +1,2918 @@
+[
+  {
+    "id": "Abyssal Tome of Combat Mastery II",
+    "name": "Abyssal Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "waterDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Abyssal Tome of Combat Mastery III",
+    "name": "Abyssal Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "waterDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Abyssal Tome of Weapon Mastery II",
+    "name": "Abyssal Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "waterDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Abyssal Tome of Weapon Mastery III",
+    "name": "Abyssal Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "waterDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Alchemist's Tome of Allegiance",
+    "name": "Arsonist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDefence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Arsonist's Tome of Allegiance",
+    "name": "Arsonist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDefence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Assimilator's Tome of Allegiance",
+    "name": "Assimilator's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": {
+      "rawAgility": { "min": 1, "max": 1, "raw": 1 },
+      "rawDefence": { "min": 1, "max": 1, "raw": 1 },
+      "rawDexterity": { "min": 1, "max": 1, "raw": 1 },
+      "rawIntelligence": { "min": 1, "max": 1, "raw": 1 },
+      "rawStrength": { "min": 1, "max": 1, "raw": 1 }
+    },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Astral Tome of Weapon Mastery II",
+    "name": "Infernal Tome of Combat Mastery II֎֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "fireDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Astral Tome of Weapon Mastery III",
+    "name": "Infernal Tome of Combat Mastery III֎֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "fireDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Athletic Tome of Weapon Mastery I",
+    "name": "Nimble Tome of Combat Mastery I֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawMainAttackDamage": { "min": 14, "max": 59, "raw": 45 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Athletic Tome of Weapon Mastery II",
+    "name": "Nimble Tome of Combat Mastery II֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawMainAttackDamage": { "min": 20, "max": 85, "raw": 65 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Athletic Tome of Weapon Mastery III",
+    "name": "Athletic Tome of Weapon Mastery III",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawMainAttackDamage": { "min": 22, "max": 95, "raw": 73 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Barbarian's Tome of Allegiance",
+    "name": "Brute's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawStrength": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Blooming Tome of Armour Mastery II",
+    "name": "Everlasting Tome of Defensive Mastery II֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "healthRegenRaw": { "min": 15, "max": 65, "raw": 50 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Blooming Tome of Defensive Mastery I",
+    "name": "Blooming Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "earthDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Blooming Tome of Defensive Mastery II",
+    "name": "Blooming Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "earthDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Blooming Tome of Defensive Mastery III",
+    "name": "Blooming Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "earthDefence": { "min": 3, "max": 12, "raw": 9 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Brute's Tome of Allegiance",
+    "name": "Brute's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawStrength": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Clouded Tome of Armour Mastery II",
+    "name": "Vampiric Tome of Defensive Mastery II֎֎֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "lifeSteal": { "min": 21, "max": 91, "raw": 70 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Clouded Tome of Defensive Mastery I",
+    "name": "Clouded Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "airDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Clouded Tome of Defensive Mastery II",
+    "name": "Clouded Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "airDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Clouded Tome of Defensive Mastery III",
+    "name": "Clouded Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "airDefence": { "min": 3, "max": 12, "raw": 9 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Cosmic Tome of Weapon Mastery I",
+    "name": "Esoteric Tome of Combat Mastery I֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawSpellDamage": { "min": 10, "max": 44, "raw": 34 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Cosmic Tome of Weapon Mastery II",
+    "name": "Esoteric Tome of Combat Mastery II֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawSpellDamage": { "min": 15, "max": 65, "raw": 50 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Cosmic Tome of Weapon Mastery III",
+    "name": "Esoteric Tome of Combat Mastery III֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawSpellDamage": { "min": 17, "max": 73, "raw": 56 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Courageous Tome of Armour Mastery II",
+    "name": "Vampiric Tome of Defensive Mastery II֎֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "lifeSteal": { "min": 21, "max": 91, "raw": 70 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Courageous Tome of Defensive Mastery I",
+    "name": "Courageous Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "fireDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Courageous Tome of Defensive Mastery II",
+    "name": "Courageous Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "fireDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Courageous Tome of Defensive Mastery III",
+    "name": "Courageous Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "fireDefence": { "min": 3, "max": 12, "raw": 9 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Cyclonic Tome of Combat Mastery II",
+    "name": "Cyclonic Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "airDamage": { "min": 2, "max": 8, "raw": 6 }, "damage": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Cyclonic Tome of Combat Mastery III",
+    "name": "Cyclonic Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "airDamage": { "min": 2, "max": 9, "raw": 7 }, "damage": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Cyclonic Tome of Weapon Mastery II",
+    "name": "Cyclonic Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "airDamage": { "min": 2, "max": 8, "raw": 6 }, "damage": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Cyclonic Tome of Weapon Mastery III",
+    "name": "Cyclonic Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "airDamage": { "min": 2, "max": 9, "raw": 7 }, "damage": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Destroyer's Tome of Allegiance",
+    "name": "Arsonist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDefence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Destructive Tome of Armour Mastery I",
+    "name": "Blooming Tome of Defensive Mastery I֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "earthDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Destructive Tome of Armour Mastery II",
+    "name": "Blooming Tome of Defensive Mastery II֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "earthDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Devil's Tome of Allegiance",
+    "name": "Sadist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDexterity": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Dragon's Tome of Mysticism II",
+    "name": "Dragon's Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "3rdSpellCost": { "min": -1, "max": -5, "raw": -4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Dragon's Tome of Mysticism III",
+    "name": "Dragon's Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "3rdSpellCost": { "min": -1, "max": -6, "raw": -5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Earthbound Tome of Weapon Mastery I",
+    "name": "Fighter's Tome of Combat Mastery I֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Earthbound Tome of Weapon Mastery II",
+    "name": "Fighter's Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Earthbound Tome of Weapon Mastery III",
+    "name": "Fighter's Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Mysticism I",
+    "name": "Ephemeral Tome of Mysticism I",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 70,
+    "identifications": { "manaRegen": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Mysticism II",
+    "name": "Ephemeral Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "manaRegen": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Mysticism III",
+    "name": "Ephemeral Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "manaRegen": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Weapon Mastery I",
+    "name": "Esoteric Tome of Combat Mastery I֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawSpellDamage": { "min": 10, "max": 44, "raw": 34 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Weapon Mastery II",
+    "name": "Esoteric Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawSpellDamage": { "min": 15, "max": 65, "raw": 50 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Ephemeral Tome of Weapon Mastery III",
+    "name": "Esoteric Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawSpellDamage": { "min": 17, "max": 73, "raw": 56 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Esoteric Tome of Combat Mastery I",
+    "name": "Esoteric Tome of Combat Mastery I",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawSpellDamage": { "min": 10, "max": 44, "raw": 34 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Esoteric Tome of Combat Mastery II",
+    "name": "Esoteric Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawSpellDamage": { "min": 15, "max": 65, "raw": 50 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Esoteric Tome of Combat Mastery III",
+    "name": "Esoteric Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawSpellDamage": { "min": 17, "max": 73, "raw": 56 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Everlasting Tome of Armour Mastery I",
+    "name": "Courageous Tome of Defensive Mastery I֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "fireDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Everlasting Tome of Armour Mastery II",
+    "name": "Courageous Tome of Defensive Mastery II֎֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "fireDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Everlasting Tome of Defensive Mastery II",
+    "name": "Everlasting Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "healthRegenRaw": { "min": 15, "max": 65, "raw": 50 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Everlasting Tome of Defensive Mastery III",
+    "name": "Everlasting Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "healthRegenRaw": { "min": 17, "max": 73, "raw": 56 }, "rawHealth": { "min": 105, "max": 455, "raw": 350 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Faerie's Tome of Mysticism II",
+    "name": "Faerie's Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "1stSpellCost": { "min": -1, "max": -5, "raw": -4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Faerie's Tome of Mysticism III",
+    "name": "Faerie's Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "1stSpellCost": { "min": -1, "max": -6, "raw": -5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Fanatic's Tome of Allegiance",
+    "name": "Ghost's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawAgility": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Fighter's Tome of Combat Mastery I",
+    "name": "Fighter's Tome of Combat Mastery I",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Fighter's Tome of Combat Mastery II",
+    "name": "Fighter's Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Fighter's Tome of Combat Mastery III",
+    "name": "Fighter's Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Fleetfooted Tome of the Marathon I",
+    "name": "Fleetfooted Tome of the Marathon I",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "walkSpeed": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Fleetfooted Tome of the Marathon II",
+    "name": "Fleetfooted Tome of the Marathon II",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "walkSpeed": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Fleetfooted Tome of the Marathon III",
+    "name": "Fleetfooted Tome of the Marathon III",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "walkSpeed": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Freelancer's Tome of Allegiance",
+    "name": "Sadist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDexterity": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Ghost's Tome of Allegiance",
+    "name": "Ghost's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawAgility": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Golem's Tome of Mysticism II",
+    "name": "Golem's Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "4thSpellCost": { "min": -1, "max": -5, "raw": -4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Golem's Tome of Mysticism III",
+    "name": "Golem's Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "4thSpellCost": { "min": -1, "max": -6, "raw": -5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Greedy Tome of Armour Mastery I",
+    "name": "Pulsing Tome of Defensive Mastery I֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 50, "max": 215, "raw": 165 }, "thunderDefence": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Greedy Tome of Armour Mastery II",
+    "name": "Pulsing Tome of Defensive Mastery II֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "rawHealth": { "min": 80, "max": 345, "raw": 265 }, "thunderDefence": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Greedy Tome of Armour Mastery III",
+    "name": "Pulsing Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "rawHealth": { "min": 90, "max": 390, "raw": 300 }, "thunderDefence": { "min": 3, "max": 12, "raw": 9 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Mysticism I",
+    "name": "Harvester's Tome of Mysticism I",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 70,
+    "identifications": { "manaSteal": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Mysticism II",
+    "name": "Harvester's Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "manaSteal": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Mysticism III",
+    "name": "Harvester's Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "manaSteal": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Weapon Mastery I",
+    "name": "Sorcerer's Tome of Combat Mastery I֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "spellDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Weapon Mastery II",
+    "name": "Sorcerer's Tome of Combat Mastery II֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "spellDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Harvester's Tome of Weapon Mastery III",
+    "name": "Sorcerer's Tome of Combat Mastery III֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "spellDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Infernal Tome of Combat Mastery II",
+    "name": "Infernal Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "fireDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Infernal Tome of Combat Mastery III",
+    "name": "Infernal Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "fireDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Infernal Tome of Weapon Mastery II",
+    "name": "Infernal Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "fireDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Infernal Tome of Weapon Mastery III",
+    "name": "Infernal Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "fireDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Loner's Tome of Allegiance",
+    "name": "Mastermind's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawIntelligence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Manipulator's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Hospitality I֎֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "healingEfficiency": { "min": 1, "max": 4, "raw": 3 }, "lootBonus": { "min": 5, "max": 20, "raw": 15 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Mastermind's Tome of Allegiance",
+    "name": "Mastermind's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawIntelligence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Mastermind's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Hospitality I֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "healingEfficiency": { "min": 1, "max": 4, "raw": 3 }, "lootBonus": { "min": 5, "max": 20, "raw": 15 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Mystical Tome of Weapon Mastery I",
+    "name": "Sorcerer's Tome of Combat Mastery I֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "spellDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Mystical Tome of Weapon Mastery II",
+    "name": "Sorcerer's Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "spellDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Mystical Tome of Weapon Mastery III",
+    "name": "Sorcerer's Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "spellDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Combat Mastery I",
+    "name": "Nimble Tome of Combat Mastery I",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawMainAttackDamage": { "min": 14, "max": 59, "raw": 45 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Combat Mastery II",
+    "name": "Nimble Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawMainAttackDamage": { "min": 20, "max": 85, "raw": 65 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Combat Mastery III",
+    "name": "Nimble Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawMainAttackDamage": { "min": 22, "max": 95, "raw": 73 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Weapon Mastery I",
+    "name": "Nimble Tome of Combat Mastery I֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawMainAttackDamage": { "min": 14, "max": 59, "raw": 45 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Weapon Mastery II",
+    "name": "Nimble Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "rawMainAttackDamage": { "min": 20, "max": 85, "raw": 65 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Nimble Tome of Weapon Mastery III",
+    "name": "Nimble Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "rawMainAttackDamage": { "min": 22, "max": 95, "raw": 73 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Oceanic Tome of Armour Mastery II",
+    "name": "Everlasting Tome of Defensive Mastery II֎֎֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "healthRegenRaw": { "min": 15, "max": 65, "raw": 50 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Oceanic Tome of Defensive Mastery I",
+    "name": "Oceanic Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 50, "max": 215, "raw": 165 }, "waterDefence": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Oceanic Tome of Defensive Mastery II",
+    "name": "Oceanic Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "rawHealth": { "min": 80, "max": 345, "raw": 265 }, "waterDefence": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Oceanic Tome of Defensive Mastery III",
+    "name": "Oceanic Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "rawHealth": { "min": 90, "max": 390, "raw": 300 }, "waterDefence": { "min": 3, "max": 12, "raw": 9 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Pegasus' Tome of Mysticism II",
+    "name": "Pegasus' Tome of Mysticism II",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "2ndSpellCost": { "min": -2, "max": -8, "raw": -6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Pegasus' Tome of Mysticism III",
+    "name": "Pegasus' Tome of Mysticism III",
+    "subType": "mysticism_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "2ndSpellCost": { "min": -2, "max": -10, "raw": -8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Pickpocket's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Dividends I֎֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "stealing": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Plunderer's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Care I֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "healthRegen": { "min": 2, "max": 8, "raw": 6 }, "lootBonus": { "min": 5, "max": 20, "raw": 15 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Psychopath's Tome of Allegiance",
+    "name": "Brute's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawStrength": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Pulsing Tome of Armour Mastery II",
+    "name": "Vampiric Tome of Defensive Mastery II֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "lifeSteal": { "min": 21, "max": 91, "raw": 70 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Pulsing Tome of Defensive Mastery I",
+    "name": "Pulsing Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 50, "max": 215, "raw": 165 }, "thunderDefence": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Pulsing Tome of Defensive Mastery II",
+    "name": "Pulsing Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "rawHealth": { "min": 80, "max": 345, "raw": 265 }, "thunderDefence": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Radiant Tome of Armour Mastery II",
+    "name": "Everlasting Tome of Defensive Mastery II֎֎",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "healthRegenRaw": { "min": 15, "max": 65, "raw": 50 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Retaliating Tome of Armour Mastery I",
+    "name": "Pulsing Tome of Defensive Mastery I֎֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 50, "max": 215, "raw": 165 }, "thunderDefence": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Retaliating Tome of Armour Mastery II",
+    "name": "Pulsing Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "rawHealth": { "min": 80, "max": 345, "raw": 265 }, "thunderDefence": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Sadist's Tome of Allegiance",
+    "name": "Sadist's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawDexterity": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Scoundrel's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Caution I֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "reflection": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Seismic Tome of Combat Mastery II",
+    "name": "Seismic Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "earthDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Seismic Tome of Combat Mastery III",
+    "name": "Seismic Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "earthDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Seismic Tome of Weapon Mastery II",
+    "name": "Seismic Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "earthDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Seismic Tome of Weapon Mastery III",
+    "name": "Seismic Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "earthDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Sorcerer's Tome of Armour Mastery I",
+    "name": "Oceanic Tome of Defensive Mastery I֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 50, "max": 215, "raw": 165 }, "waterDefence": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Sorcerer's Tome of Armour Mastery II",
+    "name": "Oceanic Tome of Defensive Mastery II֎",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "rawHealth": { "min": 80, "max": 345, "raw": 265 }, "waterDefence": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Sorcerer's Tome of Combat Mastery I",
+    "name": "Sorcerer's Tome of Combat Mastery I",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "spellDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Sorcerer's Tome of Combat Mastery II",
+    "name": "Sorcerer's Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "spellDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Sorcerer's Tome of Combat Mastery III",
+    "name": "Sorcerer's Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "spellDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Spelunker's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Safety I֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "thorns": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Surefooted Tome of the Marathon I",
+    "name": "Surefooted Tome of the Marathon I",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "sprint": { "min": 3, "max": 13, "raw": 10 }, "sprintRegen": { "min": 3, "max": 13, "raw": 10 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Surefooted Tome of the Marathon II",
+    "name": "Surefooted Tome of the Marathon II",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "sprint": { "min": 4, "max": 18, "raw": 14 }, "sprintRegen": { "min": 4, "max": 18, "raw": 14 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Surefooted Tome of the Marathon III",
+    "name": "Surefooted Tome of the Marathon III",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 120,
+    "identifications": { "sprint": { "min": 5, "max": 21, "raw": 16 }, "sprintRegen": { "min": 5, "max": 21, "raw": 16 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Sycophant's Tome of Allegiance",
+    "name": "Ghost's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawAgility": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Syndicate's Tome of Care I",
+    "name": "Syndicate's Tome of Care I",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "healthRegen": { "min": 1, "max": 4, "raw": 3 }, "lootBonus": { "min": 5, "max": 20, "raw": 15 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Syndicate's Tome of Caution I",
+    "name": "Syndicate's Tome of Caution I",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "reflection": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Syndicate's Tome of Dividends I",
+    "name": "Syndicate's Tome of Dividends I",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "stealing": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Syndicate's Tome of Hospitality I",
+    "name": "Syndicate's Tome of Hospitality I",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "healingEfficiency": { "min": 1, "max": 4, "raw": 3 }, "lootBonus": { "min": 5, "max": 20, "raw": 15 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Syndicate's Tome of Safety I",
+    "name": "Syndicate's Tome of Safety I",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "thorns": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Thief's Tome of Lootrun Mastery",
+    "name": "Syndicate's Tome of Dividends I֎",
+    "subType": "lootrun_tome",
+    "tier": "fabled",
+    "level": 75,
+    "identifications": { "lootBonus": { "min": 5, "max": 20, "raw": 15 }, "stealing": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["lootrun"], "name": "Lootrun Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.lootrun", "customModelData": { "rangeDispatch": [4379] } }
+    }
+  },
+  {
+    "id": "Tome of Armour Mastery I",
+    "name": "Tome of Defensive Mastery",
+    "subType": "armour_tome",
+    "tier": "legendary",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 44, "max": 189, "raw": 145 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Tome of Combat Mastery",
+    "name": "Tome of Combat Mastery",
+    "subType": "weapon_tome",
+    "tier": "legendary",
+    "level": 60,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Tome of Countering Expertise I",
+    "name": "Tome of Countering Expertise I",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "thorns": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Countering Expertise II",
+    "name": "Tome of Countering Expertise II",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "thorns": { "min": 3, "max": 13, "raw": 10 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Countering Expertise III",
+    "name": "Tome of Countering Expertise III",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "thorns": { "min": 4, "max": 16, "raw": 12 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Defensive Mastery",
+    "name": "Tome of Defensive Mastery",
+    "subType": "armour_tome",
+    "tier": "legendary",
+    "level": 60,
+    "identifications": { "rawHealth": { "min": 44, "max": 189, "raw": 145 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Tome of Dungeoneering Mastery I",
+    "name": "Tome of Scavenging Expertise I֎",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "stealing": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Dungeoneering Mastery II",
+    "name": "Tome of Triage Expertise I֎",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "healthRegen": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Dungeoneering Mastery III",
+    "name": "Tome of Scavenging Expertise II֎",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "stealing": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Gathering Mastery I",
+    "name": "Ephemeral Tome of Mysticism I֎",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 70,
+    "identifications": { "manaRegen": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Tome of Gathering Mastery II",
+    "name": "Ephemeral Tome of Mysticism II֎֎",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "manaRegen": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Tome of Gathering Mastery III",
+    "name": "Ephemeral Tome of Mysticism II֎",
+    "subType": "mysticism_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "manaRegen": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.mana", "customModelData": { "rangeDispatch": [4380] } }
+    }
+  },
+  {
+    "id": "Tome of Parrying Expertise I",
+    "name": "Tome of Parrying Expertise I",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "reflection": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Parrying Expertise II",
+    "name": "Tome of Parrying Expertise II",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "reflection": { "min": 3, "max": 13, "raw": 10 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Parrying Expertise III",
+    "name": "Tome of Parrying Expertise III",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "reflection": { "min": 4, "max": 16, "raw": 12 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Remedial Expertise II",
+    "name": "Tome of Remedial Expertise II",
+    "subType": "expertise_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "healingEfficiency": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Remedial Expertise III",
+    "name": "Tome of Remedial Expertise III",
+    "subType": "expertise_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "healingEfficiency": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Scavenging Expertise I",
+    "name": "Tome of Scavenging Expertise I",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "stealing": { "min": 1, "max": 3, "raw": 2 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Scavenging Expertise II",
+    "name": "Tome of Scavenging Expertise II",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "stealing": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Scavenging Expertise III",
+    "name": "Tome of Scavenging Expertise III",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "stealing": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Slaying Mastery I",
+    "name": "Surefooted Tome of the Marathon I֎",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "sprint": { "min": 3, "max": 13, "raw": 10 }, "sprintRegen": { "min": 3, "max": 13, "raw": 10 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Tome of Slaying Mastery II",
+    "name": "Fleetfooted Tome of the Marathon I֎",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "walkSpeed": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Tome of Slaying Mastery III",
+    "name": "Surefooted Tome of the Marathon II֎",
+    "subType": "marathon_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "sprint": { "min": 4, "max": 18, "raw": 14 }, "sprintRegen": { "min": 4, "max": 18, "raw": 14 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.movement", "customModelData": { "rangeDispatch": [4381] } }
+    }
+  },
+  {
+    "id": "Tome of Triage Expertise I",
+    "name": "Tome of Triage Expertise I",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "healthRegen": { "min": 1, "max": 4, "raw": 3 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Triage Expertise II",
+    "name": "Tome of Triage Expertise II",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "healthRegen": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Triage Expertise III",
+    "name": "Tome of Triage Expertise III",
+    "subType": "expertise_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "healthRegen": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.utility", "customModelData": { "rangeDispatch": [4382] } }
+    }
+  },
+  {
+    "id": "Tome of Weapon Mastery I",
+    "name": "Tome of Combat Mastery֎",
+    "subType": "weapon_tome",
+    "tier": "legendary",
+    "level": 60,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Vampiric Tome of Armour Mastery I",
+    "name": "Courageous Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "fireDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Vampiric Tome of Armour Mastery II",
+    "name": "Courageous Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "fireDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Vampiric Tome of Defensive Mastery II",
+    "name": "Vampiric Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 100,
+    "identifications": { "lifeSteal": { "min": 21, "max": 91, "raw": 70 }, "rawHealth": { "min": 90, "max": 390, "raw": 300 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Vampiric Tome of Defensive Mastery III",
+    "name": "Vampiric Tome of Defensive Mastery III",
+    "subType": "armour_tome",
+    "tier": "mythic",
+    "level": 120,
+    "identifications": { "lifeSteal": { "min": 24, "max": 104, "raw": 80 }, "rawHealth": { "min": 105, "max": 455, "raw": 350 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_6",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Voltaic Tome of Combat Mastery II",
+    "name": "Voltaic Tome of Combat Mastery II",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "thunderDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Voltaic Tome of Combat Mastery III",
+    "name": "Voltaic Tome of Combat Mastery III",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "thunderDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Voltaic Tome of Weapon Mastery II",
+    "name": "Voltaic Tome of Combat Mastery II֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 80,
+    "identifications": { "damage": { "min": 1, "max": 4, "raw": 3 }, "thunderDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Voltaic Tome of Weapon Mastery III",
+    "name": "Voltaic Tome of Combat Mastery III֎",
+    "subType": "weapon_tome",
+    "tier": "mythic",
+    "level": 105,
+    "identifications": { "damage": { "min": 1, "max": 5, "raw": 4 }, "thunderDamage": { "min": 2, "max": 9, "raw": 7 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Warding Tome of Weapon Mastery I",
+    "name": "Fighter's Tome of Combat Mastery I֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 7, "raw": 5 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Warding Tome of Weapon Mastery II",
+    "name": "Fighter's Tome of Combat Mastery II֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 80,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 8, "raw": 6 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Orphion's Nexus of Light", "location": { "x": -732, "y": 100, "z": -6412 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Warding Tome of Weapon Mastery III",
+    "name": "Fighter's Tome of Combat Mastery III֎֎",
+    "subType": "weapon_tome",
+    "tier": "fabled",
+    "level": 105,
+    "identifications": { "mainAttackDamage": { "min": 2, "max": 10, "raw": 8 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Nameless Anomaly", "location": { "x": 1193, "y": 64, "z": -947 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.weapon", "customModelData": { "rangeDispatch": [4383] } }
+    }
+  },
+  {
+    "id": "Warlock's Tome of Allegiance",
+    "name": "Mastermind's Tome of Allegiance",
+    "subType": "guild_tome",
+    "tier": "legendary",
+    "level": 100,
+    "identifications": { "rawIntelligence": { "min": 4, "max": 4, "raw": 4 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["guild"], "name": "Guild Rewards", "location": { "x": 99999, "y": 99999, "z": 99999 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.guild", "customModelData": { "rangeDispatch": [4378] } }
+    }
+  },
+  {
+    "id": "Weightless Tome of Armour Mastery I",
+    "name": "Clouded Tome of Defensive Mastery I",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 60,
+    "identifications": { "airDefence": { "min": 2, "max": 8, "raw": 6 }, "rawHealth": { "min": 50, "max": 215, "raw": 165 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "Nest of the Grootslangs", "location": { "x": -1977, "y": 63, "z": -5615 } },
+    "allowCraftsman": true,
+    "emblem": "square_4",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  },
+  {
+    "id": "Weightless Tome of Armour Mastery II",
+    "name": "Clouded Tome of Defensive Mastery II",
+    "subType": "armour_tome",
+    "tier": "fabled",
+    "level": 100,
+    "identifications": { "airDefence": { "min": 2, "max": 10, "raw": 8 }, "rawHealth": { "min": 80, "max": 345, "raw": 265 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "dropSource": { "types": ["raid"], "name": "The Canyon Colossus", "location": { "x": 662, "y": 49, "z": -4448 } },
+    "allowCraftsman": true,
+    "emblem": "square_5",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "tome.armour", "customModelData": { "rangeDispatch": [4377] } }
+    }
+  }
+]

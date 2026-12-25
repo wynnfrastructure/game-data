@@ -1,0 +1,22 @@
+{
+  "dataset": "loot",
+  "current": "2026-12-25-66400efb",
+  "gameVersion": "2.2.7_5",
+  "fetchedAt": "2026-12-25T00:51:28.583Z",
+  "notice": "Names and data belong to Wynncraft. This is not an official Wynncraft file.",
+  "files": [
+    {
+      "path": "2026-12-25-66400efb/pools.json",
+      "size": 118934,
+      "sha256": "54afaa0ea4dd94978dab31b63ad54d32633c5d7a3ba01fd09994d4cb66e1c12e",
+      "rows": 13,
+      "sources": ["https://api.wynncraft.com/v3/map/loot-pools?level=1000"]
+    },
+    {
+      "path": "2026-12-25-66400efb/changelog.json",
+      "size": 65,
+      "sha256": "aeabd48d0fac40e63eb74158194c9825ae30d7295a4ebf6cb7d71092aa1cbc4d"
+    }
+  ],
+  "versions": ["2026-12-25-66400efb"]
+}

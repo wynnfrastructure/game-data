@@ -1,0 +1,59 @@
+[
+  {
+    "id": "colossus",
+    "name": "The Canyon Colossus",
+    "lore": "In its effort to protect Gavel, the Canyon Colossus instead only endangers the province. With nobody to maintain it for centuries, it is on the verge of tearing the land asunder. It must be calmed, as soon as possible.",
+    "difficulty": "HARD",
+    "level": 95,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 95 }, { "type": "GLOBAL_QUEST", "value": "The Breaking Point" }],
+    "location": { "x": 10817, "y": 45, "z": 3901 }
+  },
+  {
+    "id": "fruma",
+    "name": "The Wartorn Palace",
+    "lore": "On the brink of war, Fruma faces devastation from within the palace walls. Its source must be stopped, at all costs.",
+    "difficulty": "HARD",
+    "level": 119,
+    "length": "LONG",
+    "requirements": [
+      { "type": "COMBAT_LEVEL", "value": 119 },
+      { "type": "GLOBAL_QUEST", "value": "Apotheosis" },
+      { "type": "SCRIPT_DATA", "value": "Areas/Fruma/Unlocked:Access to Fruma" }
+    ],
+    "location": { "x": -19066, "y": 125, "z": -1821 }
+  },
+  {
+    "id": "grootslang",
+    "name": "Nest of the Grootslangs",
+    "lore": "Homes ravaged by Decay, the subterranean Grootslangs search frantically for a better habitat. Though they harbor no ill intent, they pose a significant risk for the people of Olux, and perhaps for all of Gavel.",
+    "difficulty": "HARD",
+    "level": 54,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 54 }, { "type": "GLOBAL_QUEST", "value": "Realm of Light I - The Worm Holes" }],
+    "location": { "x": 10342, "y": 41, "z": 3111 }
+  },
+  {
+    "id": "nameless",
+    "name": "The Nameless Anomaly",
+    "lore": "Void Holes are strange... Are they natural? Or are they artificial? What makes them? What happens to the matter which they replace? A particularly large Void Hole rests within the centre of the Silent Expanse, perhaps it holds the answer to these questions...",
+    "difficulty": "HARD",
+    "level": 103,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 103 }, { "type": "QUEST", "value": "A Journey Further" }],
+    "location": { "x": 24489, "y": 8, "z": -23878 }
+  },
+  {
+    "id": "orphion",
+    "name": "Orphion's Nexus of Light",
+    "lore": "The source of the Decay tearing apart Gavel lies within the great Nexus at the heart of the Realm of Light. The Light itself is fading. Its embodiment is suffering. Save Him.",
+    "difficulty": "HARD",
+    "level": 79,
+    "length": "LONG",
+    "requirements": [
+      { "type": "COMBAT_LEVEL", "value": 79 },
+      { "type": "GLOBAL_QUEST", "value": "Realm of Light V - The Realm of Light" }
+    ],
+    "location": { "x": 11005, "y": 58, "z": 2909 }
+  }
+]

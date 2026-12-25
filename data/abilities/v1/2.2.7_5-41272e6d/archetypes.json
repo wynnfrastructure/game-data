@@ -1,0 +1,215 @@
+[
+  {
+    "id": "acrobat",
+    "name": "Acrobat",
+    "class": "assassin",
+    "description": [
+      { "text": "Acrobats are agile and combo-heavy fighters. ", "color": "#aaaaaa" },
+      { "text": "(Combos, Speed)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Agile combo-heavy fighter", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.acrobat", "customModelData": { "rangeDispatch": [46] } }
+    }
+  },
+  {
+    "id": "arcane",
+    "name": "Arcanist",
+    "class": "mage",
+    "description": [
+      { "text": "Arcanists cause destructive damage and chaos. ", "color": "#aaaaaa" },
+      { "text": "(Burst Damage, Mana)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Uncontrollable chaotic power", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.arcanist", "customModelData": { "rangeDispatch": [47] } }
+    }
+  },
+  {
+    "id": "berserker",
+    "name": "Fallen",
+    "class": "warrior",
+    "description": [
+      { "text": "Fallens can deal massive damage and become stronger when attacked. ", "color": "#aaaaaa" },
+      { "text": "(Damage, High Risks)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Overwhelming brute force", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.fallen", "customModelData": { "rangeDispatch": [71] } }
+    }
+  },
+  {
+    "id": "blitz",
+    "name": "Riftwalker",
+    "class": "mage",
+    "description": [
+      { "text": "Riftwalkers bend time and space, becoming stronger as fights drag on. ", "color": "#aaaaaa" },
+      { "text": "(Mobility, Stack Damage)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Bend reality and ramp up", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.riftwalker", "customModelData": { "rangeDispatch": [118] } }
+    }
+  },
+  {
+    "id": "bloodmagik",
+    "name": "Acolyte",
+    "class": "shaman",
+    "description": [
+      { "text": "Acolytes use their own health to support others and deal damage. ", "color": "#aaaaaa" },
+      { "text": "(Support, Damage)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Sacrifice blood for power and heals", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.acolyte", "customModelData": { "rangeDispatch": [45] } }
+    }
+  },
+  {
+    "id": "boltslinger",
+    "name": "Boltslinger",
+    "class": "archer",
+    "description": [
+      { "text": "Boltslingers deal massive amounts of hits and excel at close range. ", "color": "#aaaaaa" },
+      { "text": "(Speed, Damage Burst)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Close range burst damage", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.boltslinger", "customModelData": { "rangeDispatch": [70] } }
+    }
+  },
+  {
+    "id": "monk",
+    "name": "Battle Monk",
+    "class": "warrior",
+    "description": [
+      { "text": "Battle Monks are swift holy warriors who excel at close combat. ", "color": "#aaaaaa" },
+      { "text": "(Combos, Knockback)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Swift combos", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.battleMonk", "customModelData": { "rangeDispatch": [69] } }
+    }
+  },
+  {
+    "id": "priest",
+    "name": "Light Bender",
+    "class": "mage",
+    "description": [
+      { "text": "Light Benders support allies and become stronger as they heal. ", "color": "#aaaaaa" },
+      { "text": "(Support, Buffs)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Grow from healing", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.lightBender", "customModelData": { "rangeDispatch": [72] } }
+    }
+  },
+  {
+    "id": "ritualist",
+    "name": "Ritualist",
+    "class": "shaman",
+    "description": [
+      {
+        "text": "Ritualists create miracles through hymns and dances, and can change state on the fly with masks. ",
+        "color": "#aaaaaa"
+      },
+      { "text": "(Buffs, Versatility)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Versatile masked dancer", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.ritualist", "customModelData": { "rangeDispatch": [119] } }
+    }
+  },
+  {
+    "id": "shadestepper",
+    "name": "Shadestepper",
+    "class": "assassin",
+    "description": [
+      { "text": "Shadesteppers hide themselves and deal devastating damage at the right time. ", "color": "#aaaaaa" },
+      { "text": "(Glass Cannon, Burst Damage)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Hide and one-shot", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.shadestepper", "customModelData": { "rangeDispatch": [120] } }
+    }
+  },
+  {
+    "id": "sniper",
+    "name": "Sharpshooter",
+    "class": "archer",
+    "description": [
+      { "text": "Sharpshooters excel at aiming and can deal brutal hits. ", "color": "#aaaaaa" },
+      { "text": "(Range, Power Shots)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Aimed power shots", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.sharpshooter", "customModelData": { "rangeDispatch": [121] } }
+    }
+  },
+  {
+    "id": "summoner",
+    "name": "Summoner",
+    "class": "shaman",
+    "description": [
+      { "text": "Summoners use totems and summons to overwhelm enemies. ", "color": "#aaaaaa" },
+      { "text": "(Summons, Damage)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Create and order minions", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.summoner", "customModelData": { "rangeDispatch": [122] } }
+    }
+  },
+  {
+    "id": "tank",
+    "name": "Paladin",
+    "class": "warrior",
+    "description": [
+      { "text": "Paladins can endure huge hits and support allies. ", "color": "#aaaaaa" },
+      { "text": "(Resistance, Buffs)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Steadfast holy protector", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.paladin", "customModelData": { "rangeDispatch": [110] } }
+    }
+  },
+  {
+    "id": "trapper",
+    "name": "Trapper",
+    "class": "archer",
+    "description": [
+      { "text": "Trappers can trap enemies and use beasts. ", "color": "#aaaaaa" },
+      { "text": "(Delayed Damage, CC)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Mass damage with traps and beasts", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.trapper", "customModelData": { "rangeDispatch": [123] } }
+    }
+  },
+  {
+    "id": "trickster",
+    "name": "Trickster",
+    "class": "assassin",
+    "description": [
+      { "text": "Tricksters summon clones and confuse enemies with various tricks. ", "color": "#aaaaaa" },
+      { "text": "(CC, Tricks)", "color": "#555555" }
+    ],
+    "shortDescription": [{ "text": "Confuse with clones", "color": "#aaaaaa" }],
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "abilityTree.trickster", "customModelData": { "rangeDispatch": [126] } }
+    }
+  }
+]

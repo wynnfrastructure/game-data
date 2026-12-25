@@ -1,0 +1,4483 @@
+[
+  {
+    "id": "CorkusCamp1",
+    "name": "The Corkus Traversal",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 18, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 35, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Anti-Causality",
+        "file": "items/gear",
+        "id": "Anti-Causality",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Apex",
+        "file": "items/gear",
+        "id": "Apex",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Axiom",
+        "file": "items/gear",
+        "id": "Axiom",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Dance Among the Stars",
+        "file": "items/gear",
+        "id": "Dance Among the Stars",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Keeper of Souls",
+        "file": "items/gear",
+        "id": "Keeper of Souls",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Legion",
+        "file": "items/gear",
+        "id": "Legion",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Time Rift",
+        "file": "items/gear",
+        "id": "Time Rift",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aries",
+        "file": "items/gear",
+        "id": "Aries",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Charm of the Magma",
+        "file": "items/gear",
+        "id": "Charm of the Magma",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fluffwind",
+        "file": "items/gear",
+        "id": "Fluffwind",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ignition",
+        "file": "items/gear",
+        "id": "Ignition",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Memento",
+        "file": "items/gear",
+        "id": "Memento",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Resplendence",
+        "file": "items/gear",
+        "id": "Resplendence",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Signal Flare",
+        "file": "items/gear",
+        "id": "Signal Flare",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sourscratch",
+        "file": "items/gear",
+        "id": "Sourscratch",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ventus Tail",
+        "file": "items/gear",
+        "id": "Ventus Tail",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hadal",
+        "file": "items/gear",
+        "id": "Hadal",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Halcyon",
+        "file": "items/gear",
+        "id": "Halcyon",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Vengeance",
+        "file": "items/gear",
+        "id": "Vengeance",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Weathered",
+        "file": "items/gear",
+        "id": "Weathered",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Niflheim",
+        "file": "items/gear",
+        "id": "Niflheim",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Rot of Dernel",
+        "file": "items/gear",
+        "id": "Rot of Dernel",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Snail Boots",
+        "file": "items/gear",
+        "id": "Snail Boots",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sprintguard",
+        "file": "items/gear",
+        "id": "Sprintguard",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fulmine Belt",
+        "file": "items/gear",
+        "id": "Fulmine Belt",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Juneberry",
+        "file": "items/gear",
+        "id": "Juneberry",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Reason",
+        "file": "items/gear",
+        "id": "Reason",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Windchime",
+        "file": "items/gear",
+        "id": "Windchime",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 6, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 18, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 15, "always": false },
+      { "type": "ITEM", "name": "§4Broken Ice Barrows Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Infested Pit Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Lost Sanctuary Key", "amount": 4, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Hospitality I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Hospitality I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Pink Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "EFrumaCamp1",
+    "name": "The Fruma Foray (East)",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 12, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 40, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Lucky Strike",
+        "file": "items/gear",
+        "id": "Lucky Strike",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Mothwing Cloak",
+        "file": "items/gear",
+        "id": "Mothwing Cloak",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Stalking Mist",
+        "file": "items/gear",
+        "id": "Stalking Mist",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Vilavud Os",
+        "file": "items/gear",
+        "id": "Vilavud Os",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ad Marem",
+        "file": "items/gear",
+        "id": "Ad Marem",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Carcinogen",
+        "file": "items/gear",
+        "id": "Carcinogen",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Crown of Vicious Leaves",
+        "file": "items/gear",
+        "id": "Crown of Vicious Leaves",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Golden Staff",
+        "file": "items/gear",
+        "id": "Golden Staff",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Libertas",
+        "file": "items/gear",
+        "id": "Libertas",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Slaying Moon",
+        "file": "items/gear",
+        "id": "Slaying Moon",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Architect",
+        "file": "items/gear",
+        "id": "Architect",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fantasia",
+        "file": "items/gear",
+        "id": "Fantasia",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fatal",
+        "file": "items/gear",
+        "id": "Fatal",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Halcyon",
+        "file": "items/gear",
+        "id": "Halcyon",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Idol",
+        "file": "items/gear",
+        "id": "Idol",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Oblivion",
+        "file": "items/gear",
+        "id": "Oblivion",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Revolution",
+        "file": "items/gear",
+        "id": "Revolution",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Stardew",
+        "file": "items/gear",
+        "id": "Stardew",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Gravitic Arrest",
+        "file": "items/gear",
+        "id": "Gravitic Arrest",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hyperbloom",
+        "file": "items/gear",
+        "id": "Hyperbloom",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Morning Dew",
+        "file": "items/gear",
+        "id": "Morning Dew",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Revision",
+        "file": "items/gear",
+        "id": "Revision",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Socketwatch",
+        "file": "items/gear",
+        "id": "Socketwatch",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Vertigo",
+        "file": "items/gear",
+        "id": "Vertigo",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aberrant's Amulet",
+        "file": "items/gear",
+        "id": "Aberrant's Amulet",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Burning Brand",
+        "file": "items/gear",
+        "id": "Burning Brand",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Byzantine",
+        "file": "items/gear",
+        "id": "Byzantine",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Diabolical Rod",
+        "file": "items/gear",
+        "id": "Diabolical Rod",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Lacustrine",
+        "file": "items/gear",
+        "id": "Lacustrine",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Leafgliders",
+        "file": "items/gear",
+        "id": "Leafgliders",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Suspense",
+        "file": "items/gear",
+        "id": "Suspense",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Worthless Heirloom",
+        "file": "items/gear",
+        "id": "Worthless Heirloom",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "CORKIAN SIMULATOR", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "Ek Rune", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble3", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD sugarcrunchKibble2", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 16, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 8, "always": false },
+      { "type": "ITEM", "name": "§4Broken Ice Barrows Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Sand-Swept Tomb Key", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "§4Broken Undergrowth Ruins Key", "amount": 3, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Hospitality I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Hospitality I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Safety I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Safety I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Green Ward", "amount": 1, "always": false },
+      { "type": "WARD", "name": "Pink Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "MHCamp1",
+    "name": "Molten Heights Hike",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 24, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 43, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Heatseeker",
+        "file": "items/gear",
+        "id": "Heatseeker",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Legion",
+        "file": "items/gear",
+        "id": "Legion",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Narcissist",
+        "file": "items/gear",
+        "id": "Narcissist",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Pain Cycle",
+        "file": "items/gear",
+        "id": "Pain Cycle",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Asphyxia",
+        "file": "items/gear",
+        "id": "Asphyxia",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Consolidate",
+        "file": "items/gear",
+        "id": "Consolidate",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Dizzy Spell",
+        "file": "items/gear",
+        "id": "Dizzy Spell",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Inexorable",
+        "file": "items/gear",
+        "id": "Inexorable",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Archangel",
+        "file": "items/gear",
+        "id": "Archangel",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "Az", "file": "items/gear", "id": "Az", "tier": "MYTHIC", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Moontower",
+        "file": "items/gear",
+        "id": "Moontower",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Slayer",
+        "file": "items/gear",
+        "id": "Slayer",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Transfiguration",
+        "file": "items/gear",
+        "id": "Transfiguration",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ensa's Resolve",
+        "file": "items/gear",
+        "id": "Ensa's Resolve",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fragment",
+        "file": "items/gear",
+        "id": "Fragment",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Guillotine",
+        "file": "items/gear",
+        "id": "Guillotine",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Pyromaniac",
+        "file": "items/gear",
+        "id": "Pyromaniac",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Silkweb Mail",
+        "file": "items/gear",
+        "id": "Silkweb Mail",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spinal Fluid",
+        "file": "items/gear",
+        "id": "Spinal Fluid",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Tinderbox",
+        "file": "items/gear",
+        "id": "Tinderbox",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Caesura",
+        "file": "items/gear",
+        "id": "Caesura",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hammer of the Forge",
+        "file": "items/gear",
+        "id": "Hammer of the Forge",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Luminiferous Aether",
+        "file": "items/gear",
+        "id": "Luminiferous Aether",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Noise Stream",
+        "file": "items/gear",
+        "id": "Noise Stream",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Oaken Pendant",
+        "file": "items/gear",
+        "id": "Oaken Pendant",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sequoia",
+        "file": "items/gear",
+        "id": "Sequoia",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Synthesizer",
+        "file": "items/gear",
+        "id": "Synthesizer",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "CORKIAN INSULATOR", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 13, "always": false },
+      { "type": "ITEM", "name": "§4Broken Galleon's Graveyard Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Ice Barrows Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Underworld Crypt Key", "amount": 4, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Care I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Care I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Dividends I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Dividends I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Orange Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "NCotlCamp1",
+    "name": "Canyon of the Lost Excursion (North)",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 18, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 35, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Blossom Haze",
+        "file": "items/gear",
+        "id": "Blossom Haze",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Canyon Tremor",
+        "file": "items/gear",
+        "id": "Canyon Tremor",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Iosis",
+        "file": "items/gear",
+        "id": "Iosis",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Melancholia",
+        "file": "items/gear",
+        "id": "Lachesism",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Minotaur Cabling",
+        "file": "items/gear",
+        "id": "Minotaur Cabling",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Plasma Battery",
+        "file": "items/gear",
+        "id": "Plasma Battery",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Silk Weaver",
+        "file": "items/gear",
+        "id": "Silk Weaver",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Adder Stone",
+        "file": "items/gear",
+        "id": "Adder Stone",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aries",
+        "file": "items/gear",
+        "id": "Aries",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Demon Tide",
+        "file": "items/gear",
+        "id": "Demon Tide",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Lumina",
+        "file": "items/gear",
+        "id": "Lumina",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Procrastination",
+        "file": "items/gear",
+        "id": "Procrastination",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Tisaun's Proof",
+        "file": "items/gear",
+        "id": "Tisaun's Proof",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Divzer",
+        "file": "items/gear",
+        "id": "Divzer",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Resurgence",
+        "file": "items/gear",
+        "id": "Resurgence",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Stardew",
+        "file": "items/gear",
+        "id": "Stardew",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Warp",
+        "file": "items/gear",
+        "id": "Warp",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Antipode",
+        "file": "items/gear",
+        "id": "Antipode",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Arc Rifle",
+        "file": "items/gear",
+        "id": "Arc Rifle",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Djinni",
+        "file": "items/gear",
+        "id": "Djinni",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Dodge Core",
+        "file": "items/gear",
+        "id": "Dodge Core",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Harden Core",
+        "file": "items/gear",
+        "id": "Harden Core",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Snail Boots",
+        "file": "items/gear",
+        "id": "Snail Boots",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Stormdrain",
+        "file": "items/gear",
+        "id": "Stormdrain",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Asbestos",
+        "file": "items/gear",
+        "id": "Asbestos",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Calming Torc",
+        "file": "items/gear",
+        "id": "Calming Torc",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fulmine Belt",
+        "file": "items/gear",
+        "id": "Fulmine Belt",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hellion",
+        "file": "items/gear",
+        "id": "Hellion",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Shining Stave",
+        "file": "items/gear",
+        "id": "Shining Stave",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spark of Courage",
+        "file": "items/gear",
+        "id": "Spark of Courage",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Synthesizer",
+        "file": "items/gear",
+        "id": "Synthesizer",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Wavedash",
+        "file": "items/gear",
+        "id": "Wavedash",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD sugarcrunchKibble2", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 12, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 7, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "§4Broken Infested Pit Key", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "§4Broken Sand-Swept Tomb Key", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "§4Broken Underworld Crypt Key", "amount": 4, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Care I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Care I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Green Ward", "amount": 1, "always": false },
+      { "type": "WARD", "name": "Orange Ward", "amount": 1, "always": false },
+      { "type": "WARD", "name": "Pink Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "SCotlCamp1",
+    "name": "Canyon of the Lost Excursion (South)",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 28, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 43, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Alkali",
+        "file": "items/gear",
+        "id": "Alkali",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Echoes of the Lost",
+        "file": "items/gear",
+        "id": "Echoes of the Lost",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Heatseeker",
+        "file": "items/gear",
+        "id": "Heatseeker",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Iosis",
+        "file": "items/gear",
+        "id": "Iosis",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Plasma Battery",
+        "file": "items/gear",
+        "id": "Plasma Battery",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Time Rift",
+        "file": "items/gear",
+        "id": "Time Rift",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Wanderer's Purpose",
+        "file": "items/gear",
+        "id": "Wanderer's Purpose",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Whirling Gyre",
+        "file": "items/gear",
+        "id": "Whirling Gyre",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Memento",
+        "file": "items/gear",
+        "id": "Memento",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Outrage",
+        "file": "items/gear",
+        "id": "Outrage",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Shawl of Gaea",
+        "file": "items/gear",
+        "id": "Shawl of Gaea",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spiritshock",
+        "file": "items/gear",
+        "id": "Spiritshock",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Alkatraz",
+        "file": "items/gear",
+        "id": "Alkatraz",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Divzer",
+        "file": "items/gear",
+        "id": "Divzer",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Weathered",
+        "file": "items/gear",
+        "id": "Weathered",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Careless Whisper",
+        "file": "items/gear",
+        "id": "Careless Whisper",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Leadlights",
+        "file": "items/gear",
+        "id": "Leadlights",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Oktavist",
+        "file": "items/gear",
+        "id": "Oktavist",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sprintguard",
+        "file": "items/gear",
+        "id": "Sprintguard",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Stormdrain",
+        "file": "items/gear",
+        "id": "Stormdrain",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Barbarian",
+        "file": "items/gear",
+        "id": "Barbarian",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Feedback",
+        "file": "items/gear",
+        "id": "Feedback",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fulmine Belt",
+        "file": "items/gear",
+        "id": "Fulmine Belt",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Nychthemeron",
+        "file": "items/gear",
+        "id": "Breakdown",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ringlets",
+        "file": "items/gear",
+        "id": "Ringlets",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sano's Care",
+        "file": "items/gear",
+        "id": "Sano's Care",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Tephra",
+        "file": "items/gear",
+        "id": "Tephra",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "The Ephemeral",
+        "file": "items/gear",
+        "id": "The Ephemeral",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "CORKIAN INSULATOR", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "CORKIAN SIMULATOR", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD sugarcrunchKibble2", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD sugarcrunchKibble", "amount": 6, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 9, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 7, "always": false },
+      { "type": "ITEM", "name": "§4Broken Galleon's Graveyard Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Ice Barrows Key", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "§4Broken Sand-Swept Tomb Key", "amount": 4, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Hospitality I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Hospitality I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Green Ward", "amount": 2, "always": false },
+      { "type": "WARD", "name": "Orange Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "SICamp1",
+    "name": "Silent Expanse Expedition",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 62, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 41, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Apsara",
+        "file": "items/gear",
+        "id": "Apsara",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Baleful Blizzard",
+        "file": "items/gear",
+        "id": "Baleful Blizzard",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Bountiful Harvest",
+        "file": "items/gear",
+        "id": "Bountiful Harvest",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Demonomicon",
+        "file": "items/gear",
+        "id": "Demonomicon",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Empyreal Emberplate",
+        "file": "items/gear",
+        "id": "Empyreal Emberplate",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Pyrrhic Respite",
+        "file": "items/gear",
+        "id": "Pyrrhic Respite",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Third Wish",
+        "file": "items/gear",
+        "id": "Third Wish",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ysengrim",
+        "file": "items/gear",
+        "id": "Ysengrim",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Flagellant",
+        "file": "items/gear",
+        "id": "Flagellant",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Gravitron",
+        "file": "items/gear",
+        "id": "Gravitron",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hellstrand",
+        "file": "items/gear",
+        "id": "Hellstrand",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Incorporeal",
+        "file": "items/gear",
+        "id": "Incorporeal",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Mana Polarizer",
+        "file": "items/gear",
+        "id": "Mana Polarizer",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Swindler's Charm",
+        "file": "items/gear",
+        "id": "Swindler's Charm",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Virgo",
+        "file": "items/gear",
+        "id": "Virgo",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Cataclysm",
+        "file": "items/gear",
+        "id": "Cataclysm",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Crusade Sabatons",
+        "file": "items/gear",
+        "id": "Crusade Sabatons",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Eschaton",
+        "file": "items/gear",
+        "id": "Eschaton",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hero",
+        "file": "items/gear",
+        "id": "Hero",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Pure",
+        "file": "items/gear",
+        "id": "Pure",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Riptide",
+        "file": "items/gear",
+        "id": "Riptide",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Vengeance",
+        "file": "items/gear",
+        "id": "Vengeance",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Conrupt",
+        "file": "items/gear",
+        "id": "Conrupt",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Cumulonimbus",
+        "file": "items/gear",
+        "id": "Cumulonimbus",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Insurmountable",
+        "file": "items/gear",
+        "id": "Insurmountable",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Precipitation",
+        "file": "items/gear",
+        "id": "Precipitation",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sigil of Subsistence",
+        "file": "items/gear",
+        "id": "Sigil of Subsistence",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spectrum",
+        "file": "items/gear",
+        "id": "Spectrum",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Boiler",
+        "file": "items/gear",
+        "id": "Boiler",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Boiling Point",
+        "file": "items/gear",
+        "id": "Boiling Point",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Curador Boots",
+        "file": "items/gear",
+        "id": "Curador Boots",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Serendipity",
+        "file": "items/gear",
+        "id": "Serendipity",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spite",
+        "file": "items/gear",
+        "id": "Spite",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ten-Foot Pole",
+        "file": "items/gear",
+        "id": "Ten-Foot Pole",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "CORKIAN INSULATOR", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "CORKIAN SIMULATOR", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 16, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 8, "always": false },
+      { "type": "ITEM", "name": "§4Broken Decrepit Sewers Key", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "§4Broken Infested Pit Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Underworld Crypt Key", "amount": 6, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Care I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Care I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Green Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "SKYCamp1",
+    "name": "Sky Islands Exploration",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 38, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 45, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Dark Matter",
+        "file": "items/gear",
+        "id": "Dark Matter֎",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Narcissist",
+        "file": "items/gear",
+        "id": "Narcissist",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Volatility",
+        "file": "items/gear",
+        "id": "Volatility2",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aries",
+        "file": "items/gear",
+        "id": "Aries",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Asphyxia",
+        "file": "items/gear",
+        "id": "Asphyxia",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Contrail Shock",
+        "file": "items/gear",
+        "id": "Contrail Shock",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hurricane Recurve",
+        "file": "items/gear",
+        "id": "Hurricane Recurve",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Leo",
+        "file": "items/gear",
+        "id": "Leo",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Libra",
+        "file": "items/gear",
+        "id": "Libra",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ophiuchus",
+        "file": "items/gear",
+        "id": "Ophiuchus",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "The End",
+        "file": "items/gear",
+        "id": "The End",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aftershock",
+        "file": "items/gear",
+        "id": "Aftershock",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Collapse",
+        "file": "items/gear",
+        "id": "Collapse",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Grimtrap",
+        "file": "items/gear",
+        "id": "Grimtrap",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hadal",
+        "file": "items/gear",
+        "id": "Hadal",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Oblivion",
+        "file": "items/gear",
+        "id": "Oblivion",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Singularity",
+        "file": "items/gear",
+        "id": "Singularity",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Arkhalis",
+        "file": "items/gear",
+        "id": "Arkhalis",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Darksteel Full Helm",
+        "file": "items/gear",
+        "id": "Darksteel Full Helm",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hard Light",
+        "file": "items/gear",
+        "id": "Hard Light",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Silver Sound",
+        "file": "items/gear",
+        "id": "Silver Sound",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Wybel Carved Relik",
+        "file": "items/gear",
+        "id": "Wybel Carved Relik",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Wybel Ivory Wand",
+        "file": "items/gear",
+        "id": "Wybel Ivory Wand",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Artifice's Risk",
+        "file": "items/gear",
+        "id": "Artifice's Risk",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Crestfallen",
+        "file": "items/gear",
+        "id": "Crestfallen",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Empty Cadenza",
+        "file": "items/gear",
+        "id": "Empty Cadenza",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sequoia",
+        "file": "items/gear",
+        "id": "Sequoia",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sleeping Beast",
+        "file": "items/gear",
+        "id": "Sleeping Beast",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spirit Sceptre",
+        "file": "items/gear",
+        "id": "Spirit Sceptre",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble3", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 8, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 9, "always": false },
+      { "type": "ITEM", "name": "§4Broken Ice Barrows Key", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "§4Broken Infested Pit Key", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "§4Broken Underworld Crypt Key", "amount": 4, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Safety I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Safety I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Orange Ward", "amount": 3, "always": false }
+    ]
+  },
+  {
+    "id": "WFrumaCamp1",
+    "name": "The Fruma Foray (West)",
+    "type": "CAMP",
+    "rewards": [
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 54, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 35, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Ashes to Ashes",
+        "file": "items/gear",
+        "id": "Ashes to Ashes",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aureole",
+        "file": "items/gear",
+        "id": "Aureole",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Possession",
+        "file": "items/gear",
+        "id": "Possession",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spectral Psalm",
+        "file": "items/gear",
+        "id": "Spectral Psalm",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "The Peak",
+        "file": "items/gear",
+        "id": "The Peak",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Alstroemania",
+        "file": "items/gear",
+        "id": "Alstroemania",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Crown of Vicious Leaves",
+        "file": "items/gear",
+        "id": "Crown of Vicious Leaves",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hypoxia",
+        "file": "items/gear",
+        "id": "Hypoxia",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Static Cling",
+        "file": "items/gear",
+        "id": "Static Cling",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Discoverer",
+        "file": "items/gear",
+        "id": "Discoverer",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Hero",
+        "file": "items/gear",
+        "id": "Hero",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false,
+        "shiny": true
+      },
+      {
+        "type": "ITEM",
+        "name": "Idol",
+        "file": "items/gear",
+        "id": "Idol",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Revenant",
+        "file": "items/gear",
+        "id": "Revenant",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Singularity",
+        "file": "items/gear",
+        "id": "Singularity",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Spring",
+        "file": "items/gear",
+        "id": "Spring",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Thrundacrack",
+        "file": "items/gear",
+        "id": "Thrundacrack",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Vengeance",
+        "file": "items/gear",
+        "id": "Vengeance",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Atomsplit",
+        "file": "items/gear",
+        "id": "Atomsplit",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Catharsis",
+        "file": "items/gear",
+        "id": "Catharsis",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Downpour",
+        "file": "items/gear",
+        "id": "Downpour",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Precipitation",
+        "file": "items/gear",
+        "id": "Precipitation",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Rapid Strike",
+        "file": "items/gear",
+        "id": "Rapid Strike",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Sugar Rush",
+        "file": "items/gear",
+        "id": "Sugar Rush",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Withdrawal",
+        "file": "items/gear",
+        "id": "Withdrawal",
+        "tier": "RARE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Artificial",
+        "file": "items/gear",
+        "id": "Artificial",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Dark Mirage",
+        "file": "items/gear",
+        "id": "Dark Mirage",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Final Flight",
+        "file": "items/gear",
+        "id": "Final Flight",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Imagination",
+        "file": "items/gear",
+        "id": "Imagination",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Nihilist's Gambit",
+        "file": "items/gear",
+        "id": "Nihilist's Gambit",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Seafloor",
+        "file": "items/gear",
+        "id": "Seafloor",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Static Snow",
+        "file": "items/gear",
+        "id": "Static Snow",
+        "tier": "UNIQUE",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "CORKIAN INSULATOR", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "CORKIAN SIMULATOR", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Ek Rune", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 6, "always": false },
+      { "type": "ITEM", "name": "Nii Rune", "amount": 6, "always": false },
+      { "type": "ITEM", "name": "Tol Rune", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "Uth Rune", "amount": 12, "always": false },
+      { "type": "ITEM", "name": "§4Broken Galleon's Graveyard Key", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "§4Broken Infested Pit Key", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "§4Broken Underworld Crypt Key", "amount": 2, "always": false },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Caution I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Caution I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Syndicate's Tome of Hospitality I",
+        "file": "items/tomes",
+        "id": "Syndicate's Tome of Hospitality I",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Orange Ward", "amount": 1, "always": false },
+      { "type": "WARD", "name": "Pink Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "colossus",
+    "name": "The Canyon Colossus",
+    "type": "RAID",
+    "rewards": [
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Empowering Fantasy",
+        "file": "abilities/aspects",
+        "id": "21b35224",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Fragmentation Rounds",
+        "file": "abilities/aspects",
+        "id": "06058bac",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Hyper-Perception",
+        "file": "abilities/aspects",
+        "id": "bb037eb4",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Amphibian",
+        "file": "abilities/aspects",
+        "id": "824e848f",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Artisan",
+        "file": "abilities/aspects",
+        "id": "ab57ed81",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Berserker",
+        "file": "abilities/aspects",
+        "id": "848b361f",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Eternal Dance",
+        "file": "abilities/aspects",
+        "id": "e88be934",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Dynamic Entry",
+        "file": "abilities/aspects",
+        "id": "0d17707d",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Earthshaking",
+        "file": "abilities/aspects",
+        "id": "f8cb800d",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Emanant Force",
+        "file": "abilities/aspects",
+        "id": "fe6d8363",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Incineration",
+        "file": "abilities/aspects",
+        "id": "36da61fc",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Chain Knife",
+        "file": "abilities/aspects",
+        "id": "5e4c265c",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Crimson Scrivener",
+        "file": "abilities/aspects",
+        "id": "b9ffd230",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Golden Dawn",
+        "file": "abilities/aspects",
+        "id": "5cb97b2e",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Savior",
+        "file": "abilities/aspects",
+        "id": "f6d1eff3",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Acrobat's Embodiment of Gravity Defiance",
+        "file": "abilities/aspects",
+        "id": "463b4299",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Battle Monk's Embodiment of Complete Synchrony",
+        "file": "abilities/aspects",
+        "id": "5fd41035",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Boltslinger's Embodiment of Rended Skies",
+        "file": "abilities/aspects",
+        "id": "375d4972",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 165, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 6, "always": false },
+      { "type": "INGREDIENT", "name": "COLOSSUS IngredientBag1", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "COLOSSUS IngredientBag2", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "COLOSSUS IngredientBag3", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Abrasion",
+        "file": "items/gear",
+        "id": "Abrasion",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Charm of the Stone",
+        "file": "items/charms",
+        "id": "Charm of the Stone",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Compliance",
+        "file": "items/gear",
+        "id": "Compliance",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Dispersion",
+        "file": "items/gear",
+        "id": "Dispersion",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Insignia",
+        "file": "items/gear",
+        "id": "Insignia",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Obstinance",
+        "file": "items/gear",
+        "id": "Obstinance",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Recalcitrance",
+        "file": "items/gear",
+        "id": "Recalcitrance",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Succession",
+        "file": "items/gear",
+        "id": "Succession",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Titanomachia",
+        "file": "items/gear",
+        "id": "Titanomachia",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Antebellum",
+        "file": "items/gear",
+        "id": "Antebellum",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Cannonade",
+        "file": "items/gear",
+        "id": "Cannonade",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Mazeweaver",
+        "file": "items/gear",
+        "id": "Mazeweaver",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Resolution",
+        "file": "items/gear",
+        "id": "Resolution",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Windborne",
+        "file": "items/gear",
+        "id": "Windborne",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "AIR 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "AIR 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "Ability Shard", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 1", "amount": 8, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 2", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 3", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "EARTH 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "EARTH 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "FIRE 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "FIRE 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD goldenBlend", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 7, "always": false },
+      { "type": "ITEM", "name": "THUNDER 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "WATER 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "WATER 5", "amount": 2, "always": false },
+      {
+        "type": "TOME",
+        "name": "Blooming Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Blooming Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Clouded Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Clouded Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Courageous Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Courageous Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Ephemeral Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Ephemeral Tome of Mysticism III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Fleetfooted Tome of the Marathon III",
+        "file": "items/tomes",
+        "id": "Fleetfooted Tome of the Marathon III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Harvester's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Harvester's Tome of Mysticism III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Oceanic Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Oceanic Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Surefooted Tome of the Marathon III",
+        "file": "items/tomes",
+        "id": "Surefooted Tome of the Marathon III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Dragon's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Dragon's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Everlasting Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Everlasting Tome of Defensive Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Faerie's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Faerie's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Golem's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Golem's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Pegasus' Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Pegasus' Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Vampiric Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Vampiric Tome of Defensive Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Greedy Tome of Armour Mastery III",
+        "file": "items/tomes",
+        "id": "Greedy Tome of Armour Mastery III",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Red Ward", "amount": 1, "always": false },
+      { "type": "WARD", "name": "Yellow Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "fruma",
+    "name": "The Wartorn Palace",
+    "type": "RAID",
+    "rewards": [
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Chaotic Demolition",
+        "file": "abilities/aspects",
+        "id": "4c668602",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of False Coercing",
+        "file": "abilities/aspects",
+        "id": "97a9b032",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Limitless Knowledge",
+        "file": "abilities/aspects",
+        "id": "d8f6dec5",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Amphibian",
+        "file": "abilities/aspects",
+        "id": "824e848f",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Inexhaustible Quiver",
+        "file": "abilities/aspects",
+        "id": "edf329a4",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Clinging Lichen",
+        "file": "abilities/aspects",
+        "id": "22496687",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Earthshaking",
+        "file": "abilities/aspects",
+        "id": "f8cb800d",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Empathy",
+        "file": "abilities/aspects",
+        "id": "bb885845",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Extreme Firepower",
+        "file": "abilities/aspects",
+        "id": "22eed5b5",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Skyward Strikes",
+        "file": "abilities/aspects",
+        "id": "e7ce1799",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Alraune's Roots",
+        "file": "abilities/aspects",
+        "id": "03c9154a",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Chain Knife",
+        "file": "abilities/aspects",
+        "id": "5e4c265c",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Fog Machine",
+        "file": "abilities/aspects",
+        "id": "e8fe8ac4",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Thunderbolt",
+        "file": "abilities/aspects",
+        "id": "6d9a8438",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Riftwalker's Embodiment of Reality Alteration",
+        "file": "abilities/aspects",
+        "id": "c34023d7",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Ritualist's Embodiment of the Ancestral Avatar",
+        "file": "abilities/aspects",
+        "id": "dde73a73",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Trapper's Embodiment of Persistence Predation",
+        "file": "abilities/aspects",
+        "id": "549f9e5f",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 143, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 7, "always": false },
+      { "type": "INGREDIENT", "name": "FRUMA IngredientBag1", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "FRUMA IngredientBag2", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "FRUMA IngredientBag3", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Arbiter of Iridescence",
+        "file": "items/gear",
+        "id": "Arbiter of Iridescence",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Excision of Trust",
+        "file": "items/gear",
+        "id": "Excision of Trust",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Nasins' Nadir",
+        "file": "items/gear",
+        "id": "Nasins' Nadir",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Renascence",
+        "file": "items/gear",
+        "id": "Renascence",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Rewritten History",
+        "file": "items/gear",
+        "id": "Rewritten History",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Unforeseen Ends",
+        "file": "items/gear",
+        "id": "Unforeseen Ends",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "AIR 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "AIR 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Ability Shard", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 3", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Charm of the Corruption", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "EARTH 5", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "FIRE 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "FIRE 6", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "FRUMA RiftModeTrinket", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD goldenBlend", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble3", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "THUNDER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "THUNDER 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "WATER 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "WATER 5", "amount": 2, "always": false },
+      {
+        "type": "TOME",
+        "name": "Blooming Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Blooming Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Clouded Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Clouded Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Courageous Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Courageous Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Ephemeral Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Ephemeral Tome of Mysticism III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Fleetfooted Tome of the Marathon III",
+        "file": "items/tomes",
+        "id": "Fleetfooted Tome of the Marathon III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Harvester's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Harvester's Tome of Mysticism III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Oceanic Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Oceanic Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Surefooted Tome of the Marathon III",
+        "file": "items/tomes",
+        "id": "Surefooted Tome of the Marathon III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Dragon's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Dragon's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Everlasting Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Everlasting Tome of Defensive Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Faerie's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Faerie's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Golem's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Golem's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Pegasus' Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Pegasus' Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Vampiric Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Vampiric Tome of Defensive Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Greedy Tome of Armour Mastery III",
+        "file": "items/tomes",
+        "id": "Greedy Tome of Armour Mastery III",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Red Ward", "amount": 2, "always": false }
+    ]
+  },
+  {
+    "id": "grootslang",
+    "name": "Nest of the Grootslangs",
+    "type": "RAID",
+    "rewards": [
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Runic Extravagance",
+        "file": "abilities/aspects",
+        "id": "7a1f9fb9",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Artisan",
+        "file": "abilities/aspects",
+        "id": "ab57ed81",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Channeler",
+        "file": "abilities/aspects",
+        "id": "5b7c3fa5",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Disappearing Act",
+        "file": "abilities/aspects",
+        "id": "e154a233",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Indescribable",
+        "file": "abilities/aspects",
+        "id": "5ffcc827",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Inexhaustible Quiver",
+        "file": "abilities/aspects",
+        "id": "edf329a4",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Athleticism",
+        "file": "abilities/aspects",
+        "id": "3bcb0562",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Bullet Hell",
+        "file": "abilities/aspects",
+        "id": "f827e4a6",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Damnation",
+        "file": "abilities/aspects",
+        "id": "fb515ac3",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Extreme Firepower",
+        "file": "abilities/aspects",
+        "id": "22eed5b5",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Steel Chords",
+        "file": "abilities/aspects",
+        "id": "1ae993a9",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of a Thousand Hours",
+        "file": "abilities/aspects",
+        "id": "4bc960d1",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Golden Dawn",
+        "file": "abilities/aspects",
+        "id": "5cb97b2e",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Pincushion",
+        "file": "abilities/aspects",
+        "id": "41514620",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Riftwalker's Embodiment of Reality Alteration",
+        "file": "abilities/aspects",
+        "id": "c34023d7",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Summoner's Embodiment of the Omnipotent Overseer",
+        "file": "abilities/aspects",
+        "id": "7ce7d6b1",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Trapper's Embodiment of Persistence Predation",
+        "file": "abilities/aspects",
+        "id": "549f9e5f",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 173, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 4, "always": false },
+      { "type": "INGREDIENT", "name": "GROOT IngredientBag1", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "GROOT IngredientBag2", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "GROOT IngredientBag3", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Apex Predator",
+        "file": "items/gear",
+        "id": "Apex Predator",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Atavistic",
+        "file": "items/gear",
+        "id": "Atavistic",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Charm of the Worm",
+        "file": "items/charms",
+        "id": "Charm of the Worm",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Extinction",
+        "file": "items/gear",
+        "id": "Extinction",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Eyes on All",
+        "file": "items/gear",
+        "id": "Eyes on All",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Homeorhesis",
+        "file": "items/gear",
+        "id": "Homeorhesis",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Symbiont",
+        "file": "items/gear",
+        "id": "Symbiont",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "AIR 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "AIR 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "Ability Shard", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 1", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 2", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 3", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "EARTH 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "EARTH 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "FIRE 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "FIRE 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD goldenBlend", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 10, "always": false },
+      { "type": "ITEM", "name": "THUNDER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "THUNDER 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "WATER 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "WATER 5", "amount": 1, "always": false },
+      {
+        "type": "TOME",
+        "name": "Blooming Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Blooming Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Ephemeral Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Ephemeral Tome of Mysticism III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Esoteric Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Esoteric Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Fighter's Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Fighter's Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Oceanic Tome of Defensive Mastery III",
+        "file": "items/tomes",
+        "id": "Oceanic Tome of Defensive Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Parrying Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Parrying Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Scavenging Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Scavenging Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Triage Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Triage Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Cyclonic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Cyclonic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Dragon's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Dragon's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Golem's Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Golem's Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Pegasus' Tome of Mysticism III",
+        "file": "items/tomes",
+        "id": "Pegasus' Tome of Mysticism III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Seismic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Seismic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Voltaic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Voltaic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Greedy Tome of Armour Mastery III",
+        "file": "items/tomes",
+        "id": "Greedy Tome of Armour Mastery III",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Blue Ward", "amount": 2, "always": false }
+    ]
+  },
+  {
+    "id": "nameless",
+    "name": "The Nameless Anomaly",
+    "type": "RAID",
+    "rewards": [
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Futures Rewritten",
+        "file": "abilities/aspects",
+        "id": "30304239",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Manaflux",
+        "file": "abilities/aspects",
+        "id": "fd91d00f",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Rekindling",
+        "file": "abilities/aspects",
+        "id": "c76b7aad",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Unyielding Fate",
+        "file": "abilities/aspects",
+        "id": "28070cc1",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Visual Distortion",
+        "file": "abilities/aspects",
+        "id": "bf0ce411",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Disappearing Act",
+        "file": "abilities/aspects",
+        "id": "e154a233",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Unstoppable Force",
+        "file": "abilities/aspects",
+        "id": "61a3ea9e",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Acceleration",
+        "file": "abilities/aspects",
+        "id": "125f496e",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Clinging Lichen",
+        "file": "abilities/aspects",
+        "id": "22496687",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Emanant Force",
+        "file": "abilities/aspects",
+        "id": "fe6d8363",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Empathy",
+        "file": "abilities/aspects",
+        "id": "bb885845",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Further Horizons",
+        "file": "abilities/aspects",
+        "id": "3c919319",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Maniacal Frisson",
+        "file": "abilities/aspects",
+        "id": "94940dcd",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Iron String",
+        "file": "abilities/aspects",
+        "id": "3ecd7706",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Stellar Flurry",
+        "file": "abilities/aspects",
+        "id": "fd0081bd",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Thunderbolt",
+        "file": "abilities/aspects",
+        "id": "6d9a8438",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Arcanist's Embodiment of Total Obliteration",
+        "file": "abilities/aspects",
+        "id": "10e61f50",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Boltslinger's Embodiment of Rended Skies",
+        "file": "abilities/aspects",
+        "id": "375d4972",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Sharpshooter's Embodiment of Laser Precision",
+        "file": "abilities/aspects",
+        "id": "a15d9532",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 146, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 4, "always": false },
+      { "type": "INGREDIENT", "name": "NAMELESS IngredientBag1", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "NAMELESS IngredientBag2", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "NAMELESS IngredientBag3", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Breakthrough",
+        "file": "items/gear",
+        "id": "Breakthrough",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Charm of the Void",
+        "file": "items/charms",
+        "id": "Charm of the Void",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Detachment",
+        "file": "items/gear",
+        "id": "Detachment",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Forbearance",
+        "file": "items/gear",
+        "id": "Forbearance",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Ingress",
+        "file": "items/gear",
+        "id": "Ingress",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Simulacrum",
+        "file": "items/gear",
+        "id": "Simulacrum",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Aleph Null",
+        "file": "items/gear",
+        "id": "Aleph Null",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Continuum",
+        "file": "items/gear",
+        "id": "Continuum",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Divergence",
+        "file": "items/gear",
+        "id": "Divergence",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Fractal",
+        "file": "items/gear",
+        "id": "Fractal",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Infinitesimal",
+        "file": "items/gear",
+        "id": "Infinitesimal",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Nonexistence",
+        "file": "items/gear",
+        "id": "Nonexistence",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Recursion",
+        "file": "items/gear",
+        "id": "Recursion",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "AIR 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "AIR 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Ability Shard", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 1", "amount": 5, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 2", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 3", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "EARTH 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "EARTH 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Exhibition", "file": "items/gear", "id": "Exhibition", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "FIRE 4", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "FIRE 5", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble2", "amount": 4, "always": false },
+      { "type": "ITEM", "name": "THUNDER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "THUNDER 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "WATER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "WATER 5", "amount": 2, "always": false },
+      {
+        "type": "TOME",
+        "name": "Esoteric Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Esoteric Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Fighter's Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Fighter's Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Nimble Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Nimble Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Sorcerer's Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Sorcerer's Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Countering Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Countering Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Parrying Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Parrying Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Scavenging Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Scavenging Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Triage Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Triage Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Abyssal Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Abyssal Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Cyclonic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Cyclonic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Infernal Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Infernal Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Seismic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Seismic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Remedial Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Remedial Expertise III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Voltaic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Voltaic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Purple Ward", "amount": 1, "always": false }
+    ]
+  },
+  {
+    "id": "orphion",
+    "name": "Orphion's Nexus of Light",
+    "type": "RAID",
+    "rewards": [
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Visual Distortion",
+        "file": "abilities/aspects",
+        "id": "bf0ce411",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Berserker",
+        "file": "abilities/aspects",
+        "id": "848b361f",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Disappearing Act",
+        "file": "abilities/aspects",
+        "id": "e154a233",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Inescapable Void",
+        "file": "abilities/aspects",
+        "id": "22775b5e",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Inexhaustible Quiver",
+        "file": "abilities/aspects",
+        "id": "edf329a4",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Athleticism",
+        "file": "abilities/aspects",
+        "id": "3bcb0562",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Dynamic Entry",
+        "file": "abilities/aspects",
+        "id": "0d17707d",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Maniacal Frisson",
+        "file": "abilities/aspects",
+        "id": "94940dcd",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Overflowing Hope",
+        "file": "abilities/aspects",
+        "id": "0796acb4",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of Wind Walking",
+        "file": "abilities/aspects",
+        "id": "8d047b43",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Anvil Drop",
+        "file": "abilities/aspects",
+        "id": "914436fd",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Crimson Scrivener",
+        "file": "abilities/aspects",
+        "id": "b9ffd230",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Fog Machine",
+        "file": "abilities/aspects",
+        "id": "e8fe8ac4",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Aspect of the Magic Missile",
+        "file": "abilities/aspects",
+        "id": "a62a61ed",
+        "tier": "LEGENDARY",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Acrobat's Embodiment of Gravity Defiance",
+        "file": "abilities/aspects",
+        "id": "463b4299",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Ritualist's Embodiment of the Ancestral Avatar",
+        "file": "abilities/aspects",
+        "id": "dde73a73",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      {
+        "type": "ASPECT",
+        "name": "Trapper's Embodiment of Persistence Predation",
+        "file": "abilities/aspects",
+        "id": "549f9e5f",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": true
+      },
+      { "type": "CURRENCY", "name": "Emerald Block", "amount": 160, "always": false },
+      { "type": "CURRENCY", "name": "Liquified Emerald", "amount": 6, "always": false },
+      { "type": "INGREDIENT", "name": "ORPH IngredientBag1", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "ORPH IngredientBag2", "amount": 1, "always": false },
+      { "type": "INGREDIENT", "name": "ORPH IngredientBag3", "amount": 1, "always": false },
+      {
+        "type": "ITEM",
+        "name": "Athanasia",
+        "file": "items/gear",
+        "id": "Athanasia",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Cacophony",
+        "file": "items/gear",
+        "id": "Cacophony",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Charm of the Light",
+        "file": "items/charms",
+        "id": "Charm of the Light",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Metamorphosis",
+        "file": "items/gear",
+        "id": "Metamorphosis",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Provenance",
+        "file": "items/gear",
+        "id": "Provenance",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Reckoning",
+        "file": "items/gear",
+        "id": "Reckoning",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "ITEM",
+        "name": "Veneration",
+        "file": "items/gear",
+        "id": "Veneration",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "ITEM", "name": "AIR 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "AIR 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "Ability Shard", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 1", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 2", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "CORKIAN AMPLIFIER 3", "amount": 3, "always": false },
+      { "type": "ITEM", "name": "EARTH 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "EARTH 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "FIRE 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "FIRE 5", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "MOUNT_FOOD heartyKibble3", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "THUNDER 4", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "THUNDER 5", "amount": 2, "always": false },
+      { "type": "ITEM", "name": "WATER 4", "amount": 1, "always": false },
+      { "type": "ITEM", "name": "WATER 5", "amount": 2, "always": false },
+      {
+        "type": "TOME",
+        "name": "Esoteric Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Esoteric Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Fighter's Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Fighter's Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Nimble Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Nimble Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Sorcerer's Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Sorcerer's Tome of Combat Mastery III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Countering Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Countering Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Parrying Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Parrying Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Scavenging Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Scavenging Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Triage Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Triage Expertise III",
+        "tier": "FABLED",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Abyssal Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Abyssal Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Cyclonic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Cyclonic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Infernal Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Infernal Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Seismic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Seismic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Tome of Remedial Expertise III",
+        "file": "items/tomes",
+        "id": "Tome of Remedial Expertise III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      {
+        "type": "TOME",
+        "name": "Voltaic Tome of Combat Mastery III",
+        "file": "items/tomes",
+        "id": "Voltaic Tome of Combat Mastery III",
+        "tier": "MYTHIC",
+        "amount": 1,
+        "always": false
+      },
+      { "type": "WARD", "name": "Yellow Ward", "amount": 2, "always": false }
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "dataset": "abilities",
+  "current": "2.2.7_5-41272e6d",
+  "gameVersion": "2.2.7_5",
+  "fetchedAt": "2026-12-25T00:50:56.279Z",
+  "notice": "Names and data belong to Wynncraft. This is not an official Wynncraft file.",
+  "files": [
+    {
+      "path": "2.2.7_5-41272e6d/abilities.json",
+      "size": 880969,
+      "sha256": "c42ad2160ec4201bc6b86b4826213d716a62c1f598a4182ea4895ac9f535adb1",
+      "rows": 470,
+      "sources": [
+        "https://api.wynncraft.com/v3/ability/tree/archer",
+        "https://api.wynncraft.com/v3/ability/tree/assassin",
+        "https://api.wynncraft.com/v3/ability/tree/mage",
+        "https://api.wynncraft.com/v3/ability/tree/shaman",
+        "https://api.wynncraft.com/v3/ability/tree/warrior"
+      ]
+    },
+    {
+      "path": "2.2.7_5-41272e6d/archetypes.json",
+      "size": 7954,
+      "sha256": "2194d76705151a28d01b548eb8f2fe7ba3cc613439cd371d93fe8b45f5db216d",
+      "rows": 15,
+      "sources": [
+        "https://api.wynncraft.com/v3/ability/tree/archer",
+        "https://api.wynncraft.com/v3/ability/tree/assassin",
+        "https://api.wynncraft.com/v3/ability/tree/mage",
+        "https://api.wynncraft.com/v3/ability/tree/shaman",
+        "https://api.wynncraft.com/v3/ability/tree/warrior"
+      ]
+    },
+    {
+      "path": "2.2.7_5-41272e6d/aspects.json",
+      "size": 276467,
+      "sha256": "5333a25e8dcd85b3b99fb84fdb6a9a7afec4492bbfd5449801bf90b5da693474",
+      "rows": 128,
+      "sources": [
+        "https://api.wynncraft.com/v3/aspects/archer",
+        "https://api.wynncraft.com/v3/aspects/assassin",
+        "https://api.wynncraft.com/v3/aspects/mage",
+        "https://api.wynncraft.com/v3/aspects/shaman",
+        "https://api.wynncraft.com/v3/aspects/warrior"
+      ]
+    },
+    {
+      "path": "2.2.7_5-41272e6d/changelog.json",
+      "size": 62,
+      "sha256": "baed68e208e11202ac91b200cdad166d108655415cce75d78a38f53a7b4a4c12"
+    }
+  ],
+  "versions": ["2.2.7_5-41272e6d"]
+}

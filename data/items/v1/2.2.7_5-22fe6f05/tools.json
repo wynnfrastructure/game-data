@@ -1,0 +1,886 @@
+[
+  {
+    "id": "Gathering Axe 1",
+    "name": "Wooden Axe T1",
+    "subType": "axe",
+    "tier": "normal",
+    "level": 1,
+    "gatheringSpeed": 8,
+    "durability": 100,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe1", "customModelData": { "rangeDispatch": [1464] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 10",
+    "name": "Molten Axe T10",
+    "subType": "axe",
+    "tier": "legendary",
+    "level": 85,
+    "gatheringSpeed": 230,
+    "durability": 280,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe10", "customModelData": { "rangeDispatch": [1465] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 11",
+    "name": "Void Axe T11",
+    "subType": "axe",
+    "tier": "legendary",
+    "level": 95,
+    "gatheringSpeed": 275,
+    "durability": 300,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe11", "customModelData": { "rangeDispatch": [1466] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 12",
+    "name": "Dernic Axe T12",
+    "subType": "axe",
+    "tier": "fabled",
+    "level": 105,
+    "gatheringSpeed": 330,
+    "durability": 320,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe12", "customModelData": { "rangeDispatch": [1467] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 13",
+    "name": "Titanium Axe T13",
+    "subType": "axe",
+    "tier": "fabled",
+    "level": 115,
+    "gatheringSpeed": 400,
+    "durability": 350,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe13", "customModelData": { "rangeDispatch": [1468] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 2",
+    "name": "Stone Axe T2",
+    "subType": "axe",
+    "tier": "normal",
+    "level": 5,
+    "gatheringSpeed": 16,
+    "durability": 120,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe2", "customModelData": { "rangeDispatch": [1469] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 3",
+    "name": "Copper Axe T3",
+    "subType": "axe",
+    "tier": "normal",
+    "level": 15,
+    "gatheringSpeed": 28,
+    "durability": 140,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe3", "customModelData": { "rangeDispatch": [1470] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 4",
+    "name": "Bronze Axe T4",
+    "subType": "axe",
+    "tier": "unique",
+    "level": 25,
+    "gatheringSpeed": 45,
+    "durability": 160,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe4", "customModelData": { "rangeDispatch": [1471] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 5",
+    "name": "Golden Axe T5",
+    "subType": "axe",
+    "tier": "unique",
+    "level": 35,
+    "gatheringSpeed": 65,
+    "durability": 180,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe5", "customModelData": { "rangeDispatch": [1472] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 6",
+    "name": "Iron Axe T6",
+    "subType": "axe",
+    "tier": "unique",
+    "level": 45,
+    "gatheringSpeed": 90,
+    "durability": 200,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe6", "customModelData": { "rangeDispatch": [1473] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 7",
+    "name": "Steel Axe T7",
+    "subType": "axe",
+    "tier": "rare",
+    "level": 55,
+    "gatheringSpeed": 120,
+    "durability": 220,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe7", "customModelData": { "rangeDispatch": [1474] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 8",
+    "name": "Cobalt Axe T8",
+    "subType": "axe",
+    "tier": "rare",
+    "level": 65,
+    "gatheringSpeed": 150,
+    "durability": 240,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe8", "customModelData": { "rangeDispatch": [1475] } }
+    }
+  },
+  {
+    "id": "Gathering Axe 9",
+    "name": "Diamond Axe T9",
+    "subType": "axe",
+    "tier": "rare",
+    "level": 75,
+    "gatheringSpeed": 190,
+    "durability": 260,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.axe9", "customModelData": { "rangeDispatch": [1476] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 1",
+    "name": "Wooden Pickaxe T1",
+    "subType": "pickaxe",
+    "tier": "normal",
+    "level": 1,
+    "gatheringSpeed": 8,
+    "durability": 100,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe1", "customModelData": { "rangeDispatch": [1477] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 10",
+    "name": "Molten Pickaxe T10",
+    "subType": "pickaxe",
+    "tier": "legendary",
+    "level": 85,
+    "gatheringSpeed": 230,
+    "durability": 280,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe10", "customModelData": { "rangeDispatch": [1478] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 11",
+    "name": "Void Pickaxe T11",
+    "subType": "pickaxe",
+    "tier": "legendary",
+    "level": 95,
+    "gatheringSpeed": 275,
+    "durability": 300,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe11", "customModelData": { "rangeDispatch": [1479] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 12",
+    "name": "Dernic Pickaxe T12",
+    "subType": "pickaxe",
+    "tier": "fabled",
+    "level": 105,
+    "gatheringSpeed": 330,
+    "durability": 320,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe12", "customModelData": { "rangeDispatch": [1480] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 13",
+    "name": "Titanium Pickaxe T13",
+    "subType": "pickaxe",
+    "tier": "fabled",
+    "level": 115,
+    "gatheringSpeed": 400,
+    "durability": 350,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe13", "customModelData": { "rangeDispatch": [1481] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 2",
+    "name": "Stone Pickaxe T2",
+    "subType": "pickaxe",
+    "tier": "normal",
+    "level": 5,
+    "gatheringSpeed": 16,
+    "durability": 120,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe2", "customModelData": { "rangeDispatch": [1482] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 3",
+    "name": "Copper Pickaxe T3",
+    "subType": "pickaxe",
+    "tier": "normal",
+    "level": 15,
+    "gatheringSpeed": 28,
+    "durability": 140,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe3", "customModelData": { "rangeDispatch": [1483] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 4",
+    "name": "Bronze Pickaxe T4",
+    "subType": "pickaxe",
+    "tier": "unique",
+    "level": 25,
+    "gatheringSpeed": 45,
+    "durability": 160,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe4", "customModelData": { "rangeDispatch": [1484] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 5",
+    "name": "Golden Pickaxe T5",
+    "subType": "pickaxe",
+    "tier": "unique",
+    "level": 35,
+    "gatheringSpeed": 65,
+    "durability": 180,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe5", "customModelData": { "rangeDispatch": [1485] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 6",
+    "name": "Iron Pickaxe T6",
+    "subType": "pickaxe",
+    "tier": "unique",
+    "level": 45,
+    "gatheringSpeed": 90,
+    "durability": 200,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe6", "customModelData": { "rangeDispatch": [1486] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 7",
+    "name": "Steel Pickaxe T7",
+    "subType": "pickaxe",
+    "tier": "rare",
+    "level": 55,
+    "gatheringSpeed": 120,
+    "durability": 220,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe7", "customModelData": { "rangeDispatch": [1487] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 8",
+    "name": "Cobalt Pickaxe T8",
+    "subType": "pickaxe",
+    "tier": "rare",
+    "level": 65,
+    "gatheringSpeed": 150,
+    "durability": 240,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe8", "customModelData": { "rangeDispatch": [1488] } }
+    }
+  },
+  {
+    "id": "Gathering Pickaxe 9",
+    "name": "Diamond Pickaxe T9",
+    "subType": "pickaxe",
+    "tier": "rare",
+    "level": 75,
+    "gatheringSpeed": 190,
+    "durability": 260,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.pickaxe9", "customModelData": { "rangeDispatch": [1489] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 1",
+    "name": "Wooden Rod T1",
+    "subType": "rod",
+    "tier": "normal",
+    "level": 1,
+    "gatheringSpeed": 8,
+    "durability": 100,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod1", "customModelData": { "rangeDispatch": [1490] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 10",
+    "name": "Molten Rod T10",
+    "subType": "rod",
+    "tier": "legendary",
+    "level": 85,
+    "gatheringSpeed": 230,
+    "durability": 280,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod10", "customModelData": { "rangeDispatch": [1491] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 11",
+    "name": "Void Rod T11",
+    "subType": "rod",
+    "tier": "legendary",
+    "level": 95,
+    "gatheringSpeed": 275,
+    "durability": 300,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod11", "customModelData": { "rangeDispatch": [1492] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 12",
+    "name": "Dernic Rod T12",
+    "subType": "rod",
+    "tier": "fabled",
+    "level": 105,
+    "gatheringSpeed": 330,
+    "durability": 320,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod12", "customModelData": { "rangeDispatch": [1493] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 13",
+    "name": "Titanium Rod T13",
+    "subType": "rod",
+    "tier": "fabled",
+    "level": 115,
+    "gatheringSpeed": 400,
+    "durability": 350,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod13", "customModelData": { "rangeDispatch": [1494] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 2",
+    "name": "Stone Rod T2",
+    "subType": "rod",
+    "tier": "normal",
+    "level": 5,
+    "gatheringSpeed": 16,
+    "durability": 120,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod2", "customModelData": { "rangeDispatch": [1495] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 3",
+    "name": "Copper Rod T3",
+    "subType": "rod",
+    "tier": "normal",
+    "level": 15,
+    "gatheringSpeed": 28,
+    "durability": 140,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod3", "customModelData": { "rangeDispatch": [1496] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 4",
+    "name": "Bronze Rod T4",
+    "subType": "rod",
+    "tier": "unique",
+    "level": 25,
+    "gatheringSpeed": 45,
+    "durability": 160,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod4", "customModelData": { "rangeDispatch": [1497] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 5",
+    "name": "Golden Rod T5",
+    "subType": "rod",
+    "tier": "unique",
+    "level": 35,
+    "gatheringSpeed": 65,
+    "durability": 180,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod5", "customModelData": { "rangeDispatch": [1498] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 6",
+    "name": "Iron Rod T6",
+    "subType": "rod",
+    "tier": "unique",
+    "level": 45,
+    "gatheringSpeed": 90,
+    "durability": 200,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod6", "customModelData": { "rangeDispatch": [1499] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 7",
+    "name": "Steel Rod T7",
+    "subType": "rod",
+    "tier": "rare",
+    "level": 55,
+    "gatheringSpeed": 120,
+    "durability": 220,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod7", "customModelData": { "rangeDispatch": [1500] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 8",
+    "name": "Cobalt Rod T8",
+    "subType": "rod",
+    "tier": "rare",
+    "level": 65,
+    "gatheringSpeed": 150,
+    "durability": 240,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod8", "customModelData": { "rangeDispatch": [1501] } }
+    }
+  },
+  {
+    "id": "Gathering Rod 9",
+    "name": "Diamond Rod T9",
+    "subType": "rod",
+    "tier": "rare",
+    "level": 75,
+    "gatheringSpeed": 190,
+    "durability": 260,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.rod9", "customModelData": { "rangeDispatch": [1502] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 1",
+    "name": "Wooden Scythe T1",
+    "subType": "scythe",
+    "tier": "normal",
+    "level": 1,
+    "gatheringSpeed": 8,
+    "durability": 100,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe1", "customModelData": { "rangeDispatch": [1503] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 10",
+    "name": "Molten Scythe T10",
+    "subType": "scythe",
+    "tier": "legendary",
+    "level": 85,
+    "gatheringSpeed": 230,
+    "durability": 280,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe10", "customModelData": { "rangeDispatch": [1504] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 11",
+    "name": "Void Scythe T11",
+    "subType": "scythe",
+    "tier": "legendary",
+    "level": 95,
+    "gatheringSpeed": 275,
+    "durability": 300,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe11", "customModelData": { "rangeDispatch": [1505] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 12",
+    "name": "Dernic Scythe T12",
+    "subType": "scythe",
+    "tier": "fabled",
+    "level": 105,
+    "gatheringSpeed": 330,
+    "durability": 320,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe12", "customModelData": { "rangeDispatch": [1506] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 13",
+    "name": "Titanium Scythe T13",
+    "subType": "scythe",
+    "tier": "fabled",
+    "level": 115,
+    "gatheringSpeed": 400,
+    "durability": 350,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe13", "customModelData": { "rangeDispatch": [1507] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 2",
+    "name": "Stone Scythe T2",
+    "subType": "scythe",
+    "tier": "normal",
+    "level": 5,
+    "gatheringSpeed": 16,
+    "durability": 120,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe2", "customModelData": { "rangeDispatch": [1508] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 3",
+    "name": "Copper Scythe T3",
+    "subType": "scythe",
+    "tier": "normal",
+    "level": 15,
+    "gatheringSpeed": 28,
+    "durability": 140,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe3", "customModelData": { "rangeDispatch": [1509] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 4",
+    "name": "Bronze Scythe T4",
+    "subType": "scythe",
+    "tier": "unique",
+    "level": 25,
+    "gatheringSpeed": 45,
+    "durability": 160,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe4", "customModelData": { "rangeDispatch": [1510] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 5",
+    "name": "Golden Scythe T5",
+    "subType": "scythe",
+    "tier": "unique",
+    "level": 35,
+    "gatheringSpeed": 65,
+    "durability": 180,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe5", "customModelData": { "rangeDispatch": [1511] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 6",
+    "name": "Iron Scythe T6",
+    "subType": "scythe",
+    "tier": "unique",
+    "level": 45,
+    "gatheringSpeed": 90,
+    "durability": 200,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe6", "customModelData": { "rangeDispatch": [1512] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 7",
+    "name": "Steel Scythe T7",
+    "subType": "scythe",
+    "tier": "rare",
+    "level": 55,
+    "gatheringSpeed": 120,
+    "durability": 220,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe7", "customModelData": { "rangeDispatch": [1513] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 8",
+    "name": "Cobalt Scythe T8",
+    "subType": "scythe",
+    "tier": "rare",
+    "level": 65,
+    "gatheringSpeed": 150,
+    "durability": 240,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe8", "customModelData": { "rangeDispatch": [1514] } }
+    }
+  },
+  {
+    "id": "Gathering Scythe 9",
+    "name": "Diamond Scythe T9",
+    "subType": "scythe",
+    "tier": "rare",
+    "level": 75,
+    "gatheringSpeed": 190,
+    "durability": 260,
+    "restriction": "none",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "square",
+    "icon": {
+      "format": "attribute",
+      "value": { "id": "minecraft:potion", "name": "gatheringTool.scythe9", "customModelData": { "rangeDispatch": [1515] } }
+    }
+  }
+]

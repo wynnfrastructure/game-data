@@ -1,0 +1,640 @@
+[
+  {
+    "id": "0fa83925",
+    "name": "Mistwood March",
+    "lore": "The lurking mist has crept from the depths of the wood.\nWhat creatures live in the shadows? And can you outrun them?",
+    "difficulty": "HARD",
+    "level": 114,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 114 }, { "type": "GLOBAL_QUEST", "value": "Burning Bonds" }],
+    "subtitle": "Adasaurs",
+    "region": "Fruma",
+    "location": { "x": -1177, "y": 62, "z": -728 },
+    "mounts": ["adasaur"],
+    "timeLimit": 600,
+    "checkpoints": 52,
+    "medals": [
+      { "name": "B", "requiredTime": 180, "experience": 2000000, "emeralds": { "min": 700, "max": 700 }, "chests": [] },
+      { "name": "A", "requiredTime": 110, "experience": 500000, "emeralds": { "min": 1400, "max": 1400 }, "chests": [] },
+      { "name": "S", "requiredTime": 75, "experience": 0, "emeralds": { "min": 6000, "max": 6000 }, "chests": [] },
+      { "name": "S+", "requiredTime": 60, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "HANDLING", "limit": 5 }, { "trait": "SPEED", "limit": 5 }]
+    },
+    "rewards": ["+Adasaur Harness (1 per account)"]
+  },
+  {
+    "id": "1768ff0b",
+    "name": "Rush Around the Ruins",
+    "lore": "Time Valley's few residents enjoy taking strolls around the area's mysterious ruins.\nBut has anyone ever tried doing it quickly?",
+    "difficulty": "EASY",
+    "level": 27,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 27 }],
+    "subtitle": "Horses",
+    "region": "Wynn",
+    "location": { "x": -303, "y": 53, "z": -1174 },
+    "mounts": ["horse"],
+    "timeLimit": 300,
+    "checkpoints": 45,
+    "medals": [
+      { "name": "B", "requiredTime": 120, "experience": 864, "emeralds": { "min": 48, "max": 48 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 90,
+        "experience": 216,
+        "emeralds": { "min": 186, "max": 186 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Aberrant Clock", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          },
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 70, "experience": 0, "emeralds": { "min": 700, "max": 700 }, "chests": [] },
+      { "name": "S+", "requiredTime": 47, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "HANDLING", "limit": 4 }] },
+    "rewards": []
+  },
+  {
+    "id": "219e198d",
+    "name": "Autumnal Athletics",
+    "lore": "Though poor, Auburn Forest is among Fruma's most beautiful regions.\nIt's no surprise, then, that some have made hiking routes around it.\nYou don't have the time for hiking, but maybe a time trial will do.",
+    "difficulty": "HARD",
+    "level": 107,
+    "length": "LONG",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 107 }, { "type": "GLOBAL_QUEST", "value": "A Journey Home" }],
+    "subtitle": "Horses",
+    "region": "Fruma",
+    "location": { "x": -2035, "y": 11, "z": -1350 },
+    "mounts": ["horse"],
+    "timeLimit": 420,
+    "checkpoints": 74,
+    "medals": [
+      { "name": "B", "requiredTime": 180, "experience": 400000, "emeralds": { "min": 358, "max": 358 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 135,
+        "experience": 100000,
+        "emeralds": { "min": 1434, "max": 1434 },
+        "chests": [
+          {
+            "amount": { "min": 4, "max": 4 },
+            "items": [
+              { "name": "Pristine Liff Leaf", "type": "ITEM", "amount": 1 },
+              { "name": "Ripe Aureate Fruit", "type": "ITEM", "amount": 1 },
+              { "name": "Cherished Heirloom", "type": "ITEM", "amount": 1 },
+              { "name": "Exquisite Marsh Scale", "type": "ITEM", "amount": 1 }
+            ]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 100, "experience": 0, "emeralds": { "min": 5378, "max": 5378 }, "chests": [] },
+      { "name": "S+", "requiredTime": 90, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "HANDLING", "limit": 5 }, { "trait": "POWERUP", "limit": 5 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "26954293",
+    "name": "Passing Past Pirates",
+    "lore": "The pirate's life isn't for everyone.\nSome would prefer to sail through the skies, instead.",
+    "difficulty": "MEDIUM",
+    "level": 90,
+    "length": "LONG",
+    "requirements": [
+      { "type": "COMBAT_LEVEL", "value": 90 },
+      { "type": "QUEST", "value": "Beneath the Depths" },
+      { "type": "QUEST", "value": "Zhight Island" }
+    ],
+    "subtitle": "Wyverns",
+    "region": "Ocean",
+    "location": { "x": -612, "y": 79, "z": -3143 },
+    "mounts": ["wyvern"],
+    "timeLimit": 300,
+    "checkpoints": 50,
+    "medals": [
+      { "name": "B", "requiredTime": 195, "experience": 121760, "emeralds": { "min": 640, "max": 640 }, "chests": [] },
+      { "name": "A", "requiredTime": 160, "experience": 22830, "emeralds": { "min": 1152, "max": 1152 }, "chests": [] },
+      { "name": "S", "requiredTime": 145, "experience": 7610, "emeralds": { "min": 4096, "max": 4096 }, "chests": [] },
+      { "name": "S+", "requiredTime": 110, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "POWERUP", "limit": 5 }, { "trait": "ACCELERATION", "limit": 4 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "26a2d92d",
+    "name": "Lexdale Lumber",
+    "lore": "Kander Forest's ditches and cliffs might make\nfor a fun experience with an Adasaur!",
+    "difficulty": "MEDIUM",
+    "level": 115,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 115 }],
+    "subtitle": "Adasaurs",
+    "region": "Gavel",
+    "location": { "x": -632, "y": 62, "z": -5461 },
+    "mounts": ["adasaur"],
+    "timeLimit": 300,
+    "checkpoints": 44,
+    "medals": [
+      { "name": "B", "requiredTime": 120, "experience": 2200000, "emeralds": { "min": 750, "max": 750 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 90,
+        "experience": 550000,
+        "emeralds": { "min": 1500, "max": 1500 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Bloodthirst Bracelet", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 65, "experience": 0, "emeralds": { "min": 6150, "max": 6150 }, "chests": [] },
+      { "name": "S+", "requiredTime": 55, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "POWERUP", "limit": 5 }, { "trait": "TRAINING", "limit": 5 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "43088b76",
+    "name": "Bremmyn Bustle",
+    "lore": "The mountains of Bremmyn-Hierra are famous for their unusual shape,\nwith many column-like peaks.\nDon't they look like they'd be fun to weave a Wyvern around?",
+    "difficulty": "EASY",
+    "level": 88,
+    "length": "SHORT",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 88 }],
+    "subtitle": "Wyverns",
+    "region": "Wynn",
+    "location": { "x": 743, "y": 178, "z": -2230 },
+    "mounts": ["wyvern"],
+    "timeLimit": 300,
+    "checkpoints": 24,
+    "medals": [
+      { "name": "B", "requiredTime": 115, "experience": 27620, "emeralds": { "min": 284, "max": 284 }, "chests": [] },
+      { "name": "A", "requiredTime": 85, "experience": 110480, "emeralds": { "min": 1138, "max": 1138 }, "chests": [] },
+      { "name": "S", "requiredTime": 70, "experience": 0, "emeralds": { "min": 4268, "max": 4268 }, "chests": [] },
+      { "name": "S+", "requiredTime": 50, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "HANDLING", "limit": 4 }, { "trait": "ACCELERATION", "limit": 4 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "4e1c380f",
+    "name": "Llevigar Leg Day",
+    "lore": "Welcome to Gavel! This course will take you around the grand city of Llevigar, as well as its surroundings.",
+    "difficulty": "MEDIUM",
+    "level": 40,
+    "length": "SHORT",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 40 }],
+    "subtitle": "Horses",
+    "region": "Gavel",
+    "location": { "x": -2017, "y": 43, "z": -4821 },
+    "mounts": ["horse"],
+    "timeLimit": 420,
+    "checkpoints": 38,
+    "medals": [
+      { "name": "B", "requiredTime": 100, "experience": 2640, "emeralds": { "min": 96, "max": 96 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 75,
+        "experience": 660,
+        "emeralds": { "min": 380, "max": 380 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Horse Hoof", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 60, "experience": 0, "emeralds": { "min": 1458, "max": 1458 }, "chests": [] },
+      { "name": "S+", "requiredTime": 49, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "TRAINING", "limit": 5 }] },
+    "rewards": []
+  },
+  {
+    "id": "66ceaeb1",
+    "name": "Stygian Sprint",
+    "lore": "The Silent Expanse amounts to a winding road, leading to the Portal.\nThus, like any road, it's great for racing!",
+    "difficulty": "MEDIUM",
+    "level": 120,
+    "length": "LONG",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 120 }, { "type": "QUEST", "value": "A Journey Further" }],
+    "subtitle": "Adasaurs",
+    "region": "Wynn",
+    "location": { "x": 1322, "y": 25, "z": -676 },
+    "mounts": ["adasaur"],
+    "timeLimit": 300,
+    "checkpoints": 97,
+    "medals": [
+      { "name": "B", "requiredTime": 240, "experience": 3000000, "emeralds": { "min": 820, "max": 820 }, "chests": [] },
+      { "name": "A", "requiredTime": 160, "experience": 750000, "emeralds": { "min": 1638, "max": 1638 }, "chests": [] },
+      { "name": "S", "requiredTime": 150, "experience": 0, "emeralds": { "min": 5734, "max": 5734 }, "chests": [] },
+      { "name": "S+", "requiredTime": 115, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "SPEED", "limit": 5 }, { "trait": "ACCELERATION", "limit": 5 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "950e0126",
+    "name": "South Canyon Competition",
+    "lore": "The monks of Bantisu have mastered the winds,\nand they use this power to rescue lost adventurers in the Canyon.\nSometimes, they just like to have fun with it, though.",
+    "difficulty": "MEDIUM",
+    "level": 86,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 86 }, { "type": "GLOBAL_QUEST", "value": "The Canyon Guides֎" }],
+    "subtitle": "Wyverns",
+    "region": "Gavel",
+    "location": { "x": 492, "y": 132, "z": -4756 },
+    "mounts": ["wyvern"],
+    "timeLimit": 600,
+    "checkpoints": 42,
+    "medals": [
+      { "name": "B", "requiredTime": 165, "experience": 22700, "emeralds": { "min": 276, "max": 276 }, "chests": [] },
+      { "name": "A", "requiredTime": 125, "experience": 90800, "emeralds": { "min": 1106, "max": 1106 }, "chests": [] },
+      { "name": "S", "requiredTime": 105, "experience": 0, "emeralds": { "min": 4150, "max": 4150 }, "chests": [] },
+      { "name": "S+", "requiredTime": 75, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "TRAINING", "limit": 4 }, { "trait": "POWERUP", "limit": 4 }]
+    },
+    "rewards": ["+Wyvern Reins (1 per account)"]
+  },
+  {
+    "id": "a4225210",
+    "name": "Black Road Runaround",
+    "lore": "The horse-breeders of Ternaves love their work, but it still gets boring at times.\nTheir solution? Competitions of speed!",
+    "difficulty": "EASY",
+    "level": 17,
+    "length": "SHORT",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 17 }, { "type": "GLOBAL_QUEST", "value": "Stable Story" }],
+    "subtitle": "Horses",
+    "region": "Wynn",
+    "location": { "x": 831, "y": 70, "z": -1677 },
+    "mounts": ["horse"],
+    "timeLimit": 300,
+    "checkpoints": 36,
+    "medals": [
+      { "name": "B", "requiredTime": 120, "experience": 340, "emeralds": { "min": 24, "max": 24 }, "chests": [] },
+      { "name": "A", "requiredTime": 80, "experience": 40, "emeralds": { "min": 96, "max": 96 }, "chests": [] },
+      { "name": "S", "requiredTime": 60, "experience": 0, "emeralds": { "min": 346, "max": 346 }, "chests": [] },
+      { "name": "S+", "requiredTime": 40, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "SPEED", "limit": 3 }] },
+    "rewards": ["+ Horse Saddle (1 per account)"]
+  },
+  {
+    "id": "b874a89c",
+    "name": "Volcanic Venture",
+    "lore": "The histories of Dwarves and Dragons are deeply intertwined,\nand so Dwarves have a great admiration for the beasts and their kin.\nAs such, Wyvern racing has made itself a popular sport in some corners of Dwarven society.",
+    "difficulty": "MEDIUM",
+    "level": 92,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 92 }],
+    "subtitle": "Wyverns",
+    "region": "Gavel",
+    "location": { "x": 1461, "y": 45, "z": -5301 },
+    "mounts": ["wyvern"],
+    "timeLimit": 600,
+    "checkpoints": 38,
+    "medals": [
+      { "name": "B", "requiredTime": 150, "experience": 121760, "emeralds": { "min": 592, "max": 592 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 125,
+        "experience": 30440,
+        "emeralds": { "min": 1184, "max": 1184 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Wyvern Claw", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 95, "experience": 0, "emeralds": { "min": 4146, "max": 4146 }, "chests": [] },
+      { "name": "S+", "requiredTime": 79, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "TOUGHNESS", "limit": 9 }] },
+    "rewards": []
+  },
+  {
+    "id": "bfdac529",
+    "name": "Hyloch Hustle",
+    "lore": "Come one, come all, and tour the pinnacle of Fruma's grandiose plateau!\nJust be sure to watch out for the peacocks.",
+    "difficulty": "HARD",
+    "level": 116,
+    "length": "LONG",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 116 }],
+    "subtitle": "Adasaurs",
+    "region": "Fruma",
+    "location": { "x": -1311, "y": 107, "z": -1319 },
+    "mounts": ["adasaur"],
+    "timeLimit": 600,
+    "checkpoints": 57,
+    "medals": [
+      { "name": "B", "requiredTime": 180, "experience": 2400000, "emeralds": { "min": 800, "max": 800 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 150,
+        "experience": 600000,
+        "emeralds": { "min": 1600, "max": 1600 },
+        "chests": [
+          {
+            "amount": { "min": 2, "max": 2 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble3", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 120, "experience": 0, "emeralds": { "min": 6300, "max": 6300 }, "chests": [] },
+      { "name": "S+", "requiredTime": 80, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "ALTITUDE", "limit": 10 }] },
+    "rewards": []
+  },
+  {
+    "id": "c12bf5ba",
+    "name": "Fast-Paced Pilgrimage",
+    "lore": "The Bovemists near Nemract have many an odd tradition, which,\nmuch to the ire of some in the military,\noften involve the dangerous Corrupted ruins nearby.\nIt might be neat to take part, though.",
+    "difficulty": "MEDIUM",
+    "level": 23,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 23 }, { "type": "QUEST", "value": "Grave Digger" }],
+    "subtitle": "Horses",
+    "region": "Wynn",
+    "location": { "x": 328, "y": 48, "z": -2208 },
+    "mounts": ["horse"],
+    "timeLimit": 300,
+    "checkpoints": 46,
+    "medals": [
+      { "name": "B", "requiredTime": 120, "experience": 592, "emeralds": { "min": 32, "max": 32 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 95,
+        "experience": 148,
+        "emeralds": { "min": 128, "max": 128 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Bovine Charm", "type": "ITEM", "tier": "UNIQUE", "amount": 1 }]
+          },
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 75, "experience": 0, "emeralds": { "min": 480, "max": 480 }, "chests": [] },
+      { "name": "S+", "requiredTime": 48, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "ENERGY", "limit": 3 }] },
+    "rewards": []
+  },
+  {
+    "id": "cafe90ce",
+    "name": "Sky-High Soar",
+    "lore": "In the Sky Islands, a strange updraft blows from the abyss,\nenabling Wyverns to fly freely.\nThis, of course, has made them ideal for Time Trials.",
+    "difficulty": "MEDIUM",
+    "level": 95,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 95 }],
+    "subtitle": "Wyverns",
+    "region": "Gavel",
+    "location": { "x": 1165, "y": 184, "z": -4546 },
+    "mounts": ["wyvern"],
+    "timeLimit": 600,
+    "checkpoints": 43,
+    "medals": [
+      { "name": "B", "requiredTime": 180, "experience": 39260, "emeralds": { "min": 312, "max": 312 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 120,
+        "experience": 157040,
+        "emeralds": { "min": 1246, "max": 1246 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Wyvern Mantle", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 100, "experience": 0, "emeralds": { "min": 4675, "max": 4675 }, "chests": [] },
+      { "name": "S+", "requiredTime": 86, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "ALTITUDE", "limit": 5 }, { "trait": "SPEED", "limit": 4 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "d339fb58",
+    "name": "Swampyard Scramble",
+    "lore": "The roads of the Olux Swamp wind wildly,\nwhich could make for an interesting race track,\nif you could avoid getting stuck in the mud.",
+    "difficulty": "MEDIUM",
+    "level": 55,
+    "length": "LONG",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 55 }, { "type": "GLOBAL_QUEST", "value": "Realm of Light I - The Worm Holes" }],
+    "subtitle": "Horses",
+    "region": "Gavel",
+    "location": { "x": -1566, "y": 60, "z": -5595 },
+    "mounts": ["horse"],
+    "timeLimit": 600,
+    "checkpoints": 59,
+    "medals": [
+      { "name": "B", "requiredTime": 130, "experience": 12304, "emeralds": { "min": 312, "max": 312 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 95,
+        "experience": 3076,
+        "emeralds": { "min": 622, "max": 622 },
+        "chests": [
+          {
+            "amount": { "min": 2, "max": 2 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 80, "experience": 0, "emeralds": { "min": 2180, "max": 2180 }, "chests": [] },
+      { "name": "S+", "requiredTime": 60, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "HANDLING", "limit": 6 }] },
+    "rewards": []
+  },
+  {
+    "id": "db9f3386",
+    "name": "Hazardous Hike",
+    "lore": "A challenge usually taken on by the elves to prove wit and bravery.\nWho ever said you need to do it on foot?",
+    "difficulty": "MEDIUM",
+    "level": 80,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 80 }, { "type": "GLOBAL_QUEST", "value": "Aldorei^s Secret Part II֎" }],
+    "subtitle": "Horses",
+    "region": "Gavel",
+    "location": { "x": -238, "y": 103, "z": -4393 },
+    "mounts": ["horse"],
+    "timeLimit": 240,
+    "checkpoints": 52,
+    "medals": [
+      { "name": "B", "requiredTime": 105, "experience": 17440, "emeralds": { "min": 256, "max": 256 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 80,
+        "experience": 69760,
+        "emeralds": { "min": 1012, "max": 1012 },
+        "chests": [
+          {
+            "amount": { "min": 2, "max": 2 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble2", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 65, "experience": 0, "emeralds": { "min": 3798, "max": 3798 }, "chests": [] },
+      { "name": "S+", "requiredTime": 58, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "ENERGY", "limit": 4 }, { "trait": "TRAINING", "limit": 4 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "dfdb306d",
+    "name": "Dash Across the Dunes",
+    "lore": "Many bandits have taken residence in the Almuj Desert, and among them, there is a pervasive gambling culture.\nIf you can achieve a feat against their expectations, they may well have good rewards in store.",
+    "difficulty": "EASY",
+    "level": 31,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 31 }],
+    "subtitle": "Horses",
+    "region": "Wynn",
+    "location": { "x": 1386, "y": 84, "z": -2174 },
+    "mounts": ["horse"],
+    "timeLimit": 300,
+    "checkpoints": 45,
+    "medals": [
+      { "name": "B", "requiredTime": 150, "experience": 1280, "emeralds": { "min": 64, "max": 64 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 95,
+        "experience": 320,
+        "emeralds": { "min": 248, "max": 248 },
+        "chests": [
+          {
+            "amount": { "min": 1, "max": 1 },
+            "items": [{ "name": "Mercenary's Mail", "type": "ITEM", "tier": "RARE", "amount": 1 }]
+          },
+          {
+            "amount": { "min": 2, "max": 2 },
+            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 70, "experience": 0, "emeralds": { "min": 932, "max": 932 }, "chests": [] },
+      { "name": "S+", "requiredTime": 50, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": { "experience": 0, "emeralds": { "min": 0, "max": 0 }, "traits": [{ "trait": "ACCELERATION", "limit": 4 }] },
+    "rewards": []
+  },
+  {
+    "id": "e1836561",
+    "name": "Citadel Sweep",
+    "lore": "If you could get away with not being seen by Aelumia's light tower,\nit could make a fun place to fly around with a Wyvern!",
+    "difficulty": "VERY_HARD",
+    "level": 120,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 120 }, { "type": "GLOBAL_QUEST", "value": "Apotheosis" }],
+    "subtitle": "Wyverns",
+    "region": "Fruma",
+    "mounts": ["wyvern"],
+    "timeLimit": 300,
+    "checkpoints": 48,
+    "medals": [
+      { "name": "B", "requiredTime": 140, "experience": 280000, "emeralds": { "min": 768, "max": 768 }, "chests": [] },
+      { "name": "A", "requiredTime": 100, "experience": 52500, "emeralds": { "min": 1536, "max": 1536 }, "chests": [] },
+      { "name": "S", "requiredTime": 85, "experience": 17500, "emeralds": { "min": 6144, "max": 6144 }, "chests": [] },
+      { "name": "S+", "requiredTime": 80, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "SPEED", "limit": 4 }, { "trait": "ALTITUDE", "limit": 3 }, { "trait": "ENERGY", "limit": 4 }]
+    },
+    "rewards": []
+  },
+  {
+    "id": "fb23bb57",
+    "name": "Abyssal Aerobatics",
+    "lore": "Deep in the Void, scavengers hunt through debris from the world above,\nand some have found traces of Wyverns, left only to wonder what they are.\nMaybe it'd be nice to show them.",
+    "difficulty": "MEDIUM",
+    "level": 97,
+    "length": "MEDIUM",
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 97 }, { "type": "GLOBAL_QUEST", "value": "One Thousand Meters Under" }],
+    "subtitle": "Wyverns",
+    "region": "Gavel",
+    "location": { "x": 14038, "y": 117, "z": -4199 },
+    "mounts": ["wyvern"],
+    "timeLimit": 600,
+    "checkpoints": 43,
+    "medals": [
+      { "name": "B", "requiredTime": 180, "experience": 42180, "emeralds": { "min": 320, "max": 320 }, "chests": [] },
+      {
+        "name": "A",
+        "requiredTime": 120,
+        "experience": 168720,
+        "emeralds": { "min": 1278, "max": 1278 },
+        "chests": [
+          {
+            "amount": { "min": 4, "max": 4 },
+            "items": [
+              { "name": "§fGloomy Rose", "type": "ITEM", "amount": 8 },
+              { "name": "VOID FryingPan", "type": "ITEM", "amount": 1 },
+              { "name": "VOID PreciousMineral", "type": "ITEM", "amount": 1 },
+              { "name": "VOID MissingCoinage", "type": "ITEM", "amount": 1 }
+            ]
+          }
+        ]
+      },
+      { "name": "S", "requiredTime": 100, "experience": 0, "emeralds": { "min": 4692, "max": 4692 }, "chests": [] },
+      { "name": "S+", "requiredTime": 83, "experience": 0, "emeralds": { "min": 0, "max": 0 }, "chests": [] }
+    ],
+    "dailyRewards": {
+      "experience": 0,
+      "emeralds": { "min": 0, "max": 0 },
+      "traits": [{ "trait": "HANDLING", "limit": 5 }, { "trait": "ENERGY", "limit": 4 }]
+    },
+    "rewards": []
+  }
+]

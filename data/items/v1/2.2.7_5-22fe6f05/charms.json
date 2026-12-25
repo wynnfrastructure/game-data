@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Charm of the Light",
+    "name": "Charm of the Light",
+    "tier": "fabled",
+    "level": 80,
+    "base": { "damageFromMobs": { "min": 9, "max": 39, "raw": 30 }, "leveledXpBonus": { "min": 24, "max": 35, "raw": 30 } },
+    "identifications": {},
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "sticker_5",
+    "icon": {
+      "format": "attribute",
+      "value": {
+        "id": "minecraft:potion",
+        "name": "charm.light",
+        "customModelData": { "rangeDispatch": [615], "select": ["item_tier_fabled"] }
+      }
+    }
+  },
+  {
+    "id": "Charm of the Stone",
+    "name": "Charm of the Stone",
+    "tier": "fabled",
+    "level": 90,
+    "base": { "damageFromMobs": { "min": 21, "max": 91, "raw": 70 }, "leveledLootBonus": { "min": 24, "max": 35, "raw": 30 } },
+    "identifications": {},
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "sticker_5",
+    "icon": {
+      "format": "attribute",
+      "value": {
+        "id": "minecraft:potion",
+        "name": "charm.stone",
+        "customModelData": { "rangeDispatch": [616], "select": ["item_tier_fabled"] }
+      }
+    }
+  },
+  {
+    "id": "Charm of the Void",
+    "name": "Charm of the Void",
+    "tier": "fabled",
+    "level": 105,
+    "base": { "damageFromMobs": { "min": 4, "max": 16, "raw": 12 } },
+    "identifications": { "gatheringExperience": { "min": 14, "max": 21, "raw": 18 } },
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "sticker_5",
+    "icon": {
+      "format": "attribute",
+      "value": {
+        "id": "minecraft:potion",
+        "name": "charm.void",
+        "customModelData": { "rangeDispatch": [617], "select": ["item_tier_fabled"] }
+      }
+    }
+  },
+  {
+    "id": "Charm of the Worm",
+    "name": "Charm of the Worm",
+    "tier": "fabled",
+    "level": 60,
+    "base": { "damageFromMobs": { "min": 6, "max": 26, "raw": 20 }, "leveledXpBonus": { "min": 24, "max": 35, "raw": 30 } },
+    "identifications": {},
+    "restriction": "untradable",
+    "dropRestriction": "never",
+    "allowCraftsman": true,
+    "emblem": "sticker_4",
+    "icon": {
+      "format": "attribute",
+      "value": {
+        "id": "minecraft:potion",
+        "name": "charm.worm",
+        "customModelData": { "rangeDispatch": [618], "select": ["item_tier_fabled"] }
+      }
+    }
+  }
+]
