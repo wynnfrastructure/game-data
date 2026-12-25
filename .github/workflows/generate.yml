@@ -1,0 +1,58 @@
+name: Generate data
+on:
+  workflow_dispatch:
+  # Off, so it uses no minutes. To turn it on, remove the # from the next two lines.
+  # schedule:
+  #   - cron: '17 * * * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: generate
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Take in everything that passes the checks
+        id: passing
+        run: |
+          code=0
+          npm run generate -- --answers "$RUNNER_TEMP/answers" --report "$RUNNER_TEMP/report.md" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          npm run validate
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git diff --cached --quiet || git commit -m 'chore(data): update from Wynncraft'
+      - name: Commit it, when the variable COMMIT_PASSING_DATA is true
+        if: vars.COMMIT_PASSING_DATA == 'true'
+        run: git push origin HEAD:main
+      - name: Open a pull request for whatever is left
+        run: |
+          if [ "${{ steps.passing.outputs.code }}" = 2 ]; then
+            npm run generate -- --accept --answers "$RUNNER_TEMP/answers"
+            npm run validate
+            git add data
+            git commit -m 'chore(data): update from Wynncraft that a person has to check'
+          fi
+          git fetch origin main
+          if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then exit 0; fi
+          git push --force origin HEAD:data-update
+          if [ "$(gh pr list --head data-update --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head data-update --title 'chore(data): update from Wynncraft' --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr edit data-update --body-file "$RUNNER_TEMP/report.md"
+          fi
+      - name: Fail when something was blocked
+        if: steps.passing.outputs.code == '1'
+        run: exit 1
