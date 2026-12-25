@@ -152,6 +152,30 @@ test('a field that empties in a few rows waits', async (context) => {
   assert.match(answer.text, /field note \(100 before, 95 now\)/)
 })
 
+test('a field that disappears waits, even when rows without it go too', async (context) => {
+  const root = await temporaryFolder(context)
+  const rows = pebbles(200, (index) => (index < 5 ? { note: 'round' } : {}))
+  await run(root, example({ pebbles: rows }))
+  const answer = await run(root, example({ pebbles: pebbles(192) }))
+  assert.equal(answer.outcome, 'waiting')
+  assert.match(answer.text, /much less of: field note \(5 before, 0 now\)$/m)
+})
+
+test('a version made after going back never uses a folder with another changelog', async (context) => {
+  const root = await temporaryFolder(context)
+  await started(root)
+  const file = join(root, 'pebbles/v1/manifest.json')
+  const before = await readFile(file, 'utf8')
+  const first = (await manifest(root))?.current
+  for (const count of [99, 98]) await run(root, example({ pebbles: pebbles(count) }))
+  const last = (await manifest(root))?.current
+  await writeFile(file, before)
+  await run(root, example({ pebbles: pebbles(98) }))
+  const now = (await manifest(root))?.current ?? ''
+  assert.equal(now, `${last}-2`)
+  assert.equal(JSON.parse(await readFile(join(root, 'pebbles/v1', now, 'changelog.json'), 'utf8')).from, first)
+})
+
 test('changing more than half of a small file waits, and changing half does not', async (context) => {
   const root = await temporaryFolder(context)
   await run(root, example({ pebbles: pebbles(6) }))
@@ -176,4 +200,5 @@ test('the game version comes from the titles of the news', () => {
   assert.equal(newestGameVersion([...titles, 'Changelog for Update 2.2.10']), '2.2.10')
   assert.throws(() => newestGameVersion(['Double XP Weekend']))
   assert.equal(newestGameVersion(['Double XP Weekend'], ['2.2.7_5']), '2.2.7_5')
+  assert.equal(newestGameVersion(['Changelog for Update 2.2.8'], ['22.0']), '2.2.8')
 })

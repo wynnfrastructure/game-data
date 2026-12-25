@@ -68,7 +68,7 @@ items/v1/2.2.7_5-22fe6f05/gear.json
 ```
 
 - **`v1` is the form of the data.** New fields can appear in it at any time. Removing or changing one makes a `v2`, and `v1` keeps working for 90 days. Each dataset has its own.
-- **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When data goes back to how it was before, the name ends in `-2`, `-3` and so on. A folder never changes once it is there, so you can keep it for as long as you like.
+- **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When a name is already taken, because data went back to how it was before, `-2`, `-3` and so on is added. A folder never changes once it is there, so you can keep it for as long as you like.
 
 Each folder has a `changelog.json` with what was added, removed and changed since the version before.
 
@@ -97,7 +97,7 @@ New data goes in by itself, unless a check stops it:
 | What it finds | What happens |
 |---|---|
 | A file loses 5% of its rows or more | Waits for a person |
-| A group in a file, such as mythic gear, or the rows that have some field, shrinks by 5% (by half for loot) or disappears. Losing one or two rows of a group is fine | Waits for a person |
+| A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
 | Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
@@ -109,7 +109,7 @@ If you looked and the change is right, run the same command with `--accept`. A f
 
 ### On GitHub
 
-The workflow "Generate data" does the same. Start it by hand, or turn on the schedule inside it. It opens a pull request with what changed and what to look at. When the repository variable `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when Wynncraft takes the change back.
+The workflow "Generate data" does the same. Start it by hand, or turn on the schedule inside it. It opens a pull request with what changed and what to look at. When the repository variable `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when nothing is left to update, unless something is blocked.
 
 GitHub has to be allowed to open pull requests: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
 

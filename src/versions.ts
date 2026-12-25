@@ -123,6 +123,17 @@ interface NewVersion {
   changelog: Changelog
 }
 
+/** Adds a number when the name is taken, also by a version that a person went back from. */
+export async function freeName(root: string, dataset: Dataset, name: string, manifest?: Manifest): Promise<string> {
+  for (let time = 1; ; time++) {
+    const version = time === 1 ? name : `${name}-${time}`
+    if (manifest?.versions.includes(version)) continue
+    const changelog = await readFile(join(folderOf(root, dataset), version, 'changelog.json'), 'utf8').catch(() => 'null')
+    const from = (JSON.parse(changelog) as Changelog | null)?.from
+    if (from === undefined || from === (manifest?.current ?? null)) return version
+  }
+}
+
 /** Adds the version's folder, then points the manifest at it. An existing folder is never touched. */
 export async function writeVersion(root: string, dataset: Dataset, next: NewVersion) {
   const folder = folderOf(root, dataset)

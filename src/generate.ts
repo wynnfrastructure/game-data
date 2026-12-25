@@ -2,7 +2,7 @@ import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
-import { compareRows, contentHash, DATA, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
+import { compareRows, contentHash, DATA, freeName, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
 
 export type Outcome = 'unchanged' | 'written' | 'waiting' | 'blocked'
@@ -24,7 +24,7 @@ export function newestGameVersion(titles: string[], published: string[] = []): s
     const match = number.exec(title)
     return match ? [match[1] ?? match[2] ?? ''] : []
   })
-  const newest = [...versions, ...published].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
+  const newest = (versions.length > 0 ? versions : published).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
   if (!newest) throw new Error('No game version found in the titles of the Wynncraft news')
   return newest
 }
@@ -66,9 +66,7 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
     }
 
   const label = dataset.rotates ? source.fetchedAt().slice(0, 10) : gameVersion
-  const taken = current?.manifest.versions ?? []
-  let version = `${label}-${hash}`
-  for (let time = 2; taken.includes(version); time++) version = `${label}-${hash}-${time}`
+  const version = await freeName(root, dataset, `${label}-${hash}`, current?.manifest)
   const changes = Object.fromEntries(
     Object.entries(dataset.files).flatMap(([name, file]) => {
       const change = compareRows(file, current?.rows[name] ?? [], rows[name] ?? [])

@@ -157,15 +157,15 @@ test('loot that loses its item is noticed, although the item is already gone', a
 })
 
 test('loot pools that lose half of their rewards wait', async () => {
-  const all = Array.from({ length: 12 }, (_, index) => ({ ...reward, name: `${index} Rune` }))
+  const all = Array.from({ length: 24 }, (_, index) => ({ ...reward, name: `${index} Rune` }))
   const { dataset, rows } = await lootOf(all, [])
   const shrinkTo = async (count: number) => {
     const after = await lootOf(all.slice(0, count), [])
     return unusualChanges(dataset, rows, after.rows, { pools: { added: [], removed: [], changed: { camp: {} } } })
   }
-  assert.deepEqual(await shrinkTo(7), [])
-  assert.match((await shrinkTo(6)).join(), /rewards in camp \(12 before, 6 now\)/)
-  assert.match((await shrinkTo(0)).join(), /rewards in camp \(12 before, 0 now\)/)
+  assert.deepEqual(await shrinkTo(13), [])
+  assert.match((await shrinkTo(12)).join(), /rewards in camp \(24 before, 12 now\)/)
+  assert.match((await shrinkTo(0)).join(), /rewards in camp \(24 before, 0 now\)/)
 })
 
 test('a marker without a place is refused', () => {

@@ -9,6 +9,7 @@ const FEW_ROWS = 10
 const MOST_CHANGED_OF_FEW = 0.5
 /** A group, such as mythic gear, may lose one or two rows, as long as something is left. */
 const FEW_LOST = 3
+const FEW_LOST_IN_ROTATION = 10
 const MOST_LOST_IN_ROTATION = 0.5
 
 const some = (values: string[]) =>
@@ -63,15 +64,33 @@ export function brokenReferences(
 const isFilled = (value: unknown) =>
   value !== undefined && value !== '' && (typeof value !== 'object' || value === null || Object.keys(value).length > 0)
 
-/** Counts each group in a file, and the rows that have something in each field. */
-function countGroups(file: DataFile | undefined, rows: Row[]): Map<string, number> {
+function count(rows: Row[], groupsOf: (row: Row) => string[]): Map<string, number> {
   const counts = new Map<string, number>()
-  for (const row of rows) {
-    const fields = Object.keys(row).filter((field) => isFilled(row[field]))
-    for (const group of [...fields.map((field) => `field ${field}`), ...(file?.groups?.(row) ?? [])])
-      counts.set(group, (counts.get(group) ?? 0) + 1)
-  }
+  for (const group of rows.flatMap(groupsOf)) counts.set(group, (counts.get(group) ?? 0) + 1)
   return counts
+}
+
+const filledFields = (row: Row) =>
+  Object.keys(row)
+    .filter((field) => isFilled(row[field]))
+    .map((field) => `field ${field}`)
+
+/** Groups that lost many rows, and fields that emptied in rows that are still there. */
+function shrunkGroups(file: DataFile, before: Row[], after: Row[], rotates = false): string[] {
+  const keysAfter = new Set(after.map(file.key))
+  const kept = before.filter((row) => keysAfter.has(file.key(row)))
+  const keysKept = new Set(kept.map(file.key))
+  const stillThere = after.filter((row) => keysKept.has(file.key(row)))
+  const groupsOf = file.groups ?? (() => [])
+  const now = new Map([...count(after, groupsOf), ...count(stillThere, filledFields)])
+  return [...count(before, groupsOf), ...count(kept, filledFields)].flatMap(([group, rows]) => {
+    const left = now.get(group) ?? 0
+    const lost = rows - left
+    const isUnusual = rotates
+      ? lost >= FEW_LOST_IN_ROTATION && lost / rows >= MOST_LOST_IN_ROTATION
+      : left === 0 || (lost >= FEW_LOST && lost / rows >= MOST_REMOVED)
+    return isUnusual ? [`${group} (${rows} before, ${left} now)`] : []
+  })
 }
 
 export function unusualChanges(
@@ -90,15 +109,8 @@ export function unusualChanges(
     if (!dataset.rotates && touched / rows > (touched > FEW_ROWS ? MOST_CHANGED : MOST_CHANGED_OF_FEW))
       found.push(`${name}.json has ${touched} new or changed rows, against ${rows} before`)
 
-    const now = countGroups(dataset.files[name], after[name] ?? [])
-    const mostLost = dataset.rotates ? MOST_LOST_IN_ROTATION : MOST_REMOVED
-    const shrunk = [...countGroups(dataset.files[name], before[name] ?? [])].flatMap(([group, count]) => {
-      const left = now.get(group) ?? 0
-      const lost = count - left
-      const isUnusual = left === 0 || (lost >= FEW_LOST && lost / count >= mostLost)
-      const isOnlyLostRows = group.startsWith('field ') && lost <= rows - (after[name]?.length ?? 0)
-      return isUnusual && !isOnlyLostRows ? [`${group} (${count} before, ${left} now)`] : []
-    })
+    const file = dataset.files[name]
+    const shrunk = file ? shrunkGroups(file, before[name] ?? [], after[name] ?? [], dataset.rotates) : []
     if (shrunk.length > 0) found.push(`${name}.json has much less of: ${some(shrunk)}`)
     return found
   })
