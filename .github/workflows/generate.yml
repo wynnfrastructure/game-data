@@ -54,12 +54,13 @@ jobs:
             --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
           git fetch origin main
           if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then
+            # When something is blocked, we can't tell whether the open pull request is out of date.
+            if [ -n "$open" ] && { [ "$CODE" = 0 ] || [ "$CODE" = 2 ]; }; then
+              gh pr close "$open" --delete-branch --comment 'Closed, because nothing is left to update.'
+            fi
             if [ "$CODE" != 0 ]; then
               echo '::error::Nothing to update, but something needs a person. See the summary.'
               exit 1
-            fi
-            if [ -n "$open" ]; then
-              gh pr close "$open" --delete-branch --comment 'Closed, because Wynncraft no longer sends these changes.'
             fi
             exit 0
           fi
