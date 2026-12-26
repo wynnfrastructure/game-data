@@ -1,35 +1,69 @@
 # game-data
 
-Wynncraft's items, abilities, aspects, map places and loot as JSON files that any project can use.
+Facts about [Wynncraft](https://wynncraft.com/) as JSON files: items, abilities, the map and loot. Any project can read them, also from a web page. You need no key and don't have to ask anyone.
 
-Names and texts belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and the single mistakes we corrected, which are listed in [`corrections.json`](corrections.json). Nothing in it is about players or guilds.
+- **They come from [Wynncraft's public API](https://docs.wynncraft.com/welcome),** and [`index.json`](#addresses) says when each was last checked against it.
+- **They are right where that API is wrong.** Each correction is in [`corrections.json`](corrections.json), with its reason and proof.
+- **They have the tables that many projects make by hand:** names and units of bonuses, hits per second, major IDs and territories.
+- **They are [MIT](#licence).** Names and texts belong to Wynncraft. This is not an official Wynncraft project.
+- **Nothing in them is about players,** or about who is in a guild.
 
-## Use it
+> [!IMPORTANT]
+> **The address `data-test.scyu.dev` doesn't exist yet.** Until it does, the examples here only work with [a copy on your own computer](#run-it-on-your-own-computer).
 
-The files aren't on the web yet, so for now read them from a copy of this repository:
+## Try it
+
+This shows every mythic bow with its level:
 
 ```js
-import { readFile } from 'node:fs/promises'
+const address = 'https://data-test.scyu.dev'
 
-const read = async (path) => JSON.parse(await readFile(`data/items/v1/${path}`, 'utf8'))
+async function read(path) {
+  const answer = await fetch(`${address}/${path}`)
+  if (!answer.ok) throw new Error(`${path}: HTTP ${answer.status}`)
+  return answer.json()
+}
 
-const manifest = await read('manifest.json')
-const gear = await read(`${manifest.current}/gear.json`)
+const { current } = await read('items/v1/manifest.json')
+const gear = await read(`items/v1/${current}/gear.json`)
+const bows = gear.filter((item) => item.subType === 'bow' && item.tier === 'mythic')
 
-console.log(gear.filter((item) => item.subType === 'bow' && item.tier === 'mythic').map((bow) => bow.name))
+console.log(bows.map((bow) => `${bow.otherName ?? bow.name}, level ${bow.level}`).join('\n'))
 ```
 
-Always start at `manifest.json`. It names the newest version and lists its files with their size and SHA-256.
+- **As a script:** save it as `bows.mjs` and run `node bows.mjs`.
+- **In a web page:** put it between `<script type="module">` and `</script>`, and look in the browser's console.
 
-Published files also have an `index.json` at the root. It lists every dataset with its manifest, newest version, licence and two times: `fetchedAt`, when that version was fetched, and `checkedAt`, when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
+It begins with "Az, level 74". In any other language it works the same way: get the manifest, then the file.
 
-Beside it is `corrections.json`, with every mistake of Wynncraft's that is right in our files: Wynncraft's value, ours, the reason and the proof.
+## Addresses
 
-For TypeScript, copy the file you need from [`types/`](types/). It explains each field. [`schemas/`](schemas/) has the same as JSON Schema, for other languages.
+| Address | What |
+|---|---|
+| `/index.json` | Every dataset, with its manifest, newest version, licence and age |
+| `/items/v1/manifest.json` | The newest version of one dataset, and its files with their size and SHA-256 |
+| `/items/v1/<version>/gear.json` | One file. It never changes |
+| `/items/v1/<version>/changelog.json` | What was added, removed and changed since the version before |
+| `/corrections.json` | Every mistake of Wynncraft's that is right here |
+| `/types/items-v1.d.ts` | Types for TypeScript, which also explain each field |
+| `/schemas/items/v1/gear.schema.json` | The same as JSON Schema, for other languages |
+| `/LICENSE.txt` | The licence |
+
+The index gives two times. `fetchedAt` is when that version was fetched, and `checkedAt` is when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
+
+For TypeScript, copy the file you need from [`types/`](types/):
 
 ```ts
 import type { Gear } from './items-v1.d.ts'
 ```
+
+### Keep your own copy
+
+**The address is temporary.** When the files move, the old address forwards to the new one for at least 90 days. So keep the address in one place in your code, and let your program follow redirects.
+
+- **Your tool should also work when the address doesn't.** Keep the last files you read, and ship a copy with anything that people install, such as a mod.
+- **To keep a copy up to date,** read the manifest now and then. When `current` is new, download the files, compare their SHA-256, and only then replace yours. Keep the old copy if anything fails.
+- **Read the manifest at most every five minutes.** It is cached for that long. A version never changes, so you need each of its files only once. The largest, `gear.json`, is 6.5 MB.
 
 ## Files
 
@@ -54,141 +88,178 @@ Every file is a list of rows.
 | | `world-events.json`, `time-trials.json` | Where they are, what they need and what they give |
 | | `camps.json`, `raids.json` | Lootrun camps and raids |
 | | `territories.json` | The shape, neighbours and resources of each territory, for a war map |
-| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now. It rotates, and `fetchedAt` in the manifest says how old it is |
+| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now. It rotates, so look at how old it is |
 
-Things that hold in every file:
+`bonuses.json` and `attack-speeds.json` are kept by hand, because Wynncraft's API doesn't have them. All the rest is Wynncraft's, except the corrections.
 
-- **`id` is what to store.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
+## Good to know
+
+### In every file
+
+- **A value that isn't there is left out.** A field that the types mark as optional can be missing. Any other is always there, even when it is an empty list.
+- **Expect new values,** such as a new tier.
+- **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
+
+### IDs and names
+
+- **Store the `id`.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
+- **An ID is unique in its file,** not between files. "Charred Bone" is a spear and an ingredient.
 - **To find an item by a name,** look at `name` and `otherName` first, and only then at `earlierNames`:
   - `otherName` is for ascended mythics. The item with the ID "Masterwork Warp" shows just "Warp" in the game, but items shared from [Wynntils](https://github.com/Wynntils/Wynntils) say "Ascended Warp".
   - `earlierNames` has the names that an item was shown with before, each with the game version in which we first saw another one. They come from the versions here, so the list starts with 2.2.7_5. An earlier name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance".
-- **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
-- **Values are Wynncraft's own,** except those in `corrections.json`. Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
-- **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. For ingredients and weapon damage, `min` and `max` are the range, and `raw` is only the same as `min`. Bonuses of sets are plain numbers, because they never vary.
-- **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player. `damageFromMobs` on charms is the only bonus whose best roll is `min`.
-- **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it, and are written in one way in every file.
-- **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear, on sets and in `major-ids.json`. A few are only on sets. Those have no name and no text, because Wynncraft gives just the ID there.
-- **Durability of recipes and ingredients is in thousandths:** 1000 is one point.
+- **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear, on sets and in `major-ids.json`.
 - **Tomes with `oldCopyOf`** look like old copies of another tome, and it says which one. Hide them in a list, but keep them for players who own one.
+
+### Bonuses and rolls
+
+- **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player.
+- **A bonus of gear, tomes and charms is `{ min, max, raw }`.** `min` is the worst roll, `max` the best, and `raw` the value before rolling. All three are equal when the value never varies. A spell cost has a higher `min` than `max`. Only for `damageFromMobs`, on charms, is `min` the best roll. Charms have most of their bonuses in `base`.
+- **Bonuses of ingredients and the damage of weapons** have the same three numbers, but there `min` and `max` are just the range, and `raw` is the same as `min`.
+- **Bonuses of sets are plain numbers,** because they never vary.
+
+**How the range of a roll follows from `raw`,** when the bonus varies:
+
+| Bonus | `min` | `max` |
+|---|---|---|
+| `raw` is above zero | 30% of `raw` | 130% of `raw` |
+| `raw` is below zero | 130% of `raw` | 70% of `raw` |
+| A spell cost below zero | 30% of `raw` | 130% of `raw` |
+| A spell cost above zero | 130% of `raw` | 70% of `raw` |
+
+Round to the nearest whole number, and a half always up: -58.5 becomes -58. A roll is never 0. It becomes 1 instead, or -1 when `raw` is below zero. For example, Warp has a `raw` mana regen of -45, so it rolls from -58 to -31.
+
+This is right for every bonus on gear and tomes. The exception is what charms give for experience and loot: Charm of the Void rolls gathering experience from 14 to 21, with a `raw` of 18, and the three others roll that bonus from 24 to 35, with a `raw` of 30. So where you can, use `min` and `max`, and not the rule.
+
+### Crafting
+
+- **Durability of recipes and ingredients is in thousandths:** 1000 is one point. On gathering tools it is in points.
+
+### Map and loot
+
+- **A world event has two levels.** `level` is that of the event, which the game shows. The one that a player needs is the `COMBAT_LEVEL` in `requirements`, and is mostly lower.
+- **In `territories.json`, `perHour`** is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api-test.scyu.dev/docs), which web pages can read too. Both use the same names, so join them on `name`.
 - **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
-- **In `territories.json`, `perHour`** is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of the [`api`](https://github.com/wynnfrastructure/api) project, which web pages can read too. Both use the same names, so join them on `name`.
+
+### Pictures of items
+
+The files have no pictures, but Wynncraft has some for its own item guide. When `icon.format` is `attribute`, the address is made from `icon.value.name`:
+
+```js
+const picture = (item) => `https://cdn.wynncraft.com/nextgen/itemguide/3.3/${item.icon.value.name}.webp`
+```
+
+For Warp that gives [`wand.air3.webp`](https://cdn.wynncraft.com/nextgen/itemguide/3.3/wand.air3.webp). Web pages can read these too. Wynncraft doesn't document this address, and the `3.3` in it is a version number, so it can change or stop at any time. Always have something else to show. The pictures belong to Wynncraft and aren't MIT.
+
+These have no picture there. We tried every name on 2026-12-26, except for ingredients:
+
+- **Armour.** For chainmail, iron, gold and diamond there is a small plain one if you turn the name around: `boots.diamond` is `diamond_boots.webp`. For titanium and everything that begins with `pale_` there is none.
+- **35 masks,** whose `icon.format` is `skin`. Their `icon.value` is the ID of a player's skin at `https://textures.minecraft.net/texture/<value>`, and the mask is the head on it.
+- **Ingredients, abilities, archetypes and aspects.** For ingredients we tried 20 of 900 names.
+- **All wood,** and the other materials made of Cinnabar, Heather, Jute, Mahseer, Sturgeon and Titanium, and Maple and Redwood Paper.
+- **A few more:** the four gathering tools of level 13, the five weapons called "Phoenix's", Desert Stalker, and four helmets that are a block or a mob's head.
+
+## Known gaps
+
+Counted on 2026-12-26.
+
+| What | Who has it |
+|---|---|
+| **Effects of abilities, major IDs and aspects as numbers.** Here they are only text | [WynnBuilder](https://github.com/wynnbuilder/wynnbuilder.github.io/tree/master/data), under GPL-3.0. `majid.json` in the folder of each game version has the major IDs. Join them on the name and not on the ID, because a few of its IDs differ from ours, such as `HERO` for "Saviour's Sacrifice" |
+| **Short numeric item IDs,** as some build links use | WynnBuilder too. Wynncraft has none |
+| **Names of caves and places, quest levels and map pictures.** Here every cave is just called "Cave", and not every quest has a marker | [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage/tree/main/Reference), under MIT |
+| **Where 935 pieces of gear come from.** They have `"dropRestriction": "never"` and no `dropSource` | [A list in Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/item_obtain_v2.json), made by hand, has most of them |
+| **Two items that Wynncraft's API leaves out:** Inhibitor and Charm of the Corruption | [Inhibitor](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/gear_missing.json) and [the charm](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/charm_missing.json) in Static-Storage |
+| **What 590 gathering nodes are:** ore, a tree, a crop or fish. Wynncraft only says `DERNIC` (251) or `MOLTEN` (339) | Nobody we know of |
+| **Parts of sets.** Builder and gm list none. Black Catalyst, Constellation, Cosmic Foundations, Flashfire, Jester and Silverfish have a bonus for more parts than they list | WynnBuilder has one of them: Dark Matter belongs to Cosmic Foundations |
+| **Bonuses of four sets that may be wrong:** Corrupted, Snail, Spore and Toxic. Nobody has looked in the game | WynnBuilder has other numbers |
+| **Names of 16 major IDs that are only on sets.** Wynncraft gives just their ID | WynnBuilder's `majid.json`, except for `DUNERIDER` and `SLEET_SHIELD` |
+| **The entrance of Orphion's Nexus of Light.** It isn't among the markers | [Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Reference/combat_mapfeatures.json): -732, 100, -6438 |
+| **Who holds a territory, and anything else about guilds** | [Our live API](https://api-test.scyu.dev/docs) |
+
+Labels and units of bonuses come from what others wrote down from the game. We haven't compared them all with the game ourselves.
+
+If you can fill one of these gaps by looking in the game, please [tell us](#correct-a-mistake).
 
 ## Versions
 
-There are two kinds, and both are in the address:
-
-```
-items/v1/manifest.json
-items/v1/2.2.7_5-22fe6f05/gear.json
-```
+There are two kinds, and both are in the address, as in `items/v1/2.2.7_5-13e00303/gear.json`:
 
 - **`v1` is the form of the data.** New fields can appear in it at any time. Removing or changing one makes a `v2`, and `v1` keeps working for 90 days. Each dataset has its own.
-- **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When a name is already taken, because data went back to how it was before, `-2`, `-3` and so on is added. A folder never changes once it is there, so you can keep it for as long as you like.
+- **`2.2.7_5-13e00303` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When a name is already taken, because data went back to how it was before, `-2`, `-3` and so on is added. A version never changes once it is there, and old ones stay.
 
-Each folder has a `changelog.json` with when it was fetched, and what was added, removed and changed since the version before.
+## Correct a mistake
 
-To keep a copy up to date: read the manifest now and then, and when `current` is new, download the files, compare their SHA-256, and only then replace yours. Keep the old copy if anything fails.
+### Tell us
 
-## Not here
+[**Fill in this form**](https://github.com/wynnfrastructure/game-data/issues/new?template=mistake.yml). It asks which item or place it is, what is wrong, and how you know. You need a GitHub account, but no Git.
 
-- **Numbers for abilities and major IDs.** Wynncraft gives their effect only as text. [WynnBuilder](https://github.com/wynnbuilder/wynnbuilder.github.io/tree/master/data) keeps numbers by hand, under GPL-3.0: `majid.json` in the folder of each game version has those of major IDs. Join them on the name and not on the ID, because a few of its IDs differ from ours, such as `HERO` for "Saviour's Sacrifice".
-- **Short numeric item IDs,** as some build links use. Wynncraft has none.
-- **Place names, map pictures and quest details.** Wynncraft's API doesn't give them.
-- **Guilds, and who holds a territory.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
+### Or correct it yourself
 
-## Update the data
+You can do all of this in your browser.
 
-You need Node 26.
+1. **Find the row** in its file, and note its `id` and the name of the field.
+2. **Open [`corrections.json`](corrections.json)** on GitHub, press the pencil and then "Fork this repository". That makes a copy for you.
+3. **Add your correction at the end,** with a comma after the one before it. This one is made up:
+
+   ```json
+   {
+     "file": "items/gear",
+     "id": "Az",
+     "field": "level",
+     "wynncraft": 74,
+     "ours": 75,
+     "reason": "The item says level 75 in the game.",
+     "proof": "Seen in the game on 2026-12-26: <link to a screenshot>"
+   }
+   ```
+
+   | What is wrong | `wynncraft` | `ours` |
+   |---|---|---|
+   | A value | What the file has now | The right value |
+   | Something in a list that doesn't belong there | That one entry, copied exactly | Leave it out |
+   | Something missing from a list | Leave it out | The missing entry |
+
+   - For a field inside another, write the way to it, such as `identifications.manaRegen`. Then give the whole `{ min, max, raw }`.
+   - A link or a lock between two abilities needs a correction for each of the two.
+   - The proof says where you saw it, with links, and whether anyone has looked in the game.
+4. **Press "Commit changes...", "Propose changes" and "Create pull request".**
+5. **Look at the checks** below your pull request. For your first one, we may have to start them.
+6. **A person reads your proof and merges it.** The next update then puts your value into a new version. You don't have to change anything in `data/`.
+
+**What the checks do:**
+
+- They look whether your correction has the right form, and whether its file, row and field exist.
+- They compare `wynncraft` with what the file has now, so you see it when you made a typing mistake. They can't see one in an entry that you remove, so copy that exactly.
+- They put your value into the data and look whether it still has the right form, and whether everything it points at exists.
+- They run the tests of the scripts.
+
+They can't know whether you are right. That's what the proof is for.
+
+**When Wynncraft fixes the mistake,** or changes the value to something new, the next update stops and says so. Then a person takes the correction out or changes it.
+
+A correction is for a single wrong or missing fact of Wynncraft's. Use the form when many rows are wrong in the same way, or when the mistake is in `bonuses.json` or `attack-speeds.json`. Those belong in the scripts.
+
+## Run it on your own computer
+
+You need Git and [Node 26](https://nodejs.org/).
 
 ```sh
+git clone https://github.com/wynnfrastructure/game-data.git
+cd game-data
 npm ci
-npm run generate            # or only some: npm run generate -- items loot
+npm run check                     # tests, and a look at every file and correction
+npm run publish-to -- public      # copies what would be public to the folder "public"
+npx wrangler@4.177.0 dev          # serves that folder as Cloudflare would
 ```
 
-This takes about 45 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing.
+Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothing is published.
 
-New data goes in by itself, unless a check stops it:
-
-| What it finds | What happens |
-|---|---|
-| A file loses 5% of its rows or more | Waits for a person |
-| A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
-| More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
-| A person went back to an older version, and hasn't accepted a newer one since | Waits for a person |
-| Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set, ability or territory that doesn't exist, only one of two territories or abilities names the other as its neighbour, link or lock, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
-| Two pieces of gear give a different name or text for the same major ID | Waits for a person |
-| A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
-| A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
-| An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
-
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus or an attack speed in `src/bonuses.ts`.
-
-`npm run check` runs the tests and checks every published file and every correction. After a change to `src/schemas.ts`, run `npm run schemas`.
-
-### Correct a mistake
-
-Add it to [`corrections.json`](corrections.json), then run `npm run generate` and `npm run check`. [`types/manifest.d.ts`](types/manifest.d.ts) explains each field.
-
-- Only for a single wrong or missing fact. What follows from a rule, such as removing colour codes, belongs in `src/datasets.ts`.
-- The proof says where you saw it, with links, and whether anyone has looked in the game.
-- When the field is a list, give only the entry that is wrong. Leave out `ours` to remove it, and `wynncraft` to add one.
-- A link or a lock between two abilities needs a correction for each of the two.
-- A corrected name or text of a major ID on gear also changes `major-ids.json`. No other field follows by itself.
-
-### On GitHub
-
-The workflow "Generate data" does the same, and then publishes what is on `main`. Start it by hand, or remove the `#` from the lines at its top. Then it runs every hour and after each merge into `main`, so a merged correction goes out at once. It publishes on every run, also when nothing changed, because the index says when the data was last checked.
-
-It opens a pull request with what changed and what to look at. When `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when nothing is left to update, unless something is blocked.
-
-GitHub has to be allowed to open pull requests: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests". The rest is in Settings, Secrets and variables, Actions:
-
-| Name | Kind | What |
-|---|---|---|
-| `COMMIT_PASSING_DATA` | Variable | `true` lets data that passes every check go to `main` by itself |
-| `DATA_ADDRESS` | Variable | The public address, with `https://` and without a slash at the end. Without it, nothing is published. Set it only when the address exists |
-| `CLOUDFLARE_API_TOKEN` | Secret | A token of the Cloudflare account with the role Editor for the Worker `game-data`, and for nothing else |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret | The account of that Worker. As a secret, it stays out of the public logs |
-| `GAME_DATA_CHECK_URL` | Secret | The address of the check at [Healthchecks.io](https://healthchecks.io/). Whoever has it can fake a success |
-
-Only the step that publishes reads the token. GitHub gives no secrets to pull requests from forks, as long as no workflow uses `pull_request_target`.
-
-A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked and a failed publish don't, so an alert comes when that goes on for too long.
-
-### Go back to an older version
-
-```sh
-git checkout <commit> -- data/items/v1/manifest.json
-```
-
-Commit that and merge it into `main`. It is published like any other change. The newer version doesn't come back by itself: from now on, newer data for that dataset waits in a pull request until you merge one.
-
-If `npm run check` then says that a correction has no such row, that version is older than the row. Take the correction out for as long.
-
-Leave the folders of the newer versions in `data/`. They stay public for tools that already use them, and the next run reads the earlier names of items there. Delete one only when nobody should have it, or when the names in it were wrong. After that, newer data no longer waits, so fix the cause first.
-
-### Publish
-
-```sh
-npm run publish-to -- public
-```
-
-This copies the files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.
-
-The workflow sends that folder to one Cloudflare Worker without code, which [`wrangler.jsonc`](wrangler.jsonc) describes. It always sends every version, because Cloudflare drops what isn't in the folder.
-
-It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
-
-- **`_headers`** lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
-- **`_redirects`** leads the bare address to this README.
-
-The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched. On GitHub, each run starts with the public index.
+`npm run generate` gets new data from Wynncraft. [MAINTAINING.md](MAINTAINING.md) explains that, and how the files are checked and published.
 
 ## Licence
 
-- **The data, `schemas/` and `types/` are MIT,** in [LICENSE-DATA](LICENSE-DATA). So you can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
+- **The data, [`schemas/`](schemas/) and [`types/`](types/) are MIT,** in [LICENSE-DATA](LICENSE-DATA). So you can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
 - **The scripts are AGPL-3.0,** in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
 - **Names and texts from the game** belong to Wynncraft.
 - **The numbers in `wynntilsNumber`** are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
