@@ -28,6 +28,10 @@
           "type": "number",
           "description": "The combat level it needs"
         },
+        "oldCopyOf": {
+          "type": "string",
+          "description": "Only for what looks like an old copy of another tome: the ID of the tome that has this name now. Players can still own a copy. Its other values are nearly always the same"
+        },
         "identifications": {
           "type": "object",
           "propertyNames": {
@@ -40,7 +44,7 @@
         },
         "restriction": {
           "type": "string",
-          "description": "Such as \"untradable\""
+          "description": "Such as \"untradable\". Missing when there is none"
         },
         "dropRestriction": {
           "type": "string",
@@ -89,7 +93,7 @@
         "max",
         "raw"
       ],
-      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies"
+      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies"
     },
     "DropSource": {
       "type": "object",
@@ -127,7 +131,8 @@
             "x",
             "y",
             "z"
-          ]
+          ],
+          "description": "Missing when it has no single place, such as for guild rewards"
         }
       },
       "required": [

@@ -56,9 +56,12 @@ Things that hold in every file:
 - **`id` is what to store.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
 - **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
 - **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
-- **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. Bonuses of sets are plain numbers, because they never vary.
+- **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. For ingredients and weapon damage, `min` and `max` are the range, and `raw` is only the same as `min`. Bonuses of sets are plain numbers, because they never vary.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
-- **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name.
+- **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it, and are written in one way in every file.
+- **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear and on sets.
+- **Durability of recipes and ingredients is in thousandths:** 1000 is one point.
+- **Tomes with `oldCopyOf`** look like old copies of another tome, and it says which one. Hide them in a list, but keep them for players who own one.
 - **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. Raids show the rewards for the highest level.
 - **In `territories.json`, `perHour`** is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of the [`api`](https://github.com/wynnfrastructure/api) project, which web pages can read too. Both use the same names, so join them on `name`.
 

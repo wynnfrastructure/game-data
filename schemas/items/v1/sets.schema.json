@@ -11,14 +11,18 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "The name of the set"
+          "description": "Wynncraft's internal name. It stays the same when the shown name changes"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game"
         },
         "parts": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "IDs in gear.json"
+          "description": "IDs in gear.json. Empty for sets whose parts Wynncraft doesn't list"
         },
         "bonuses": {
           "type": "object",
@@ -32,7 +36,8 @@
                 "type": "array",
                 "items": {
                   "type": "string"
-                }
+                },
+                "description": "IDs of major IDs, the same as in gear.json"
               },
               "identifications": {
                 "type": "object",
@@ -54,6 +59,7 @@
       },
       "required": [
         "id",
+        "name",
         "parts",
         "bonuses"
       ]

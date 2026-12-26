@@ -1,0 +1,288 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { test, type TestContext } from 'node:test'
+import { DATASETS } from '../src/datasets.ts'
+import { generate } from '../src/generate.ts'
+import { readCurrent } from '../src/versions.ts'
+import { ENDPOINTS, type Endpoint, type Source } from '../src/wynncraft.ts'
+import { source, temporaryFolder } from './example.ts'
+
+const icon = { format: 'skin', value: 'abc' }
+const listed = (name: string) => ({
+  internalName: name,
+  displayName: name,
+  emblem: 'square',
+  icon,
+  requirements: { level: 1 },
+  dropRestriction: 'normal',
+  tier: 'rare',
+})
+const helmet = (name: string, more: object = {}) => ({ ...listed(name), type: 'armour', subType: 'helmet', ...more })
+const tome = (name: string, more: object = {}) => ({
+  ...listed(name),
+  type: 'tome',
+  subType: 'guild_tome',
+  identifications: {},
+  ...more,
+})
+const ingredient = (name: string, droppedBy: object[] = []) => ({
+  ...listed(name),
+  type: 'ingredient',
+  requirements: { level: 1, skills: [] },
+  itemOnlyIDs: {},
+  consumableOnlyIDs: {},
+  ingredientPositionModifiers: {},
+  droppedBy,
+})
+const tool = (name: string, more: object = {}) => ({
+  ...listed(name),
+  type: 'tool',
+  subType: 'axe',
+  gatheringSpeed: 1,
+  durability: 1,
+  identified: true,
+  ...more,
+})
+const charm = (name: string, more: object = {}) => ({ ...listed(name), type: 'charm', base: {}, ...more })
+const material = (name: string) => ({
+  ...listed(name),
+  type: 'material',
+  subType: 'woodcutting',
+  chances: {},
+  lore: '',
+})
+const range = { minimum: 1, maximum: 2 }
+const recipe = {
+  internalName: 'Boots-1-3',
+  type: 'boots',
+  skill: 'tailoring',
+  level: range,
+  materials: [],
+  healthOrDamage: range,
+  xp: 1,
+  sprites: {},
+}
+const activity = (name: string, requirements: object[] = []) => ({
+  name,
+  internalName: name,
+  lore: null,
+  difficulty: null,
+  level: null,
+  length: null,
+  requirements,
+})
+const place = { type: 'X', location: null, rewards: [] }
+
+interface MadeUp {
+  items?: { type: string }[]
+  sets?: Record<string, object>
+  camps?: object[]
+}
+
+/** Each kind of item that a test leaves out gets one plain row, because an empty file is refused. */
+function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
+  const plain = [
+    helmet('Some Hat'),
+    tome('Some Tome'),
+    ingredient('Some Leaf'),
+    tool('Some Axe'),
+    charm('Some Charm'),
+    material('Some Log'),
+  ]
+  const all = [...items, ...plain.filter(({ type }) => !items.some((item) => item.type === type))]
+  const bodies: [Endpoint, unknown][] = [
+    [ENDPOINTS.items, all],
+    [ENDPOINTS.recipes, [recipe]],
+    [ENDPOINTS.sets, sets ?? { Some: { internalName: 'some', parts: [], bonuses: {} } }],
+    [ENDPOINTS.markers, [{ name: 'Shop', icon: 'shop.png', x: 1, y: 1, z: 1 }]],
+    [ENDPOINTS.gatheringNodes, [{ resource: 'OAK', type: 'NODE', level: 1, x: 1, y: 1, z: 1, angle: 0 }]],
+    [ENDPOINTS.worldEvents, [{ ...activity('Event'), rewardPerLevel: null, location: [], schedule: null }]],
+    [
+      ENDPOINTS.timeTrials,
+      [
+        {
+          ...activity('Trial'),
+          ...place,
+          lore: [],
+          subtitle: null,
+          region: null,
+          mounts: [],
+          timeLimit: null,
+          checkpoints: 1,
+          medals: [],
+          rewards: { daily: { experience: 1, emeralds: { min: 1, max: 1 }, traits: [] }, content: [] },
+        },
+      ],
+    ],
+    [ENDPOINTS.camps, camps ?? [{ ...activity('Camp'), ...place }]],
+    [ENDPOINTS.raids, [{ ...activity('Raid'), ...place }]],
+    [
+      ENDPOINTS.territories,
+      [
+        {
+          name: 'Field',
+          location: { start: [0, 0], end: [1, 1] },
+          resources: [{ type: 'EMERALD', generation: 9000, baseGeneration: 9000 }],
+          links: [],
+        },
+      ],
+    ],
+  ]
+  return new Map(bodies.map(([{ url }, body]) => [url, body]))
+}
+
+async function run(root: string, name: string, madeUp: MadeUp) {
+  const dataset = DATASETS.find((one) => one.name === name)
+  assert.ok(dataset)
+  const bodies = answers(madeUp)
+  const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url)) as never
+  const result = await generate(dataset, { root, gameVersion: '1.2.3', source: { ...source(), read } })
+  const current = (await readCurrent(root, dataset))?.manifest.current ?? ''
+  const file = async (path: string) =>
+    JSON.parse(await readFile(join(root, name, dataset.version, current, `${path}.json`), 'utf8'))
+  return { ...result, file }
+}
+
+async function written(context: TestContext, madeUp: MadeUp, name = 'items') {
+  const { outcome, text, file } = await run(await temporaryFolder(context), name, madeUp)
+  assert.equal(outcome, 'written', text)
+  return file
+}
+
+const set = (internalName: string, more: object = {}) => ({ internalName, parts: [], bonuses: {}, ...more })
+
+test('a set has its internal name as ID, and gear points at that', async (context) => {
+  const file = await written(context, {
+    items: [helmet('Relic Cap', { sets: ['fire Relic'] })],
+    sets: { 'fire Relic': set('fire relic', { parts: ['Relic Cap'] }) },
+  })
+  assert.deepEqual(await file('sets'), [{ id: 'fire relic', name: 'fire Relic', parts: ['Relic Cap'], bonuses: {} }])
+  assert.deepEqual((await file('gear'))[0].sets, ['fire relic'])
+})
+
+test('gear in a set that Wynncraft does not list waits', async (context) => {
+  const items = [helmet('Relic Cap', { sets: ['Lost'] })]
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', { items })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /Relic Cap -> items\/sets Lost/)
+})
+
+test('a major ID has the same ID on gear and on sets', async (context) => {
+  const file = await written(context, {
+    items: [helmet('Ghost Cap', { majorIds: { 'Phantom Slip': 'Walk through walls', "Saint's Self-aid": 'Heal' } })],
+    sets: { Ghost: set('ghost', { bonuses: { 2: { major: ['PHANTOM_SLIP', 'SAINTS_SELF_AID'], minor: {} } } }) },
+  })
+  assert.deepEqual((await file('gear'))[0].majorIds, {
+    PHANTOM_SLIP: { name: 'Phantom Slip', description: [{ text: 'Walk through walls' }] },
+    SAINTS_SELF_AID: { name: "Saint's Self-aid", description: [{ text: 'Heal' }] },
+  })
+  assert.deepEqual((await file('sets'))[0].bonuses['2'].majorIds, ['PHANTOM_SLIP', 'SAINTS_SELF_AID'])
+})
+
+test('a quest is written in one way on gear, in drops and in requirements', async (context) => {
+  const items = [
+    helmet('A', { requirements: { level: 1, quest: "Aldorei's Secret Part II" } }),
+    helmet('B', { dropMeta: { type: 'quest', name: 'Aldorei^s Secret Part II֎' } }),
+    helmet('C', { requirements: { level: 1, quest: 'Beyond the Grave' } }),
+  ]
+  const requirements = [
+    { type: 'QUEST', value: 'Aldorei^s Secret Part II֎' },
+    { type: 'GLOBAL_QUEST', value: 'Beyond The Grave' },
+    { type: 'COMBAT_LEVEL', value: 20 },
+  ]
+  const [a, b, c] = await (await written(context, { items }))('gear')
+  const camps = await (await written(context, { camps: [{ ...activity('Camp', requirements), ...place }] }, 'map'))('camps')
+  assert.equal(a.quest, "Aldorei's Secret Part II")
+  assert.equal(b.dropSource.name, "Aldorei's Secret Part II")
+  assert.deepEqual(camps[0].requirements, [
+    { type: 'QUEST', value: a.quest },
+    { type: 'GLOBAL_QUEST', value: c.quest },
+    { type: 'COMBAT_LEVEL', value: 20 },
+  ])
+})
+
+test('a drop place that does not exist is left out, and a real one stays', async (context) => {
+  const file = await written(context, {
+    items: [
+      tome('Fake', { dropMeta: { type: 'guild', name: 'Guild Rewards', coordinates: [99999, 99999, 99999] } }),
+      tome('Real', { dropMeta: { type: 'raid', name: 'Raid', coordinates: [1, 2, 3] } }),
+    ],
+  })
+  const [fake, real] = await file('tomes')
+  assert.deepEqual(fake.dropSource, { types: ['guild'], name: 'Guild Rewards' })
+  assert.deepEqual(real.dropSource.location, { x: 1, y: 2, z: 3 })
+})
+
+test('an enemy is there once, with a clean name and all its places', async (context) => {
+  const file = await written(context, {
+    items: [
+      ingredient('Slime', [
+        { name: '§eYahya`s Slug', coords: null },
+        { name: "Yahya's Slug", coords: [2, 2, 2, 1] },
+        { name: "Yahya's Slug ", coords: [[1, 1, 1, 1], [2, 2, 2, 1]] },
+        { name: '§Fool Eater', coords: false },
+      ]),
+    ],
+  })
+  assert.deepEqual((await file('ingredients'))[0].droppedBy, [
+    { name: 'Fool Eater', locations: [] },
+    { name: "Yahya's Slug", locations: [{ x: 1, y: 1, z: 1, radius: 1 }, { x: 2, y: 2, z: 2, radius: 1 }] },
+  ])
+})
+
+test('identified is true when nothing varies', async (context) => {
+  const varies = { thorns: { min: 1, raw: 2, max: 3 } }
+  const file = await written(context, {
+    items: [
+      helmet('Bare'),
+      helmet('Fixed', { identifications: { thorns: 3 } }),
+      helmet('Rolled', { identifications: { poison: 3, ...varies } }),
+      helmet('Sold identified', { identifications: varies, identified: true }),
+    ],
+  })
+  assert.deepEqual(
+    (await file('gear')).map(({ id, identified }: { id: string; identified: boolean }) => [id, identified]),
+    [['Bare', true], ['Fixed', true], ['Rolled', false], ['Sold identified', true]],
+  )
+})
+
+test('a restriction of "none" is left out of every file', async (context) => {
+  const restriction = 'none'
+  const file = await written(context, {
+    items: [
+      helmet('Free', { restriction }),
+      helmet('Bound', { restriction: 'untradable' }),
+      tool('Axe', { restriction }),
+      tome('Tome', { restriction }),
+      charm('Charm', { restriction }),
+    ],
+  })
+  const [bound, free] = await file('gear')
+  assert.equal(bound.restriction, 'untradable')
+  for (const row of [free, ...(await file('tools')), ...(await file('tomes')), ...(await file('charms'))])
+    assert.ok(!('restriction' in row), row.id)
+})
+
+test('an old copy of a tome points at the tome that has its name now', async (context) => {
+  const now = "Fighter's Tome"
+  const file = await written(context, {
+    items: [
+      tome(now),
+      tome('Earthbound Tome', { displayName: `${now}֎` }),
+      tome('Warding Tome', { displayName: `${now}֎֎` }),
+      tome('Guild Tome', { displayName: now }),
+      tome('Greedy Tome', { displayName: 'Pulsing Tome' }),
+      tome('Renamed', { displayName: 'Greedy Tome' }),
+    ],
+  })
+  const marks = (await file('tomes')).map(({ id, oldCopyOf }: { id: string; oldCopyOf?: string }) => [id, oldCopyOf])
+  assert.deepEqual(Object.fromEntries(marks), {
+    [now]: undefined,
+    'Earthbound Tome': now,
+    'Warding Tome': now,
+    'Guild Tome': now,
+    'Greedy Tome': undefined,
+    Renamed: undefined,
+  })
+})

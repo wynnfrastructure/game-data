@@ -48,7 +48,7 @@
           "$ref": "#/$defs/Range"
         },
         "durability": {
-          "description": "1000 is one point. Only for gear",
+          "description": "In thousandths: 1000 is one point. Only for gear",
           "$ref": "#/$defs/Range"
         },
         "duration": {

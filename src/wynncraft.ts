@@ -147,6 +147,7 @@ const set = z.object({
   parts: z.array(z.string()),
   bonuses: z.record(z.string(), z.object({ major: z.array(z.string()), minor: numbers })),
 })
+export type UpstreamSets = Record<string, z.infer<typeof set>>
 
 const aspect = z.object({
   internalName: z.string(),
