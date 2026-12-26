@@ -252,7 +252,7 @@ cd game-data
 npm ci
 npm run check                     # tests, and a look at every file and correction
 npm run publish-to -- public      # copies what would be public to the folder "public"
-npx wrangler@4.177.0 dev          # serves that folder as Cloudflare would
+npx wrangler dev                  # serves that folder as Cloudflare would
 ```
 
 Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothing is published.
