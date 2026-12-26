@@ -277,8 +277,8 @@ git clone https://github.com/wynnfrastructure/game-data.git
 cd game-data
 npm ci
 npm run check                     # tests, and a look at every file and correction
-npm run collect-months -- public https://data-test.scyu.dev      # downloads the months, if you want them
-npm run publish-to -- public      # copies what else would be public to the folder "public"
+npm run collect-months -- public https://data-test.scyu.dev      # downloads the public months to the folder "public"
+npm run publish-to -- public https://data-test.scyu.dev          # copies everything else to it, and checks that no month is missing
 npx wrangler dev                  # serves that folder as Cloudflare would
 ```
 

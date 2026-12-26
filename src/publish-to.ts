@@ -3,7 +3,7 @@ import { basename, dirname, join, relative } from 'node:path'
 import { CORRECTIONS } from './corrections.ts'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
-import { folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
+import { checkMonths, folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
 import type { MonthList } from './schemas.ts'
 import { problemsIn } from './validate.ts'
 import { DATA, everyFolder, folderOf, LICENSE, readManifest, replace } from './versions.ts'
@@ -105,8 +105,9 @@ export async function publish(
 }
 
 if (import.meta.main) {
-  const target = process.argv[2]
-  if (!target) throw new Error('Name a folder: npm run publish-to -- public')
+  const [target, site] = process.argv.slice(2)
+  if (!target || !site) throw new Error('Name a folder and the public address: npm run publish-to -- public https://…')
+  await checkMonths(target, { site })
   const published = await publish(DATA, target)
   console.log(published.join('\n') || 'Nothing new.')
 }

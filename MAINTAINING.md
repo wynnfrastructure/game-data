@@ -44,7 +44,7 @@ The README explains [how to add one](README.md#correct-a-mistake), and [`types/m
 
 ## On GitHub
 
-The workflow "Generate data" does the same, and then publishes what is on `main`. Start it by hand, or remove the `#` from the lines at its top. Then it runs every hour and after each merge into `main`, so a merged correction goes out at once. It publishes on every run, also when nothing changed, because the index says when the data was last checked.
+The workflow "Generate data" does the same, and then publishes what is on `main`. It runs after each merge into `main`, so a merged correction goes out at once, and by itself several times a day. We ask GitHub for three runs an hour, but it skips many of them. You can also start it by hand. It publishes on every run, also when nothing changed, because the index says when the data was last checked. Such a run takes about two minutes and commits nothing.
 
 It opens a pull request with what changed and what to look at. When `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when nothing is left to update, unless something is blocked.
 
@@ -58,36 +58,39 @@ GitHub has to be allowed to open pull requests: Settings, Actions, General, "All
 | `DATA_ADDRESS` | Variable | The public address, with `https://` and without a slash at the end. Without it, nothing is published. Set it only when the address exists |
 | `CLOUDFLARE_API_TOKEN` | Secret | A token of the Cloudflare account with the role Editor for the Worker `game-data`, and for nothing else |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | The account of that Worker. As a secret, it stays out of the public logs |
-| `GAME_DATA_CHECK_URL` | Secret | The address of the check at [Healthchecks.io](https://healthchecks.io/). Whoever has it can fake a success |
+| `GAME_DATA_CHECK_URL` | Secret | The address of the check for the game data at [Healthchecks.io](https://healthchecks.io/). Whoever has it can fake a success |
+| `MONTHS_CHECK_URL` | Secret | Optional. The address of a second check, for [the months](#the-months). Without it, only a warning on the page of the run says that something is wrong with them |
 
 Only the step that publishes reads the token. GitHub gives no secrets to pull requests from forks, as long as no workflow uses `pull_request_target`.
 
-A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked, a failed publish and a problem with [the months](#the-months) don't, so an alert comes when that goes on for too long.
+A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked and a failed publish don't, so an alert comes when that goes on for too long. The months have a check of their own, which hears nothing while there is a problem with them. GitHub can leave out runs for hours, so let both checks wait for a day before they warn.
 
 ## The months
 
 The live API makes the files of each finished month, and lists them at `/months/v1`. They aren't in Git. On every run, before anything is sent, `npm run collect-months` fills the folder `public`:
 
 1. It reads the public list of months, and downloads all of their files from the public address. If one is missing or damaged there, it takes the API's copy.
-2. It asks the API for its list, and downloads what is new. A month is only taken in when the size and SHA-256 of each file are right.
+2. It asks the API for its list, and downloads what is new. A month is only taken in when it is over, when the size and SHA-256 of each file are right, and when it has no more than 20 files and 25 MiB.
 3. It writes the new list.
+
+`npm run publish-to` then refuses to go on if a public month isn't in the folder.
 
 So the public address is the store, and each deploy hands everything on to the next one. Files keep the path that they have at the API, because the manifest of a month names it.
 
 | What goes wrong | What happens |
 |---|---|
-| The API is down, slow or sends nonsense, or a new month doesn't fit its manifest | The public months stay, and the game data is published. The next run tries again |
+| The API is down, slow or sends nonsense, or a new month is refused | The public months stay, and the game data and the other new months are published. The next run tries again |
 | The API no longer lists a public month, or has other files for the same revision, for example after an older copy of its database was restored | The public files stay. Make the month again at the API, as a new revision |
-| The public list can't be read, or a public file is nowhere to be had | Nothing is sent, also no game data, because the month would disappear. What is public stays as it is, and the next run tries again |
+| The public list can't be read or is older than the index, or a public file is nowhere to be had | Nothing is sent, also no game data, because the month would disappear. What is public stays as it is, and the next run tries again |
 | `main` fails its checks | Nothing is sent. New months wait too |
 
-All of these show a warning or an error on the page of the run, and none reports to Healthchecks.io.
+All of these show a warning or an error on the page of the run, and the check for the months hears nothing. The last two stop the game data too, so its check hears nothing either.
 
-- **Never send the folder by hand without this step,** or the months disappear. They come back with the next run only if the API still has them. If they are gone, go back to the last deploy at Cloudflare.
+- **To send the folder by hand,** always run both commands under [Publish](#publish) right before. If months are gone anyway, the next run brings back what the API still has. For the rest, go back to an older deploy at Cloudflare. It keeps the last 100, which can be less than two days.
 - To take a revision away because nobody may have it, remove it at the API, and add it to `WITHDRAWN` in [`src/months.ts`](src/months.ts), such as `'2026-12/1'`. Then merge that. Someone who opened a file before can still have it in the browser.
-- The first deploy of a new Worker has to be by hand, because the job stops when it finds no index at the address.
+- The first deploy of a new Worker has to be by hand, because the job stops when it finds no index at the address. Give both commands the address that has the months now.
 
-A month has 8 files and about 5 MB, so three years are about 290 files and 200 MB. [Cloudflare's free plan](https://developers.cloudflare.com/workers/platform/limits/#static-assets) allows 20,000 files of 25 MiB each, and gives no limit for all of them together. A larger file isn't taken in. Every run downloads all months, for which there are 6 minutes, and 3 more for what is new. Cloudflare gets only the files that it doesn't have yet.
+A month has 8 files and about 5 MB, so three years are about 290 files and 200 MB. [Cloudflare's free plan](https://developers.cloudflare.com/workers/platform/limits/#static-assets) allows 20,000 files of 25 MiB each, and gives no limit for all of them together. Every run downloads all months, for which there are 6 minutes, and 3 more for what is new. Cloudflare gets only the files that it doesn't have yet.
 
 ## Go back to an older version
 
@@ -105,7 +108,7 @@ Leave the folders of the newer versions in `data/`. They stay public for tools t
 
 ```sh
 npm run collect-months -- public https://data-test.scyu.dev
-npm run publish-to -- public
+npm run publish-to -- public https://data-test.scyu.dev
 ```
 
 The first command gets [the months](#the-months). The second copies the other files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.

@@ -613,9 +613,9 @@ const time = (description: string) => describe(z.iso.datetime(), description)
 /** Written by our live API and passed on as it is. Old months never change, so a new field has to be optional. */
 export const Month = z
   .object({
-    month: describe(z.string().regex(/^\d{4}-\d{2}$/), 'Such as "2026-12"'),
+    month: describe(z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), 'Such as "2026-12"'),
     revision: describe(
-      z.number().refine((revision) => Number.isInteger(revision) && revision > 0),
+      z.number().refine((revision) => Number.isInteger(revision) && revision > 0 && revision < 1000),
       'Goes up when the files are made again to correct something',
     ),
     change: describe(z.string().nullable(), 'What was wrong in the revision before, and is different now. Null for the first'),
@@ -653,9 +653,6 @@ export const MonthList = z
   })
   .meta({ id: 'MonthList', description: 'Every finished month that is published here' })
 export type MonthList = z.infer<typeof MonthList>
-
-/** The live API lists its months in the same form, but without the older revisions. */
-export const MonthAnswer = MonthList.pick({ data: true })
 
 const filled = (description: string) => describe(z.string().regex(/\S/), description)
 /** Setting one of these would change every row, or the scripts themselves. */

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 * * * *'
+    # GitHub skips many of these: when we asked for one run an hour, one came in five hours. So we ask for more.
+    - cron: '7,27,47 * * * *'
 permissions:
   contents: write
   pull-requests: write
@@ -132,18 +133,23 @@ jobs:
       - name: Put all versions of main in one folder
         env:
           INDEX: ${{ needs.generate.outputs.index }}
+          DATA_ADDRESS: ${{ vars.DATA_ADDRESS }}
         run: |
           printf '%s' "$INDEX" > data/index.json
-          npm run publish-to -- public
+          npm run publish-to -- public "$DATA_ADDRESS"
       - name: Send the folder to Cloudflare
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --no wrangler deploy
-      - name: Report to Healthchecks.io that the update worked
-        if: needs.generate.outputs.worked == 'true' && steps.months.outputs.code == '0'
+      - name: Report to Healthchecks.io what worked
         env:
-          CHECK_URL: ${{ secrets.GAME_DATA_CHECK_URL }}
+          # Two checks, so that a problem with the months never hides that the game data has stopped, or the other way round.
+          GAME_DATA: ${{ needs.generate.outputs.worked == 'true' && secrets.GAME_DATA_CHECK_URL || '' }}
+          MONTHS: ${{ steps.months.outputs.code == '0' && secrets.MONTHS_CHECK_URL || '' }}
         run: |
-          printf 'url = "%s"\n' "$CHECK_URL" | curl -K - -sf -o /dev/null -m 10 --retry 5 --retry-max-time 45 ||
-            echo "::warning::Healthchecks.io was not reached (curl error $?)."
+          for url in "$GAME_DATA" "$MONTHS"; do
+            [ -n "$url" ] || continue
+            printf 'url = "%s"\n' "$url" | curl -K - -sf -o /dev/null -m 10 --retry 5 --retry-max-time 45 ||
+              echo "::warning::Healthchecks.io was not reached (curl error $?)."
+          done

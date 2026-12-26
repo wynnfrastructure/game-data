@@ -2,16 +2,21 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { isDeepStrictEqual } from 'node:util'
-import type { z } from 'zod'
+import { z } from 'zod'
 import { INDEX } from './dataset-index.ts'
-import { Index, Month, MonthAnswer, MonthList } from './schemas.ts'
+import { Index, Month, MonthList } from './schemas.ts'
 import { format, sha256 } from './versions.ts'
 
 const API = 'https://api-test.scyu.dev'
 const FOLDER = 'months/v1'
 export const MONTHS = `${FOLDER}/${INDEX}`
-/** With a larger file, Cloudflare would refuse everything, also the game data. */
+const FIRST = '2026-12'
+/** More than any month needs. What comes in stays for good, so without limits one faulty answer could block every later deploy. */
+const MOST_FILES = 20
+/** Bytes of all files of a month. Cloudflare refuses everything when a single file is larger than this. */
 const LARGEST = 25 * 1024 * 1024
+/** Characters of a month in the list, which is a file with the same limit. */
+const LONGEST = 20_000
 const ATTEMPTS = 3
 const MINUTE = 60_000
 
@@ -61,27 +66,37 @@ export async function listIn(folder: string): Promise<MonthList | undefined> {
 
 /** Fails when nobody can tell what is public, because a deploy takes away everything that it doesn't have. */
 async function publicMonths(site: Read): Promise<Month[]> {
+  const { months } = parse(Index, await site(INDEX), INDEX)
   const list = await site(MONTHS)
-  if (list) {
-    const { data, replaced } = parse(MonthList, list, MONTHS)
-    return [...data, ...replaced]
-  }
   // Before the first time there is no list, and then the index doesn't name one.
-  if (parse(Index, await site(INDEX), INDEX).months) throw new Error(`${MONTHS} is gone, but the index still names it`)
-  return []
+  if (!list && !months) return []
+  const { data, replaced } = parse(MonthList, list, MONTHS)
+  if (months?.newest && !data.some(({ month }) => month === months.newest))
+    throw new Error(`${MONTHS} is out of date: it lacks ${months.newest}, which the index names`)
+  return [...data, ...replaced]
+}
+
+/** Why a new month can't come in, if there is a reason. */
+function objectionTo(one: Month): string | undefined {
+  if (one.month < FIRST || one.month >= new Date().toISOString().slice(0, 7)) return "it isn't one that we recorded and that is over"
+  if (one.files.length > MOST_FILES) return `it has more than ${MOST_FILES} files`
+  if (one.files.reduce((sum, { size }) => sum + size, 0) > LARGEST) return 'its files are too large'
+  if (JSON.stringify(one).length > LONGEST) return 'its entry in the list is too long'
+  return undefined
 }
 
 /** The paths become files here, so they may lead nowhere else. */
 function hasGoodPaths(one: Month) {
   const start = `/${folderOf(one)}/`
-  const isGood = ({ path, size }: Month['files'][number]) =>
-    path.startsWith(start) && /^(?!manifest\.)[a-z0-9-]+\.(csv|csv\.gz|json)$/.test(path.slice(start.length)) && size <= LARGEST
-  return one.files.every(isGood) && new Set(one.files.map(({ path }) => path)).size === one.files.length
+  const paths = one.files.map(({ path }) => path)
+  const isGood = (path: string) =>
+    path.startsWith(start) && /^(?!manifest\.)[a-z0-9-]+\.(csv|csv\.gz|json)$/.test(path.slice(start.length))
+  return paths.every(isGood) && new Set(paths).size === paths.length
 }
 
 /** Writes all files of a month, or none. Each comes from the first source that has it as it was published. */
 async function save(target: string, one: Month, sources: Read[]) {
-  if (!hasGoodPaths(one)) throw new Error('its list of files has one that we would not publish')
+  if (!hasGoodPaths(one)) throw new Error('its files would not all have an address of their own')
   const files = new Map<string, Buffer>()
   const get = async (path: string, isRight: (content: Buffer) => boolean) => {
     const problems: string[] = []
@@ -115,6 +130,7 @@ function listOf(all: Month[]): MonthList {
 }
 
 interface Options {
+  /** The public address. */
   site: string
   api?: string
   withdrawn?: string[]
@@ -142,19 +158,29 @@ export async function collect(
   const problems: string[] = []
   const source = reader(api, patience, pause)
   try {
-    const { data } = parse(MonthAnswer, await source(FOLDER), `${api}/${FOLDER}`)
+    const { data } = parse(z.object({ data: z.array(z.unknown()) }), await source(FOLDER), `${api}/${FOLDER}`)
+    const offered = data.flatMap((one, index) => {
+      if (Month.safeParse(one).success) return [one as Month]
+      problems.push(`Entry ${index + 1} of the API's list isn't in the form we expect.`)
+      return []
+    })
     for (const ours of before)
-      if (!data.some(({ month, revision }) => month === ours.month && revision >= ours.revision))
+      if (!offered.some(({ month, revision }) => month === ours.month && revision >= ours.revision))
         problems.push(`The API no longer lists ${nameOf(ours)}. It stays public.`)
-    for (const one of data.filter(isAllowed)) {
+    for (const one of offered.filter(isAllowed)) {
       const ours = all.find((other) => nameOf(other) === nameOf(one))
       if (ours && !isDeepStrictEqual(ours, one))
         problems.push(`The API now has other files for ${nameOf(one)}. The public ones stay.`)
       if (ours) continue
-      await save(target, one, [source]).then(
-        () => all.push(one),
-        (error: Error) => problems.push(`${nameOf(one)} can't be published yet: ${error.message}`),
-      )
+      try {
+        const isFirst = offered.find(({ month }) => month === one.month) === one
+        const objection = isFirst ? objectionTo(one) : 'the API lists this month twice'
+        if (objection) throw new Error(objection)
+        await save(target, one, [source])
+        all.push(one)
+      } catch (error) {
+        problems.push(`${nameOf(one)} can't be published yet: ${(error as Error).message}`)
+      }
     }
   } catch (error) {
     problems.push(`New months can't be read, and the public ones stay: ${(error as Error).message}`)
@@ -162,6 +188,18 @@ export async function collect(
   await mkdir(dirname(join(target, MONTHS)), { recursive: true })
   await writeFile(join(target, MONTHS), `${format(listOf(all))}\n`)
   return problems
+}
+
+/** Fails when public months would disappear if this folder was sent. */
+export async function checkMonths(
+  folder: string,
+  { site, withdrawn = WITHDRAWN, pause = 2_000, patience = 3 * MINUTE }: Omit<Options, 'api'>,
+) {
+  const list = await listIn(folder)
+  if (!list) throw new Error(`${MONTHS} isn't in the folder. Run collect-months first, or every public month disappears`)
+  const ours = [...list.data, ...list.replaced].map(nameOf)
+  const lost = (await publicMonths(reader(site, patience, pause))).map(nameOf).filter((name) => ![...ours, ...withdrawn].includes(name))
+  if (lost.length > 0) throw new Error(`The folder lacks ${lost.join(', ')}, which would disappear. Run collect-months again`)
 }
 
 if (import.meta.main) {

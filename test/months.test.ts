@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readdir, readFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { promisify } from 'node:util'
 import { gzipSync } from 'node:zlib'
-import { collect } from '../src/months.ts'
+import { checkMonths, collect } from '../src/months.ts'
 import { MonthList, type Month } from '../src/schemas.ts'
 import { temporaryFolder } from './example.ts'
 
@@ -52,6 +54,7 @@ const has = (listed: Made[], alsoFiles: Made[] = []): Record<string, Answer> => 
 
 /** A public address and an API that are not on the internet. What `run` collects is what the address then serves. */
 async function standIns(context: TestContext) {
+  context.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-02-02T01:00:00Z') })
   const state = { site: {} as Record<string, Answer>, api: {} as Record<string, Answer>, asked: [] as string[] }
   context.mock.method(globalThis, 'fetch', async (url: string, options: { signal: AbortSignal }) => {
     assert.deepEqual(Object.keys(options), ['signal'], 'nothing that identifies anyone is sent')
@@ -76,24 +79,25 @@ async function standIns(context: TestContext) {
   }
   const deploy = async (withdrawn?: string[]) => {
     const result = await collected(withdrawn)
-    const months = { list: LIST, license: 'MIT' }
+    const newest = result.list.data[0]?.month
+    const months = { list: LIST, ...(newest && { newest }), license: 'MIT' }
     state.site = { ...result.files, '/index.json': Buffer.from(JSON.stringify({ notice: '', datasets: [], months })) }
     return result
   }
   return { state, collected, deploy }
 }
 
-const [NOVEMBER, DECEMBER] = [month('2026-11'), month('2026-12')]
+const [DECEMBER, JANUARY] = [month('2026-12'), month('2027-01')]
 const namesOf = (months: Month[]) => months.map(({ month, revision }) => `${month}/${revision}`)
 
 test('a finished month gets to the address as the API made it, newest first, and only once', async (context) => {
   const { state, deploy } = await standIns(context)
-  state.api = has([DECEMBER, NOVEMBER])
+  state.api = has([JANUARY, DECEMBER])
   const { problems, files, list } = await deploy()
   assert.deepEqual(problems, [])
-  assert.deepEqual(list, { data: [DECEMBER.manifest, NOVEMBER.manifest], replaced: [] })
+  assert.deepEqual(list, { data: [JANUARY.manifest, DECEMBER.manifest], replaced: [] })
   const { [`/${LIST}`]: _, ...others } = files
-  assert.deepEqual(others, { ...NOVEMBER.files, ...DECEMBER.files })
+  assert.deepEqual(others, { ...DECEMBER.files, ...JANUARY.files })
 
   state.asked = []
   assert.deepEqual((await deploy()).files, files)
@@ -109,20 +113,20 @@ test('before the first month there is an empty list, also when the API is down',
   assert.deepEqual([problems, list], [[], { data: [], replaced: [] }])
 })
 
-const otherDecember = month('2026-12', 1, { madeAt: '2027-01-09T00:00:00.000Z' })
+const otherJanuary = month('2027-01', 1, { madeAt: '2027-01-09T00:00:00.000Z' })
 for (const [trouble, api, message] of [
   ['is down', { '*': 503 }, /api\.example\.com.*HTTP 503/],
   ['has no such address', {}, /months\/v1 isn't there/],
   ['is slow', { '*': 'nothing at all' }, /api\.example\.com.*(abort|timeout)/i],
   ['answers with a page', { '*': Buffer.from('<html>\n::error::Try later</html>') }, /isn't in the form we expect/],
-  ['answers with another form', { '*': Buffer.from('{"data":[{"month":"2026-12"}]}') }, /isn't in the form we expect/],
-  ['has an empty list', has([]), /no longer lists 2026-12\/1/],
-  ['was restored from an older copy', has([NOVEMBER]), /no longer lists 2026-12\/1/],
-  ['made the same revision again', has([otherDecember, NOVEMBER]), /has other files for 2026-12\/1/],
+  ['answers with another form', { '*': Buffer.from('{"data":[{"month":"2027-01"}]}') }, /isn't in the form we expect/],
+  ['has an empty list', has([]), /no longer lists 2027-01\/1/],
+  ['was restored from an older copy', has([DECEMBER]), /no longer lists 2027-01\/1/],
+  ['made the same revision again', has([otherJanuary, DECEMBER]), /has other files for 2027-01\/1/],
 ] as [string, Record<string, Answer>, RegExp][])
   test(`what is public stays as it is when the API ${trouble}, and the job says so`, async (context) => {
     const { state, deploy } = await standIns(context)
-    state.api = has([DECEMBER, NOVEMBER])
+    state.api = has([JANUARY, DECEMBER])
     const { files } = await deploy()
     state.api = api
     for (let hour = 0; hour < 2; hour++) {
@@ -135,56 +139,60 @@ for (const [trouble, api, message] of [
 
 test('a month with a file that is missing or not as its manifest says waits, and the others go on', async (context) => {
   const { state, deploy } = await standIns(context)
-  const [changes = '', coverage = ''] = DECEMBER.manifest.files.map(({ path }) => path)
-  const manifest = '/months/v1/2026-12/1/manifest.json'
+  const [changes = '', coverage = ''] = JANUARY.manifest.files.map(({ path }) => path)
+  const manifest = '/months/v1/2027-01/1/manifest.json'
   const wrong: Record<string, Answer>[] = [
     { [changes]: Buffer.from('other') },
-    { [changes]: Buffer.alloc(DECEMBER.files[changes]?.length ?? 0) },
+    { [changes]: Buffer.alloc(JANUARY.files[changes]?.length ?? 0) },
     { [coverage]: 404 },
     { [coverage]: 'nothing at all' },
-    { [manifest]: NOVEMBER.files['/months/v1/2026-11/1/manifest.json'] ?? 404 },
+    { [manifest]: DECEMBER.files['/months/v1/2026-12/1/manifest.json'] ?? 404 },
     { [manifest]: Buffer.from('[') },
   ]
   for (const answers of wrong) {
-    state.api = { ...has([DECEMBER, NOVEMBER]), ...answers }
+    state.api = { ...has([JANUARY, DECEMBER]), ...answers }
     const { problems, list, files } = await deploy()
-    assert.deepEqual(namesOf(list.data), ['2026-11/1'])
-    assert.deepEqual(Object.keys(files).filter((path) => path.includes('2026-12')), [])
-    assert.match(problems.join('\n'), /^2026-12\/1 can't be published yet: /)
+    assert.deepEqual(namesOf(list.data), ['2026-12/1'])
+    assert.deepEqual(Object.keys(files).filter((path) => path.includes('2027-01')), [])
+    assert.match(problems.join('\n'), /^2027-01\/1 can't be published yet: /)
   }
-  state.api = has([DECEMBER, NOVEMBER])
-  assert.deepEqual(namesOf((await deploy()).list.data), ['2026-12/1', '2026-11/1'])
+  state.api = has([JANUARY, DECEMBER])
+  assert.deepEqual(namesOf((await deploy()).list.data), ['2027-01/1', '2026-12/1'])
 })
 
 test('a new revision comes beside the old one, which stays at its address', async (context) => {
   const { state, deploy } = await standIns(context)
-  state.api = has([DECEMBER, NOVEMBER])
+  state.api = has([JANUARY, DECEMBER])
   await deploy()
-  const corrected = month('2026-12', 2)
-  state.api = has([corrected, NOVEMBER])
+  const corrected = month('2027-01', 2)
+  state.api = has([corrected, DECEMBER])
   for (let hour = 0; hour < 2; hour++) {
     const { problems, list, files } = await deploy()
     assert.deepEqual(problems, [])
-    assert.deepEqual(list, { data: [corrected.manifest, NOVEMBER.manifest], replaced: [DECEMBER.manifest] })
-    for (const [path, content] of Object.entries({ ...DECEMBER.files, ...corrected.files })) assert.deepEqual(files[path], content)
+    assert.deepEqual(list, { data: [corrected.manifest, DECEMBER.manifest], replaced: [JANUARY.manifest] })
+    for (const [path, content] of Object.entries({ ...JANUARY.files, ...corrected.files })) assert.deepEqual(files[path], content)
   }
-  state.api = has([DECEMBER, NOVEMBER])
+  state.api = has([JANUARY, DECEMBER])
   const { problems, list } = await deploy()
-  assert.deepEqual(namesOf(list.data), ['2026-12/2', '2026-11/1'])
-  assert.match(problems.join('\n'), /no longer lists 2026-12\/2/)
+  assert.deepEqual(namesOf(list.data), ['2027-01/2', '2026-12/1'])
+  assert.match(problems.join('\n'), /no longer lists 2027-01\/2/)
 })
 
 test('nothing is collected when nobody can tell what is public, because a deploy would take it away', async (context) => {
   const { state, collected, deploy } = await standIns(context)
-  state.api = has([DECEMBER])
+  state.api = has([JANUARY])
   await deploy()
   const site = state.site
   state.api = has([])
-  const [file = ''] = Object.keys(DECEMBER.files)
+  const [file = ''] = Object.keys(JANUARY.files)
   for (const answers of [
     { [`/${LIST}`]: 503 },
     { [`/${LIST}`]: 'nothing at all' },
     { [`/${LIST}`]: Buffer.from('<html>') },
+    { [`/${LIST}`]: Buffer.from('{"data":[],"replaced":[]}') },
+    { [`/${LIST}`]: Buffer.from(JSON.stringify({ data: [DECEMBER.manifest], replaced: [] })), ...DECEMBER.files },
+    { '/index.json': 503 },
+    { '/index.json': Buffer.from('<html>') },
     { [`/${LIST}`]: 404 },
     { [`/${LIST}`]: 404, '/index.json': 404 },
     { [file]: 404 },
@@ -197,15 +205,15 @@ test('nothing is collected when nobody can tell what is public, because a deploy
 
 test('a public file that the address lost comes back from the API', async (context) => {
   const { state, collected, deploy } = await standIns(context)
-  state.api = has([DECEMBER])
+  state.api = has([JANUARY])
   const { files } = await deploy()
-  for (const path of Object.keys(DECEMBER.files)) state.site[path] = 404
+  for (const path of Object.keys(JANUARY.files)) state.site[path] = 404
   assert.deepEqual((await collected()).files, files)
 })
 
 test('one failure is not the end', async (context) => {
   const { state, collected, deploy } = await standIns(context)
-  state.api = has([DECEMBER])
+  state.api = has([JANUARY])
   await deploy()
   const { fetch } = globalThis
   let failures = 0
@@ -217,39 +225,114 @@ test('one failure is not the end', async (context) => {
 
 test('a month that nobody may have any more goes, and does not come back', async (context) => {
   const { state, deploy } = await standIns(context)
-  state.api = has([month('2026-12', 2), NOVEMBER], [DECEMBER])
+  state.api = has([month('2027-01', 2), DECEMBER], [JANUARY])
   await deploy()
-  const { list, files } = await deploy(['2026-12/2'])
-  assert.deepEqual(namesOf(list.data), ['2026-11/1'])
-  assert.deepEqual(Object.keys(files).filter((path) => path.includes('2026-12')), [])
-  assert.deepEqual(namesOf((await deploy(['2026-12/2'])).list.data), ['2026-11/1'])
+  const { list, files } = await deploy(['2027-01/2'])
+  assert.deepEqual(namesOf(list.data), ['2026-12/1'])
+  assert.deepEqual(Object.keys(files).filter((path) => path.includes('2027-01')), [])
+  assert.deepEqual(namesOf((await deploy(['2027-01/2'])).list.data), ['2026-12/1'])
 })
 
-test('a list can not put a file anywhere else, nor one that Cloudflare refuses', async (context) => {
+test('a list can not put a file anywhere else', async (context) => {
   const { state, deploy } = await standIns(context)
-  const [file] = DECEMBER.manifest.files
+  const [file] = JANUARY.manifest.files
   assert.ok(file)
   const evil = Buffer.from('evil')
-  const lists: Month['files'][] = [
-    ...['/months/v1/2026-12/1/../../../../evil.csv', '/months/v1/2026-11/1/evil.csv', '/items/v1/manifest.json', '/_headers'],
-    ...['manifest.json', 'evil.html', 'sub/evil.csv', '.csv', 'evil.csv%2f..'].map((name) => `/months/v1/2026-12/1/${name}`),
+  const lists = [
+    ...['/months/v1/2027-01/1/../../../../evil.csv', '/months/v1/2026-12/1/evil.csv', '/items/v1/manifest.json', '/_headers'],
+    ...['manifest.json', 'evil.html', 'sub/evil.csv', '.csv', 'evil.csv%2f..'].map((name) => `/months/v1/2027-01/1/${name}`),
   ].map((path) => [{ ...file, path, size: evil.length, sha256: createHash('sha256').update(evil).digest('hex') }])
-  lists.push([{ ...file, size: 25 * 1024 * 1024 + 1 }], [file, file])
+  lists.push([file, file])
   for (const files of lists) {
-    const { manifest, files: contents } = month('2026-12', 1, { files })
+    const { manifest, files: contents } = month('2027-01', 1, { files })
     state.api = { ...has([{ manifest, files: contents }]), '*': evil }
     const { problems, files: published } = await deploy()
     assert.deepEqual(Object.keys(published), [`/${LIST}`], files[0]?.path)
-    assert.match(problems.join('\n'), /2026-12\/1 can't be published yet: its list of files/)
+    assert.match(problems.join('\n'), /2027-01\/1 can't be published yet: its files would not all have an address of their own/)
   }
 })
 
 test('a field that the API adds later reaches the list', async (context) => {
   const { state, deploy } = await standIns(context)
-  state.api = has([month('2026-12', 1, { colour: 'red' } as Partial<Month>)])
+  state.api = has([month('2027-01', 1, { colour: 'red' } as Partial<Month>)])
   for (let hour = 0; hour < 2; hour++) {
     const { problems, files } = await deploy()
     assert.deepEqual(problems, [])
     assert.equal(JSON.parse(String(files[`/${LIST}`])).data[0].colour, 'red')
   }
+})
+
+test('a month that could block later deploys is refused, and the others go on', async (context) => {
+  const { state, deploy } = await standIns(context)
+  const [file] = JANUARY.manifest.files
+  assert.ok(file)
+  const many = Array.from({ length: 21 }, (_, index) => ({ ...file, path: `/months/v1/2027-01/1/file-${index}.csv` }))
+  const large = many.slice(0, 2).map((one) => ({ ...one, size: 13 * 1024 * 1024 }))
+  for (const [bad, reason] of [
+    [month('2027-01', 1, { files: many }), /more than 20 files/],
+    [month('2027-01', 1, { files: large }), /too large/],
+    [month('2027-01', 1, { change: 'x'.repeat(20_000) }), /too long/],
+    [month('2027-02'), /isn't one that we recorded and that is over/],
+    [month('9999-12'), /isn't one that we recorded and that is over/],
+    [month('2026-11'), /isn't one that we recorded and that is over/],
+  ] as [Made, RegExp][]) {
+    const everyFile = Object.fromEntries(bad.manifest.files.map(({ path }) => [path, JANUARY.files[file.path] ?? 404]))
+    state.api = { ...has([bad, DECEMBER]), ...(bad.manifest.files.length > 3 && everyFile) }
+    const { problems, list } = await deploy()
+    assert.deepEqual(namesOf(list.data), ['2026-12/1'])
+    assert.equal(problems.length, 1)
+    assert.match(problems[0] ?? '', reason)
+  }
+})
+
+test('one bad entry in the list of the API is reported, and holds nothing else back', async (context) => {
+  const { state, deploy } = await standIns(context)
+  for (const bad of [null, 'text', {}, month('2026-99').manifest, month('2027-00').manifest, month('2027-01', 1.5).manifest, month('2027-01', 1000).manifest]) {
+    state.api = { ...has([JANUARY]), '/months/v1': Buffer.from(JSON.stringify({ data: [bad, JANUARY.manifest] })) }
+    state.site = { '/index.json': Buffer.from(JSON.stringify({ notice: '', datasets: [] })) }
+    const { problems, list } = await deploy()
+    assert.deepEqual(namesOf(list.data), ['2027-01/1'])
+    assert.deepEqual(problems, ["Entry 1 of the API's list isn't in the form we expect."])
+  }
+})
+
+test('a month that the API lists twice comes in once', async (context) => {
+  const { state, deploy } = await standIns(context)
+  state.api = has([month('2027-01', 2), JANUARY])
+  const { problems, list } = await deploy()
+  assert.deepEqual([namesOf(list.data), namesOf(list.replaced)], [['2027-01/2'], []])
+  assert.match(problems.join('\n'), /^2027-01\/1 can't be published yet: the API lists this month twice$/)
+})
+
+test('a folder that lacks a public month is never ready to be sent', async (context) => {
+  const { state, deploy } = await standIns(context)
+  const check = async (folder: string, withdrawn: string[] = []) => checkMonths(folder, { site: SITE, withdrawn, pause: 0, patience: 100 })
+  const folderWith = async (list?: object) => {
+    const folder = await temporaryFolder(context)
+    await mkdir(join(folder, 'months/v1'), { recursive: true })
+    if (list) await writeFile(join(folder, LIST), JSON.stringify(list))
+    return folder
+  }
+  const [none, empty] = [await folderWith(), await folderWith({ data: [], replaced: [] })]
+  await assert.rejects(check(none), /collect-months/, 'also before there is a public month')
+  await check(empty)
+
+  state.api = has([JANUARY, DECEMBER])
+  await deploy()
+  state.api = has([month('2027-01', 2), DECEMBER])
+  const { list } = await deploy()
+  await check(await folderWith(list))
+  await assert.rejects(check(none), /collect-months/)
+  await assert.rejects(check(empty), /2027-01\/2, 2026-12\/1, 2027-01\/1/)
+  await assert.rejects(check(await folderWith({ data: [JANUARY.manifest, DECEMBER.manifest], replaced: [] })), /lacks 2027-01\/2, .*collect-months/)
+  await check(await folderWith({ data: [JANUARY.manifest, DECEMBER.manifest], replaced: [] }), ['2027-01/2'])
+  state.site['/index.json'] = 503
+  await assert.rejects(check(await folderWith(list)), /HTTP 503/)
+})
+
+test('the command of before the months fills no folder, so a run from then can take nothing away', async (context) => {
+  const target = await temporaryFolder(context)
+  const old = promisify(execFile)(process.execPath, [join(import.meta.dirname, '../src/publish-to.ts'), target])
+  await assert.rejects(old, /Name a folder and the public address/)
+  assert.deepEqual(await readdir(target), [])
 })
