@@ -8,7 +8,7 @@ import { Manifest, type Changelog } from './schemas.ts'
 
 export const DATA = join(import.meta.dirname, '../data')
 export const NOTICE = 'Names and texts belong to Wynncraft. This is not an official Wynncraft file.'
-const LICENSE = 'MIT'
+export const LICENSE = 'MIT'
 const LINE = 120
 
 export const folderOf = (root: string, dataset: Dataset) => join(root, dataset.name, dataset.version)
@@ -30,7 +30,7 @@ export function format(value: unknown, indent = ''): string {
   return `${open}\n${parts.map((part) => inner + part).join(',\n')}\n${indent}${close}`
 }
 
-const sha256 = (content: string | Buffer) => createHash('sha256').update(content).digest('hex')
+export const sha256 = (content: string | Buffer) => createHash('sha256').update(content).digest('hex')
 
 /** Eight characters that change when any file does. */
 export const contentHash = (files: Record<string, string>) =>

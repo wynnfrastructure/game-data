@@ -220,6 +220,60 @@ test('there are never more header rules than Cloudflare reads', async (context) 
   assert.match(headersFor(rules, `/pebbles/v1/${index.datasets[0].current}/pebbles.json`)['Cache-Control'] ?? '', /immutable/)
 })
 
+/** The folder as `collect-months` leaves it, with these revisions of invented months. */
+async function withMonths(context: TestContext, newest: string[], replaced: string[] = []) {
+  const target = await temporaryFolder(context)
+  const at = '2027-01-02T00:00:00.000Z'
+  const notRecorded = { territoryMinutes: 0, guildDays: 0, raidRankings: 0, worldMinutes: 0 }
+  const [data, older] = [newest, replaced].map((names) =>
+    names.map((name) => {
+      const [month = '', revision] = name.split('/')
+      const about = { change: null, madeAt: at, startedAt: at, endedAt: at, whole: true, notRecorded, license: 'MIT', notice: '' }
+      return { month, revision: Number(revision), ...about, files: [] }
+    }),
+  )
+  await mkdir(join(target, 'months/v1'), { recursive: true })
+  await writeFile(join(target, 'months/v1/index.json'), JSON.stringify({ data, replaced: older }))
+  return target
+}
+
+test('the index leads to the list of months, and names the newest', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const indexWith = async (...names: string[][]) =>
+    (await published(context, root, [], await withMonths(context, names[0] ?? [], names[1]))).index
+  const known = { list: 'months/v1/index.json', license: 'MIT' }
+  assert.deepEqual((await indexWith()).months, known)
+  const { months, datasets } = await indexWith(['2027-01/1', '2026-12/2'], ['2026-12/1'])
+  assert.deepEqual(months, { ...known, newest: '2027-01' })
+  assert.equal(datasets.length, 1)
+  assert.equal((await published(context, root)).index.months, undefined, 'nothing is said about months that are not in the folder')
+})
+
+test('caches keep months for a year and their list for five minutes, within what Cloudflare reads', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const years = Array.from({ length: 10 }, (_, index) => 2036 - index)
+  const all = years.flatMap((year) => Array.from({ length: 12 }, (_, index) => `${year}-${String(12 - index).padStart(2, '0')}/2`))
+  const target = await withMonths(context, all, ['2036-12/1'])
+  const rules = await (await published(context, root, [], target)).read('_headers')
+  const cacheOf = (address: string) => headersFor(rules, address)['Cache-Control']
+  assert.equal(cacheOf('/months/v1/index.json'), 'public, max-age=300')
+  assert.equal(cacheOf('/months/v1/2036-12/2/changes.csv.gz'), 'public, max-age=31536000, immutable')
+  assert.equal(cacheOf('/months/v1/2036-12/3/changes.csv.gz'), undefined, 'a revision that is not there yet')
+  assert.ok(rules.split('\n').filter((line) => line.startsWith('/')).length <= 100)
+  const { current } = JSON.parse(await readFile(join(root, 'pebbles/v1/manifest.json'), 'utf8'))
+  assert.match(cacheOf(`/pebbles/v1/${current}/pebbles.json`) ?? '', /immutable/)
+})
+
+test('a damaged list of months stops everything, because the months would disappear', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const target = await withMonths(context, ['2026-12/1'])
+  await writeFile(join(target, 'months/v1/index.json'), '{"data": [')
+  await assert.rejects(published(context, root, [], target), /months\/v1\/index\.json isn't in the form we expect/)
+})
+
 test('the bare address leads to the README, and the MIT licence is among the files', async (context) => {
   const root = await temporaryFolder(context)
   await check(root, pebbles(100), MONDAY)

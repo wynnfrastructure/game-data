@@ -118,6 +118,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Get every public month again, and new ones from the API
+        id: months
+        env:
+          DATA_ADDRESS: ${{ vars.DATA_ADDRESS }}
+        run: |
+          # 2 means that the API failed, but every public month is here. After any other failure nothing may be
+          # sent, because Cloudflare drops what isn't in the folder.
+          code=0
+          npm run collect-months -- public "$DATA_ADDRESS" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 2 ]
       - name: Put all versions of main in one folder
         env:
           INDEX: ${{ needs.generate.outputs.index }}
@@ -130,7 +141,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --no wrangler deploy
       - name: Report to Healthchecks.io that the update worked
-        if: needs.generate.outputs.worked == 'true'
+        if: needs.generate.outputs.worked == 'true' && steps.months.outputs.code == '0'
         env:
           CHECK_URL: ${{ secrets.GAME_DATA_CHECK_URL }}
         run: |

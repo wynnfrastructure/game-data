@@ -7,7 +7,8 @@ import { format, NOTICE, readManifest, replace } from './versions.ts'
 type Entry = Index['datasets'][number]
 
 export const INDEX = 'index.json'
-const render = (datasets: Entry[]) => `${format({ notice: NOTICE, datasets } satisfies Index)}\n`
+const render = (datasets: Entry[], months?: Index['months']) =>
+  `${format({ notice: NOTICE, datasets, ...(months && { months }) } satisfies Index)}\n`
 
 /** Lost or damaged times only make a check look older than it is, never newer. */
 async function keptEntries(root: string): Promise<Entry[]> {
@@ -39,9 +40,9 @@ async function describe(root: string, dataset: Dataset, kept: Entry[], checkedNo
   ]
 }
 
-export async function indexOf(root: string, datasets: Dataset[]): Promise<string> {
+export async function indexOf(root: string, datasets: Dataset[], months?: Index['months']): Promise<string> {
   const kept = await keptEntries(root)
-  return render((await Promise.all(datasets.map((dataset) => describe(root, dataset, kept)))).flat())
+  return render((await Promise.all(datasets.map((dataset) => describe(root, dataset, kept)))).flat(), months)
 }
 
 /** Remembers in the data folder, but not in git, that Wynncraft still gives what the dataset holds. */

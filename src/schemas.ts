@@ -573,6 +573,14 @@ export const Index = z
         ),
       }),
     ),
+    months: z
+      .object({
+        list: text('Where the list of all months is, seen from this index'),
+        newest: text('The newest month, such as "2026-12". Missing before there is one').optional(),
+        license,
+      })
+      .describe('The history of each finished month')
+      .optional(),
   })
   .meta({ id: 'Index', description: 'Every dataset that is published here' })
 export type Index = z.infer<typeof Index>
@@ -600,6 +608,54 @@ export const Changelog = z
   })
   .meta({ id: 'Changelog' })
 export type Changelog = z.infer<typeof Changelog>
+
+const time = (description: string) => describe(z.iso.datetime(), description)
+/** Written by our live API and passed on as it is. Old months never change, so a new field has to be optional. */
+export const Month = z
+  .object({
+    month: describe(z.string().regex(/^\d{4}-\d{2}$/), 'Such as "2026-12"'),
+    revision: describe(
+      z.number().refine((revision) => Number.isInteger(revision) && revision > 0),
+      'Goes up when the files are made again to correct something',
+    ),
+    change: describe(z.string().nullable(), 'What was wrong in the revision before, and is different now. Null for the first'),
+    madeAt: z.iso.datetime(),
+    startedAt: time('When the files start: with the month, or in the first month when we started recording'),
+    endedAt: time('When the month ended'),
+    whole: describe(z.boolean(), 'True when nothing of the month is missing. If it is false, `notRecorded` says how much is'),
+    notRecorded: describe(
+      z.object({
+        territoryMinutes: number('Minutes in which we may have missed captures'),
+        guildDays: number('Days without guild totals'),
+        raidRankings: number('Rankings of a single raid that we have no numbers of. There are five a day'),
+        worldMinutes: number("Minutes in which we didn't count the players"),
+      }),
+      'What is missing, counted from the first of the month',
+    ),
+    license,
+    notice: z.string(),
+    files: z.array(
+      z.object({
+        path: text('Where to get it, after the address'),
+        size: number('Bytes'),
+        sha256: text('Of the file as you download it, before you unpack it'),
+        rows: number('Without the line that names the columns'),
+      }),
+    ),
+  })
+  .meta({ id: 'Month' })
+export type Month = z.infer<typeof Month>
+
+export const MonthList = z
+  .object({
+    data: describe(z.array(Month), 'The newest revision of each month, newest first'),
+    replaced: describe(z.array(Month), 'Older revisions. Their files stay at their address'),
+  })
+  .meta({ id: 'MonthList', description: 'Every finished month that is published here' })
+export type MonthList = z.infer<typeof MonthList>
+
+/** The live API lists its months in the same form, but without the older revisions. */
+export const MonthAnswer = MonthList.pick({ data: true })
 
 const filled = (description: string) => describe(z.string().regex(/\S/), description)
 /** Setting one of these would change every row, or the scripts themselves. */

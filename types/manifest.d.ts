@@ -57,6 +57,15 @@ export type Index = {
     /** When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person */
     checkedAt: string
   }>
+  /** The history of each finished month */
+  months?: {
+    /** Where the list of all months is, seen from this index */
+    list: string
+    /** The newest month, such as "2026-12". Missing before there is one */
+    newest?: string
+    /** The licence of the files. Its text is in /LICENSE.txt */
+    license: string
+  }
 }
 
 export type Manifest = {

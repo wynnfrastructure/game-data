@@ -3,8 +3,10 @@ import { basename, dirname, join, relative } from 'node:path'
 import { CORRECTIONS } from './corrections.ts'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
+import { folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
+import type { MonthList } from './schemas.ts'
 import { problemsIn } from './validate.ts'
-import { DATA, everyFolder, folderOf, readManifest, replace } from './versions.ts'
+import { DATA, everyFolder, folderOf, LICENSE, readManifest, replace } from './versions.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const README = 'https://github.com/wynnfrastructure/game-data#readme'
@@ -39,7 +41,7 @@ const FOR_A_YEAR = 'Cache-Control: public, max-age=31536000, immutable'
  * Cloudflare adds these to every answer, also to "not found". So each version is named here: a rule for any version
  * would let a browser keep "not found" for a year, when it asks for a new version before that has reached every place.
  */
-async function headers(data: string, datasets: Dataset[]): Promise<string> {
+async function headers(data: string, datasets: Dataset[], history?: MonthList): Promise<string> {
   const rules = [
     ['/*', 'Access-Control-Allow-Origin: *'],
     [`/${INDEX}`, BRIEFLY],
@@ -47,17 +49,21 @@ async function headers(data: string, datasets: Dataset[]): Promise<string> {
     ['/types/*', 'Content-Type: text/plain; charset=utf-8'],
   ]
   // ponytail: Cloudflare reads 100 rules, so only the newest versions are kept for a year. Older ones are asked for again.
-  const newest = Math.floor((MOST_RULES - rules.length) / datasets.length) - 1
+  const newest = Math.floor((MOST_RULES - rules.length) / (datasets.length + 1)) - 1
   for (const dataset of datasets) {
     const folder = `/${dataset.name}/${dataset.version}`
     const versions = (await readManifest(data, dataset))?.versions ?? []
     rules.push([`${folder}/manifest.json`, BRIEFLY])
     rules.push(...versions.slice(-newest).map((version) => [`${folder}/${version}/*`, FOR_A_YEAR]))
   }
+  if (history) {
+    const revisions = [...history.data, ...history.replaced].slice(0, newest)
+    rules.push([`/${MONTHS}`, BRIEFLY], ...revisions.map((one) => [`/${folderOfMonth(one)}/*`, FOR_A_YEAR]))
+  }
   return rules.map(([address, header]) => `${address}\n  ${header}\n`).join('\n')
 }
 
-/** Copies what is new and gives back its paths. A file in a version folder is never replaced. */
+/** Copies what is new and gives back its paths. A file in a version folder is never replaced. Months are in the target already. */
 export async function publish(
   data: string,
   target: string,
@@ -83,11 +89,14 @@ export async function publish(
   await put(join(ROOT, 'LICENSE-DATA'), 'LICENSE.txt', false)
   await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
   await put(list, 'corrections.json', false)
-  await writeFile(join(target, '_headers'), await headers(data, datasets))
+  const history = await listIn(target)
+  await writeFile(join(target, '_headers'), await headers(data, datasets, history))
   await writeFile(join(target, '_redirects'), `/ ${README} 302\n`)
   for (const path of inPublishOrder(await versionedFiles(data, datasets)))
     await put(join(data, path), path, !isManifest(path))
-  const index = await indexOf(data, datasets)
+  const newest = history?.data[0]?.month
+  const months = history && { list: MONTHS, ...(newest && { newest }), license: LICENSE }
+  const index = await indexOf(data, datasets, months)
   if (index !== (await readFile(join(target, INDEX), 'utf8').catch(() => undefined))) {
     await replace(join(target, INDEX), (temporary) => writeFile(temporary, index))
     published.push(INDEX)

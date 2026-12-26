@@ -60,6 +60,28 @@
               "checkedAt"
             ]
           }
+        },
+        "months": {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "string",
+              "description": "Where the list of all months is, seen from this index"
+            },
+            "newest": {
+              "type": "string",
+              "description": "The newest month, such as \"2026-12\". Missing before there is one"
+            },
+            "license": {
+              "type": "string",
+              "description": "The licence of the files. Its text is in /LICENSE.txt"
+            }
+          },
+          "required": [
+            "list",
+            "license"
+          ],
+          "description": "The history of each finished month"
         }
       },
       "required": [

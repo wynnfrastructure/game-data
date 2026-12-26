@@ -10,6 +10,7 @@
   "scripts": {
     "generate": "node src/generate.ts",
     "validate": "node src/validate.ts",
+    "collect-months": "node src/months.ts",
     "publish-to": "node src/publish-to.ts",
     "schemas": "node src/write-schemas.ts",
     "typecheck": "tsc",

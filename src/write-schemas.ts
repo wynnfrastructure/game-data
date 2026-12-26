@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { z } from 'zod'
 import { DATASETS } from './datasets.ts'
-import { Changelog, Correction, Index, Manifest } from './schemas.ts'
+import { Changelog, Correction, Index, Manifest, MonthList } from './schemas.ts'
 
 type Schema = z.core.JSONSchema.JSONSchema
 
@@ -51,6 +51,8 @@ export function schemaFiles(): Record<string, string> {
       jsonSchema(z.array(Correction).describe("What we changed in Wynncraft's data, and why")),
     ),
     'types/manifest.d.ts': typesFile([Index, Manifest, Changelog, Correction]),
+    'schemas/months/v1/index.schema.json': asFile(jsonSchema(MonthList)),
+    'types/months-v1.d.ts': typesFile([MonthList]),
   }
   for (const { name, version, files: dataFiles } of DATASETS) {
     for (const [file, { schema, about }] of Object.entries(dataFiles))
