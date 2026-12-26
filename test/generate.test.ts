@@ -86,6 +86,13 @@ test('a new field from Wynncraft waits', async (context) => {
   assert.match(answer.text, /\[\]\.colour/)
 })
 
+test('a name from Wynncraft notifies nobody on GitHub', async (context) => {
+  const root = await temporaryFolder(context)
+  const { text } = await run(root, example({ pebbles: [...pebbles(3), { id: '@someone', weight: 1, touches: ['@nobody'] }] }))
+  assert.match(text, /someone|nobody/)
+  assert.doesNotMatch(text, /@\w/)
+})
+
 test('a new field waits even when nothing else changed', async (context) => {
   const root = await temporaryFolder(context)
   await started(root)

@@ -40,8 +40,9 @@ const countChanges = (changes: Record<string, FileChange>) =>
       `- ${name}.json: ${added.length} added, ${removed.length} removed, ${Object.keys(changed).length} changed`,
   )
 
+/** It goes into a pull request, where a name from Wynncraft such as "@someone" would notify that person on GitHub. */
 const report = (dataset: Dataset, title: string, lines: string[] = []) =>
-  [`### ${dataset.name}: ${title}`, '', ...lines, ''].join('\n')
+  [`### ${dataset.name}: ${title}`, '', ...lines, ''].join('\n').replaceAll('@', '@\u200b')
 
 export async function generate(dataset: Dataset, options: Options): Promise<{ outcome: Outcome; text: string }> {
   const { root, source, gameVersion } = options
