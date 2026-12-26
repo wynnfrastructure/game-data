@@ -192,7 +192,8 @@
       "required": [
         "type",
         "value"
-      ]
+      ],
+      "description": "Names of quests are written as in items/v1"
     },
     "Place": {
       "type": "object",

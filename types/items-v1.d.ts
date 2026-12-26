@@ -12,7 +12,7 @@ export type Charm = {
   base: Record<string, Stat>
   /** The bonuses it gives, by name */
   identifications: Record<string, Stat>
-  /** Such as "untradable" */
+  /** Such as "untradable". Missing when there is none */
   restriction?: string
   /** Where it drops, such as "normal", "lootchest" or "never" */
   dropRestriction: string
@@ -26,6 +26,7 @@ export type DropSource = {
   types: Array<string>
   name?: string
   event?: string
+  /** Missing when it has no single place, such as for guild rewards */
   location?: {
     x: number
     y: number
@@ -35,7 +36,7 @@ export type DropSource = {
 }
 
 export type EnemyDrop = {
-  /** The enemy */
+  /** The enemy, without colour codes */
   name: string
   /** Empty when Wynncraft doesn't say where */
   locations: Array<{
@@ -61,7 +62,7 @@ export type Gear = {
   level: number
   /** The only class that can use it */
   class?: string
-  /** The quest it needs */
+  /** The quest it needs, written as in the requirements in map/v1 */
   quest?: string
   /** The skill points it needs */
   skillPoints: Record<string, number>
@@ -73,13 +74,13 @@ export type Gear = {
   base: Record<string, Stat>
   /** The bonuses it gives, by name */
   identifications: Record<string, Stat>
-  /** True when it needs no identifying */
+  /** True when there is nothing to identify: you get it identified, or none of its bonuses vary */
   identified: boolean
-  /** What each major ID does, by name */
-  majorIds: Record<string, Array<Text>>
+  /** By ID, such as "PHANTOM_SLIP". Wynncraft uses these IDs for sets. For gear it gives only the shown name, so we make the ID from that: in capitals, without apostrophes, and with _ between words */
+  majorIds: Record<string, MajorId>
   /** IDs in sets.json */
   sets: Array<string>
-  /** Such as "untradable" */
+  /** Such as "untradable". Missing when there is none */
   restriction?: string
   /** Where it drops, such as "normal", "lootchest" or "never" */
   dropRestriction: string
@@ -117,7 +118,7 @@ export type Ingredient = {
   skills: Array<string>
   /** The bonuses it gives, by name */
   identifications: Record<string, Stat>
-  /** Changes to crafted gear only */
+  /** Changes to crafted gear only. durabilityModifier is in thousandths: -1000 is one point less */
   itemOnly: Record<string, number>
   /** Changes to food, potions and scrolls only */
   consumableOnly: Record<string, number>
@@ -129,15 +130,24 @@ export type Ingredient = {
 }
 
 export type ItemSet = {
-  /** The name of the set */
+  /** Wynncraft's internal name. It stays the same when the shown name changes */
   id: string
-  /** IDs in gear.json */
+  /** The name shown in the game */
+  name: string
+  /** IDs in gear.json. Empty for sets whose parts Wynncraft doesn't list */
   parts: Array<string>
   /** The total bonus, by how many parts are worn */
   bonuses: Record<string, {
+    /** IDs of major IDs, the same as in gear.json */
     majorIds: Array<string>
     identifications: Record<string, number>
   }>
+}
+
+export type MajorId = {
+  /** The name shown in the game */
+  name: string
+  description: Array<Text>
 }
 
 /** A refined gathering material, used in recipes */
@@ -177,7 +187,7 @@ export type Recipe = {
   }>
   /** Missing for rings, bracelets and necklaces */
   healthOrDamage?: Range
-  /** 1000 is one point. Only for gear */
+  /** In thousandths: 1000 is one point. Only for gear */
   durability?: Range
   /** In seconds. Only for food, potions and scrolls */
   duration?: Range
@@ -186,7 +196,7 @@ export type Recipe = {
   xp: number
 }
 
-/** For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies */
+/** For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies */
 export type Stat = {
   min: number
   max: number
@@ -216,9 +226,11 @@ export type Tome = {
   tier: string
   /** The combat level it needs */
   level: number
+  /** Only for what looks like an old copy of another tome: the ID of the tome that has this name now. Players can still own a copy. Its other values are nearly always the same */
+  oldCopyOf?: string
   /** The bonuses it gives, by name */
   identifications: Record<string, Stat>
-  /** Such as "untradable" */
+  /** Such as "untradable". Missing when there is none */
   restriction?: string
   /** Where it drops, such as "normal", "lootchest" or "never" */
   dropRestriction: string
@@ -240,8 +252,9 @@ export type Tool = {
   /** The gathering level it needs */
   level: number
   gatheringSpeed: number
+  /** In points, not in thousandths as for recipes and ingredients */
   durability: number
-  /** Such as "untradable" */
+  /** Such as "untradable". Missing when there is none */
   restriction?: string
   /** Where it drops, such as "normal", "lootchest" or "never" */
   dropRestriction: string

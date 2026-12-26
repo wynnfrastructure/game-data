@@ -50,7 +50,7 @@
           "additionalProperties": {
             "type": "number"
           },
-          "description": "Changes to crafted gear only"
+          "description": "Changes to crafted gear only. durabilityModifier is in thousandths: -1000 is one point less"
         },
         "consumableOnly": {
           "type": "object",
@@ -118,14 +118,14 @@
         "max",
         "raw"
       ],
-      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies"
+      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies"
     },
     "EnemyDrop": {
       "type": "object",
       "properties": {
         "name": {
           "type": "string",
-          "description": "The enemy"
+          "description": "The enemy, without colour codes"
         },
         "locations": {
           "type": "array",
