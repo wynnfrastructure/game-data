@@ -15,6 +15,8 @@ export type Camp = {
 }
 
 export type GatheringNode = {
+  /** Made by us from the resource, the type and the place, as Wynncraft gives them. It stays the same when we correct one of them, and changes when Wynncraft does */
+  id: string
   /** Such as "COPPER". Wynncraft doesn't say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don't: "DERNIC" can be all four, and "MOLTEN" can be ore or fish */
   resource: string
   /** NODE, WALL or CORNER */
@@ -29,6 +31,8 @@ export type GatheringNode = {
 
 /** A place on the official map */
 export type Marker = {
+  /** Made by us from the name, the icon and the place, as Wynncraft gives them. It stays the same when we correct one of them, and changes when Wynncraft does */
+  id: string
   name: string
   icon: string
   x: number

@@ -15,7 +15,7 @@
         },
         "id": {
           "type": "string",
-          "description": "The ID of the row. For a row without one, what changelog.json calls it"
+          "description": "The ID of the row"
         },
         "field": {
           "type": "string",

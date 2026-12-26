@@ -29,7 +29,7 @@ New data goes in by itself, unless a check stops it:
 | A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. Change the rule in the README too.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. The README gives that rule as well.
 
 `npm run check` runs the tests and checks every published file and every correction. After a change to `src/schemas.ts`, run `npm run schemas`.
 

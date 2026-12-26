@@ -493,7 +493,10 @@ const territory = ({ name, location, links, resources }: from.UpstreamTerritory)
       .map(({ type, baseGeneration }) => ({ type, perHour: baseGeneration })),
   }
 }
-const at = ({ x, y, z }: { x: number; y: number; z: number }) => `${x},${y},${z}`
+
+/** Wynncraft has no ID for these, so what tells them apart is one. */
+const withId = <Place extends { x: number; y: number; z: number }>(places: Place[], label: (place: Place) => string) =>
+  distinct(places).map((place) => ({ id: `${label(place)} ${place.x},${place.y},${place.z}`, ...place }))
 
 const map: Dataset = {
   name: 'map',
@@ -503,14 +506,14 @@ const map: Dataset = {
       about: 'Shops, crafting stations, quests and other icons on the official map',
       schema: shapes.Marker,
       sources: [ENDPOINTS.markers],
-      key: (row) => `${row.name} ${row.icon} ${at(row)}`,
+      key: byId,
       groups: by('icon'),
     },
     'gathering-nodes': {
       about: 'Every ore, tree, crop and fish',
       schema: shapes.GatheringNode,
       sources: [ENDPOINTS.gatheringNodes],
-      key: (row) => `${row.resource} ${row.type} ${at(row)}`,
+      key: byId,
       groups: by('resource'),
     },
     'world-events': {
@@ -548,8 +551,8 @@ const map: Dataset = {
       location: present(row.location),
     })
     return {
-      markers: distinct(await read(ENDPOINTS.markers)),
-      'gathering-nodes': distinct(await read(ENDPOINTS.gatheringNodes)),
+      markers: withId(await read(ENDPOINTS.markers), ({ name, icon }) => `${name} ${icon}`),
+      'gathering-nodes': withId(await read(ENDPOINTS.gatheringNodes), ({ resource, type }) => `${resource} ${type}`),
       'world-events': (await read(ENDPOINTS.worldEvents)).map((event) => ({
         ...activity(event),
         rewardsByLevel: event.rewardPerLevel ?? {},

@@ -9,6 +9,10 @@
     "Marker": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Made by us from the name, the icon and the place, as Wynncraft gives them. It stays the same when we correct one of them, and changes when Wynncraft does"
+        },
         "name": {
           "type": "string"
         },
@@ -26,6 +30,7 @@
         }
       },
       "required": [
+        "id",
         "name",
         "icon",
         "x",

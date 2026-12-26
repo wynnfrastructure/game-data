@@ -350,12 +350,23 @@ export const Aspect = z
   })
   .meta({ id: 'Aspect' })
 
+const placeId = (parts: string) =>
+  text(`Made by us from ${parts}, as Wynncraft gives them. It stays the same when we correct one of them, and changes when Wynncraft does`)
+
 export const Marker = z
-  .object({ name: z.string(), icon: z.string(), x: z.number(), y: z.number(), z: z.number() })
+  .object({
+    id: placeId('the name, the icon and the place'),
+    name: z.string(),
+    icon: z.string(),
+    x: z.number(),
+    y: z.number(),
+    z: z.number(),
+  })
   .meta({ id: 'Marker', description: 'A place on the official map' })
 
 export const GatheringNode = z
   .object({
+    id: placeId('the resource, the type and the place'),
     resource: text(
       'Such as "COPPER". Wynncraft doesn\'t say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don\'t: ' +
         '"DERNIC" can be all four, and "MOLTEN" can be ore or fish',
@@ -594,7 +605,7 @@ const filled = (description: string) => describe(z.string().regex(/\S/), descrip
 export const Correction = z
   .object({
     file: text('The dataset and the file, such as "items/gear"'),
-    id: text('The ID of the row. For a row without one, what changelog.json calls it'),
+    id: text('The ID of the row'),
     field: text('Written as in changelog.json, such as "links" or "identifications.rawHealth"'),
     wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
     ours: describe(side, 'The value in our file. Missing when we leave it out'),

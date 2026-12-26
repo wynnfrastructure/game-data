@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
+import { publish } from '../src/publish-to.ts'
 import type { Correction } from '../src/schemas.ts'
 import { readCurrent } from '../src/versions.ts'
 import { ENDPOINTS, type Endpoint, type Source } from '../src/wynncraft.ts'
@@ -83,10 +84,12 @@ interface MadeUp {
   items?: { type: string }[]
   sets?: Record<string, object>
   camps?: object[]
+  markers?: object[]
+  nodes?: object[]
 }
 
 /** What a test leaves out gets one plain row, because an empty file is refused. */
-function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
+function answers({ items = [], sets, camps, markers, nodes }: MadeUp): Map<string, unknown> {
   const plain = [
     helmet('Some Hat'),
     tome('Some Tome'),
@@ -100,8 +103,8 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
     [ENDPOINTS.items, all],
     [ENDPOINTS.recipes, [recipe]],
     [ENDPOINTS.sets, sets ?? { Some: set('some', { bonuses: withMajorId }) }],
-    [ENDPOINTS.markers, [{ name: 'Shop', icon: 'shop.png', x: 1, y: 1, z: 1 }]],
-    [ENDPOINTS.gatheringNodes, [{ resource: 'OAK', type: 'NODE', level: 1, x: 1, y: 1, z: 1, angle: 0 }]],
+    [ENDPOINTS.markers, markers ?? [{ name: 'Shop', icon: 'shop.png', x: 1, y: 1, z: 1 }]],
+    [ENDPOINTS.gatheringNodes, nodes ?? [{ resource: 'OAK', type: 'NODE', level: 1, x: 1, y: 1, z: 1, angle: 0 }]],
     [ENDPOINTS.worldEvents, [{ ...activity('Event'), rewardPerLevel: null, location: [], schedule: null }]],
     [
       ENDPOINTS.timeTrials,
@@ -461,6 +464,55 @@ test('an item that was gone for a while still has its earlier names', async (con
   await update([shownAs('Hood')])
   await update([helmet('Other')])
   assert.deepEqual(await namesIn(await update([shownAs('Crown')])), [['Crown', 'Cap until 1.1', 'Hood until 1.3']])
+})
+
+const shop = (name: string, x: number) => ({ name, icon: 'shop.png', x, y: 2, z: -3 })
+const oak = { resource: 'OAK', type: 'NODE', level: 1, x: 1, y: 2, z: -3, angle: 0 }
+const [SHOP, OAK] = ['Shop shop.png 1,2,-3', 'OAK NODE 1,2,-3']
+const wrongPlace = (more: Partial<Correction>): Correction => ({
+  file: 'map/markers', id: SHOP, field: 'x', wynncraft: 1, ours: 10, reason: 'It is not there', proof: 'Invented', ...more,
+})
+
+test('every field of a marker and a gathering node can be corrected, and their IDs stay', async (context) => {
+  const root = await temporaryFolder(context)
+  const madeUp = { markers: [shop('Shop', 1), shop('Shop', 5)], nodes: [oak] }
+  const corrections = [
+    wrongPlace({}),
+    wrongPlace({ field: 'name', wynncraft: 'Shop', ours: 'Bank' }),
+    wrongPlace({ file: 'map/gathering-nodes', id: OAK, field: 'y', wynncraft: 2, ours: 20 }),
+  ]
+  const list = join(await temporaryFolder(context), 'corrections.json')
+  await writeFile(list, JSON.stringify(corrections))
+  const publishMap = async () =>
+    publish(root, await temporaryFolder(context), DATASETS.filter(({ name }) => name === 'map'), list)
+
+  assert.equal((await run(root, 'map', madeUp)).outcome, 'written')
+  await publishMap()
+  const { file } = await run(root, 'map', madeUp, { corrections, accept: true })
+  await publishMap()
+  assert.deepEqual(await file('markers'), [
+    { id: SHOP, ...shop('Bank', 10) },
+    { id: 'Shop shop.png 5,2,-3', ...shop('Shop', 5) },
+  ])
+  assert.deepEqual(await file('gathering-nodes'), [{ id: OAK, ...oak, y: 20 }])
+  assert.equal((await run(root, 'map', madeUp, { corrections })).outcome, 'unchanged')
+})
+
+test('a correction of a marker that moved waits, also when another one is at its place now', async (context) => {
+  const markers = [shop('Shop', 7), shop('Bank', 1)]
+  const { outcome, text } = await run(await temporaryFolder(context), 'map', { markers }, { corrections: [wrongPlace({})] })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /The correction of the x of "Shop shop\.png 1,2,-3" .* the row is gone/)
+})
+
+test('two gathering nodes with one ID are never taken in, so a correction cannot hit the wrong one', async (context) => {
+  const root = await temporaryFolder(context)
+  const corrections = [wrongPlace({ file: 'map/gathering-nodes', id: OAK, field: 'level', wynncraft: 1, ours: 5 })]
+  await run(root, 'map', { nodes: [oak] }, { corrections })
+  const { outcome, text, file } = await run(root, 'map', { nodes: [oak, { ...oak, level: 9 }] }, { corrections, accept: true })
+  assert.equal(outcome, 'blocked')
+  assert.match(text, /same ID twice: OAK NODE 1,2,-3/)
+  assert.deepEqual(await file('gathering-nodes'), [{ id: OAK, ...oak, level: 5 }])
 })
 
 const bonusesOf = async (context: TestContext): Promise<Bonus[]> => (await written(context, {}))('bonuses')

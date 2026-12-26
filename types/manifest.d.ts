@@ -23,7 +23,7 @@ export type Changelog = {
 export type Correction = {
   /** The dataset and the file, such as "items/gear" */
   file: string
-  /** The ID of the row. For a row without one, what changelog.json calls it */
+  /** The ID of the row */
   id: string
   /** Written as in changelog.json, such as "links" or "identifications.rawHealth" */
   field: string

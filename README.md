@@ -102,7 +102,8 @@ Every file is a list of rows.
 
 ### IDs and names
 
-- **Store the `id`.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
+- **Store the `id`.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp".
+- **Markers and gathering nodes** have no ID at Wynncraft, so we make one from what it gives: the name, icon and place of a marker, such as `Cooking Station Profession_Cooking.png 1338,29,-1284`, or the resource, type and place of a node, such as `ACACIA NODE -185,96,-1044`. It changes when Wynncraft moves or renames the thing, but not when we correct it.
 - **An ID is unique in its file,** not between files. "Charred Bone" is a spear and an ingredient.
 - **To find an item by a name,** look at `name` and `otherName` first, and only then at `earlierNames`:
   - `otherName` is for ascended mythics. The item with the ID "Masterwork Warp" shows just "Warp" in the game, but items shared from [Wynntils](https://github.com/Wynntils/Wynntils) say "Ascended Warp".
@@ -221,6 +222,7 @@ You can do all of this in your browser.
    | Something missing from a list | Leave it out | The missing entry |
 
    - For a field inside another, write the way to it, such as `identifications.manaRegen`. Then give the whole `{ min, max, raw }`.
+   - The `id` of a marker or a gathering node has its name and place in it. Copy it whole, even when a part of it is what you correct.
    - A link or a lock between two abilities needs a correction for each of the two.
    - The proof says where you saw it, with links, and whether anyone has looked in the game.
 4. **Press "Commit changes...", "Propose changes" and "Create pull request".**

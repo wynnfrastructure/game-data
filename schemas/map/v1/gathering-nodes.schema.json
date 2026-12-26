@@ -9,6 +9,10 @@
     "GatheringNode": {
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string",
+          "description": "Made by us from the resource, the type and the place, as Wynncraft gives them. It stays the same when we correct one of them, and changes when Wynncraft does"
+        },
         "resource": {
           "type": "string",
           "description": "Such as \"COPPER\". Wynncraft doesn't say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don't: \"DERNIC\" can be all four, and \"MOLTEN\" can be ore or fish"
@@ -35,6 +39,7 @@
         }
       },
       "required": [
+        "id",
         "resource",
         "type",
         "level",
