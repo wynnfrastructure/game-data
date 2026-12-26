@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 permissions:
   contents: read
 jobs:
@@ -11,6 +12,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          # For a pull request, this is what it was merged into as well.
+          fetch-depth: 2
+      - name: Refuse changes to data that the update didn't make
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login != 'github-actions[bot]' &&
+          !contains(github.event.pull_request.labels.*.name, 'data-by-hand')
+        run: |
+          git diff --quiet HEAD^1 HEAD -- data || {
+            echo '::error::This pull request changes data/, and only the update may do that. Take those changes out. To correct a mistake, change corrections.json, as the README explains.'
+            exit 1
+          }
       - uses: actions/setup-node@v6
         with:
           node-version: 26

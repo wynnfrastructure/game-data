@@ -48,6 +48,8 @@ The workflow "Generate data" does the same, and then publishes what is on `main`
 
 It opens a pull request with what changed and what to look at. When `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when nothing is left to update, unless something is blocked.
 
+**A pull request that changes `data/` fails its check,** unless the workflow opened it. When you mean it, look at every changed line and then set the label `data-by-hand`, which only people with rights here can do. The check itself is part of the pull request, so look at changes to `.github/` too.
+
 GitHub has to be allowed to open pull requests: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests". The rest is in Settings, Secrets and variables, Actions:
 
 | Name | Kind | What |
@@ -68,7 +70,7 @@ A run that worked sends an empty report to Healthchecks.io, without logs. Data t
 git checkout <commit> -- data/items/v1/manifest.json
 ```
 
-Commit that and merge it into `main`. It is published like any other change. The newer version doesn't come back by itself: from now on, newer data for that dataset waits in a pull request until you merge one.
+Commit that and merge it into `main`, with the label `data-by-hand` on the pull request. It is published like any other change. The newer version doesn't come back by itself: from now on, newer data for that dataset waits in a pull request until you merge one.
 
 If `npm run check` then says that a correction has no such row, that version is older than the row. Take the correction out for as long.
 
