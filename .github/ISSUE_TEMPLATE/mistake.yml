@@ -1,0 +1,29 @@
+name: Report a mistake
+description: Something in the data is wrong or missing
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping. Everyone can read what you write here. If you can edit files on GitHub, you can also [correct it yourself](https://github.com/wynnfrastructure/game-data#correct-a-mistake).
+  - type: input
+    id: what
+    attributes:
+      label: Which item or place is it?
+      description: The name as the game shows it, or the ID from the file. For a place, also the coordinates.
+      placeholder: Az, or the marker "Blacksmith" at -1145, 65, -2404
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: What the file says, and what it should say.
+      placeholder: The file says that Az needs level 74. It should be 75.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How do you know?
+      description: For example a screenshot from the game with the date, or a link. If you haven't seen it in the game yourself, say so.
+    validations:
+      required: true
