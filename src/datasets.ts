@@ -253,8 +253,8 @@ const items: Dataset = {
 
 /** Names of abilities that no longer exist but that Wynncraft still sends as links or locks. */
 const GONE_ABILITIES = new Set([
-  '', ' ', 'bladeStorm', 'boomerang', 'darkArts', 'fluidHealing', 'goombaStomp', 'maskRotation', 'powershots',
-  'radiantDevotee', 'ridicule', 'seance', 'sharpHealing', 'timelock', 'warscreamGrade3',
+  '', ' ', 'bladeStorm', 'boomerang', 'darkArts', 'fluidHealing', 'goombaStomp', 'maskRotation', 'radiantDevotee',
+  'ridicule', 'seance', 'sharpHealing', 'timelock', 'warscreamGrade3',
 ])
 
 /** An ability's description names its archetype on a line of its own, such as "Trapper Archetype". */
@@ -276,8 +276,18 @@ async function buildAbilities(read: from.Read): Promise<Rows> {
       icon: archetype.icon,
     }))
     const nodes = Object.values(tree.pages).flatMap(Object.entries<(typeof tree.pages)[string][string]>)
-    const known = (links: string[] | null) => sorted((links ?? []).filter((id) => !GONE_ABILITIES.has(id) || nodes.some(([key]) => key === id)))
-    const isLinkedFrom = (id: string) => nodes.filter(([, node]) => node.links?.includes(id)).map(([key]) => key)
+    const ids = nodes.map(([id]) => id)
+    /** Wynncraft doesn't always write an ID with the same capitals. */
+    const spelled = (sent: string) =>
+      ids.find((id) => id === sent) ?? ids.find((id) => id.toLowerCase() === sent.toLowerCase()) ?? sent
+    /** Wynncraft often names a link or a lock on only one of its two abilities. */
+    const onBoth = (id: string, field: 'links' | 'locks') => {
+      const all = nodes.flatMap(([key, node]) => {
+        const named = (node[field] ?? []).map(spelled)
+        return key === id ? named : named.includes(id) ? [key] : []
+      })
+      return sorted([...new Set(all)].filter((other) => ids.includes(other) || !GONE_ABILITIES.has(other)))
+    }
     rows.archetypes.push(...archetypes)
     rows.abilities.push(
       ...nodes.map(([id, node]) => {
@@ -289,12 +299,12 @@ async function buildAbilities(read: from.Read): Promise<Rows> {
           archetype: archetypeIn(node.description, archetypes),
           cost: ABILITY_POINTS,
           requires: {
-            abilities: sorted(NODE),
+            abilities: sorted(NODE?.map(spelled)),
             archetype: ARCHETYPE && { id: ARCHETYPE.name, amount: ARCHETYPE.amount },
             combatLevel: COMBAT_LEVEL,
           },
-          links: known([...new Set([...(node.links ?? []), ...isLinkedFrom(id)])]),
-          blocks: known(node.locks),
+          links: onBoth(id, 'links'),
+          blocks: onBoth(id, 'locks'),
           page: node.page,
           position: node.coordinates,
           description: parseText(node.description),

@@ -237,7 +237,7 @@ export const Ability = z
       combatLevel: z.number().optional(),
     }),
     links: describe(z.array(z.string()), 'IDs of the abilities it is joined to in the tree'),
-    blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it"),
+    blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it. A lock is always on both abilities"),
     page: z.number(),
     position: describe(z.object({ x: z.number(), y: z.number() }), 'On its page: x 1 to 9, y 1 to 6'),
     description: z.array(Text),
