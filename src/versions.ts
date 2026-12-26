@@ -7,7 +7,8 @@ import { sortRows, type DataFile, type Dataset, type Row, type Rows } from './da
 import { Manifest, type Changelog } from './schemas.ts'
 
 export const DATA = join(import.meta.dirname, '../data')
-const NOTICE = 'Names and data belong to Wynncraft. This is not an official Wynncraft file.'
+export const NOTICE = 'Names and texts belong to Wynncraft. This is not an official Wynncraft file.'
+const LICENSE = 'MIT'
 const LINE = 120
 
 export const folderOf = (root: string, dataset: Dataset) => join(root, dataset.name, dataset.version)
@@ -99,11 +100,17 @@ export async function readRows(folder: string, dataset: Dataset): Promise<Rows> 
   return Object.fromEntries(await Promise.all(Object.keys(dataset.files).map(read)))
 }
 
+export async function readManifest(root: string, dataset: Dataset): Promise<Manifest | undefined> {
+  const file = join(folderOf(root, dataset), 'manifest.json')
+  if (!existsSync(file)) return undefined
+  // Manifests from before the licence was chosen don't name it.
+  return Manifest.parse({ license: LICENSE, ...JSON.parse(await readFile(file, 'utf8')) })
+}
+
 export async function readCurrent(root: string, dataset: Dataset): Promise<Published | undefined> {
-  const folder = folderOf(root, dataset)
-  if (!existsSync(join(folder, 'manifest.json'))) return undefined
-  const manifest = Manifest.parse(JSON.parse(await readFile(join(folder, 'manifest.json'), 'utf8')))
-  return { manifest, rows: await readRows(join(folder, manifest.current), dataset) }
+  const manifest = await readManifest(root, dataset)
+  if (!manifest) return undefined
+  return { manifest, rows: await readRows(join(folderOf(root, dataset), manifest.current), dataset) }
 }
 
 /** Writes beside the target first, so a crash never leaves half a file or half a version. */
@@ -147,7 +154,7 @@ export async function writeVersion(root: string, dataset: Dataset, next: NewVers
     })
   }
 
-  const earlier = (await readCurrent(root, dataset))?.manifest.versions ?? []
+  const earlier = (await readManifest(root, dataset))?.versions ?? []
   const describe = async (name: string) => {
     const content = await readFile(join(target, name))
     const file = dataset.files[name.replace(/\.json$/, '')]
@@ -166,6 +173,7 @@ export async function writeVersion(root: string, dataset: Dataset, next: NewVers
     current: next.version,
     gameVersion: next.gameVersion,
     fetchedAt: next.fetchedAt,
+    license: LICENSE,
     notice: NOTICE,
     files: await Promise.all([...Object.keys(next.files), 'changelog.json'].map(describe)),
     versions: [...earlier, next.version],

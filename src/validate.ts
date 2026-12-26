@@ -2,9 +2,9 @@ import { checkShape } from './checks.ts'
 import { DATASETS } from './datasets.ts'
 import { damagedFiles, DATA, readCurrent } from './versions.ts'
 
-export async function problemsIn(root: string): Promise<string[]> {
+export async function problemsIn(root: string, datasets = DATASETS): Promise<string[]> {
   const problems: string[] = []
-  for (const dataset of DATASETS) {
+  for (const dataset of datasets) {
     const current = await readCurrent(root, dataset)
     if (!current) continue
     const found = [...(await damagedFiles(root, dataset)), ...checkShape(dataset, current.rows).blocked]

@@ -422,12 +422,17 @@ export const LootPool = z
   })
   .meta({ id: 'LootPool' })
 
+const current = text('The newest version, and the name of its folder')
+const gameVersion = text('The newest game version Wynncraft had announced when this was fetched')
+const license = text('The licence of the files. Its text is in /LICENSE.txt')
+
 export const Manifest = z
   .object({
     dataset: z.string(),
-    current: text('The newest version, and the name of its folder'),
-    gameVersion: text('The newest game version Wynncraft had announced when this was fetched'),
+    current,
+    gameVersion,
     fetchedAt: z.string(),
+    license,
     notice: z.string(),
     files: z.array(
       z.object({
@@ -442,6 +447,28 @@ export const Manifest = z
   })
   .meta({ id: 'Manifest' })
 export type Manifest = z.infer<typeof Manifest>
+
+export const Index = z
+  .object({
+    notice: z.string(),
+    datasets: z.array(
+      z.object({
+        dataset: z.string(),
+        version: text('The form of the data, such as "v1"'),
+        manifest: text('Where its manifest is, seen from this index'),
+        current,
+        gameVersion,
+        license,
+        fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched from Wynncraft'),
+        checkedAt: describe(
+          z.iso.datetime(),
+          'When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person',
+        ),
+      }),
+    ),
+  })
+  .meta({ id: 'Index', description: 'Every dataset that is published here' })
+export type Index = z.infer<typeof Index>
 
 const side = z.unknown().optional()
 export const Changelog = z

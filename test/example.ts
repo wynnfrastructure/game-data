@@ -40,9 +40,9 @@ export const example = (rows: Rows, more: Partial<Dataset> = {}): Dataset => ({
   ...more,
 })
 
-export const source = (newFields: string[] = []): Source => ({
+export const source = (newFields: string[] = [], fetchedAt = '2026-01-02T03:04:05.000Z'): Source => ({
   read: () => Promise.reject(new Error('The example reads nothing')),
-  fetchedAt: () => '2026-01-02T03:04:05.000Z',
+  fetchedAt: () => fetchedAt,
   newFields,
 })
 

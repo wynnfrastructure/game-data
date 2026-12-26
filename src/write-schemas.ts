@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { z } from 'zod'
 import { DATASETS } from './datasets.ts'
-import { Changelog, Manifest } from './schemas.ts'
+import { Changelog, Index, Manifest } from './schemas.ts'
 
 type Schema = z.core.JSONSchema.JSONSchema
 
@@ -37,16 +37,17 @@ function typesFile(schemas: z.ZodType[]): string {
   const types = Object.entries(named)
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([name, schema]) => `${comment(schema, '')}export type ${name} = ${typeOf(schema)}\n`)
-  return `// Written by "npm run schemas". Change src/schemas.ts instead.\n\n${types.join('\n')}`
+  return `// SPDX-License-Identifier: MIT\n// Written by "npm run schemas". Change src/schemas.ts instead.\n\n${types.join('\n')}`
 }
 
 /** Every schema and type file, by its path in the repository. */
 export function schemaFiles(): Record<string, string> {
   const asFile = (schema: Schema) => `${JSON.stringify(schema, null, 2)}\n`
   const files: Record<string, string> = {
+    'schemas/index.schema.json': asFile(jsonSchema(Index)),
     'schemas/manifest.schema.json': asFile(jsonSchema(Manifest)),
     'schemas/changelog.schema.json': asFile(jsonSchema(Changelog)),
-    'types/manifest.d.ts': typesFile([Manifest, Changelog]),
+    'types/manifest.d.ts': typesFile([Index, Manifest, Changelog]),
   }
   for (const { name, version, files: dataFiles } of DATASETS) {
     for (const [file, { schema, about }] of Object.entries(dataFiles))

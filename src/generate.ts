@@ -1,6 +1,7 @@
 import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
+import { rememberCheck } from './dataset-index.ts'
 import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
 import { compareRows, contentHash, DATA, freeName, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
@@ -59,11 +60,11 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const hash = contentHash(files)
   const newFields = source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`)
   const asReasons = (found: string[]) => found.map((line) => `- **Look at this:** ${line}`)
-  if (current && hashOf(current.manifest.current) === hash)
-    return {
-      outcome: newFields.length > 0 && !options.accept ? 'waiting' : 'unchanged',
-      text: report(dataset, `still ${current.manifest.current}`, asReasons(newFields)),
-    }
+  if (current && hashOf(current.manifest.current) === hash) {
+    const outcome = newFields.length > 0 && !options.accept ? 'waiting' : 'unchanged'
+    if (outcome === 'unchanged') await rememberCheck(root, dataset, source.fetchedAt())
+    return { outcome, text: report(dataset, `still ${current.manifest.current}`, asReasons(newFields)) }
+  }
 
   const label = dataset.rotates ? source.fetchedAt().slice(0, 10) : gameVersion
   const version = await freeName(root, dataset, `${label}-${hash}`, current?.manifest)

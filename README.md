@@ -2,7 +2,7 @@
 
 Wynncraft's items, abilities, aspects, map places and loot as JSON files that any project can use.
 
-Names and data belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), and nothing in it is about players or guilds.
+Names and texts belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), and nothing in it is about players or guilds.
 
 ## Use it
 
@@ -20,6 +20,8 @@ console.log(gear.filter((item) => item.subType === 'bow' && item.tier === 'mythi
 ```
 
 Always start at `manifest.json`. It names the newest version and lists its files with their size and SHA-256.
+
+Published files also have an `index.json` at the root. It lists every dataset with its manifest, newest version, licence and two times: `fetchedAt`, when that version was fetched, and `checkedAt`, when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
 
 For TypeScript, copy the file you need from [`types/`](types/). It explains each field. [`schemas/`](schemas/) has the same as JSON Schema, for other languages.
 
@@ -129,8 +131,17 @@ Commit that. Turn the schedule off until the cause is fixed, or the next run bri
 npm run publish-to -- public
 ```
 
-This copies the files to the folder `public`, with the manifests last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. It also writes a `_headers` file, which tells Cloudflare how long to keep each file and lets any website read them. Nothing is sent anywhere.
+This copies the files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.
+
+It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
+
+- **`_headers`** lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
+- **`_redirects`** leads the bare address to this README.
+
+The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched.
 
 ## Licence
 
-The code is AGPL-3.0, in [LICENSE](LICENSE). That doesn't cover the files in `data/`: the names and texts in them belong to Wynncraft, and no licence has been chosen for them yet.
+- **The data, `schemas/` and `types/` are MIT,** in [LICENSE-DATA](LICENSE-DATA). So you can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
+- **The scripts are AGPL-3.0,** in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
+- **Names and texts from the game** belong to Wynncraft.

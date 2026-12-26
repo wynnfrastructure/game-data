@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Written by "npm run schemas". Change src/schemas.ts instead.
 
 /** A lootrun camp. What it drops is in loot/v1 */

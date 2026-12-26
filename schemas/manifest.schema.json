@@ -19,6 +19,10 @@
         "fetchedAt": {
           "type": "string"
         },
+        "license": {
+          "type": "string",
+          "description": "The licence of the files. Its text is in /LICENSE.txt"
+        },
         "notice": {
           "type": "string"
         },
@@ -69,6 +73,7 @@
         "current",
         "gameVersion",
         "fetchedAt",
+        "license",
         "notice",
         "files",
         "versions"
