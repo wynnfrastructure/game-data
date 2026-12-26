@@ -37,10 +37,10 @@ If you looked and the change is right, run the same command with `--accept`. A f
 
 The README explains [how to add one](README.md#correct-a-mistake), and [`types/manifest.d.ts`](types/manifest.d.ts) explains each field. After a merge, the next update puts it into a new version.
 
-- **Read the proof before you merge.** The checks only see whether a correction fits the data, not whether it is true.
-- **Only for a single wrong or missing fact.** What follows from a rule, such as removing colour codes, belongs in `src/datasets.ts`.
-- **When the entry to remove isn't copied exactly,** only the next update notices. It then says that the correction can go.
-- **A corrected name or text of a major ID on gear** also changes `major-ids.json`. No other field follows by itself.
+- Read the proof before you merge. The checks only see whether a correction fits the data, not whether it is true.
+- Only for a single wrong or missing fact. What follows from a rule, such as removing colour codes, belongs in `src/datasets.ts`.
+- When the entry to remove isn't copied exactly, only the next update notices. It then says that the correction can go.
+- A corrected name or text of a major ID on gear also changes `major-ids.json`. No other field follows by itself.
 
 ## On GitHub
 
@@ -48,7 +48,7 @@ The workflow "Generate data" does the same, and then publishes what is on `main`
 
 It opens a pull request with what changed and what to look at. When `COMMIT_PASSING_DATA` is `true`, data that passes every check goes straight to `main`, and only the rest becomes a pull request. Each run builds that pull request again from nothing, so don't add commits to its branch. It closes when nothing is left to update, unless something is blocked.
 
-**A pull request that changes `data/` fails its check,** unless the workflow opened it. When you mean it, look at every changed line and then set the label `data-by-hand`, which only people with rights here can do. The check itself is part of the pull request, so look at changes to `.github/` too.
+A pull request that changes `data/` fails its check, unless the workflow opened it. When you mean it, look at every changed line and then set the label `data-by-hand`, which only people with rights here can do. The check itself is part of the pull request, so look at changes to `.github/` too.
 
 GitHub has to be allowed to open pull requests: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests". The rest is in Settings, Secrets and variables, Actions:
 
@@ -88,7 +88,7 @@ The workflow sends that folder to one Cloudflare Worker without code, which [`wr
 
 It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
 
-- **`_headers`** lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
-- **`_redirects`** leads the bare address to the README.
+- `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
+- `_redirects` leads the bare address to the README.
 
 The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched. On GitHub, each run starts with the public index.
