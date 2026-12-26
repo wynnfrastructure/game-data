@@ -3,7 +3,7 @@ import { basename, dirname, join, relative } from 'node:path'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
 import { problemsIn } from './validate.ts'
-import { DATA, folderOf, readManifest, replace } from './versions.ts'
+import { DATA, everyFolder, folderOf, readManifest, replace } from './versions.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const README = 'https://github.com/wynnfrastructure/game-data#readme'
@@ -18,14 +18,13 @@ async function filesIn(folder: string): Promise<string[]> {
   return entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
 }
 
-/** Only what the manifests list, so leftovers of a crash stay here. */
+/** Every version stays public, also one that a person went back from. Leftovers of a crash stay here. */
 async function versionedFiles(data: string, datasets: Dataset[]): Promise<string[]> {
   const files: string[] = []
   for (const dataset of datasets) {
     const folder = folderOf(data, dataset)
-    const manifest = await readManifest(data, dataset)
-    if (!manifest) continue
-    for (const version of manifest.versions) files.push(...(await filesIn(join(folder, version))))
+    if (!(await readManifest(data, dataset))) continue
+    for (const version of await everyFolder(data, dataset)) files.push(...(await filesIn(join(folder, version))))
     files.push(join(folder, 'manifest.json'))
   }
   return files.filter((file) => file.endsWith('.json')).map((file) => relative(data, file))

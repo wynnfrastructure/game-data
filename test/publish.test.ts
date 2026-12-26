@@ -132,6 +132,31 @@ test('a check of a newer version says nothing about the older one that a person 
   assert.equal((await published(context, root)).index.datasets[0].checkedAt, MONDAY)
 })
 
+test('every version stays at its address, also one that a person went back from', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const before = await readFile(join(root, 'pebbles/v1/manifest.json'))
+  await check(root, pebbles(99), TUESDAY)
+  const newer = await published(context, root)
+  await writeFile(join(root, 'pebbles/v1/manifest.json'), before)
+  const { index, read, paths } = await published(context, root)
+  assert.notEqual(index.datasets[0].current, newer.index.datasets[0].current)
+  assert.deepEqual(paths, newer.paths)
+  for (const path of paths.filter((path) => path.endsWith('/pebbles.json')))
+    assert.equal(await read(path), await newer.read(path))
+})
+
+test('a version that was changed after a person went back from it is not published', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const before = await readFile(join(root, 'pebbles/v1/manifest.json'))
+  await check(root, pebbles(99), TUESDAY)
+  const { current } = JSON.parse(await readFile(join(root, 'pebbles/v1/manifest.json'), 'utf8'))
+  await writeFile(join(root, 'pebbles/v1/manifest.json'), before)
+  await writeFile(join(root, 'pebbles/v1', current, 'pebbles.json'), '[]\n')
+  await assert.rejects(published(context, root), /was changed after it was published/)
+})
+
 test('without the kept times, or with damaged ones, the last check is when the data was fetched', async (context) => {
   const root = await temporaryFolder(context)
   await check(root, pebbles(100), MONDAY)

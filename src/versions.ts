@@ -44,6 +44,10 @@ export const contentHash = (files: Record<string, string>) =>
 /** The hash in a version's name. A number after it means that the data came back to that state. */
 export const hashOf = (version: string) => /-([0-9a-f]{8})(?:-\d+)?$/.exec(version)?.[1]
 
+/** The folders of all versions. A manifest doesn't list the ones that a person went back from. */
+export const everyFolder = async (root: string, dataset: Dataset) =>
+  (await readdir(folderOf(root, dataset)).catch(() => [])).filter(hashOf)
+
 export const render = (dataset: Dataset, rows: Rows) =>
   Object.fromEntries(
     Object.entries(dataset.files).map(([name, file]) => [
@@ -193,7 +197,7 @@ export async function damagedFiles(root: string, dataset: Dataset): Promise<stri
     else if (sha256(content) !== file.sha256 || content.length !== file.size)
       problems.push(`${file.path} doesn't match the manifest`)
   }
-  for (const version of current.manifest.versions) {
+  for (const version of new Set([...current.manifest.versions, ...(await everyFolder(root, dataset))])) {
     const names = (await readdir(join(folder, version)).catch(() => [])).filter(
       (name) => name.endsWith('.json') && name !== 'changelog.json',
     )

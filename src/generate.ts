@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { rememberCheck } from './dataset-index.ts'
 import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
-import { withEarlierNames } from './earlier-names.ts'
+import { wentBackFrom, withEarlierNames } from './earlier-names.ts'
 import { compareRows, contentHash, DATA, freeName, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
 
@@ -86,6 +86,9 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
       current && { rows: current.rows, lookup: lookupWith() },
     ),
     ...unusualChanges(dataset, current?.rows ?? {}, rows, changes),
+    ...(current ? await wentBackFrom(root, dataset, current.manifest.current) : []).map(
+      (version) => `A person went back from ${version}, so newer data waits until one is accepted`,
+    ),
   ]
   const summary = current ? countChanges(changes) : ['- The first version']
   const reasons = asReasons(waiting)

@@ -1,21 +1,27 @@
-import { readdir, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { withoutMark, type Dataset, type Row, type Rows } from './datasets.ts'
 import type { Changelog, EarlierName } from './schemas.ts'
-import { folderOf, hashOf, readManifest, readRows } from './versions.ts'
+import { everyFolder, folderOf, readManifest, readRows } from './versions.ts'
 
-/** The folders of all versions, newest first. A manifest doesn't list the ones that a person went back from. */
+/** The folders of all versions, newest first. */
 async function everyVersion(root: string, dataset: Dataset): Promise<string[]> {
   const folder = folderOf(root, dataset)
   const listed = (await readManifest(root, dataset))?.versions ?? []
   const made = []
-  for (const version of (await readdir(folder).catch(() => [])).filter(hashOf)) {
+  for (const version of await everyFolder(root, dataset)) {
     const { fetchedAt = '' }: Changelog = JSON.parse(await readFile(join(folder, version, 'changelog.json'), 'utf8'))
     made.push({ version, fetchedAt, place: listed.indexOf(version) })
   }
   return made
     .sort((a, b) => b.fetchedAt.localeCompare(a.fetchedAt) || b.place - a.place)
     .map(({ version }) => version)
+}
+
+/** The newer versions that a person went back from, until a version is made after them. */
+export async function wentBackFrom(root: string, dataset: Dataset, current: string): Promise<string[]> {
+  const newestFirst = await everyVersion(root, dataset)
+  return newestFirst.slice(0, newestFirst.indexOf(current))
 }
 
 /** Finds each row in the newest version that has it. Mostly that is one version, but a new item makes it read them all. */

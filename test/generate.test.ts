@@ -178,6 +178,30 @@ test('a version made after going back never uses a folder with another changelog
   assert.equal(JSON.parse(await readFile(join(root, 'pebbles/v1', now, 'changelog.json'), 'utf8')).from, first)
 })
 
+test('after a person went back, newer data waits until one is accepted', async (context) => {
+  const root = await temporaryFolder(context)
+  const update = (count: number, minute: number, accept = false) =>
+    generate(example({ pebbles: pebbles(count) }), {
+      root, accept, gameVersion: '1.2.3', source: source([], `2026-01-02T03:0${minute}:00.000Z`),
+    })
+  await update(100, 0)
+  const file = join(root, 'pebbles/v1/manifest.json')
+  const before = await readFile(file, 'utf8')
+  await update(99, 1)
+  const mistaken = (await manifest(root))?.current
+  await writeFile(file, before)
+
+  assert.equal((await update(100, 2)).outcome, 'unchanged')
+  for (const count of [99, 98]) {
+    const answer = await update(count, 3)
+    assert.equal(answer.outcome, 'waiting')
+    assert.ok(answer.text.includes(`went back from ${mistaken}`), answer.text)
+  }
+  assert.equal(await readFile(file, 'utf8'), before)
+  assert.equal((await update(98, 4, true)).outcome, 'written')
+  assert.equal((await update(97, 5)).outcome, 'written')
+})
+
 test('changing more than half of a small file waits, and changing half does not', async (context) => {
   const root = await temporaryFolder(context)
   await run(root, example({ pebbles: pebbles(6) }))
