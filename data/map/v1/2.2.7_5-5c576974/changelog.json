@@ -1,0 +1,12 @@
+{
+  "from": "2.2.7_5-8a7c86a8",
+  "to": "2.2.7_5-5c576974",
+  "fetchedAt": "2026-12-26T20:58:25.840Z",
+  "files": {
+    "markers.json": {
+      "added": ["Scribing Station Profession_Scribing.png -823,66,-1497"],
+      "removed": ["Jeweling Station Profession_Jeweling.png -823,66,-1497"],
+      "changed": {}
+    }
+  }
+}
