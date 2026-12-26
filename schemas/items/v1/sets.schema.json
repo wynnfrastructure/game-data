@@ -37,7 +37,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "IDs of major IDs, the same as in gear.json"
+                "description": "IDs in major-ids.json"
               },
               "identifications": {
                 "type": "object",

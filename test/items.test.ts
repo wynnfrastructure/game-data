@@ -75,13 +75,16 @@ const activity = (name: string, requirements: object[] = []) => ({
 })
 const place = { type: 'X', location: null, rewards: [] }
 
+const set = (internalName: string, more: object = {}) => ({ internalName, parts: [], bonuses: {}, ...more })
+const withMajorId = { 2: { major: ['HASTE'], minor: {} } }
+
 interface MadeUp {
   items?: { type: string }[]
   sets?: Record<string, object>
   camps?: object[]
 }
 
-/** Each kind of item that a test leaves out gets one plain row, because an empty file is refused. */
+/** What a test leaves out gets one plain row, because an empty file is refused. */
 function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
   const plain = [
     helmet('Some Hat'),
@@ -95,7 +98,7 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
   const bodies: [Endpoint, unknown][] = [
     [ENDPOINTS.items, all],
     [ENDPOINTS.recipes, [recipe]],
-    [ENDPOINTS.sets, sets ?? { Some: { internalName: 'some', parts: [], bonuses: {} } }],
+    [ENDPOINTS.sets, sets ?? { Some: set('some', { bonuses: withMajorId }) }],
     [ENDPOINTS.markers, [{ name: 'Shop', icon: 'shop.png', x: 1, y: 1, z: 1 }]],
     [ENDPOINTS.gatheringNodes, [{ resource: 'OAK', type: 'NODE', level: 1, x: 1, y: 1, z: 1, angle: 0 }]],
     [ENDPOINTS.worldEvents, [{ ...activity('Event'), rewardPerLevel: null, location: [], schedule: null }]],
@@ -133,12 +136,12 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
   return new Map(bodies.map(([{ url }, body]) => [url, body]))
 }
 
-async function run(root: string, name: string, madeUp: MadeUp) {
+async function run(root: string, name: string, madeUp: MadeUp, accept = false) {
   const dataset = DATASETS.find((one) => one.name === name)
   assert.ok(dataset)
   const bodies = answers(madeUp)
   const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url)) as never
-  const result = await generate(dataset, { root, gameVersion: '1.2.3', source: { ...source(), read } })
+  const result = await generate(dataset, { root, accept, gameVersion: '1.2.3', source: { ...source(), read } })
   const current = (await readCurrent(root, dataset))?.manifest.current ?? ''
   const file = async (path: string) =>
     JSON.parse(await readFile(join(root, name, dataset.version, current, `${path}.json`), 'utf8'))
@@ -151,14 +154,13 @@ async function written(context: TestContext, madeUp: MadeUp, name = 'items') {
   return file
 }
 
-const set = (internalName: string, more: object = {}) => ({ internalName, parts: [], bonuses: {}, ...more })
-
 test('a set has its internal name as ID, and gear points at that', async (context) => {
   const file = await written(context, {
     items: [helmet('Relic Cap', { sets: ['fire Relic'] })],
-    sets: { 'fire Relic': set('fire relic', { parts: ['Relic Cap'] }) },
+    sets: { 'fire Relic': set('fire relic', { parts: ['Relic Cap'], bonuses: withMajorId }) },
   })
-  assert.deepEqual(await file('sets'), [{ id: 'fire relic', name: 'fire Relic', parts: ['Relic Cap'], bonuses: {} }])
+  const bonuses = { 2: { majorIds: ['HASTE'], identifications: {} } }
+  assert.deepEqual(await file('sets'), [{ id: 'fire relic', name: 'fire Relic', parts: ['Relic Cap'], bonuses }])
   assert.deepEqual((await file('gear'))[0].sets, ['fire relic'])
 })
 
@@ -179,6 +181,42 @@ test('a major ID has the same ID on gear and on sets', async (context) => {
     SAINTS_SELF_AID: { name: "Saint's Self-aid", description: [{ text: 'Heal' }] },
   })
   assert.deepEqual((await file('sets'))[0].bonuses['2'].majorIds, ['PHANTOM_SLIP', 'SAINTS_SELF_AID'])
+})
+
+test('each major ID on gear or on sets is one row, with the name and text that gear gives it', async (context) => {
+  const haste = { Haste: "<span style='color: #55ffff'>Haste:</span> Run faster" }
+  const file = await written(context, {
+    items: [
+      helmet('B', { majorIds: haste }),
+      helmet('A', { majorIds: { ...haste, "Saint's Self-aid": 'Heal' } }),
+      helmet('Bare'),
+    ],
+    sets: {
+      One: set('one', { bonuses: { 2: { major: ['HASTE', 'CYCLONICSMITE'], minor: {} } } }),
+      Two: set('two', { bonuses: { 2: { major: ['CYCLONICSMITE'], minor: {} }, 3: { major: [], minor: {} } } }),
+    },
+  })
+  assert.deepEqual(await file('major-ids'), [
+    { id: 'CYCLONICSMITE' },
+    { id: 'HASTE', name: 'Haste', description: [{ text: 'Haste:', color: '#55ffff' }, { text: ' Run faster' }] },
+    { id: 'SAINTS_SELF_AID', name: "Saint's Self-aid", description: [{ text: 'Heal' }] },
+  ])
+})
+
+test('gear that gives the same major ID another name or text makes the update wait', async (context) => {
+  const items = [
+    helmet('A', { majorIds: { Haste: 'Run faster', Magnet: 'Pull' } }),
+    helmet('B', { majorIds: { Haste: 'Run much faster', Magnet: 'Pull' } }),
+    helmet('C', { majorIds: { 'Self Aid': 'Heal' } }),
+    helmet('D', { majorIds: { 'Self-aid': 'Heal' } }),
+  ]
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', { items })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /gear\.json gives more than one name or text for these major IDs: HASTE, SELF_AID\n/)
+
+  const accepted = async (madeUp: MadeUp) =>
+    (await run(await temporaryFolder(context), 'items', madeUp, true)).file('major-ids')
+  assert.deepEqual(await accepted({ items }), await accepted({ items: items.toReversed() }))
 })
 
 test('a quest is written in one way on gear, in drops and in requirements', async (context) => {
@@ -359,7 +397,7 @@ test('bonuses that are not in the table make the update wait, and all are named'
       tome('Tome', { identifications: { onTome: varies } }),
       charm('Charm', { base: { inBase: varies }, identifications: { onCharm: varies } }),
     ],
-    sets: { Some: set('some', { bonuses: { 2: { major: [], minor: { onSet: 1, thorns: 1 } } } }) },
+    sets: { Some: set('some', { bonuses: { 2: { major: ['HASTE'], minor: { onSet: 1, thorns: 1 } } } }) },
   }
   const { outcome, text } = await run(await temporaryFolder(context), 'items', madeUp)
   assert.equal(outcome, 'waiting')

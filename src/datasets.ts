@@ -34,7 +34,7 @@ export interface Dataset {
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
   files: Record<string, DataFile>
-  /** What our own tables lack, or have wrong. A person has to look at it. */
+  /** What our own tables lack or have wrong, and what the rows disagree about. A person has to look at it. */
   gaps?: (rows: Rows) => string[]
   build: (read: from.Read, lookup: Lookup) => Promise<Rows>
 }
@@ -204,6 +204,26 @@ const material = (item: from.UpstreamMaterial) => ({
   lore: parseText(item.lore),
 })
 
+/** Sets give only an ID, and gear the name and the text as well. */
+function majorIds(rows: { gear: ReturnType<typeof gear>[]; sets: { bonuses: Record<string, { majorIds: string[] }> }[] }) {
+  const onSets = rows.sets.flatMap(({ bonuses }) => Object.values(bonuses)).flatMap((bonus) => bonus.majorIds)
+  const onGear = rows.gear.toSorted((a, b) => compare(a.id, b.id)).flatMap((row) => Object.entries(row.majorIds))
+  return Object.values({
+    ...Object.fromEntries(onSets.map((id) => [id, { id }])),
+    ...Object.fromEntries(onGear.map(([id, shown]) => [id, { id, ...shown }])),
+  })
+}
+
+function unclearMajorIds({ gear = [] }: Rows): string[] {
+  const onGear = gear.flatMap((row) => Object.entries(row.majorIds as object))
+  const unclear = [...Map.groupBy(onGear, ([id]) => id)]
+    .filter(([, all]) => new Set(all.map(([, shown]) => JSON.stringify(shown))).size > 1)
+    .map(([id]) => id)
+  return unclear.length > 0
+    ? [`gear.json gives more than one name or text for these major IDs: ${sorted(unclear).join(', ')}`]
+    : []
+}
+
 const items: Dataset = {
   name: 'items',
   version: 'v1',
@@ -213,7 +233,10 @@ const items: Dataset = {
       schema: shapes.Gear,
       sources: [ENDPOINTS.items],
       key: byId,
-      references: (row) => row.sets.map((id: string) => ({ file: 'items/sets', id })),
+      references: (row) => [
+        ...row.sets.map((id: string) => ({ file: 'items/sets', id })),
+        ...Object.keys(row.majorIds).map((id) => ({ file: 'items/major-ids', id })),
+      ],
       groups: by('subType', 'tier', 'class'),
     },
     tools: {
@@ -251,7 +274,10 @@ const items: Dataset = {
       schema: shapes.ItemSet,
       sources: [ENDPOINTS.sets],
       key: byId,
-      references: (row) => row.parts.map((id: string) => ({ file: 'items/gear', id })),
+      references: (row: z.infer<typeof shapes.ItemSet>) => [
+        ...row.parts.map((id) => ({ file: 'items/gear', id })),
+        ...Object.values(row.bonuses).flatMap((bonus) => bonus.majorIds.map((id) => ({ file: 'items/major-ids', id }))),
+      ],
     },
     tomes: {
       about: 'Tomes',
@@ -262,6 +288,12 @@ const items: Dataset = {
       groups: by('subType', 'tier'),
     },
     charms: { about: 'Charms', schema: shapes.Charm, sources: [ENDPOINTS.items], key: byId },
+    'major-ids': {
+      about: 'Every major ID on gear or on sets',
+      schema: shapes.MajorId,
+      sources: [ENDPOINTS.items, ENDPOINTS.sets],
+      key: byId,
+    },
     bonuses: { about: 'How the game shows each bonus', schema: shapes.Bonus, sources: [], key: byId },
     'attack-speeds': {
       about: 'How often each attack speed hits',
@@ -270,12 +302,12 @@ const items: Dataset = {
       key: byId,
     },
   },
-  gaps: gapsInTables,
+  gaps: (rows) => [...gapsInTables(rows), ...unclearMajorIds(rows)],
   async build(read) {
     const all = await read(ENDPOINTS.items)
     const recipes = await read(ENDPOINTS.recipes)
     const sets = await read(ENDPOINTS.sets)
-    return {
+    const rows = {
       gear: all.filter((item): item is from.UpstreamGear => GEAR_TYPES.has(item.type)).map((item) => gear(item, sets)),
       tools: all.filter((item) => item.type === 'tool').map(tool),
       ingredients: all.filter((item) => item.type === 'ingredient').map(ingredient),
@@ -306,6 +338,7 @@ const items: Dataset = {
       bonuses: BONUSES,
       'attack-speeds': Object.entries(HITS_PER_SECOND).map(([id, hitsPerSecond]) => ({ id, hitsPerSecond })),
     }
+    return { ...rows, 'major-ids': majorIds(rows) }
   },
 }
 

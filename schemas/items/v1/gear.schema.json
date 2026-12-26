@@ -95,7 +95,7 @@
             "type": "string"
           },
           "additionalProperties": {
-            "$ref": "#/$defs/MajorId"
+            "$ref": "#/$defs/GearMajorId"
           },
           "description": "By ID, such as \"PHANTOM_SLIP\". Wynncraft uses these IDs for sets. For gear it gives only the shown name, so we make the ID from that: in capitals, without apostrophes, and with _ between words"
         },
@@ -174,7 +174,7 @@
       ],
       "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies"
     },
-    "MajorId": {
+    "GearMajorId": {
       "type": "object",
       "properties": {
         "name": {

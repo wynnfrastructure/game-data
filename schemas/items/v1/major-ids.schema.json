@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/MajorId"
+  },
+  "description": "Every major ID on gear or on sets",
+  "$defs": {
+    "MajorId": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Such as \"PHANTOM_SLIP\", the same as on gear and on sets. How it is made for gear is said there"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game. Missing when only sets have it, because Wynncraft gives no more than an ID there"
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "description": "What it does, in words. Missing for the same ones as `name`, and for the same reason"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "description": "Like #ffaa00"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "strikethrough": {
+          "type": "boolean"
+        },
+        "font": {
+          "type": "string",
+          "description": "Only for text that needs another Wynncraft font, such as the icons in \"common\""
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "description": "A piece of text in one style. Join every `text` for the plain text"
+    }
+  }
+}

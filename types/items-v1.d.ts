@@ -100,7 +100,7 @@ export type Gear = {
   /** True when there is nothing to identify: you get it identified, or none of its bonuses vary */
   identified: boolean
   /** By ID, such as "PHANTOM_SLIP". Wynncraft uses these IDs for sets. For gear it gives only the shown name, so we make the ID from that: in capitals, without apostrophes, and with _ between words */
-  majorIds: Record<string, MajorId>
+  majorIds: Record<string, GearMajorId>
   /** IDs in sets.json */
   sets: Array<string>
   /** Such as "untradable". Missing when there is none */
@@ -112,6 +112,12 @@ export type Gear = {
   lore: Array<Text>
   emblem: string
   icon: Icon
+}
+
+export type GearMajorId = {
+  /** The name shown in the game */
+  name: string
+  description: Array<Text>
 }
 
 export type Icon = {
@@ -161,16 +167,19 @@ export type ItemSet = {
   parts: Array<string>
   /** The total bonus, by how many parts are worn */
   bonuses: Record<string, {
-    /** IDs of major IDs, the same as in gear.json */
+    /** IDs in major-ids.json */
     majorIds: Array<string>
     identifications: Record<string, number>
   }>
 }
 
 export type MajorId = {
-  /** The name shown in the game */
-  name: string
-  description: Array<Text>
+  /** Such as "PHANTOM_SLIP", the same as on gear and on sets. How it is made for gear is said there */
+  id: string
+  /** The name shown in the game. Missing when only sets have it, because Wynncraft gives no more than an ID there */
+  name?: string
+  /** What it does, in words. Missing for the same ones as `name`, and for the same reason */
+  description?: Array<Text>
 }
 
 /** A refined gathering material, used in recipes */

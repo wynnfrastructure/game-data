@@ -71,7 +71,9 @@ const DropSource = z
   })
   .meta({ id: 'DropSource' })
 
-const MajorId = z.object({ name: text('The name shown in the game'), description: z.array(Text) }).meta({ id: 'MajorId' })
+const GearMajorId = z
+  .object({ name: text('The name shown in the game'), description: z.array(Text) })
+  .meta({ id: 'GearMajorId' })
 
 export const Gear = z
   .object({
@@ -95,7 +97,7 @@ export const Gear = z
       'True when there is nothing to identify: you get it identified, or none of its bonuses vary',
     ),
     majorIds: describe(
-      z.record(z.string(), MajorId),
+      z.record(z.string(), GearMajorId),
       'By ID, such as "PHANTOM_SLIP". Wynncraft uses these IDs for sets. For gear it gives only the shown name, ' +
         'so we make the ID from that: in capitals, without apostrophes, and with _ between words',
     ),
@@ -197,7 +199,7 @@ export const ItemSet = z
       z.record(
         z.string(),
         z.object({
-          majorIds: describe(z.array(z.string()), 'IDs of major IDs, the same as in gear.json'),
+          majorIds: describe(z.array(z.string()), 'IDs in major-ids.json'),
           identifications: z.record(z.string(), z.number()),
         }),
       ),
@@ -242,6 +244,17 @@ export const Charm = z
     icon,
   })
   .meta({ id: 'Charm' })
+
+export const MajorId = z
+  .object({
+    id: text('Such as "PHANTOM_SLIP", the same as on gear and on sets. How it is made for gear is said there'),
+    name: text('The name shown in the game. Missing when only sets have it, because Wynncraft gives no more than an ID there').optional(),
+    description: describe(
+      z.array(Text),
+      'What it does, in words. Missing for the same ones as `name`, and for the same reason',
+    ).optional(),
+  })
+  .meta({ id: 'MajorId' })
 
 export const Bonus = z
   .object({

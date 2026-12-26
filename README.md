@@ -41,6 +41,7 @@ Every file is a list of rows.
 | | `recipes.json` | Crafting recipes |
 | | `sets.json` | Item sets and their bonuses |
 | | `tomes.json`, `charms.json`, `tools.json` | Tomes, charms and gathering tools |
+| | `major-ids.json` | Every major ID on gear or on sets, with its name and text |
 | | `bonuses.json` | The label, unit and order of each bonus in the game, whether lower is better, and its number in Wynntils |
 | | `attack-speeds.json` | The hits per second of each attack speed |
 | `abilities/v1` | `abilities.json` | Every ability in the five class trees |
@@ -62,7 +63,7 @@ Things that hold in every file:
 - **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player. `damageFromMobs` on charms is the only bonus whose best roll is `min`.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it, and are written in one way in every file.
-- **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear and on sets.
+- **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear, on sets and in `major-ids.json`. A few are only on sets. Those have no name and no text, because Wynncraft gives just the ID there.
 - **Durability of recipes and ingredients is in thousandths:** 1000 is one point.
 - **Tomes with `oldCopyOf`** look like old copies of another tome, and it says which one. Hide them in a list, but keep them for players who own one.
 - **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
@@ -86,7 +87,7 @@ To keep a copy up to date: read the manifest now and then, and when `current` is
 
 ## Not here
 
-- **Numbers for abilities.** Wynncraft gives their effect only as text.
+- **Numbers for abilities and major IDs.** Wynncraft gives their effect only as text. [WynnBuilder](https://github.com/wynnbuilder/wynnbuilder.github.io/tree/master/data) keeps numbers by hand, under GPL-3.0: `majid.json` in the folder of each game version has those of major IDs. Join them on the name and not on the ID, because a few of its IDs differ from ours, such as `HERO` for "Saviour's Sacrifice".
 - **Short numeric item IDs,** as some build links use. Wynncraft has none.
 - **Place names, map pictures and quest details.** Wynncraft's API doesn't give them.
 - **Guilds, and who holds a territory.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
@@ -111,6 +112,7 @@ New data goes in by itself, unless a check stops it:
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
 | Something points at an item, set, ability or territory that doesn't exist, only one of two territories names the other as its neighbour, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
+| Two pieces of gear give a different name or text for the same major ID | Waits for a person |
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
