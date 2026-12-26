@@ -46,7 +46,7 @@ Every file is a list of rows.
 | | `gathering-nodes.json` | Every ore, tree, crop and fish |
 | | `world-events.json`, `time-trials.json` | Where they are, what they need and what they give |
 | | `camps.json`, `raids.json` | Lootrun camps and raids |
-| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now |
+| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now. It rotates, and `fetchedAt` in the manifest says how old it is |
 
 Things that hold in every file:
 
@@ -56,7 +56,7 @@ Things that hold in every file:
 - **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. Bonuses of sets are plain numbers, because they never vary.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name.
-- **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. Raids show the rewards for the highest level.
+- **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
 
 ## Versions
 
@@ -100,10 +100,10 @@ New data goes in by itself, unless a check stops it:
 | A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
+| Something points at an item, set or ability that doesn't exist, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, and a code we can't read in `src/rewards.ts`.
 
 `npm run check` runs the tests and checks every published file. After a change to `src/schemas.ts`, run `npm run schemas`.
 

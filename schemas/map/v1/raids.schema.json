@@ -35,7 +35,7 @@
           }
         },
         "location": {
-          "description": "As Wynncraft gives it: inside the raid. The entrance is in markers.json, with the raid's name",
+          "description": "As Wynncraft gives it: inside the raid. Most entrances are in markers.json, with the raid's name. The one of Orphion's Nexus of Light isn't, because Wynncraft leaves it out",
           "$ref": "#/$defs/Place"
         }
       },

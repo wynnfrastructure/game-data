@@ -98,7 +98,7 @@ test('items are sorted into files, with every stat in one form', async () => {
   ])
 })
 
-test('a reward with a tier goes by its shown name, and one without by its internal name', async () => {
+test('a reward is found by its shown name with a tier and by its internal name without, and has its shown name', async () => {
   const reward = { type: 'ITEM', amount: 1, always: false }
   const rewards = [
     { ...reward, name: 'Twig', tier: 'FABLED' },
@@ -121,7 +121,7 @@ test('a reward with a tier goes by its shown name, and one without by its intern
       ['Twig', 'FABLED', 'Twig2'],
       ['Stick', 'MYTHIC', 'Stick'],
       ['Rusty Key', undefined, undefined],
-      ['Twig', undefined, 'Twig'],
+      ['Branch', undefined, 'Twig'],
     ],
   )
 })

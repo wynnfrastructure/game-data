@@ -14,7 +14,7 @@ export type Camp = {
 }
 
 export type GatheringNode = {
-  /** Such as "COPPER" */
+  /** Such as "COPPER". Wynncraft doesn't say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don't: "DERNIC" can be all four, and "MOLTEN" can be ore or fish */
   resource: string
   /** NODE, WALL or CORNER */
   type: string
@@ -51,7 +51,7 @@ export type Raid = {
   level?: number
   length?: string
   requirements: Array<Requirement>
-  /** As Wynncraft gives it: inside the raid. The entrance is in markers.json, with the raid's name */
+  /** As Wynncraft gives it: inside the raid. Most entrances are in markers.json, with the raid's name. The one of Orphion's Nexus of Light isn't, because Wynncraft leaves it out */
   location?: Place
 }
 
@@ -91,7 +91,10 @@ export type TimeTrial = {
     chests: Array<{
       amount: Range
       items: Array<{
+        /** The name to show. "Unknown reward" when Wynncraft only gives a code that we can't read */
         name: string
+        /** What Wynncraft sends when it gives no name, such as "GROOT IngredientBag1". Two rewards can share a name and differ only here, such as the crafter bags of two raids */
+        code?: string
         type: string
         tier?: string
         amount: number
@@ -116,6 +119,7 @@ export type WorldEvent = {
   name: string
   lore?: string
   difficulty?: string
+  /** The level of the event itself, which the game shows. The level that a player needs is the "COMBAT_LEVEL" in `requirements`, and is mostly lower */
   level?: number
   length?: string
   requirements: Array<Requirement>
