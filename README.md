@@ -227,7 +227,7 @@ You can do all of this in your browser.
    - The proof says where you saw it, with links, and whether anyone has looked in the game.
 4. **Press "Commit changes...", "Propose changes" and "Create pull request".**
 5. **Look at the checks** below your pull request. For your first one, we may have to start them.
-6. **A person reads your proof and merges it.** The next update then puts your value into a new version. You don't have to change anything in `data/`.
+6. **A person reads your proof and merges it.** The next update then puts your value into a new version. Leave `data/` as it is, because a change there fails the checks.
 
 **What the checks do:**
 
