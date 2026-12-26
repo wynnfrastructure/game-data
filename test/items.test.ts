@@ -2,11 +2,10 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
-import { isDeepStrictEqual } from 'node:util'
 import { DATASETS } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
 import type { Correction } from '../src/schemas.ts'
-import { DATA, readCurrent } from '../src/versions.ts'
+import { readCurrent } from '../src/versions.ts'
 import { ENDPOINTS, type Endpoint, type Source } from '../src/wynncraft.ts'
 import type { AttackSpeed, Bonus, Gear } from '../types/items-v1.d.ts'
 import { source, temporaryFolder } from './example.ts'
@@ -499,39 +498,53 @@ test('bonuses have the order of the lines on Warp in the game', async (context) 
   assert.deepEqual(bonuses.map(({ order }) => order), bonuses.map((_, index) => index + 1))
 })
 
-test('lower is better for damage taken and for what runs from high to low on gear', async (context) => {
-  const items = DATASETS.find(({ name }) => name === 'items')
-  assert.ok(items)
-  const gear = ((await readCurrent(DATA, items))?.rows.gear ?? []) as unknown as Gear[]
-  const runsDown = new Map<string, number>()
-  for (const [id, { min, max }] of gear.flatMap(({ identifications }) => Object.entries(identifications)))
-    runsDown.set(id, (runsDown.get(id) ?? 0) + Math.sign(min - max))
-  const costs = [...runsDown].flatMap(([id, balance]) => (balance > 0 ? [id] : []))
-  assert.equal(costs.length, 8)
+test('lower is better for spell costs and for damage taken from mobs', async (context) => {
+  const spells = ['1st', '2nd', '3rd', '4th'].flatMap((spell) => [`${spell}SpellCost`, `raw${spell}SpellCost`])
   assert.deepEqual(
     (await bonusesOf(context)).flatMap(({ id, lowerIsBetter }) => (lowerIsBetter ? [id] : [])),
-    [...costs, 'damageFromMobs'].sort(),
+    [...spells, 'damageFromMobs'].sort(),
   )
 })
 
-/** The rule for rolls, as the README gives it in words. */
-function rolled(id: string, raw: number) {
-  const [low, high] = raw > 0 === id.endsWith('SpellCost') ? [130, 70] : [30, 130]
-  const roll = (percent: number) => Math.floor((raw * percent + 50) / 100) || Math.sign(raw)
-  return { min: roll(low), max: roll(high), raw }
-}
+const wearing = (name: string, id: string, min: number, raw: number, max: number) =>
+  helmet(name, { identifications: { [id]: { min, raw, max } } })
 
-test('the rule for rolls in the README gives the range of nearly every bonus that varies', async () => {
-  const items = DATASETS.find(({ name }) => name === 'items')
-  assert.ok(items)
-  const { gear = [], tomes = [], charms = [] } = (await readCurrent(DATA, items))?.rows ?? {}
-  const varying = ([...gear, ...tomes, ...charms] as unknown as Gear[]).flatMap(({ id: item, identifications }) =>
-    Object.entries(identifications).flatMap(([id, range]) => (range.min === range.max ? [] : [{ item, id, range }])),
-  )
-  const others = varying.filter(({ id, range }) => !isDeepStrictEqual(range, rolled(id, range.raw)))
-  assert.ok(varying.length > 10_000)
-  // Wynncraft can make another exception, and that is no reason to stop an update.
-  assert.ok(others.length < varying.length / 1_000, `${others.length} differ, such as ${JSON.stringify(others.slice(0, 5))}`)
+test('a bonus that on most gear runs the other way than the table says makes the update wait', async (context) => {
+  const items = [
+    wearing('A', 'thorns', 13, 10, 7),
+    wearing('B', 'thorns', 13, 10, 7),
+    wearing('C', 'thorns', 3, 10, 13),
+    wearing('D', '1stSpellCost', -13, -10, -7),
+    wearing('E', '2ndSpellCost', -3, -10, -13),
+    wearing('F', 'poison', 3, 10, 13),
+  ]
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', { items })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /lowerIsBetter in bonuses\.json doesn't fit how these run on most gear: thorns, 1stSpellCost\n/)
+})
+
+test('rolls that do not follow the rule in the README make the update wait', async (context) => {
+  const fitting = [
+    wearing('A', 'thorns', 3, 10, 13),
+    wearing('B', 'manaRegen', -58, -45, -31),
+    wearing('C', '1stSpellCost', -3, -10, -13),
+    wearing('D', '1stSpellCost', 13, 10, 7),
+    wearing('E', 'thorns', 10, 10, 10),
+  ]
+  const after = async (...items: { type: string }[]) =>
+    run(await temporaryFolder(context), 'items', { items: [...fitting, ...items] })
+  assert.equal((await after()).outcome, 'written')
+  const { outcome, text } = await after(charm('Odd', { identifications: { lootBonus: { min: 5, raw: 10, max: 12 } } }))
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /rule for rolls in the README doesn't fit 1 of 5 bonuses that vary, such as lootBonus on Odd\n/)
+})
+
+test('a rare exception to the rule for rolls does not make the update wait', async (context) => {
+  const many = Array.from({ length: 1_000 }, (_, index) => wearing(`Hat ${index}`, 'thorns', 3, 10, 13))
+  const [one, other] = [wearing('One', 'poison', 5, 10, 12), wearing('Other', 'poison', 5, 10, 12)]
+  const after = async (items: { type: string }[]) => (await run(await temporaryFolder(context), 'items', { items })).outcome
+  assert.equal(await after([...many, one]), 'written')
+  assert.equal(await after([...many, one, other]), 'waiting')
 })
 
 test('each attack speed has its hits per second', async (context) => {

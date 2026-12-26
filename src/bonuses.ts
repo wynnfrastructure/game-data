@@ -103,13 +103,13 @@ const LINES: [id: string, label: string, unit: string, wynntilsNumber?: number][
   ['leveledLootBonus', 'Loot from Lv. X-Y content', '%', 28],
   ['damageFromMobs', 'Damage taken from mobs', '%', 8],
 ]
-const LOWER_IS_BETTER = /SpellCost$|^damageFromMobs$/
+const isSpellCost = (id: string) => id.endsWith('SpellCost')
 
 export const BONUSES = LINES.map(([id, label, unit, wynntilsNumber], index) => ({
   id,
   label,
   unit: unit || undefined,
-  lowerIsBetter: LOWER_IS_BETTER.test(id),
+  lowerIsBetter: isSpellCost(id) || id === 'damageFromMobs',
   order: index + 1,
   wynntilsNumber,
 }))
@@ -126,7 +126,9 @@ export const HITS_PER_SECOND: Record<string, number> = {
 
 const without = (known: Set<string>, found: string[]) => [...new Set(found)].filter((id) => !known.has(id)).sort()
 
-const averageDamage = (base: Record<string, { min: number; max: number }>) =>
+type Stat = { min: number; max: number; raw: number }
+
+const averageDamage = (base: Record<string, Stat>) =>
   Object.entries(base).reduce((sum, [id, { min, max }]) => sum + (id.endsWith('Damage') ? (min + max) / 2 : 0), 0)
 
 /** Attack speeds whose hits per second are wrong for most of their weapons. Wynncraft rounds the DPS. */
@@ -138,7 +140,36 @@ function unfitSpeeds(weapons: any[]): string[] {
   })
 }
 
-/** What a person has to correct in the tables here, because Wynncraft has it and they don't. */
+/** Only spell costs run from high to low. Less damage from mobs is better too, but that runs from low to high. */
+function unfitDirections(gear: any[]): string[] {
+  const upwards = new Map<string, number>()
+  for (const [id, { min, max }] of gear.flatMap(({ identifications }) => Object.entries<Stat>(identifications)))
+    upwards.set(id, (upwards.get(id) ?? 0) + Math.sign(max - min))
+  return BONUSES.map(({ id }) => id).filter((id) => (isSpellCost(id) ? 1 : -1) * (upwards.get(id) ?? 0) > 0)
+}
+
+const MOST_EXCEPTIONS = 0.001
+
+/** The rule for rolls, as the README gives it in words. */
+function rolled(id: string, raw: number) {
+  const [low, high] = raw > 0 === isSpellCost(id) ? [130, 70] : [30, 130]
+  const roll = (percent: number) => Math.floor((raw * percent + 50) / 100) || Math.sign(raw)
+  return { min: roll(low), max: roll(high) }
+}
+
+function unfitRolls(items: any[]): string[] {
+  const varying = items.flatMap((item) =>
+    Object.entries<Stat>(item.identifications).flatMap(([id, stat]) =>
+      stat.min === stat.max ? [] : [{ ...stat, rule: rolled(id, stat.raw), shown: `${id} on ${item.id}` }],
+    ),
+  )
+  const unfit = varying.filter(({ min, max, rule }) => min !== rule.min || max !== rule.max)
+  return unfit.length > varying.length * MOST_EXCEPTIONS
+    ? [`The rule for rolls in the README doesn't fit ${unfit.length} of ${varying.length} bonuses that vary, such as ${unfit[0]?.shown}`]
+    : []
+}
+
+/** What a person has to correct in the tables here or in the README, because Wynncraft has it another way. */
 export function gapsInTables(rows: Rows): string[] {
   const { gear = [], ingredients = [], tomes = [], charms = [], sets = [] } = rows as Record<string, any[]>
   const bonuses = [
@@ -153,8 +184,11 @@ export function gapsInTables(rows: Rows): string[] {
       gear.flatMap(({ attackSpeed }) => attackSpeed ?? []),
     ),
   }
+  const directions = unfitDirections(gear)
   return [
     ...Object.entries(missing).flatMap(([file, ids]) => (ids.length > 0 ? [`${file} doesn't have ${ids.join(', ')}`] : [])),
     ...unfitSpeeds(gear).map((speed) => `attack-speeds.json doesn't fit the average DPS of most weapons that are ${speed}`),
+    ...(directions.length > 0 ? [`lowerIsBetter in bonuses.json doesn't fit how these run on most gear: ${directions.join(', ')}`] : []),
+    ...unfitRolls([...gear, ...tomes, ...charms]),
   ]
 }
