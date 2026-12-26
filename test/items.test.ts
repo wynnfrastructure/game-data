@@ -292,6 +292,7 @@ test('an enemy is there once, with a clean name and all its places', async (cont
     items: [
       ingredient('Slime', [
         { name: '§eYahya`s Slug', coords: null },
+        { name: "Yahya's Slug", coords: [3, 3, 3, 1] },
         { name: "Yahya's Slug", coords: [2, 2, 2, 1] },
         { name: "Yahya's Slug ", coords: [[1, 1, 1, 1], [2, 2, 2, 1]] },
         { name: '§Fool Eater', coords: false },
@@ -300,7 +301,7 @@ test('an enemy is there once, with a clean name and all its places', async (cont
   })
   assert.deepEqual((await file('ingredients'))[0].droppedBy, [
     { name: 'Fool Eater', locations: [] },
-    { name: "Yahya's Slug", locations: [{ x: 1, y: 1, z: 1, radius: 1 }, { x: 2, y: 2, z: 2, radius: 1 }] },
+    { name: "Yahya's Slug", locations: [1, 2, 3].map((at) => ({ x: at, y: at, z: at, radius: 1 })) },
   ])
 })
 

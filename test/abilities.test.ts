@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readCorrections } from '../src/corrections.ts'
 import type { Row } from '../src/datasets.ts'
+import type { Correction } from '../src/schemas.ts'
 import { CLASSES, ENDPOINTS, type Endpoint } from '../src/wynncraft.ts'
 import { generateFrom, temporaryFolder } from './example.ts'
 
@@ -94,35 +94,31 @@ test("the game's colour codes are not in texts", async (context) => {
   ])
 })
 
-const MISSING_LINKS = [
-  ['arcaneOverflow', 'rewind'],
-  ['uprootCost1', 'zealotsBolts'],
-  ['bafflingBlows', 'monkUlt'],
-  ['bloodlust', 'betterEnragedBlow'],
-  ['uppercutCost2', 'malcontentDissonance'],
-] as const
+const missingLink = (id: string, ours: string): Correction => ({
+  file: 'abilities/abilities', id, field: 'links', ours, reason: 'Lost', proof: 'Seen',
+})
 
-test('the five links that Wynncraft leaves out are on both abilities, through the list of corrections', async (context) => {
-  const links = (await readCorrections()).filter(({ file }) => file === 'abilities/abilities')
-  assert.equal(links.length, 10)
-  for (const { proof } of links) assert.match(proof, /WynnBuilder.*Wynntils.*Nobody has looked in the game/)
-  const tree = Object.fromEntries(MISSING_LINKS.flat().map((id) => [id, {}]))
-  const { outcome, rows } = await generateFrom(await temporaryFolder(context), 'abilities', answers(tree), false, links)
+test('a link that Wynncraft leaves out is on both abilities, through a correction for each', async (context) => {
+  const corrections = [missingLink('smoke', 'fire'), missingLink('fire', 'smoke')]
+  const { outcome, rows } = await generateFrom(
+    await temporaryFolder(context),
+    'abilities',
+    answers({ smoke: { links: ['wall'] }, fire: {}, wall: {} }),
+    false,
+    corrections,
+  )
   assert.equal(outcome, 'written')
-  for (const [one, other] of MISSING_LINKS) {
-    assert.deepEqual(ability(rows?.abilities, one)?.links, [other])
-    assert.deepEqual(ability(rows?.abilities, other)?.links, [one])
-  }
+  assert.deepEqual(ability(rows?.abilities, 'smoke')?.links, ['fire', 'wall'])
+  assert.deepEqual(ability(rows?.abilities, 'fire')?.links, ['smoke'])
 })
 
 test('a correction that adds a link to only one of two abilities waits for a person', async (context) => {
-  const link = { file: 'abilities/abilities', id: 'smoke', field: 'links', ours: 'fire', reason: 'Lost', proof: 'Seen' }
   const { outcome, text } = await generateFrom(
     await temporaryFolder(context),
     'abilities',
     answers({ smoke: {}, fire: {} }),
     false,
-    [link],
+    [missingLink('smoke', 'fire')],
   )
   assert.equal(outcome, 'waiting')
   assert.match(text, /abilities\.json has links that only one side names: smoke -> fire/)

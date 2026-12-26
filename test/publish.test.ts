@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict'
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import files from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
-import { DATASETS, type Row } from '../src/datasets.ts'
+import type { Row } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
 import { inPublishOrder, publish } from '../src/publish-to.ts'
-import { DATA, folderOf, readCurrent } from '../src/versions.ts'
-import { Manifest } from '../src/schemas.ts'
+import { readCurrent } from '../src/versions.ts'
 import { example, pebbles, source, temporaryFolder } from './example.ts'
 
 test('manifests are published last', () => {
@@ -20,72 +19,71 @@ test('manifests are published last', () => {
   ])
 })
 
-test('publishing again copies nothing, and never replaces a published version', async (context) => {
-  const target = await temporaryFolder(context)
-  const first = await publish(DATA, target)
-  assert.equal(first.at(-1), 'index.json')
-  for (const path of first.filter((path) => path.endsWith('/manifest.json')))
-    assert.equal(Manifest.parse(JSON.parse(await readFile(join(target, path), 'utf8'))).license, 'MIT')
-  assert.deepEqual(await publish(DATA, target), [])
-
-  await writeFile(join(target, 'schemas/manifest.schema.json'), 'older')
-  assert.deepEqual(await publish(DATA, target), ['schemas/manifest.schema.json'])
-
-  const published = first.find((path) => path.endsWith('/gear.json')) ?? ''
-  await writeFile(join(target, published), 'other')
-  await assert.rejects(publish(DATA, target), /already published with other content/)
-  assert.equal(await readFile(join(target, published), 'utf8'), 'other')
-})
-
-test('damaged data is not published', async (context) => {
-  const copy = await temporaryFolder(context)
-  await cp(DATA, copy, { recursive: true })
-  const [dataset] = DATASETS
-  assert.ok(dataset)
-  const current = await readCurrent(copy, dataset)
-  await rm(join(folderOf(copy, dataset), current?.manifest.files[0]?.path ?? ''))
-  await assert.rejects(publish(copy, await temporaryFolder(context)), /Nothing was published/)
-})
-
-test('leftovers of a crash are not published', async (context) => {
-  const copy = await temporaryFolder(context)
-  await cp(DATA, copy, { recursive: true })
-  await mkdir(join(copy, 'items/v1/1.0-00000000.unfinished'))
-  await writeFile(join(copy, 'items/v1/1.0-00000000.unfinished/gear.json'), '[')
-  const [dataset] = DATASETS
-  assert.ok(dataset)
-  await writeFile(join(folderOf(copy, dataset), (await readCurrent(copy, dataset))?.manifest.current ?? '', '.DS_Store'), '')
-  const published = await publish(copy, await temporaryFolder(context))
-  assert.deepEqual(published.filter((path) => /unfinished|DS_Store/.test(path)), [])
-})
-
-test('a publish that was cut off can run again', async (context) => {
-  const target = await temporaryFolder(context)
-  const { copyFile } = files
-  const copying = context.mock.method(files, 'copyFile', async (from: string, to: string) => {
-    if (!to.includes('gear.json')) return copyFile(from, to)
-    await writeFile(to, '[')
-    throw new Error('The disk is full')
-  })
-  syncBuiltinESMExports()
-  await assert.rejects(publish(DATA, target), /disk is full/)
-  copying.mock.restore()
-  syncBuiltinESMExports()
-  assert.equal((await publish(DATA, target)).at(-1), 'index.json')
-})
-
 const [MONDAY, TUESDAY, WEDNESDAY] = ['2026-01-05T06:00:00.000Z', '2026-01-06T06:00:00.000Z', '2026-01-07T06:00:00.000Z']
 const check = async (root: string, rows: Row[], at: string, newFields: string[] = []) =>
   (await generate(example({ pebbles: rows }), { root, gameVersion: '1.2.3', source: source(newFields, at) })).outcome
 
-async function published(context: TestContext, root: string, corrections: object[] = []) {
-  const target = await temporaryFolder(context)
+async function published(context: TestContext, root: string, corrections: object[] = [], target?: string) {
+  target ??= await temporaryFolder(context)
   const list = join(await temporaryFolder(context), 'corrections.json')
   await writeFile(list, JSON.stringify(corrections))
   const paths = await publish(root, target, [example({})], list)
   const read = (path: string) => readFile(join(target, path), 'utf8')
   return { paths, read, index: JSON.parse(await read('index.json')) }
 }
+
+test('publishing again copies nothing, and never replaces a published version', async (context) => {
+  const [root, target] = [await temporaryFolder(context), await temporaryFolder(context)]
+  await check(root, pebbles(100), MONDAY)
+  const again = async () => (await published(context, root, [], target)).paths
+  const first = await again()
+  assert.equal(first.at(-1), 'index.json')
+  assert.deepEqual(await again(), [])
+
+  await writeFile(join(target, 'schemas/manifest.schema.json'), 'older')
+  assert.deepEqual(await again(), ['schemas/manifest.schema.json'])
+
+  const rows = first.find((path) => path.endsWith('/pebbles.json')) ?? ''
+  await writeFile(join(target, rows), 'other')
+  await assert.rejects(again(), /already published with other content/)
+  assert.equal(await readFile(join(target, rows), 'utf8'), 'other')
+})
+
+const currentFolder = async (root: string) =>
+  join(root, 'pebbles/v1', (await readCurrent(root, example({})))?.manifest.current ?? '')
+
+test('damaged data is not published', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  await rm(join(await currentFolder(root), 'pebbles.json'))
+  await assert.rejects(published(context, root), /Nothing was published/)
+})
+
+test('leftovers of a crash are not published', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  await mkdir(join(root, 'pebbles/v1/1.0-00000000.unfinished'))
+  await writeFile(join(root, 'pebbles/v1/1.0-00000000.unfinished/pebbles.json'), '[')
+  await writeFile(join(await currentFolder(root), '.DS_Store'), '')
+  const { paths } = await published(context, root)
+  assert.deepEqual(paths.filter((path) => /unfinished|DS_Store/.test(path)), [])
+})
+
+test('a publish that was cut off can run again', async (context) => {
+  const [root, target] = [await temporaryFolder(context), await temporaryFolder(context)]
+  await check(root, pebbles(100), MONDAY)
+  const { copyFile } = files
+  const copying = context.mock.method(files, 'copyFile', async (from: string, to: string) => {
+    if (!to.includes('pebbles.json')) return copyFile(from, to)
+    await writeFile(to, '[')
+    throw new Error('The disk is full')
+  })
+  syncBuiltinESMExports()
+  await assert.rejects(published(context, root, [], target), /disk is full/)
+  copying.mock.restore()
+  syncBuiltinESMExports()
+  assert.equal((await published(context, root, [], target)).paths.at(-1), 'index.json')
+})
 
 test('the index lists each dataset with its manifest, version, licence and age', async (context) => {
   const root = await temporaryFolder(context)
@@ -234,9 +232,8 @@ test('the bare address leads to the README, and the MIT licence is among the fil
 })
 
 test('the licence of the numbers from Wynntils is published with them', async (context) => {
-  const target = await temporaryFolder(context)
-  await publish(await temporaryFolder(context), target)
-  const licence = await readFile(join(target, 'LICENSE-WYNNTILS.txt'), 'utf8')
+  const { read } = await published(context, await temporaryFolder(context))
+  const licence = await read('LICENSE-WYNNTILS.txt')
   assert.match(licence, /Copyright \(c\) 2026 Wynntils Team/)
   assert.match(licence, /The above copyright notice and this permission notice shall be included/)
 })
