@@ -19,6 +19,24 @@ export type Changelog = {
   }>
 }
 
+/** A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves */
+export type Correction = {
+  /** The dataset and the file, such as "items/gear" */
+  file: string
+  /** The ID of the row. For a row without one, what changelog.json calls it */
+  id: string
+  /** Written as in changelog.json, such as "links" or "identifications.rawHealth" */
+  field: string
+  /** Wynncraft's value, in the form of our files. Missing when it has none */
+  wynncraft?: unknown
+  /** The value in our file. Missing when we leave it out */
+  ours?: unknown
+  /** Why we changed it */
+  reason: string
+  /** How we know, with links. It says so when nobody has looked in the game */
+  proof: string
+}
+
 /** Every dataset that is published here */
 export type Index = {
   notice: string

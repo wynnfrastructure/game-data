@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Correction"
+  },
+  "description": "What we changed in Wynncraft's data, and why",
+  "$defs": {
+    "Correction": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The dataset and the file, such as \"items/gear\""
+        },
+        "id": {
+          "type": "string",
+          "description": "The ID of the row. For a row without one, what changelog.json calls it"
+        },
+        "field": {
+          "type": "string",
+          "description": "Written as in changelog.json, such as \"links\" or \"identifications.rawHealth\""
+        },
+        "wynncraft": {
+          "description": "Wynncraft's value, in the form of our files. Missing when it has none"
+        },
+        "ours": {
+          "description": "The value in our file. Missing when we leave it out"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Why we changed it"
+        },
+        "proof": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "How we know, with links. It says so when nobody has looked in the game"
+        }
+      },
+      "required": [
+        "file",
+        "id",
+        "field",
+        "reason",
+        "proof"
+      ],
+      "description": "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves"
+    }
+  }
+}

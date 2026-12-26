@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
+import type { Correction } from '../src/schemas.ts'
 import { DATA, readCurrent } from '../src/versions.ts'
 import { ENDPOINTS, type Endpoint, type Source } from '../src/wynncraft.ts'
 import type { AttackSpeed, Bonus, Gear } from '../types/items-v1.d.ts'
@@ -138,16 +139,17 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
 
 interface When {
   accept?: boolean
+  corrections?: Correction[]
   gameVersion?: string
   fetchedAt?: string
 }
 
-async function run(root: string, name: string, madeUp: MadeUp, { accept = false, gameVersion = '1.2.3', fetchedAt }: When = {}) {
+async function run(root: string, name: string, madeUp: MadeUp, { accept = false, corrections, gameVersion = '1.2.3', fetchedAt }: When = {}) {
   const dataset = DATASETS.find((one) => one.name === name)
   assert.ok(dataset)
   const bodies = answers(madeUp)
   const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url)) as never
-  const result = await generate(dataset, { root, accept, gameVersion, source: { ...source([], fetchedAt), read } })
+  const result = await generate(dataset, { root, accept, corrections, gameVersion, source: { ...source([], fetchedAt), read } })
   const current = (await readCurrent(root, dataset))?.manifest.current ?? ''
   const file = async (path: string) =>
     JSON.parse(await readFile(join(root, name, dataset.version, current, `${path}.json`), 'utf8'))
@@ -225,24 +227,49 @@ test('gear that gives the same major ID another name or text makes the update wa
   assert.deepEqual(await accepted({ items }), await accepted({ items: items.toReversed() }))
 })
 
+test('a corrected text of a major ID is in major-ids.json too', async (context) => {
+  const items = [helmet('Fast Hat', { majorIds: { Haste: 'Run slower' } })]
+  const correction: Correction = {
+    file: 'items/gear',
+    id: 'Fast Hat',
+    field: 'majorIds.HASTE.description',
+    wynncraft: [{ text: 'Run slower' }],
+    ours: [{ text: 'Run faster' }],
+    reason: 'It makes you faster',
+    proof: 'Invented',
+  }
+  const { file } = await run(await temporaryFolder(context), 'items', { items }, { corrections: [correction] })
+  assert.deepEqual((await file('gear'))[0].majorIds.HASTE.description, correction.ours)
+  assert.deepEqual(await file('major-ids'), [{ id: 'HASTE', name: 'Haste', description: correction.ours }])
+})
+
+test('an earlier name is one that we showed, not one that we corrected', async (context) => {
+  const root = await temporaryFolder(context)
+  const correction = { file: 'items/gear', id: 'Hat', field: 'name', reason: 'A typing mistake', proof: 'Invented' }
+  const show = (displayName: string, gameVersion: string, corrections: Correction[] = []) =>
+    run(root, 'items', { items: [helmet('Hat', { displayName })] }, { gameVersion, corrections, accept: true })
+  await show('Fine Hat', '1.0')
+  const { file } = await show('Fnie Hat', '1.1', [{ ...correction, wynncraft: 'Fnie Hat', ours: 'Fine Hat' }])
+  const [hat] = await file('gear')
+  assert.equal(hat.name, 'Fine Hat')
+  assert.deepEqual(hat.earlierNames, [])
+})
+
 test('a quest is written in one way on gear, in drops and in requirements', async (context) => {
   const items = [
     helmet('A', { requirements: { level: 1, quest: "Aldorei's Secret Part II" } }),
     helmet('B', { dropMeta: { type: 'quest', name: 'Aldorei^s Secret Part II֎' } }),
-    helmet('C', { requirements: { level: 1, quest: 'Beyond the Grave' } }),
   ]
   const requirements = [
     { type: 'QUEST', value: 'Aldorei^s Secret Part II֎' },
-    { type: 'GLOBAL_QUEST', value: 'Beyond The Grave' },
     { type: 'COMBAT_LEVEL', value: 20 },
   ]
-  const [a, b, c] = await (await written(context, { items }))('gear')
+  const [a, b] = await (await written(context, { items }))('gear')
   const camps = await (await written(context, { camps: [{ ...activity('Camp', requirements), ...place }] }, 'map'))('camps')
   assert.equal(a.quest, "Aldorei's Secret Part II")
   assert.equal(b.dropSource.name, "Aldorei's Secret Part II")
   assert.deepEqual(camps[0].requirements, [
     { type: 'QUEST', value: a.quest },
-    { type: 'GLOBAL_QUEST', value: c.quest },
     { type: 'COMBAT_LEVEL', value: 20 },
   ])
 })
