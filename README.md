@@ -6,9 +6,6 @@ They come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and
 
 The files are [MIT](#licence), but names and texts from the game belong to Wynncraft. This is not an official Wynncraft project. Nothing here is about players or who is in a guild.
 
-> [!IMPORTANT]
-> **The address `data-test.scyu.dev` doesn't exist yet.** Until it does, the examples here only work with [a copy on your own computer](#run-it-on-your-own-computer).
-
 ## Try it
 
 This shows every mythic bow with its level:
