@@ -1,3 +1,5 @@
+import { withoutColours } from './text.ts'
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 const CRAFTER_BAGS = ['Varied', 'Packed', 'Stuffed']
 
@@ -17,9 +19,6 @@ const CODES: [RegExp, (what: string, tier?: string) => string][] = [
 const LOOKS_LIKE_A_CODE = /^[A-Z_]{2,}\b|^[a-z]|[a-z][A-Z]|_|[a-z]\d$/
 
 export const UNREADABLE = 'Unknown reward'
-
-/** Colour codes are in small letters, so the F in "§Fool Eater" belongs to the name. */
-export const withoutColours = (name: string) => name.replaceAll(/§(#[0-9a-f]{8}|[0-9a-fk-or])?/g, '')
 
 /** The name to show for a reward, and Wynncraft's code when it sent one. With a tier it is always a name. */
 export function readReward(sent: string, tier?: string | null): { name: string; code?: string } {

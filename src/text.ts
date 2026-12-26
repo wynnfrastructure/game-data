@@ -13,9 +13,12 @@ export type Text = Style & { text: string }
 const TAG = /(<span[^>]*>|<\/span>|<\/?br\s*\/?>)/
 const NORMAL_FONT = 'ascii'
 
+/** Colour codes are in small letters, so the F in "§Fool Eater" belongs to the name. */
+export const withoutColours = (text: string) => text.replaceAll(/§(#[0-9a-f]{8}|[0-9a-fk-or])?/g, '')
+
 /** Wynncraft leaves a few of the game's own tags in: two that show nothing, and banners around a text. */
 const withoutGameTags = (line: string) =>
-  line.replace(/<empty>|<sw:#[0-9a-f]+>/gi, '').replace(/<banner:\w+:\w+:([^<>]*)>/g, '$1')
+  withoutColours(line).replace(/<empty>|<sw:#[0-9a-f]+>/gi, '').replace(/<banner:\w+:\w+:([^<>]*)>/g, '$1')
 
 function restyle(parent: Style, tag: string): Style {
   const style = { ...parent }

@@ -1,8 +1,8 @@
 import type { z } from 'zod'
 import { BONUSES, HITS_PER_SECOND, gapsInTables } from './bonuses.ts'
-import { readReward, UNREADABLE, withoutColours } from './rewards.ts'
+import { readReward, UNREADABLE } from './rewards.ts'
 import * as shapes from './schemas.ts'
-import { parseText, plainText } from './text.ts'
+import { parseText, plainText, withoutColours } from './text.ts'
 import { CLASSES, ENDPOINTS } from './wynncraft.ts'
 import type * as from from './wynncraft.ts'
 

@@ -6,10 +6,10 @@ import { CLASSES, ENDPOINTS, type Endpoint } from '../src/wynncraft.ts'
 import { generateFrom, temporaryFolder } from './example.ts'
 
 const icon = { format: 'skin', value: 'abc' }
-type Invented = { links?: string[]; locks?: string[]; needs?: string[] }
-const node = ({ links, locks, needs }: Invented) => ({
+type Invented = { links?: string[]; locks?: string[]; needs?: string[]; description?: string[] }
+const node = ({ links, locks, needs, description = [] }: Invented) => ({
   name: 'Invented',
-  description: [],
+  description,
   icon,
   slot: 1,
   page: 1,
@@ -84,6 +84,14 @@ test('a lock with an unknown ID waits for a person', async (context) => {
   const { outcome, text } = await generateFrom(root, 'abilities', answers({ smoke: { locks: ['neverSeen'] } }))
   assert.equal(outcome, 'waiting')
   assert.match(text, /smoke -> abilities\/abilities neverSeen/)
+})
+
+test("the game's colour codes are not in texts", async (context) => {
+  const description = ["<span style='color:#AAAAAA'>Switching §bMasks§7 will detonate the circle</span>"]
+  const { rows } = await generateFrom(await temporaryFolder(context), 'abilities', answers({ smoke: { description } }))
+  assert.deepEqual(ability(rows?.abilities, 'smoke')?.description, [
+    { text: 'Switching Masks will detonate the circle', color: '#aaaaaa' },
+  ])
 })
 
 const MISSING_LINKS = [
