@@ -66,7 +66,7 @@
     "requirements": [
       { "type": "GLOBAL_QUEST", "value": "Enter the Dojo" },
       { "type": "QUEST", "value": "The Hidden City" },
-      { "type": "QUEST", "value": "The Canary Calls֎" },
+      { "type": "QUEST", "value": "The Canary Calls" },
       { "type": "CAVE", "value": "Cotl-cave-1" },
       { "type": "CAVE", "value": "Cotl-cave-2" },
       { "type": "CAVE", "value": "Cotl-cave-3" },
@@ -86,10 +86,10 @@
     "level": 85,
     "length": "LONG",
     "requirements": [
-      { "type": "QUEST", "value": "A Marauder^s Dues֎" },
-      { "type": "GLOBAL_QUEST", "value": "The Canyon Guides֎" },
-      { "type": "GLOBAL_QUEST", "value": "The Lost֎" },
-      { "type": "GLOBAL_QUEST", "value": "Beyond The Grave" },
+      { "type": "QUEST", "value": "A Marauder's Dues" },
+      { "type": "GLOBAL_QUEST", "value": "The Canyon Guides" },
+      { "type": "GLOBAL_QUEST", "value": "The Lost" },
+      { "type": "GLOBAL_QUEST", "value": "Beyond the Grave" },
       { "type": "CAVE", "value": "Cotl-cave-16" },
       { "type": "CAVE", "value": "Cotl-cave-12" },
       { "type": "CAVE", "value": "Cotl-cave-14" },
@@ -134,7 +134,7 @@
     "level": 96,
     "length": "MEDIUM",
     "requirements": [
-      { "type": "GLOBAL_QUEST", "value": "Recipe For Disaster֎" },
+      { "type": "GLOBAL_QUEST", "value": "Recipe For Disaster" },
       { "type": "GLOBAL_QUEST", "value": "One Thousand Meters Under" },
       { "type": "CAVE", "value": "SKY-cave-3" },
       { "type": "CAVE", "value": "SKY-cave-2" },

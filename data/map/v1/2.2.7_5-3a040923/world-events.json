@@ -491,7 +491,7 @@
     "difficulty": "MEDIUM",
     "level": 85,
     "length": "SHORT",
-    "requirements": [{ "type": "COMBAT_LEVEL", "value": 80 }, { "type": "GLOBAL_QUEST", "value": "The Lost֎" }],
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 80 }, { "type": "GLOBAL_QUEST", "value": "The Lost" }],
     "rewardsByLevel": {
       "68": ["+Various Items and Ingredients", "+Exclusive Ingredient", "+Exclusive Items", "+Nii Rune"],
       "80": ["+Uth Rune", "+Fallen Factory Key"],

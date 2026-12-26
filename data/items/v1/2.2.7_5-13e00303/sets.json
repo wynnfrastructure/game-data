@@ -1,6 +1,7 @@
 [
   {
-    "id": "Adventurer",
+    "id": "adventurer",
+    "name": "Adventurer",
     "parts": ["Adventurer's Boots", "Adventurer's Cap", "Adventurer's Pants", "Adventurer's Tunic"],
     "bonuses": {
       "2": {
@@ -18,7 +19,8 @@
     }
   },
   {
-    "id": "Air Relic",
+    "id": "air relic",
+    "name": "Air Relic",
     "parts": ["Air Relic Boots", "Air Relic Chestplate", "Air Relic Helmet", "Air Relic Leggings"],
     "bonuses": {
       "2": {
@@ -36,7 +38,8 @@
     }
   },
   {
-    "id": "Ascension",
+    "id": "ascension",
+    "name": "Ascension",
     "parts": ["Champion Boots", "Champion Chestplate", "Champion Helmet", "Champion Leggings"],
     "bonuses": {
       "4": {
@@ -46,7 +49,8 @@
     }
   },
   {
-    "id": "Bandit's",
+    "id": "bandit's",
+    "name": "Bandit's",
     "parts": ["Bandit's Bangle", "Bandit's Knuckle", "Bandit's Locket", "Bandit's Ring"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "combatExperience": 3, "lootBonus": 4, "stealing": 1 } },
@@ -55,7 +59,8 @@
     }
   },
   {
-    "id": "Beachside",
+    "id": "beachside",
+    "name": "Beachside",
     "parts": ["Beachside Conch", "Beachside Headwrap"],
     "bonuses": {
       "2": {
@@ -65,14 +70,16 @@
     }
   },
   {
-    "id": "Bear",
+    "id": "bear",
+    "name": "Bear",
     "parts": ["Bear Body", "Bear Head", "Bear Mask"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "mainAttackDamage": 14, "rawHealth": 75, "rawMainAttackDamage": 25 } }
     }
   },
   {
-    "id": "Black",
+    "id": "black",
+    "name": "Black",
     "parts": ["Black Boots", "Black Cap", "Black Pants", "Black Tunic"],
     "bonuses": {
       "2": {
@@ -90,7 +97,8 @@
     }
   },
   {
-    "id": "Black Catalyst",
+    "id": "black catalyst",
+    "name": "Black Catalyst",
     "parts": ["Black Catalyst"],
     "bonuses": {
       "1": { "majorIds": [], "identifications": { "combatExperience": -5 } },
@@ -101,7 +109,8 @@
     }
   },
   {
-    "id": "Bleeding",
+    "id": "bleeding",
+    "name": "Bleeding",
     "parts": ["Bleeding Body", "Bleeding Crura", "Bleeding Mind", "Bleeding Soles"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "damage": 15, "healthRegen": -20, "healthRegenRaw": -60 } },
@@ -126,12 +135,14 @@
     }
   },
   {
-    "id": "Bony",
+    "id": "bony",
+    "name": "Bony",
     "parts": ["Bony Bow", "Bony Circlet"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "airDamage": 15, "rawAgility": 8, "rawMainAttackDamage": 45 } } }
   },
   {
-    "id": "Boundless",
+    "id": "boundless",
+    "name": "Boundless",
     "parts": ["Aleph Null", "Continuum", "Divergence", "Fractal", "Infinitesimal", "Nonexistence", "Recursion"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "lifeSteal": 250, "manaSteal": 15, "stealing": 10, "walkSpeed": 25 } },
@@ -142,7 +153,8 @@
     }
   },
   {
-    "id": "Bovine",
+    "id": "bovine",
+    "name": "Bovine",
     "parts": ["Veekhat's Horns", "Veekhat's Udders"],
     "bonuses": {
       "2": {
@@ -152,7 +164,8 @@
     }
   },
   {
-    "id": "Builder",
+    "id": "builder",
+    "name": "Builder",
     "parts": [],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "combatExperience": 5 } },
@@ -161,7 +174,8 @@
     }
   },
   {
-    "id": "Cindercurse",
+    "id": "cindercurse",
+    "name": "Cindercurse",
     "parts": ["Cindercurse Crosier", "Cindercurse Cuirass", "Cindercurse Cuisses", "Cindercurse Curtana"],
     "bonuses": {
       "2": {
@@ -192,7 +206,8 @@
     }
   },
   {
-    "id": "Clock",
+    "id": "clock",
+    "name": "Clock",
     "parts": [
       "Clock Amulet",
       "Clock Boots",
@@ -226,19 +241,22 @@
     }
   },
   {
-    "id": "Conquered Skies",
+    "id": "conquered skies",
+    "name": "Conquered Skies",
     "parts": ["Greatbird Eyrie", "Perch of the Shrouded Sun"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "jumpHeight": 5, "lifeSteal": 280, "rawStrength": 100, "slowEnemy": 8 } }
     }
   },
   {
-    "id": "Constellation",
+    "id": "constellation",
+    "name": "Constellation",
     "parts": ["Stargazing Lens"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "combatExperience": 20, "lifeSteal": 400, "manaSteal": 15 } } }
   },
   {
-    "id": "Corrupted",
+    "id": "corrupted",
+    "name": "Corrupted",
     "parts": [
       "Ancient Jazerant",
       "Arterial Spray",
@@ -393,7 +411,8 @@
     }
   },
   {
-    "id": "Cosmic",
+    "id": "cosmic",
+    "name": "Cosmic",
     "parts": ["Cosmic Vest", "Cosmic Visor", "Cosmic Walkers", "Cosmic Ward"],
     "bonuses": {
       "2": {
@@ -411,7 +430,8 @@
     }
   },
   {
-    "id": "Cosmic Foundations",
+    "id": "cosmic foundations",
+    "name": "Cosmic Foundations",
     "parts": ["Fermion", "Gravity", "Neutrino"],
     "bonuses": {
       "4": {
@@ -434,7 +454,8 @@
     }
   },
   {
-    "id": "Darkened",
+    "id": "darkened",
+    "name": "Darkened",
     "parts": ["Darkened Heart", "Darkened Mind"],
     "bonuses": {
       "2": {
@@ -444,7 +465,8 @@
     }
   },
   {
-    "id": "Desert",
+    "id": "desert",
+    "name": "Desert",
     "parts": ["Desert Sands", "Desert Sepulcher", "Desert Stalker", "Desert Winds", "Desert Wretch"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "damage": 10, "rawHealth": 50 } },
@@ -453,7 +475,8 @@
     }
   },
   {
-    "id": "Earth Relic",
+    "id": "earth relic",
+    "name": "Earth Relic",
     "parts": ["Earth Relic Boots", "Earth Relic Chestplate", "Earth Relic Helmet", "Earth Relic Leggings"],
     "bonuses": {
       "2": {
@@ -471,7 +494,8 @@
     }
   },
   {
-    "id": "Elf",
+    "id": "elf",
+    "name": "Elf",
     "parts": ["Elf Cap", "Elf Pants", "Elf Robe", "Elf Shoes"],
     "bonuses": {
       "2": {
@@ -496,7 +520,8 @@
     }
   },
   {
-    "id": "Empty",
+    "id": "empty",
+    "name": "Empty",
     "parts": ["Empty Agony", "Empty Body", "Empty Cadenza", "Empty Heart", "Empty Joy", "Empty Mind", "Empty Symphony"],
     "bonuses": {
       "2": {
@@ -519,7 +544,27 @@
     }
   },
   {
-    "id": "Firemoss",
+    "id": "fire relic",
+    "name": "fire Relic",
+    "parts": ["Fire Relic Boots", "Fire Relic Chestplate", "Fire Relic Helmet", "Fire Relic Leggings"],
+    "bonuses": {
+      "2": {
+        "majorIds": [],
+        "identifications": { "combatExperience": 5, "healthRegenRaw": 15, "lootBonus": 10, "rawHealth": 90 }
+      },
+      "3": {
+        "majorIds": [],
+        "identifications": { "combatExperience": 10, "healthRegenRaw": 50, "lootBonus": 25, "rawHealth": 270 }
+      },
+      "4": {
+        "majorIds": ["INFERNALSMITE"],
+        "identifications": { "combatExperience": 25, "healthRegenRaw": 120, "lootBonus": 50, "rawDefence": 20, "rawHealth": 570 }
+      }
+    }
+  },
+  {
+    "id": "firemoss",
+    "name": "Firemoss",
     "parts": ["Firemoss Band", "Firemoss Lyre", "Firemoss Veil"],
     "bonuses": {
       "2": {
@@ -540,7 +585,8 @@
     }
   },
   {
-    "id": "Flashfire",
+    "id": "flashfire",
+    "name": "Flashfire",
     "parts": ["Flashfire Gauntlet", "Flashfire Knuckle"],
     "bonuses": {
       "2": {
@@ -554,7 +600,8 @@
     }
   },
   {
-    "id": "Forgotten Chronicles",
+    "id": "forgotten chronicles",
+    "name": "Forgotten Chronicles",
     "parts": ["Clandestine", "Dormancy", "Messenger", "Palimpsest", "Valediction"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "manaRegen": 5, "spellDamage": 15 } },
@@ -566,7 +613,8 @@
     }
   },
   {
-    "id": "Ghostly",
+    "id": "ghostly",
+    "name": "Ghostly",
     "parts": ["Ghostly Boots", "Ghostly Cap", "Ghostly Pants", "Ghostly Tunic"],
     "bonuses": {
       "2": {
@@ -608,7 +656,18 @@
     }
   },
   {
-    "id": "Goblin",
+    "id": "gm",
+    "name": "gm",
+    "parts": [],
+    "bonuses": {
+      "2": { "majorIds": [], "identifications": { "combatExperience": 5 } },
+      "3": { "majorIds": [], "identifications": { "combatExperience": 10 } },
+      "4": { "majorIds": [], "identifications": { "combatExperience": 15 } }
+    }
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
     "parts": ["Goblin Cloak", "Goblin Hood", "Goblin Runners"],
     "bonuses": {
       "1": { "majorIds": [], "identifications": { "damage": -5, "rawMainAttackDamage": 25, "rawSpellDamage": 27 } },
@@ -630,12 +689,14 @@
     }
   },
   {
-    "id": "Hallowynn 2016",
+    "id": "hallowynn 2016",
+    "name": "Hallowynn 2016",
     "parts": ["Treat", "Trick"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "combatExperience": 15, "stealing": 5 } } }
   },
   {
-    "id": "Horse",
+    "id": "horse",
+    "name": "Horse",
     "parts": ["Horse Hoof", "Horse Mask"],
     "bonuses": {
       "2": {
@@ -653,7 +714,8 @@
     }
   },
   {
-    "id": "Jester",
+    "id": "jester",
+    "name": "Jester",
     "parts": ["Jester Bracelet", "Jester Necklace", "Jester Ring"],
     "bonuses": {
       "1": { "majorIds": [], "identifications": { "combatExperience": 20, "lootBonus": 20 } },
@@ -685,7 +747,8 @@
     }
   },
   {
-    "id": "Kaerynn",
+    "id": "kaerynn",
+    "name": "Kaerynn",
     "parts": ["Kaerynn's Body", "Kaerynn's Mind"],
     "bonuses": {
       "2": {
@@ -702,7 +765,8 @@
     }
   },
   {
-    "id": "Leaf",
+    "id": "leaf",
+    "name": "Leaf",
     "parts": ["Leaf Boots", "Leaf Cap", "Leaf Pants", "Leaf Tunic"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "healthRegen": 5, "healthRegenRaw": 5, "rawHealth": 10, "thorns": 8 } },
@@ -711,7 +775,8 @@
     }
   },
   {
-    "id": "Liffmail",
+    "id": "liffmail",
+    "name": "Liffmail",
     "parts": ["Liffmail Chausses", "Liffmail Coif", "Liffmail Hauberk", "Liffmail Sollerets"],
     "bonuses": {
       "2": {
@@ -758,7 +823,8 @@
     }
   },
   {
-    "id": "Moirai",
+    "id": "moirai",
+    "name": "Moirai",
     "parts": ["Atropos", "Clotho", "Lachesis"],
     "bonuses": {
       "2": {
@@ -794,7 +860,8 @@
     }
   },
   {
-    "id": "Morph",
+    "id": "morph",
+    "name": "Morph",
     "parts": [
       "Morph-Amethyst",
       "Morph-Emerald",
@@ -896,7 +963,8 @@
     }
   },
   {
-    "id": "Nether",
+    "id": "nether",
+    "name": "Nether",
     "parts": ["Nether Boots", "Nether Cap", "Nether Pants", "Nether Tunic"],
     "bonuses": {
       "2": {
@@ -921,7 +989,8 @@
     }
   },
   {
-    "id": "Nii",
+    "id": "nii",
+    "name": "Nii",
     "parts": ["Corrupted Nii Mukluk", "Corrupted Nii Plate", "Corrupted Nii Shako"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "healthRegenRaw": 120, "rawDefence": 3, "rawIntelligence": 3 } },
@@ -940,7 +1009,8 @@
     }
   },
   {
-    "id": "Outlaw",
+    "id": "outlaw",
+    "name": "Outlaw",
     "parts": ["Outlaw Boots", "Outlaw Cap", "Outlaw Pants", "Outlaw Tunic"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "combatExperience": 5, "lifeSteal": 12, "rawAgility": 4, "stealing": 2 } },
@@ -952,7 +1022,8 @@
     }
   },
   {
-    "id": "Petal",
+    "id": "petal",
+    "name": "Petal",
     "parts": ["Petal Blade", "Petal Gliders", "Petal Wristlet"],
     "bonuses": {
       "2": {
@@ -973,7 +1044,8 @@
     }
   },
   {
-    "id": "Pigman",
+    "id": "pigman",
+    "name": "Pigman",
     "parts": ["Pigman Battle Hammer", "Pigman Helmet"],
     "bonuses": {
       "2": {
@@ -983,7 +1055,8 @@
     }
   },
   {
-    "id": "Regal",
+    "id": "regal",
+    "name": "Regal",
     "parts": ["Regal Crown", "Regal Pendant", "Regal Sceptre"],
     "bonuses": {
       "2": {
@@ -1004,7 +1077,8 @@
     }
   },
   {
-    "id": "Relic",
+    "id": "relic",
+    "name": "Relic",
     "parts": ["Relic Boots", "Relic Chestplate", "Relic Helmet", "Relic Leggings"],
     "bonuses": {
       "2": {
@@ -1032,7 +1106,8 @@
     }
   },
   {
-    "id": "Saint's",
+    "id": "saint's",
+    "name": "Saint's",
     "parts": ["Saint's Leggings", "Saint's Sandals", "Saint's Shawl", "Saint's Tunic"],
     "bonuses": {
       "2": {
@@ -1074,7 +1149,8 @@
     }
   },
   {
-    "id": "Scrap",
+    "id": "scrap",
+    "name": "Scrap",
     "parts": ["Scrap Bauble", "Scrap Cannon", "Scrap Chausses"],
     "bonuses": {
       "2": {
@@ -1095,7 +1171,8 @@
     }
   },
   {
-    "id": "Silverfish",
+    "id": "silverfish",
+    "name": "Silverfish",
     "parts": ["Silverfish Boots", "Silverfish Helm"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "poison": 150, "rawAgility": 10, "thorns": 20, "walkSpeed": 20 } },
@@ -1110,7 +1187,8 @@
     }
   },
   {
-    "id": "Skien's",
+    "id": "skien's",
+    "name": "Skien's",
     "parts": ["Skien Boots", "Skien Leggings", "Skien's Fatigues"],
     "bonuses": {
       "2": {
@@ -1131,7 +1209,8 @@
     }
   },
   {
-    "id": "Slime",
+    "id": "slime",
+    "name": "Slime",
     "parts": ["Slime Boots", "Slime Plate"],
     "bonuses": {
       "2": {
@@ -1141,7 +1220,8 @@
     }
   },
   {
-    "id": "Snail",
+    "id": "snail",
+    "name": "Snail",
     "parts": ["Snail Boots", "Snail Helm", "Snail Leggings", "Snail Mail"],
     "bonuses": {
       "2": {
@@ -1183,7 +1263,8 @@
     }
   },
   {
-    "id": "Snow",
+    "id": "snow",
+    "name": "Snow",
     "parts": ["Snow Boots", "Snow Helmet", "Snow Pants", "Snow Tunic"],
     "bonuses": {
       "2": {
@@ -1217,7 +1298,8 @@
     }
   },
   {
-    "id": "Spider",
+    "id": "spider",
+    "name": "Spider",
     "parts": ["Abdomen", "Cephalothorax", "Spinneret"],
     "bonuses": {
       "2": {
@@ -1231,12 +1313,14 @@
     }
   },
   {
-    "id": "Spore",
+    "id": "spore",
+    "name": "Spore",
     "parts": ["Spore Cap", "Spore Shortsword"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "exploding": 25, "lifeSteal": 25, "poison": 29 } } }
   },
   {
-    "id": "Synch Core",
+    "id": "synch core",
+    "name": "Synch Core",
     "parts": ["Dodge Core", "Harden Core", "Hustle Core", "Overload Core", "Synchro Core"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "damage": -12, "elementalDefence": -25, "healthRegenRaw": -100 } },
@@ -1267,12 +1351,14 @@
     }
   },
   {
-    "id": "Taiga Elk",
+    "id": "taiga elk",
+    "name": "Taiga Elk",
     "parts": ["Elk's Hoof", "Rime-Webbed Antlers"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "2ndSpellCost": -14, "mainAttackRange": 33, "rawAttackSpeed": 1 } } }
   },
   {
-    "id": "Thanos Legionnaire",
+    "id": "thanos legionnaire",
+    "name": "Thanos Legionnaire",
     "parts": ["Thanos Legionnaire Greaves", "Thanos Legionnaire Helm", "Thanos Legionnaire Leggings", "Thanos Legionnaire Plate"],
     "bonuses": {
       "2": {
@@ -1318,7 +1404,8 @@
     }
   },
   {
-    "id": "Thunder Relic",
+    "id": "thunder relic",
+    "name": "Thunder Relic",
     "parts": ["Thunder Relic Boots", "Thunder Relic Chestplate", "Thunder Relic Helmet", "Thunder Relic Leggings"],
     "bonuses": {
       "2": {
@@ -1336,7 +1423,8 @@
     }
   },
   {
-    "id": "Toxic",
+    "id": "toxic",
+    "name": "Toxic",
     "parts": ["Toxic Cloak", "Toxic Shackles", "Toxic Spike"],
     "bonuses": {
       "2": {
@@ -1357,7 +1445,8 @@
     }
   },
   {
-    "id": "Tribal",
+    "id": "tribal",
+    "name": "Tribal",
     "parts": ["Tribal Boots", "Tribal Cap", "Tribal Pants", "Tribal Tunic"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "mainAttackRange": 5, "rawMainAttackDamage": 10, "walkSpeed": 5 } },
@@ -1369,7 +1458,8 @@
     }
   },
   {
-    "id": "Twister",
+    "id": "twister",
+    "name": "Twister",
     "parts": ["Glittering Heath", "Lustrous Sands", "Sands of Time"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "lifeSteal": 30, "lootBonus": 10, "mainAttackRange": 10, "manaSteal": 3 } },
@@ -1380,7 +1470,8 @@
     }
   },
   {
-    "id": "Ultramarine",
+    "id": "ultramarine",
+    "name": "Ultramarine",
     "parts": ["Ultramarine Belt", "Ultramarine Boots", "Ultramarine Cape", "Ultramarine Crown"],
     "bonuses": {
       "2": {
@@ -1419,7 +1510,8 @@
     }
   },
   {
-    "id": "Uth",
+    "id": "uth",
+    "name": "Uth",
     "parts": ["Corrupted Uth Belt", "Corrupted Uth Plume", "Corrupted Uth Sandals"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "lifeSteal": 200, "rawAgility": 3, "rawDefence": 3 } },
@@ -1438,7 +1530,8 @@
     }
   },
   {
-    "id": "Vexing",
+    "id": "vexing",
+    "name": "Vexing",
     "parts": ["Mask of the Dark Vexations", "Staff of the Dark Vexations"],
     "bonuses": {
       "2": {
@@ -1448,12 +1541,14 @@
     }
   },
   {
-    "id": "Villager",
+    "id": "villager",
+    "name": "Villager",
     "parts": ["Villager Mail", "Villager Pants"],
     "bonuses": { "2": { "majorIds": [], "identifications": { "combatExperience": 20, "lootBonus": 60, "stealing": 8 } } }
   },
   {
-    "id": "Visceral",
+    "id": "visceral",
+    "name": "Visceral",
     "parts": ["Visceral Chest", "Visceral Legs", "Visceral Skullcap", "Visceral Toe"],
     "bonuses": {
       "2": {
@@ -1492,7 +1587,8 @@
     }
   },
   {
-    "id": "Voidglass",
+    "id": "voidglass",
+    "name": "Voidglass",
     "parts": ["Voidglass Cloak", "Voidglass Crown", "Voidglass Greaves", "Voidglass Striders"],
     "bonuses": {
       "2": {
@@ -1517,7 +1613,8 @@
     }
   },
   {
-    "id": "Water Relic",
+    "id": "water relic",
+    "name": "Water Relic",
     "parts": ["Water Relic Boots", "Water Relic Chestplate", "Water Relic Helmet", "Water Relic Leggings"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "combatExperience": 5, "lootBonus": 10, "manaRegen": 6, "rawHealth": 55 } },
@@ -1532,7 +1629,8 @@
     }
   },
   {
-    "id": "Wynnterfest 2016",
+    "id": "wynnterfest 2016",
+    "name": "Wynnterfest 2016",
     "parts": ["Blue Ornament", "Green Ornament", "Red Ornament", "Yellow Ornament"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "combatExperience": 4, "healthRegenRaw": 12 } },
@@ -1541,7 +1639,8 @@
     }
   },
   {
-    "id": "Wyvern",
+    "id": "wyvern",
+    "name": "Wyvern",
     "parts": ["Wyvern Claw", "Wyvern Mantle"],
     "bonuses": {
       "2": {
@@ -1551,7 +1650,8 @@
     }
   },
   {
-    "id": "X-PM",
+    "id": "x-pm",
+    "name": "X-PM",
     "parts": ["X-PM1 Adjudicator", "X-PM2 Insurgency", "X-PM3 Exclusion Zone", "X-PM4 Deadlock"],
     "bonuses": {
       "2": { "majorIds": [], "identifications": { "spellDamage": 15, "thorns": 25 } },
@@ -1560,33 +1660,6 @@
         "majorIds": ["CHAIN_ROCKET"],
         "identifications": { "1stSpellCost": -35, "3rdSpellCost": -25, "healthRegen": 25, "spellDamage": 45, "thorns": 50 }
       }
-    }
-  },
-  {
-    "id": "fire Relic",
-    "parts": ["Fire Relic Boots", "Fire Relic Chestplate", "Fire Relic Helmet", "Fire Relic Leggings"],
-    "bonuses": {
-      "2": {
-        "majorIds": [],
-        "identifications": { "combatExperience": 5, "healthRegenRaw": 15, "lootBonus": 10, "rawHealth": 90 }
-      },
-      "3": {
-        "majorIds": [],
-        "identifications": { "combatExperience": 10, "healthRegenRaw": 50, "lootBonus": 25, "rawHealth": 270 }
-      },
-      "4": {
-        "majorIds": ["INFERNALSMITE"],
-        "identifications": { "combatExperience": 25, "healthRegenRaw": 120, "lootBonus": 50, "rawDefence": 20, "rawHealth": 570 }
-      }
-    }
-  },
-  {
-    "id": "gm",
-    "parts": [],
-    "bonuses": {
-      "2": { "majorIds": [], "identifications": { "combatExperience": 5 } },
-      "3": { "majorIds": [], "identifications": { "combatExperience": 10 } },
-      "4": { "majorIds": [], "identifications": { "combatExperience": 15 } }
     }
   }
 ]

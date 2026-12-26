@@ -54,7 +54,7 @@
           },
           {
             "amount": { "min": 1, "max": 1 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble", "code": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -271,7 +271,7 @@
     "difficulty": "MEDIUM",
     "level": 86,
     "length": "MEDIUM",
-    "requirements": [{ "type": "COMBAT_LEVEL", "value": 86 }, { "type": "GLOBAL_QUEST", "value": "The Canyon Guides֎" }],
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 86 }, { "type": "GLOBAL_QUEST", "value": "The Canyon Guides" }],
     "subtitle": "Wyverns",
     "region": "Gavel",
     "location": { "x": 492, "y": 132, "z": -4756 },
@@ -372,7 +372,7 @@
         "chests": [
           {
             "amount": { "min": 2, "max": 2 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble3", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble III", "code": "MOUNT_FOOD heartyKibble3", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -410,7 +410,7 @@
           },
           {
             "amount": { "min": 1, "max": 1 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble", "code": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -482,7 +482,7 @@
         "chests": [
           {
             "amount": { "min": 2, "max": 2 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble", "code": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -499,7 +499,7 @@
     "difficulty": "MEDIUM",
     "level": 80,
     "length": "MEDIUM",
-    "requirements": [{ "type": "COMBAT_LEVEL", "value": 80 }, { "type": "GLOBAL_QUEST", "value": "Aldorei^s Secret Part II֎" }],
+    "requirements": [{ "type": "COMBAT_LEVEL", "value": 80 }, { "type": "GLOBAL_QUEST", "value": "Aldorei's Secret Part II" }],
     "subtitle": "Horses",
     "region": "Gavel",
     "location": { "x": -238, "y": 103, "z": -4393 },
@@ -516,7 +516,7 @@
         "chests": [
           {
             "amount": { "min": 2, "max": 2 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble2", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble II", "code": "MOUNT_FOOD heartyKibble2", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -558,7 +558,7 @@
           },
           {
             "amount": { "min": 2, "max": 2 },
-            "items": [{ "name": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
+            "items": [{ "name": "Hearty Kibble", "code": "MOUNT_FOOD heartyKibble", "type": "ITEM", "amount": 1 }]
           }
         ]
       },
@@ -619,10 +619,10 @@
           {
             "amount": { "min": 4, "max": 4 },
             "items": [
-              { "name": "§fGloomy Rose", "type": "ITEM", "amount": 8 },
-              { "name": "VOID FryingPan", "type": "ITEM", "amount": 1 },
-              { "name": "VOID PreciousMineral", "type": "ITEM", "amount": 1 },
-              { "name": "VOID MissingCoinage", "type": "ITEM", "amount": 1 }
+              { "name": "Gloomy Rose", "type": "ITEM", "amount": 8 },
+              { "name": "Frying Pan", "code": "VOID FryingPan", "type": "ITEM", "amount": 1 },
+              { "name": "Precious Mineral", "code": "VOID PreciousMineral", "type": "ITEM", "amount": 1 },
+              { "name": "Missing Coinage", "code": "VOID MissingCoinage", "type": "ITEM", "amount": 1 }
             ]
           }
         ]

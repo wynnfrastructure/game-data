@@ -2,6 +2,7 @@
   {
     "id": "Refined Acacia Paper",
     "name": "Acacia Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -33,6 +34,7 @@
   {
     "id": "Refined Acacia Wood",
     "name": "Acacia Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -70,6 +72,7 @@
   {
     "id": "Refined Avo Paper",
     "name": "Avo Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -101,6 +104,7 @@
   {
     "id": "Refined Avo Wood",
     "name": "Avo Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -138,6 +142,7 @@
   {
     "id": "Refined Barley Grains",
     "name": "Barley Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -166,6 +171,7 @@
   {
     "id": "Refined Barley String",
     "name": "Barley String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -200,6 +206,7 @@
   {
     "id": "Refined Bass Meat",
     "name": "Bass Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -225,6 +232,7 @@
   {
     "id": "Refined Bass Oil",
     "name": "Bass Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -265,6 +273,7 @@
   {
     "id": "Refined Birch Paper",
     "name": "Birch Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -296,6 +305,7 @@
   {
     "id": "Refined Birch Wood",
     "name": "Birch Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -333,6 +343,7 @@
   {
     "id": "Refined Carp Meat",
     "name": "Carp Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -358,6 +369,7 @@
   {
     "id": "Refined Carp Oil",
     "name": "Carp Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -398,6 +410,7 @@
   {
     "id": "Refined Cinnabar Gem",
     "name": "Cinnabar Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -429,6 +442,7 @@
   {
     "id": "Refined Cinnabar Ingot",
     "name": "Cinnabar Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -469,6 +483,7 @@
   {
     "id": "Refined Cobalt Gem",
     "name": "Cobalt Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -500,6 +515,7 @@
   {
     "id": "Refined Cobalt Ingot",
     "name": "Cobalt Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -540,6 +556,7 @@
   {
     "id": "Refined Copper Gem",
     "name": "Copper Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -571,6 +588,7 @@
   {
     "id": "Refined Copper Ingot",
     "name": "Copper Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -611,6 +629,7 @@
   {
     "id": "Refined Dark Paper",
     "name": "Dark Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -642,6 +661,7 @@
   {
     "id": "Refined Dark Wood",
     "name": "Dark Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -679,6 +699,7 @@
   {
     "id": "Refined Decay Grains",
     "name": "Decay Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -707,6 +728,7 @@
   {
     "id": "Refined Decay String",
     "name": "Decay String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -741,6 +763,7 @@
   {
     "id": "Refined Dernic Gem",
     "name": "Dernic Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -772,6 +795,7 @@
   {
     "id": "Refined Dernic Grains",
     "name": "Dernic Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -800,6 +824,7 @@
   {
     "id": "Refined Dernic Ingot",
     "name": "Dernic Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -840,6 +865,7 @@
   {
     "id": "Refined Dernic Meat",
     "name": "Dernic Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -865,6 +891,7 @@
   {
     "id": "Refined Dernic Oil",
     "name": "Dernic Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -905,6 +932,7 @@
   {
     "id": "Refined Dernic Paper",
     "name": "Dernic Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -936,6 +964,7 @@
   {
     "id": "Refined Dernic String",
     "name": "Dernic String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -970,6 +999,7 @@
   {
     "id": "Refined Dernic Wood",
     "name": "Dernic Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 105,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1007,6 +1037,7 @@
   {
     "id": "Refined Diamond Gem",
     "name": "Diamond Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1038,6 +1069,7 @@
   {
     "id": "Refined Diamond Ingot",
     "name": "Diamond Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1078,6 +1110,7 @@
   {
     "id": "Refined Gold Gem",
     "name": "Gold Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1109,6 +1142,7 @@
   {
     "id": "Refined Gold Ingot",
     "name": "Gold Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1149,6 +1183,7 @@
   {
     "id": "Refined Granite Gem",
     "name": "Granite Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1180,6 +1215,7 @@
   {
     "id": "Refined Granite Ingot",
     "name": "Granite Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1220,6 +1256,7 @@
   {
     "id": "Refined Gudgeon Meat",
     "name": "Gudgeon Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -1245,6 +1282,7 @@
   {
     "id": "Refined Gudgeon Oil",
     "name": "Gudgeon Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -1285,6 +1323,7 @@
   {
     "id": "Refined Gylia Meat",
     "name": "Gylia Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1310,6 +1349,7 @@
   {
     "id": "Refined Gylia Oil",
     "name": "Gylia Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1350,6 +1390,7 @@
   {
     "id": "Refined Heather Grains",
     "name": "Heather Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1378,6 +1419,7 @@
   {
     "id": "Refined Heather String",
     "name": "Heather String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1412,6 +1454,7 @@
   {
     "id": "Refined Hemp Grains",
     "name": "Hemp Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1440,6 +1483,7 @@
   {
     "id": "Refined Hemp String",
     "name": "Hemp String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1474,6 +1518,7 @@
   {
     "id": "Refined Hops Grains",
     "name": "Hops Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1502,6 +1547,7 @@
   {
     "id": "Refined Hops String",
     "name": "Hops String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1536,6 +1582,7 @@
   {
     "id": "Refined Icefish Meat",
     "name": "Icefish Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1561,6 +1608,7 @@
   {
     "id": "Refined Icefish Oil",
     "name": "Icefish Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1601,6 +1649,7 @@
   {
     "id": "Refined Iron Gem",
     "name": "Iron Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1632,6 +1681,7 @@
   {
     "id": "Refined Iron Ingot",
     "name": "Iron Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1672,6 +1722,7 @@
   {
     "id": "Refined Jungle Paper",
     "name": "Jungle Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1703,6 +1754,7 @@
   {
     "id": "Refined Jungle Wood",
     "name": "Jungle Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1740,6 +1792,7 @@
   {
     "id": "Refined Jute Grains",
     "name": "Jute Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1768,6 +1821,7 @@
   {
     "id": "Refined Jute String",
     "name": "Jute String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1802,6 +1856,7 @@
   {
     "id": "Refined Kanderstone Gem",
     "name": "Kanderstone Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1833,6 +1888,7 @@
   {
     "id": "Refined Kanderstone Ingot",
     "name": "Kanderstone Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1877,6 +1933,7 @@
   {
     "id": "Refined Koi Meat",
     "name": "Koi Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1902,6 +1959,7 @@
   {
     "id": "Refined Koi Oil",
     "name": "Koi Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1942,6 +2000,7 @@
   {
     "id": "Refined Light Paper",
     "name": "Light Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -1973,6 +2032,7 @@
   {
     "id": "Refined Light Wood",
     "name": "Light Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 70,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2010,6 +2070,7 @@
   {
     "id": "Refined Mahseer Meat",
     "name": "Mahseer Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2035,6 +2096,7 @@
   {
     "id": "Refined Mahseer Oil",
     "name": "Mahseer Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2075,6 +2137,7 @@
   {
     "id": "Refined Malt Grains",
     "name": "Malt Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2103,6 +2166,7 @@
   {
     "id": "Refined Malt String",
     "name": "Malt String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2137,6 +2201,7 @@
   {
     "id": "Refined Maple Paper",
     "name": "Maple Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2168,6 +2233,7 @@
   {
     "id": "Refined Maple Wood",
     "name": "Maple Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2205,6 +2271,7 @@
   {
     "id": "Refined Millet Grains",
     "name": "Millet Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2233,6 +2300,7 @@
   {
     "id": "Refined Millet String",
     "name": "Millet String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 60,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2267,6 +2335,7 @@
   {
     "id": "Refined Molten Gem",
     "name": "Molten Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2298,6 +2367,7 @@
   {
     "id": "Refined Molten Ingot",
     "name": "Molten Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2338,6 +2408,7 @@
   {
     "id": "Refined Molten Meat",
     "name": "Molten Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2363,6 +2434,7 @@
   {
     "id": "Refined Molten Oil",
     "name": "Molten Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2403,6 +2475,7 @@
   {
     "id": "Refined Oak Paper",
     "name": "Oak Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -2434,6 +2507,7 @@
   {
     "id": "Refined Oak Wood",
     "name": "Oak Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -2471,6 +2545,7 @@
   {
     "id": "Refined Oat Grains",
     "name": "Oat Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2499,6 +2574,7 @@
   {
     "id": "Refined Oat String",
     "name": "Oat String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2533,6 +2609,7 @@
   {
     "id": "Refined Pine Paper",
     "name": "Pine Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2564,6 +2641,7 @@
   {
     "id": "Refined Pine Wood",
     "name": "Pine Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2601,6 +2679,7 @@
   {
     "id": "Refined Piranha Meat",
     "name": "Piranha Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2626,6 +2705,7 @@
   {
     "id": "Refined Piranha Oil",
     "name": "Piranha Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2666,6 +2746,7 @@
   {
     "id": "Refined Redwood Paper",
     "name": "Redwood Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2697,6 +2778,7 @@
   {
     "id": "Refined Redwood Wood",
     "name": "Redwood Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 115,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2734,6 +2816,7 @@
   {
     "id": "Refined Rice Grains",
     "name": "Rice Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2762,6 +2845,7 @@
   {
     "id": "Refined Rice String",
     "name": "Rice String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 80,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2796,6 +2880,7 @@
   {
     "id": "Refined Rye Grains",
     "name": "Rye Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2824,6 +2909,7 @@
   {
     "id": "Refined Rye String",
     "name": "Rye String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2858,6 +2944,7 @@
   {
     "id": "Refined Salmon Meat",
     "name": "Salmon Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2883,6 +2970,7 @@
   {
     "id": "Refined Salmon Oil",
     "name": "Salmon Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2923,6 +3011,7 @@
   {
     "id": "Refined Sandstone Gem",
     "name": "Sandstone Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2954,6 +3043,7 @@
   {
     "id": "Refined Sandstone Ingot",
     "name": "Sandstone Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 30,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -2994,6 +3084,7 @@
   {
     "id": "Refined Silver Gem",
     "name": "Silver Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3025,6 +3116,7 @@
   {
     "id": "Refined Silver Ingot",
     "name": "Silver Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 50,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3065,6 +3157,7 @@
   {
     "id": "Refined Sky Paper",
     "name": "Sky Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3096,6 +3189,7 @@
   {
     "id": "Refined Sky Wood",
     "name": "Sky Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3133,6 +3227,7 @@
   {
     "id": "Refined Sorghum Grains",
     "name": "Sorghum Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3161,6 +3256,7 @@
   {
     "id": "Refined Sorghum String",
     "name": "Sorghum String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 90,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3195,6 +3291,7 @@
   {
     "id": "Refined Spruce Paper",
     "name": "Spruce Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3226,6 +3323,7 @@
   {
     "id": "Refined Spruce Wood",
     "name": "Spruce Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 40,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3263,6 +3361,7 @@
   {
     "id": "Refined Starfish Meat",
     "name": "Starfish Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3288,6 +3387,7 @@
   {
     "id": "Refined Starfish Oil",
     "name": "Starfish Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3328,6 +3428,7 @@
   {
     "id": "Refined Sturgeon Meat",
     "name": "Sturgeon Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3353,6 +3454,7 @@
   {
     "id": "Refined Sturgeon Oil",
     "name": "Sturgeon Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3393,6 +3495,7 @@
   {
     "id": "Refined Titanium Gem",
     "name": "Titanium Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3424,6 +3527,7 @@
   {
     "id": "Refined Titanium Ingot",
     "name": "Titanium Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 110,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3464,6 +3568,7 @@
   {
     "id": "Refined Trout Meat",
     "name": "Trout Meat",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3489,6 +3594,7 @@
   {
     "id": "Refined Trout Oil",
     "name": "Trout Oil",
+    "earlierNames": [],
     "subType": "fishing",
     "level": 10,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3529,6 +3635,7 @@
   {
     "id": "Refined Voidstone Gem",
     "name": "Voidstone Gem",
+    "earlierNames": [],
     "subType": "mining",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3560,6 +3667,7 @@
   {
     "id": "Refined Voidstone Ingot",
     "name": "Voidstone Ingot",
+    "earlierNames": [],
     "subType": "mining",
     "level": 100,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3600,6 +3708,7 @@
   {
     "id": "Refined Wheat Grains",
     "name": "Wheat Grains",
+    "earlierNames": [],
     "subType": "farming",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -3628,6 +3737,7 @@
   {
     "id": "Refined Wheat String",
     "name": "Wheat String",
+    "earlierNames": [],
     "subType": "farming",
     "level": 1,
     "chances": { "TIER_1": 80, "TIER_2": 10, "TIER_3": 1 },
@@ -3662,6 +3772,7 @@
   {
     "id": "Refined Willow Paper",
     "name": "Willow Paper",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },
@@ -3693,6 +3804,7 @@
   {
     "id": "Refined Willow Wood",
     "name": "Willow Plank",
+    "earlierNames": [],
     "subType": "woodcutting",
     "level": 20,
     "chances": { "TIER_1": 70, "TIER_2": 10, "TIER_3": 1 },

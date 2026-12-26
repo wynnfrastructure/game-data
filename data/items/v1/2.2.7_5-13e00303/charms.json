@@ -2,6 +2,7 @@
   {
     "id": "Charm of the Light",
     "name": "Charm of the Light",
+    "earlierNames": [],
     "tier": "fabled",
     "level": 80,
     "base": { "damageFromMobs": { "min": 9, "max": 39, "raw": 30 }, "leveledXpBonus": { "min": 24, "max": 35, "raw": 30 } },
@@ -22,6 +23,7 @@
   {
     "id": "Charm of the Stone",
     "name": "Charm of the Stone",
+    "earlierNames": [],
     "tier": "fabled",
     "level": 90,
     "base": { "damageFromMobs": { "min": 21, "max": 91, "raw": 70 }, "leveledLootBonus": { "min": 24, "max": 35, "raw": 30 } },
@@ -42,6 +44,7 @@
   {
     "id": "Charm of the Void",
     "name": "Charm of the Void",
+    "earlierNames": [],
     "tier": "fabled",
     "level": 105,
     "base": { "damageFromMobs": { "min": 4, "max": 16, "raw": 12 } },
@@ -62,6 +65,7 @@
   {
     "id": "Charm of the Worm",
     "name": "Charm of the Worm",
+    "earlierNames": [],
     "tier": "fabled",
     "level": 60,
     "base": { "damageFromMobs": { "min": 6, "max": 26, "raw": 20 }, "leveledXpBonus": { "min": 24, "max": 35, "raw": 30 } },
