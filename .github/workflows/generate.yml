@@ -20,13 +20,13 @@ jobs:
       index: ${{ steps.times.outputs.index }}
       # Waiting for a person is not a fault, and a pull request or this job's failure says so.
       worked: ${{ steps.rest.outcome == 'success' && contains(fromJSON('["0", "2"]'), steps.passing.outputs.code) }}
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
         with:
           # A run that had to wait for another one would start from an older commit.
           ref: main
+          # This token may write, so only the steps that need it get it.
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 26
@@ -58,13 +58,19 @@ jobs:
         run: echo "index=$(jq -c . data/index.json)" >> "$GITHUB_OUTPUT"
       - name: Commit it, when the variable COMMIT_PASSING_DATA is true
         if: vars.COMMIT_PASSING_DATA == 'true'
-        run: git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main
       - name: Open a pull request for whatever is left
         id: rest
         env:
+          GH_TOKEN: ${{ github.token }}
           # 0 is fine, 1 is blocked, 2 is waiting and 3 is both.
           CODE: ${{ steps.passing.outputs.code }}
         run: |
+          gh auth setup-git
           if [ "$CODE" -ge 2 ]; then
             # A correction that no longer fits still waits, so 2 is fine here too.
             npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ $? = 2 ] || [ "$CODE" = 3 ]
