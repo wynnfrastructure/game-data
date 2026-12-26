@@ -107,8 +107,7 @@ export async function readRows(folder: string, dataset: Dataset): Promise<Rows> 
 export async function readManifest(root: string, dataset: Dataset): Promise<Manifest | undefined> {
   const file = join(folderOf(root, dataset), 'manifest.json')
   if (!existsSync(file)) return undefined
-  // Manifests from before the licence was chosen don't name it.
-  return Manifest.parse({ license: LICENSE, ...JSON.parse(await readFile(file, 'utf8')) })
+  return Manifest.parse(JSON.parse(await readFile(file, 'utf8')))
 }
 
 export async function readCurrent(root: string, dataset: Dataset): Promise<Published | undefined> {

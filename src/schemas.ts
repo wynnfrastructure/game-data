@@ -582,7 +582,7 @@ export const Changelog = z
   .object({
     from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
     to: z.string(),
-    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched from Wynncraft').optional(),
+    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched from Wynncraft'),
     files: describe(
       z.record(
         z.string(),

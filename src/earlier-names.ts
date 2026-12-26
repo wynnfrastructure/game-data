@@ -10,7 +10,7 @@ async function everyVersion(root: string, dataset: Dataset): Promise<string[]> {
   const listed = (await readManifest(root, dataset))?.versions ?? []
   const made = []
   for (const version of await everyFolder(root, dataset)) {
-    const { fetchedAt = '' }: Changelog = JSON.parse(await readFile(join(folder, version, 'changelog.json'), 'utf8'))
+    const { fetchedAt }: Changelog = JSON.parse(await readFile(join(folder, version, 'changelog.json'), 'utf8'))
     made.push({ version, fetchedAt, place: listed.indexOf(version) })
   }
   return made
