@@ -62,7 +62,32 @@ GitHub has to be allowed to open pull requests: Settings, Actions, General, "All
 
 Only the step that publishes reads the token. GitHub gives no secrets to pull requests from forks, as long as no workflow uses `pull_request_target`.
 
-A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked and a failed publish don't, so an alert comes when that goes on for too long.
+A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked, a failed publish and a problem with [the months](#the-months) don't, so an alert comes when that goes on for too long.
+
+## The months
+
+The live API makes the files of each finished month, and lists them at `/months/v1`. They aren't in Git. On every run, before anything is sent, `npm run collect-months` fills the folder `public`:
+
+1. It reads the public list of months, and downloads all of their files from the public address. If one is missing or damaged there, it takes the API's copy.
+2. It asks the API for its list, and downloads what is new. A month is only taken in when the size and SHA-256 of each file are right.
+3. It writes the new list.
+
+So the public address is the store, and each deploy hands everything on to the next one. Files keep the path that they have at the API, because the manifest of a month names it.
+
+| What goes wrong | What happens |
+|---|---|
+| The API is down, slow or sends nonsense, or a new month doesn't fit its manifest | The public months stay, and the game data is published. The next run tries again |
+| The API no longer lists a public month, or has other files for the same revision, for example after an older copy of its database was restored | The public files stay. Make the month again at the API, as a new revision |
+| The public list can't be read, or a public file is nowhere to be had | Nothing is sent, also no game data, because the month would disappear. What is public stays as it is, and the next run tries again |
+| `main` fails its checks | Nothing is sent. New months wait too |
+
+All of these show a warning or an error on the page of the run, and none reports to Healthchecks.io.
+
+- **Never send the folder by hand without this step,** or the months disappear. They come back with the next run only if the API still has them. If they are gone, go back to the last deploy at Cloudflare.
+- To take a revision away because nobody may have it, remove it at the API, and add it to `WITHDRAWN` in [`src/months.ts`](src/months.ts), such as `'2026-12/1'`. Then merge that. Someone who opened a file before can still have it in the browser.
+- The first deploy of a new Worker has to be by hand, because the job stops when it finds no index at the address.
+
+A month has 8 files and about 5 MB, so three years are about 290 files and 200 MB. [Cloudflare's free plan](https://developers.cloudflare.com/workers/platform/limits/#static-assets) allows 20,000 files of 25 MiB each, and gives no limit for all of them together. A larger file isn't taken in. Every run downloads all months, for which there are 6 minutes, and 3 more for what is new. Cloudflare gets only the files that it doesn't have yet.
 
 ## Go back to an older version
 
@@ -79,16 +104,17 @@ Leave the folders of the newer versions in `data/`. They stay public for tools t
 ## Publish
 
 ```sh
+npm run collect-months -- public https://data-test.scyu.dev
 npm run publish-to -- public
 ```
 
-This copies the files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.
+The first command gets [the months](#the-months). The second copies the other files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.
 
 The workflow sends that folder to one Cloudflare Worker without code, which [`wrangler.jsonc`](wrangler.jsonc) describes. It always sends every version, because Cloudflare drops what isn't in the folder.
 
 It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
 
-- `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
+- `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 18 versions of each dataset and the newest 18 months are kept for a year. Older ones stay, but are asked for again each time.
 - `_redirects` leads the bare address to the README.
 
 The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched. On GitHub, each run starts with the public index.

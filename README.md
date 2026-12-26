@@ -2,9 +2,11 @@
 
 Facts about [Wynncraft](https://wynncraft.com/) as JSON files: items, abilities, the map and loot. Any project can read them, also from a web page. You need no key and don't have to ask anyone.
 
-They come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and [`index.json`](#addresses) says when each was last checked against it. Where we found a mistake in that API, the files have the right value, and [`corrections.json`](corrections.json) gives the reason and the proof. They also have tables that many projects make by hand: names and units of bonuses, hits per second, major IDs and territories.
+The same address has [history by month](#history-by-month): captures of territories, how guilds grew, and how many players there were.
 
-The files are [MIT](#licence), but names and texts from the game belong to Wynncraft. This is not an official Wynncraft project. Nothing here is about players or who is in a guild.
+The facts come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and [`index.json`](#addresses) says when each was last checked against it. Where we found a mistake in that API, the files have the right value, and [`corrections.json`](corrections.json) gives the reason and the proof. They also have tables that many projects make by hand: names and units of bonuses, hits per second, major IDs and territories.
+
+The files are [MIT](#licence), but names and texts from the game belong to Wynncraft. This is not an official Wynncraft project. Nothing here is about single players, or who is in a guild.
 
 ## Try it
 
@@ -34,10 +36,12 @@ It begins with "Az, level 74". In any other language it works the same way: get 
 
 | Address | What |
 |---|---|
-| `/index.json` | Every dataset, with its manifest, newest version, licence and age |
+| `/index.json` | Every dataset, with its manifest, newest version, licence and age, and where the list of months is |
 | `/items/v1/manifest.json` | The newest version of one dataset, and its files with their size and SHA-256 |
 | `/items/v1/<version>/gear.json` | One file. It never changes |
 | `/items/v1/<version>/changelog.json` | What was added, removed and changed since the version before |
+| `/months/v1/index.json` | Every finished month, with its files, their size and SHA-256 |
+| `/months/v1/2026-12/1/changes.csv.gz` | One file of a month, in its first revision. It never changes |
 | `/corrections.json` | Every mistake of Wynncraft's that is right here |
 | `/types/items-v1.d.ts` | Types for TypeScript, which also explain each field |
 | `/schemas/items/v1/gear.schema.json` | The same as JSON Schema, for other languages |
@@ -61,7 +65,7 @@ The address is temporary. When the files move, the old address forwards to the n
 
 ## Files
 
-Every file is a list of rows.
+Every file is a list of rows. The files of a month are [further down](#history-by-month).
 
 | Dataset | File | What |
 |---|---|---|
@@ -85,6 +89,32 @@ Every file is a list of rows.
 | `loot/v1` | `pools.json` | What each lootrun camp and raid drops now. It rotates, so look at how old it is |
 
 `bonuses.json` and `attack-speeds.json` are kept by hand, because Wynncraft's API doesn't have them. All the rest is Wynncraft's, except the corrections.
+
+## History by month
+
+Our [live API](https://api-test.scyu.dev/docs) records who takes which territory, how guilds grow, and how many players there are. When a month is over, it makes files of it, and they are published here.
+
+A month comes on the 2nd of the next one, or later if something was wrong with it. The first is December 2026, on 2 January 2027. Until then the list is empty. December isn't whole: we started recording on the 25th, and the players on the 26th.
+
+Get `/months/v1/index.json` first. Its `data` has the newest month at the top, and `path` says where each file is.
+
+| File | One row for each |
+|---|---|
+| `opening.csv.gz` | Territory, with who held it when the month began |
+| `changes.csv.gz` | Change of hands, oldest first |
+| `guild-days.csv.gz` | Guild and day, with its totals |
+| `coverage.csv` | Time in which we recorded without a gap. Anything outside was not recorded |
+| `territories.json` | Territory and place, with its links and since when it was there |
+| `total-hours.csv.gz` | Hour, with all players |
+| `world-hours.csv.gz` | World and hour, with its visible players |
+
+Each month also has a `manifest.json`, which says the same as its entry in the list. The [docs of the live API](https://api-test.scyu.dev/docs) explain the columns, under "Monthly files".
+
+- Look at `whole` before you add up a month. When it is false, `notRecorded` says how much is missing.
+- We read the totals of guilds just after midnight UTC. So to know what a guild gained in a month, you also need the first day of the next one.
+- A file never changes. When we correct a month, it gets a new revision, and `change` says what was wrong. The older one moves from `data` to `replaced` in the list, and its files stay.
+- You need each file only once. A month is about 5 MB, and new ones come once a month, so once a day is enough to look at the list.
+- Types are in `/types/months-v1.d.ts`, and the JSON Schema of the list is `/schemas/months/v1/index.schema.json`.
 
 ## Good to know
 
@@ -170,7 +200,7 @@ Counted on 2026-12-26.
 | Bonuses of four sets that may be wrong: Corrupted, Snail, Spore and Toxic. Nobody has looked in the game | WynnBuilder has other numbers |
 | Names of 16 major IDs that are only on sets. Wynncraft gives just their ID | WynnBuilder's `majid.json`, except for `DUNERIDER` and `SLEET_SHIELD` |
 | The entrance of Orphion's Nexus of Light. It isn't among the markers | [Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Reference/combat_mapfeatures.json): -732, 100, -6438 |
-| Who holds a territory, and anything else about guilds | [Our live API](https://api-test.scyu.dev/docs) |
+| Who holds a territory now, and guilds in the month that isn't over yet | [Our live API](https://api-test.scyu.dev/docs) |
 
 Labels and units of bonuses come from what others wrote down from the game. We haven't compared them all with the game ourselves.
 
@@ -182,6 +212,8 @@ There are two kinds, and both are in the address, as in `items/v1/2.2.7_5-13e003
 
 - `v1` is the form of the data. New fields can appear in it at any time. Removing or changing one makes a `v2`, and `v1` keeps working for 90 days. Each dataset has its own.
 - `2.2.7_5-13e00303` is the content: the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When a name is already taken, because data went back to how it was before, `-2`, `-3` and so on is added. A version never changes once it is there, and old ones stay.
+
+Months have a `v1` too, but the month and its revision in place of the version, as in `months/v1/2026-12/1/changes.csv.gz`.
 
 ## Correct a mistake
 
@@ -245,7 +277,8 @@ git clone https://github.com/wynnfrastructure/game-data.git
 cd game-data
 npm ci
 npm run check                     # tests, and a look at every file and correction
-npm run publish-to -- public      # copies what would be public to the folder "public"
+npm run collect-months -- public https://data-test.scyu.dev      # downloads the months, if you want them
+npm run publish-to -- public      # copies what else would be public to the folder "public"
 npx wrangler dev                  # serves that folder as Cloudflare would
 ```
 
