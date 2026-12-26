@@ -46,6 +46,7 @@ Every file is a list of rows.
 | | `gathering-nodes.json` | Every ore, tree, crop and fish |
 | | `world-events.json`, `time-trials.json` | Where they are, what they need and what they give |
 | | `camps.json`, `raids.json` | Lootrun camps and raids |
+| | `territories.json` | The shape, neighbours and resources of each territory, for a war map |
 | `loot/v1` | `pools.json` | What each lootrun camp and raid drops now |
 
 Things that hold in every file:
@@ -57,6 +58,7 @@ Things that hold in every file:
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name.
 - **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. Raids show the rewards for the highest level.
+- **In `territories.json`, `perHour`** is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of the [`api`](https://github.com/wynnfrastructure/api) project, which web pages can read too. Both use the same names, so join them on `name`.
 
 ## Versions
 
@@ -79,7 +81,7 @@ To keep a copy up to date: read the manifest now and then, and when `current` is
 - **Numbers for abilities.** Wynncraft gives their effect only as text.
 - **Short numeric item IDs,** as some build links use. Wynncraft has none.
 - **Place names, map pictures and quest details.** Wynncraft's API doesn't give them.
-- **Territories and guilds.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
+- **Guilds, and who holds a territory.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
 
 ## Update the data
 
@@ -90,7 +92,7 @@ npm ci
 npm run generate            # or only some: npm run generate -- items loot
 ```
 
-This takes about 40 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing.
+This takes about 45 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing.
 
 New data goes in by itself, unless a check stops it:
 
@@ -100,7 +102,7 @@ New data goes in by itself, unless a check stops it:
 | A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
+| Something points at an item, set, ability or territory that doesn't exist, only one of two territories names the other as its neighbour, or loot has a reward we can't find and don't know | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
 If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first.

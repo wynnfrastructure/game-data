@@ -44,6 +44,15 @@ test('an error page and another shape stop the run', async (context) => {
   await assert.rejects(wynncraft().read(pebble), /changed its shape/)
 })
 
+test('a cut off answer stops the run without repeating any of it', async (context) => {
+  context.mock.method(globalThis, 'fetch', async () => new Response('[{"id": "Moss Guild" oops'))
+  await assert.rejects(wynncraft().read(pebble), ({ message }: Error) => {
+    assert.match(message, /pebbles: the answer is not JSON/)
+    assert.doesNotMatch(message, /Moss/)
+    return true
+  })
+})
+
 const icon = { format: 'skin', value: 'abc' }
 const base = { emblem: 'square', icon, requirements: { level: 1 } }
 const build = async (name: string, bodies: Map<unknown, unknown>, files: Record<string, object[]> = {}) => {

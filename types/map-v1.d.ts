@@ -66,6 +66,29 @@ export type Requirement = {
   value: string | number
 }
 
+/** A territory that guilds fight for. Who holds it now is not here */
+export type Territory = {
+  /** The same as `name`, which is what Wynncraft's list of territories and other APIs use */
+  id: string
+  name: string
+  /** A rectangle on the map, from its north-west corner to its south-east corner */
+  area: {
+    minX: number
+    minZ: number
+    maxX: number
+    maxZ: number
+  }
+  /** IDs of the territories it is joined to by a trading route */
+  neighbours: Array<string>
+  /** What it makes */
+  resources: Array<{
+    /** EMERALD, ORE, WOOD, FISH or CROP */
+    type: string
+    /** Before any upgrade of the guild that holds it */
+    perHour: number
+  }>
+}
+
 export type TimeTrial = {
   /** Wynncraft's own key */
   id: string

@@ -288,6 +288,29 @@ export const GatheringNode = z
   })
   .meta({ id: 'GatheringNode' })
 
+export const Territory = z
+  .object({
+    id: text("The same as `name`, which is what Wynncraft's list of territories and other APIs use"),
+    name: z.string(),
+    area: describe(
+      z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }),
+      'A rectangle on the map, from its north-west corner to its south-east corner',
+    ),
+    neighbours: describe(z.array(z.string()), 'IDs of the territories it is joined to by a trading route'),
+    resources: describe(
+      z
+        .array(
+          z.object({
+            type: text('EMERALD, ORE, WOOD, FISH or CROP'),
+            perHour: number('Before any upgrade of the guild that holds it'),
+          }),
+        )
+        .min(1),
+      'What it makes',
+    ),
+  })
+  .meta({ id: 'Territory', description: 'A territory that guilds fight for. Who holds it now is not here' })
+
 const Requirement = z
   .object({ type: text('Such as "COMBAT_LEVEL" or "QUEST"'), value: z.union([z.string(), z.number()]) })
   .meta({ id: 'Requirement' })

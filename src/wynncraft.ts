@@ -302,16 +302,40 @@ const lootPool = z.object({
 })
 export type UpstreamReward = z.infer<typeof lootPool>['rewards'][number]
 
+const GUILD_FIELDS = new Set(['guild', 'acquired', 'hq', 'treasury', 'defences', 'stored', 'limit'])
+
+/** Whoever holds a territory changes by the minute, so everything about them goes before an answer is kept or read. */
+const withoutGuilds = (territories: unknown) =>
+  Object.entries(
+    JSON.parse(JSON.stringify(territories), (key, value) => (GUILD_FIELDS.has(key) ? undefined : value)) as object,
+  ).map(([name, territory]) => ({ ...territory, name }))
+
+const corner = z.tuple([z.number(), z.number()])
+const territory = z.object({
+  name: z.string(),
+  location: z.object({ start: corner, end: corner }),
+  resources: z.array(z.object({ type: z.string(), generation: z.number(), baseGeneration: z.number() })),
+  links: z.array(z.string()),
+})
+export type UpstreamTerritory = z.infer<typeof territory>
+
 const articles = z.object({
   controller: z.unknown(),
   results: z.record(z.string(), z.looseObject({ title: z.string() })),
 })
 
-const endpoint = <Schema extends z.ZodType>(path: string, schema: Schema) => ({
+type Clean = (body: unknown) => unknown
+const endpoint = <Schema extends z.ZodType>(path: string, schema: Schema, clean?: Clean) => ({
   url: `${API}${path}`,
   schema,
+  clean,
 })
-export type Endpoint<Schema extends z.ZodType = z.ZodType> = { url: string; schema: Schema }
+export type Endpoint<Schema extends z.ZodType = z.ZodType> = {
+  url: string
+  schema: Schema
+  /** Takes out what must never be kept. */
+  clean?: Clean | undefined
+}
 
 export const ENDPOINTS = {
   items: endpoint('/item/database?fullResult', z.array(item)),
@@ -325,6 +349,7 @@ export const ENDPOINTS = {
   timeTrials: endpoint('/map/time-trials', z.array(timeTrial)),
   camps: endpoint('/map/camps', z.array(campOrRaid)),
   raids: endpoint('/map/raids', z.array(campOrRaid)),
+  territories: endpoint('/guild/list/territory', z.array(territory), withoutGuilds),
   /** Wynncraft answers with the rewards for the highest level it has below the one asked for. */
   lootPools: endpoint('/map/loot-pools?level=1000', z.array(lootPool)),
   articles: endpoint('/publisher/articles/list/blog', articles),
@@ -352,7 +377,10 @@ export interface Source {
 async function download(url: string): Promise<unknown> {
   for (let attempt = 1; ; attempt++) {
     const answer = await fetch(url, { signal: AbortSignal.timeout(60_000) }).catch((error: Error) => error)
-    if (!(answer instanceof Error) && answer.ok) return answer.json()
+    if (!(answer instanceof Error) && answer.ok)
+      return answer.json().catch(() => {
+        throw new Error(`${url}: the answer is not JSON`)
+      })
     const reason = answer instanceof Error ? answer.message : `HTTP ${answer.status}`
     const worthRetrying = answer instanceof Error || answer.status === 429 || answer.status >= 500
     if (!worthRetrying || attempt === ATTEMPTS) throw new Error(`${url}: ${reason}`)
@@ -366,12 +394,12 @@ export function wynncraft(folder?: string): Source {
   const answers = new Map<string, { fetchedAt: string; body: unknown }>()
   const newFields: string[] = []
 
-  async function answer(url: string) {
+  async function answer({ url, clean = (body) => body }: Endpoint) {
     const file = folder && join(folder, `${url.slice(API.length).replaceAll(/\W+/g, '_')}.json`)
     const kept = file && (await readFile(file, 'utf8').catch(() => undefined))
     if (kept) return JSON.parse(kept) as { fetchedAt: string; body: unknown }
     if (answers.size > 0) await wait(PAUSE)
-    const fresh = { body: await download(url), fetchedAt: new Date().toISOString() }
+    const fresh = { body: clean(await download(url)), fetchedAt: new Date().toISOString() }
     if (file) {
       await mkdir(folder, { recursive: true })
       await writeFile(file, JSON.stringify(fresh))
@@ -383,7 +411,7 @@ export function wynncraft(folder?: string): Source {
     newFields,
     fetchedAt: () => [...answers.values()].map((kept) => kept.fetchedAt).sort()[0] ?? '',
     async read(endpoint) {
-      const kept = answers.get(endpoint.url) ?? (await answer(endpoint.url))
+      const kept = answers.get(endpoint.url) ?? (await answer(endpoint))
       const parsed = endpoint.schema.safeParse(kept.body)
       if (!parsed.success)
         throw new Error(`${endpoint.url} changed its shape:\n${z.prettifyError(parsed.error).slice(0, 1_500)}`)

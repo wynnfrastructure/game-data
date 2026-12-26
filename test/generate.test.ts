@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { test } from 'node:test'
-import type { Dataset } from '../src/datasets.ts'
+import { test, type TestContext } from 'node:test'
+import { DATASETS, type Dataset, type Row } from '../src/datasets.ts'
 import { generate, newestGameVersion } from '../src/generate.ts'
 import { damagedFiles, readCurrent } from '../src/versions.ts'
+import { ENDPOINTS, wynncraft } from '../src/wynncraft.ts'
 import { example, pebbles, source, temporaryFolder } from './example.ts'
 
 const run = (root: string, dataset: Dataset, more: { accept?: boolean; newFields?: string[]; gameVersion?: string } = {}) =>
@@ -201,4 +202,125 @@ test('the game version comes from the titles of the news', () => {
   assert.throws(() => newestGameVersion(['Double XP Weekend']))
   assert.equal(newestGameVersion(['Double XP Weekend'], ['2.2.7_5']), '2.2.7_5')
   assert.equal(newestGameVersion(['Changelog for Update 2.2.8'], ['22.0']), '2.2.8')
+})
+
+const HOLDER = { uuid: 'c0ffee00-0000-4000-8000-000000000000', name: 'Moss Guild', prefix: 'MOSS', hq: 'Old Mill' }
+const OTHER_HOLDER = { uuid: 'decade00-0000-4000-8000-000000000000', name: 'Fern Guild', prefix: 'FERN', hq: 'Quiet Bay' }
+
+/** One territory as Wynncraft sends it. The upgrade of its guild multiplies what it makes. */
+const territory = (links: string[], { guild = HOLDER, upgrade = 1.1, more = {} } = {}) => ({
+  guild,
+  acquired: '2026-01-01T07:07:42.180000Z',
+  location: { start: [-600, -610], end: [-670, -780] },
+  hq: guild === OTHER_HOLDER,
+  resources: [
+    { type: 'EMERALD', generation: 9000 * upgrade, baseGeneration: 9000, stored: upgrade * 7, limit: 3000 * upgrade },
+    { type: 'ORE', generation: 0, baseGeneration: 3600, stored: upgrade, limit: 300 },
+    { type: 'WOOD', generation: 3600 * upgrade, baseGeneration: 3600, stored: 0, limit: 300 },
+  ],
+  links,
+  treasury: guild === OTHER_HOLDER ? 'HIGH' : 'LOW',
+  defences: guild === OTHER_HOLDER ? 'VERY_HIGH' : 'LOW',
+  ...more,
+})
+
+const activity = { name: 'A', internalName: 'a', lore: null, difficulty: null, level: null, length: null, requirements: null }
+const OTHER_PLACES: Record<string, unknown> = {
+  [ENDPOINTS.markers.url]: [{ name: 'Shop', icon: 'shop.png', x: 1, y: 2, z: 3 }],
+  [ENDPOINTS.gatheringNodes.url]: [{ x: 1, y: 2, z: 3, angle: 0, type: 'NODE', resource: 'COPPER', level: 1 }],
+  [ENDPOINTS.worldEvents.url]: [{ ...activity, rewardPerLevel: null, location: [], schedule: [] }],
+  [ENDPOINTS.timeTrials.url]: [
+    {
+      ...activity, type: 'T', subtitle: null, lore: [], region: null, location: null, mounts: [], timeLimit: null,
+      checkpoints: 1, medals: [], rewards: { daily: { experience: 1, emeralds: { min: 1, max: 1 }, traits: [] }, content: [] },
+    },
+  ],
+  [ENDPOINTS.camps.url]: [{ ...activity, type: 'C', location: null, rewards: [] }],
+  [ENDPOINTS.raids.url]: [{ ...activity, type: 'R', location: null, rewards: [] }],
+}
+
+/** Asks for each made-up answer once and keeps it, so that the generator never waits between requests. */
+async function runMap(context: TestContext, root: string, territories: Record<string, unknown>) {
+  const map = DATASETS.find(({ name }) => name === 'map')
+  assert.ok(map)
+  const answers = await temporaryFolder(context)
+  const bodies = { ...OTHER_PLACES, [ENDPOINTS.territories.url]: territories }
+  const fetching = context.mock.method(globalThis, 'fetch', async (url: string) => Response.json(bodies[url]))
+  for (const { sources } of Object.values(map.files)) for (const source of sources) await wynncraft(answers).read(source)
+  const result = await generate(map, { root, gameVersion: '1.2.3', source: wynncraft(answers) })
+  fetching.mock.restore()
+  const rows = ((await readCurrent(root, map))?.rows.territories ?? []) as Row[]
+  return { ...result, rows, answers }
+}
+
+async function textIn(folder: string) {
+  const entries = await readdir(folder, { recursive: true, withFileTypes: true })
+  const files = entries.filter((entry) => entry.isFile())
+  return (await Promise.all(files.map(({ parentPath, name }) => readFile(join(parentPath, name), 'utf8')))).join()
+}
+
+test('a territory has its shape, neighbours and what it makes', async (context) => {
+  const root = await temporaryFolder(context)
+  const { rows } = await runMap(context, root, {
+    'Old Mill': territory(['Quiet Bay', 'Fern Hill']),
+    'Quiet Bay': territory(['Old Mill']),
+    'Fern Hill': territory(['Old Mill']),
+  })
+  assert.deepEqual(rows.map(({ id }) => id), ['Fern Hill', 'Old Mill', 'Quiet Bay'])
+  assert.deepEqual(rows[1], {
+    id: 'Old Mill',
+    name: 'Old Mill',
+    area: { minX: -670, minZ: -780, maxX: -600, maxZ: -610 },
+    neighbours: ['Fern Hill', 'Quiet Bay'],
+    resources: [{ type: 'EMERALD', perHour: 9000 }, { type: 'WOOD', perHour: 3600 }],
+  })
+})
+
+test('a change of owner alone makes no new version, and no owner is written anywhere', async (context) => {
+  const root = await temporaryFolder(context)
+  const held = (holder: object) => ({ 'Old Mill': territory(['Quiet Bay'], holder), 'Quiet Bay': territory(['Old Mill']) })
+  const first = await runMap(context, root, held({}))
+  assert.equal(first.outcome, 'written')
+  const second = await runMap(context, root, held({ guild: OTHER_HOLDER, upgrade: 17.6 }))
+  assert.equal(second.outcome, 'unchanged')
+  const moved = await runMap(context, root, { ...held({ guild: OTHER_HOLDER }), 'New Bay': territory(['Old Mill']) })
+  assert.equal(moved.outcome, 'waiting')
+  assert.match(moved.text, /only one side names: New Bay -> Old Mill$/m)
+
+  const written = [first, second, moved].map(({ text }) => text)
+  for (const folder of [root, first.answers, second.answers, moved.answers]) written.push(await textIn(folder))
+  assert.doesNotMatch(written.join(), /Moss Guild|Fern Guild|MOSS|FERN|c0ffee00|decade00|acquired|07:07:42|treasury|defences|stored/)
+})
+
+test('a neighbour that does not exist waits', async (context) => {
+  const answer = await runMap(context, await temporaryFolder(context), { 'Old Mill': territory(['Nowhere']) })
+  assert.equal(answer.outcome, 'waiting')
+  assert.match(answer.text, /Old Mill -> map\/territories Nowhere$/m)
+})
+
+test('losing 5% of the territories waits', async (context) => {
+  const root = await temporaryFolder(context)
+  const first = (count: number) =>
+    Object.fromEntries(Array.from({ length: count }, (_, index) => [`Field ${index}`, territory([])]))
+  assert.equal((await runMap(context, root, first(100))).outcome, 'written')
+  const lost = await runMap(context, root, first(95))
+  assert.equal(lost.outcome, 'waiting')
+  assert.match(lost.text, /territories\.json loses 5 of 100 rows/)
+})
+
+test('territories that make nothing are blocked, because that says nothing about what they are for', async (context) => {
+  const answer = await runMap(context, await temporaryFolder(context), { 'Old Mill': territory([], { upgrade: 0 }) })
+  assert.equal(answer.outcome, 'blocked')
+  assert.match(answer.text, /territories\.json doesn't match its schema/)
+})
+
+test('a new field of a territory waits, and is named once', async (context) => {
+  const more = { more: { climate: 'Fern Guild likes rain' } }
+  const answer = await runMap(context, await temporaryFolder(context), {
+    'Old Mill': territory(['Quiet Bay'], more),
+    'Quiet Bay': territory(['Old Mill'], more),
+  })
+  assert.equal(answer.outcome, 'waiting')
+  assert.equal(answer.text.match(/climate/g)?.length, 1)
+  assert.doesNotMatch(answer.text, /Fern Guild/)
 })

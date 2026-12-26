@@ -20,6 +20,8 @@ export interface DataFile {
   /** What makes a row the same row in the next version. */
   key: (row: any) => string
   references?: (row: any) => Reference[]
+  /** IDs in the same file that should name this row as well. */
+  mutual?: (row: any) => string[]
   /** Groups that must not shrink unseen inside a larger file, such as mythic gear. */
   groups?: (row: any) => string[]
 }
@@ -366,6 +368,19 @@ const activity = (row: from.UpstreamActivity) => ({
 /** Wynncraft lists some places several times. */
 const distinct = <Place>(places: Place[]) =>
   [...new Map(places.map((place) => [JSON.stringify(place), place])).values()]
+const territory = ({ name, location, links, resources }: from.UpstreamTerritory) => {
+  const [[x1, z1], [x2, z2]] = [location.start, location.end]
+  return {
+    id: name,
+    name,
+    area: { minX: Math.min(x1, x2), minZ: Math.min(z1, z2), maxX: Math.max(x1, x2), maxZ: Math.max(z1, z2) },
+    neighbours: sorted(links),
+    // Every type is always listed. Only its present rate, which upgrades change, says whether it is made here.
+    resources: resources
+      .filter(({ generation }) => generation > 0)
+      .map(({ type, baseGeneration }) => ({ type, perHour: baseGeneration })),
+  }
+}
 const at = ({ x, y, z }: { x: number; y: number; z: number }) => `${x},${y},${z}`
 
 const map: Dataset = {
@@ -400,6 +415,15 @@ const map: Dataset = {
     },
     camps: { about: 'Lootrun camps', schema: shapes.Camp, sources: [ENDPOINTS.camps], key: byId },
     raids: { about: 'Raids', schema: shapes.Raid, sources: [ENDPOINTS.raids], key: byId },
+    territories: {
+      about: 'The territories of the war map, without who holds them',
+      schema: shapes.Territory,
+      sources: [ENDPOINTS.territories],
+      key: byId,
+      references: (row) => row.neighbours.map((id: string) => ({ file: 'map/territories', id })),
+      mutual: (row) => row.neighbours,
+      groups: (row) => row.resources.map(({ type }: { type: string }) => `${type} territories`),
+    },
   },
   async build(read) {
     const place = (row: from.UpstreamActivity & { location: Row | null }) => ({
@@ -439,6 +463,7 @@ const map: Dataset = {
       })),
       camps: (await read(ENDPOINTS.camps)).map(place),
       raids: (await read(ENDPOINTS.raids)).map(place),
+      territories: (await read(ENDPOINTS.territories)).map(territory),
     }
   },
 }
