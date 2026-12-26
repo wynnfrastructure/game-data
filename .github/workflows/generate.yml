@@ -1,11 +1,10 @@
 name: Generate data
 on:
   workflow_dispatch:
-  # Off until the files go public. To turn it on, remove the # from the next four lines.
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   - cron: '17 * * * *'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: write
   pull-requests: write
