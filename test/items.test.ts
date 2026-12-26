@@ -4,8 +4,9 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
-import { readCurrent } from '../src/versions.ts'
+import { DATA, readCurrent } from '../src/versions.ts'
 import { ENDPOINTS, type Endpoint, type Source } from '../src/wynncraft.ts'
+import type { AttackSpeed, Bonus, Gear } from '../types/items-v1.d.ts'
 import { source, temporaryFolder } from './example.ts'
 
 const icon = { format: 'skin', value: 'abc' }
@@ -274,4 +275,102 @@ test('an old copy of a tome points at the tome that has its name now', async (co
     'Greedy Tome': undefined,
     Renamed: undefined,
   })
+})
+const bonusesOf = async (context: TestContext): Promise<Bonus[]> => (await written(context, {}))('bonuses')
+
+test('a bonus has the label and unit of the game, and its number in Wynntils', async (context) => {
+  const bonuses = new Map((await bonusesOf(context)).map(({ order, ...bonus }) => [bonus.id, bonus]))
+  const higher = { lowerIsBetter: false }
+  assert.deepEqual(
+    ['healthRegen', 'healthRegenRaw', 'manaRegen', 'rawAttackSpeed', 'gatherXpBonus'].map((id) => bonuses.get(id)),
+    [
+      { id: 'healthRegen', label: 'Health Regen', unit: '%', ...higher, wynntilsNumber: 24 },
+      { id: 'healthRegenRaw', label: 'Health Regen', ...higher, wynntilsNumber: 25 },
+      { id: 'manaRegen', label: 'Mana Regen', unit: '/5s', ...higher, wynntilsNumber: 34 },
+      { id: 'rawAttackSpeed', label: 'Attack Speed', unit: ' tier', ...higher, wynntilsNumber: 45 },
+      { id: 'gatherXpBonus', label: 'Gathering Experience', unit: '%', ...higher, wynntilsNumber: 22 },
+    ],
+  )
+})
+
+test('bonuses have the order of the lines on Warp in the game', async (context) => {
+  const warp = [
+    'rawAgility',
+    'reflection',
+    'exploding',
+    'manaRegen',
+    'healthRegen',
+    'healthRegenRaw',
+    'healingEfficiency',
+    'airDamage',
+    'walkSpeed',
+    'raw2ndSpellCost',
+  ]
+  const bonuses = (await bonusesOf(context)).sort((a, b) => a.order - b.order)
+  assert.deepEqual(bonuses.map(({ id }) => id).filter((id) => warp.includes(id)), warp)
+  assert.deepEqual(bonuses.map(({ order }) => order), bonuses.map((_, index) => index + 1))
+})
+
+test('lower is better for damage taken and for what runs from high to low on gear', async (context) => {
+  const items = DATASETS.find(({ name }) => name === 'items')
+  assert.ok(items)
+  const gear = ((await readCurrent(DATA, items))?.rows.gear ?? []) as unknown as Gear[]
+  const runsDown = new Map<string, number>()
+  for (const [id, { min, max }] of gear.flatMap(({ identifications }) => Object.entries(identifications)))
+    runsDown.set(id, (runsDown.get(id) ?? 0) + Math.sign(min - max))
+  const costs = [...runsDown].flatMap(([id, balance]) => (balance > 0 ? [id] : []))
+  assert.equal(costs.length, 8)
+  assert.deepEqual(
+    (await bonusesOf(context)).flatMap(({ id, lowerIsBetter }) => (lowerIsBetter ? [id] : [])),
+    [...costs, 'damageFromMobs'].sort(),
+  )
+})
+
+test('each attack speed has its hits per second', async (context) => {
+  const speeds = await (await written(context, {}))('attack-speeds')
+  assert.deepEqual(Object.fromEntries(speeds.map(({ id, hitsPerSecond }: AttackSpeed) => [id, hitsPerSecond])), {
+    superSlow: 0.51,
+    verySlow: 0.83,
+    slow: 1.5,
+    normal: 2.05,
+    fast: 2.5,
+    veryFast: 3.1,
+    superFast: 4.3,
+  })
+})
+
+test('bonuses that are not in the table make the update wait, and all are named', async (context) => {
+  const varies = { min: 1, raw: 2, max: 3 }
+  const madeUp = {
+    items: [
+      helmet('Hat', { identifications: { thorns: 1, onGear: varies, alsoOnGear: 1 } }),
+      { ...ingredient('Leaf'), identifications: { onIngredient: varies } },
+      tome('Tome', { identifications: { onTome: varies } }),
+      charm('Charm', { base: { inBase: varies }, identifications: { onCharm: varies } }),
+    ],
+    sets: { Some: set('some', { bonuses: { 2: { major: [], minor: { onSet: 1, thorns: 1 } } } }) },
+  }
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', madeUp)
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /bonuses\.json doesn't have alsoOnGear, inBase, onCharm, onGear, onIngredient, onSet, onTome\n/)
+})
+
+const bow = (name: string, attackSpeed: string, averageDps: number) =>
+  ({ ...helmet(name), type: 'weapon', subType: 'bow', attackSpeed, averageDps, base: { baseDamage: { min: 90, raw: 90, max: 110 } } })
+
+test('an attack speed that is not in the table makes the update wait, and is named', async (context) => {
+  const items = [bow('Bow', 'slow', 150), bow('Odd Bow', 'hyperFast', 900)]
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', { items })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /attack-speeds\.json doesn't have hyperFast\n/)
+})
+
+test('hits per second that do not fit the average DPS of most weapons make the update wait', async (context) => {
+  const root = await temporaryFolder(context)
+  const fits = [bow('A', 'slow', 150), bow('B', 'slow', 150), bow('Odd', 'slow', 999), bow('C', 'fast', 250)]
+  assert.equal((await run(root, 'items', { items: fits })).outcome, 'written')
+  const items = [bow('A', 'slow', 170), bow('B', 'slow', 170), bow('Odd', 'slow', 150), bow('C', 'fast', 250)]
+  const { outcome, text } = await run(await temporaryFolder(context), 'items', { items })
+  assert.equal(outcome, 'waiting')
+  assert.match(text, /attack-speeds\.json doesn't fit the average DPS of most weapons that are slow\n/)
 })

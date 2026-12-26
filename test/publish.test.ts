@@ -69,3 +69,11 @@ test('a publish that was cut off can run again', async (context) => {
   syncBuiltinESMExports()
   assert.match((await publish(DATA, target)).at(-1) ?? '', /manifest\.json$/)
 })
+
+test('the licence of the numbers from Wynntils is published with them', async (context) => {
+  const target = await temporaryFolder(context)
+  await publish(await temporaryFolder(context), target)
+  const licence = await readFile(join(target, 'LICENSE-WYNNTILS.txt'), 'utf8')
+  assert.match(licence, /Copyright \(c\) 2026 Wynntils Team/)
+  assert.match(licence, /The above copyright notice and this permission notice shall be included/)
+})

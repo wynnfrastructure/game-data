@@ -76,6 +76,7 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   )
   const waiting = [
     ...newFields,
+    ...(dataset.gaps?.(rows) ?? []),
     ...brokenReferences(
       dataset,
       { rows, lookup: lookupWith(rows) },

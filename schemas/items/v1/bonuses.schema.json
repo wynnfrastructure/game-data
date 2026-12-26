@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Bonus"
+  },
+  "description": "How the game shows each bonus",
+  "$defs": {
+    "Bonus": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynncraft's own key, as in the `identifications` of items and sets and the `base` of charms"
+        },
+        "label": {
+          "type": "string",
+          "description": "As the game shows it. For a spell cost, items show the name of the spell instead, such as \"Heal Cost\". X-Y stands for the levels on the charm, which Wynncraft's API doesn't give"
+        },
+        "unit": {
+          "type": "string",
+          "description": "What comes right after the number, such as \"%\", \"/3s\" or \" tier\" with a space. Missing when there is none"
+        },
+        "lowerIsBetter": {
+          "type": "boolean",
+          "description": "True for spell costs and for damage taken from mobs. The best roll of a spell cost is its `max`, and of damage taken its `min`"
+        },
+        "order": {
+          "type": "number",
+          "description": "Its place among the lines of an item in the game, from 1"
+        },
+        "wynntilsNumber": {
+          "type": "number",
+          "description": "Its number in items shared from Wynntils. Missing when Wynntils has none"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "lowerIsBetter",
+        "order"
+      ]
+    }
+  }
+}

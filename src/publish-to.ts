@@ -56,6 +56,7 @@ export async function publish(data: string, target: string): Promise<string[]> {
   }
   for (const folder of ['schemas', 'types'])
     for (const file of await filesIn(join(ROOT, folder))) await put(file, relative(ROOT, file), false)
+  await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
   await writeFile(join(target, '_headers'), HEADERS)
   for (const path of inPublishOrder(await versionedFiles(data)))
     await put(join(data, path), path, !isManifest(path))

@@ -34,6 +34,8 @@ export const same: [
   Same<items.ItemSet, In<'ItemSet'>>,
   Same<items.Tome, In<'Tome'>>,
   Same<items.Charm, In<'Charm'>>,
+  Same<items.Bonus, In<'Bonus'>>,
+  Same<items.AttackSpeed, In<'AttackSpeed'>>,
   Same<abilities.Ability, In<'Ability'>>,
   Same<abilities.Archetype, In<'Archetype'>>,
   Same<abilities.Aspect, In<'Aspect'>>,
@@ -46,4 +48,4 @@ export const same: [
   Same<loot.LootPool, In<'LootPool'>>,
   Same<common.Manifest, In<'Manifest'>>,
   Same<common.Changelog, In<'Changelog'>>,
-] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]

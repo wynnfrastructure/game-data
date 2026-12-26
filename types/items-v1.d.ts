@@ -1,5 +1,27 @@
 // Written by "npm run schemas". Change src/schemas.ts instead.
 
+export type AttackSpeed = {
+  /** Wynncraft's own key, as in the `attackSpeed` of gear */
+  id: string
+  /** The average damage times this is `averageDps` */
+  hitsPerSecond: number
+}
+
+export type Bonus = {
+  /** Wynncraft's own key, as in the `identifications` of items and sets and the `base` of charms */
+  id: string
+  /** As the game shows it. For a spell cost, items show the name of the spell instead, such as "Heal Cost". X-Y stands for the levels on the charm, which Wynncraft's API doesn't give */
+  label: string
+  /** What comes right after the number, such as "%", "/3s" or " tier" with a space. Missing when there is none */
+  unit?: string
+  /** True for spell costs and for damage taken from mobs. The best roll of a spell cost is its `max`, and of damage taken its `min` */
+  lowerIsBetter: boolean
+  /** Its place among the lines of an item in the game, from 1 */
+  order: number
+  /** Its number in items shared from Wynntils. Missing when Wynntils has none */
+  wynntilsNumber?: number
+}
+
 export type Charm = {
   /** Wynncraft's internal name. It stays the same when the shown name changes */
   id: string

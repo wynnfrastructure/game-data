@@ -243,6 +243,30 @@ export const Charm = z
   })
   .meta({ id: 'Charm' })
 
+export const Bonus = z
+  .object({
+    id: text("Wynncraft's own key, as in the `identifications` of items and sets and the `base` of charms"),
+    label: text(
+      'As the game shows it. For a spell cost, items show the name of the spell instead, such as "Heal Cost". ' +
+        "X-Y stands for the levels on the charm, which Wynncraft's API doesn't give",
+    ),
+    unit: text('What comes right after the number, such as "%", "/3s" or " tier" with a space. Missing when there is none').optional(),
+    lowerIsBetter: describe(
+      z.boolean(),
+      'True for spell costs and for damage taken from mobs. The best roll of a spell cost is its `max`, and of damage taken its `min`',
+    ),
+    order: number('Its place among the lines of an item in the game, from 1'),
+    wynntilsNumber: number('Its number in items shared from Wynntils. Missing when Wynntils has none').optional(),
+  })
+  .meta({ id: 'Bonus' })
+
+export const AttackSpeed = z
+  .object({
+    id: text("Wynncraft's own key, as in the `attackSpeed` of gear"),
+    hitsPerSecond: number('The average damage times this is `averageDps`'),
+  })
+  .meta({ id: 'AttackSpeed' })
+
 const className = text('archer, assassin, mage, shaman or warrior')
 
 export const Ability = z

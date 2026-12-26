@@ -2,7 +2,7 @@
 
 Wynncraft's items, abilities, aspects, map places and loot as JSON files that any project can use.
 
-Names and data belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), and nothing in it is about players or guilds.
+Names and data belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and nothing in it is about players or guilds.
 
 ## Use it
 
@@ -39,6 +39,8 @@ Every file is a list of rows.
 | | `recipes.json` | Crafting recipes |
 | | `sets.json` | Item sets and their bonuses |
 | | `tomes.json`, `charms.json`, `tools.json` | Tomes, charms and gathering tools |
+| | `bonuses.json` | The label, unit and order of each bonus in the game, whether lower is better, and its number in Wynntils |
+| | `attack-speeds.json` | The hits per second of each attack speed |
 | `abilities/v1` | `abilities.json` | Every ability in the five class trees |
 | | `archetypes.json` | The three archetypes of each class |
 | | `aspects.json` | Aspects and what each tier does |
@@ -54,6 +56,7 @@ Things that hold in every file:
 - **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
 - **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
 - **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. For ingredients and weapon damage, `min` and `max` are the range, and `raw` is only the same as `min`. Bonuses of sets are plain numbers, because they never vary.
+- **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player. `damageFromMobs` on charms is the only bonus whose best roll is `min`.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
 - **`֎` at the end of some names and IDs** is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it, and are written in one way in every file.
 - **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear and on sets.
@@ -104,9 +107,10 @@ New data goes in by itself, unless a check stops it:
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
 | Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
+| A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, and a bonus or an attack speed in `src/bonuses.ts`.
 
 `npm run check` runs the tests and checks every published file. After a change to `src/schemas.ts`, run `npm run schemas`.
 
@@ -135,3 +139,5 @@ This copies the files to the folder `public`, with the manifests last, so nobody
 ## Licence
 
 The code is AGPL-3.0, in [LICENSE](LICENSE). That doesn't cover the files in `data/`: the names and texts in them belong to Wynncraft, and no licence has been chosen for them yet.
+
+The numbers in `wynntilsNumber` are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.

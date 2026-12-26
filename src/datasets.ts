@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import { BONUSES, HITS_PER_SECOND, gapsInTables } from './bonuses.ts'
 import * as shapes from './schemas.ts'
 import { parseText, plainText } from './text.ts'
 import { CLASSES, ENDPOINTS } from './wynncraft.ts'
@@ -30,6 +31,8 @@ export interface Dataset {
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
   files: Record<string, DataFile>
+  /** What our own tables lack, or have wrong. A person has to look at it. */
+  gaps?: (rows: Rows) => string[]
   build: (read: from.Read, lookup: Lookup) => Promise<Rows>
 }
 
@@ -257,7 +260,15 @@ const items: Dataset = {
       groups: by('subType', 'tier'),
     },
     charms: { about: 'Charms', schema: shapes.Charm, sources: [ENDPOINTS.items], key: byId },
+    bonuses: { about: 'How the game shows each bonus', schema: shapes.Bonus, sources: [], key: byId },
+    'attack-speeds': {
+      about: 'How often each attack speed hits',
+      schema: shapes.AttackSpeed,
+      sources: [],
+      key: byId,
+    },
   },
+  gaps: gapsInTables,
   async build(read) {
     const all = await read(ENDPOINTS.items)
     const recipes = await read(ENDPOINTS.recipes)
@@ -290,6 +301,8 @@ const items: Dataset = {
           identifications: sortedKeys(minor),
         })),
       })),
+      bonuses: BONUSES,
+      'attack-speeds': Object.entries(HITS_PER_SECOND).map(([id, hitsPerSecond]) => ({ id, hitsPerSecond })),
     }
   },
 }
