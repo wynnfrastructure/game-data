@@ -45,7 +45,9 @@ export const same: [
   Same<map.TimeTrial, In<'TimeTrial'>>,
   Same<map.Camp, In<'Camp'>>,
   Same<map.Raid, In<'Raid'>>,
+  Same<map.Territory, In<'Territory'>>,
   Same<loot.LootPool, In<'LootPool'>>,
+  Same<common.Index, In<'Index'>>,
   Same<common.Manifest, In<'Manifest'>>,
   Same<common.Changelog, In<'Changelog'>>,
-] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]

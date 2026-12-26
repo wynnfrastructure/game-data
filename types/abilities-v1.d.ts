@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Written by "npm run schemas". Change src/schemas.ts instead.
 
 /** One ability in a class tree */
@@ -22,7 +23,7 @@ export type Ability = {
   }
   /** IDs of the abilities it is joined to in the tree */
   links: Array<string>
-  /** IDs of abilities that can't be used together with it */
+  /** IDs of abilities that can't be used together with it. A lock is always on both abilities */
   blocks: Array<string>
   page: number
   /** On its page: x 1 to 9, y 1 to 6 */

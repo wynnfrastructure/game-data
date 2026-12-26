@@ -48,6 +48,13 @@ function missingReferences(file: DataFile, rows: Row[], lookup: Lookup): string[
   )
 }
 
+function oneSided(file: DataFile, rows: Row[]): string[] {
+  const named = new Map(rows.map((row) => [file.key(row), file.mutual?.(row) ?? []]))
+  return [...named].flatMap(([id, others]) =>
+    others.filter((other) => named.get(other)?.includes(id) === false).map((other) => `${id} -> ${other}`),
+  )
+}
+
 /** Broken references that were already accepted in the version before don't stop the next one. */
 export function brokenReferences(
   dataset: Dataset,
@@ -57,7 +64,12 @@ export function brokenReferences(
   return Object.entries(dataset.files).flatMap(([name, file]) => {
     const known = new Set(before && missingReferences(file, before.rows[name] ?? [], before.lookup))
     const broken = missingReferences(file, after.rows[name] ?? [], after.lookup).filter((one) => !known.has(one))
-    return broken.length > 0 ? [`${name}.json points at things that don't exist: ${some(broken)}`] : []
+    const knownOneSided = new Set(before && oneSided(file, before.rows[name] ?? []))
+    const unanswered = oneSided(file, after.rows[name] ?? []).filter((one) => !knownOneSided.has(one))
+    return [
+      ...(broken.length > 0 ? [`${name}.json points at things that don't exist: ${some(broken)}`] : []),
+      ...(unanswered.length > 0 ? [`${name}.json has links that only one side names: ${some(unanswered)}`] : []),
+    ]
   })
 }
 

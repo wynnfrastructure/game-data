@@ -44,6 +44,15 @@ test('an error page and another shape stop the run', async (context) => {
   await assert.rejects(wynncraft().read(pebble), /changed its shape/)
 })
 
+test('a cut off answer stops the run without repeating any of it', async (context) => {
+  context.mock.method(globalThis, 'fetch', async () => new Response('[{"id": "Moss Guild" oops'))
+  await assert.rejects(wynncraft().read(pebble), ({ message }: Error) => {
+    assert.match(message, /pebbles: the answer is not JSON/)
+    assert.doesNotMatch(message, /Moss/)
+    return true
+  })
+})
+
 const icon = { format: 'skin', value: 'abc' }
 const base = { emblem: 'square', icon, requirements: { level: 1 } }
 const build = async (name: string, bodies: Map<unknown, unknown>, files: Record<string, object[]> = {}) => {
@@ -98,7 +107,7 @@ test('items are sorted into files, with every stat in one form', async () => {
   ])
 })
 
-test('a reward with a tier goes by its shown name, and one without by its internal name', async () => {
+test('a reward is found by its shown name with a tier and by its internal name without, and has its shown name', async () => {
   const reward = { type: 'ITEM', amount: 1, always: false }
   const rewards = [
     { ...reward, name: 'Twig', tier: 'FABLED' },
@@ -121,7 +130,7 @@ test('a reward with a tier goes by its shown name, and one without by its intern
       ['Twig', 'FABLED', 'Twig2'],
       ['Stick', 'MYTHIC', 'Stick'],
       ['Rusty Key', undefined, undefined],
-      ['Twig', undefined, 'Twig'],
+      ['Branch', undefined, 'Twig'],
     ],
   )
 })

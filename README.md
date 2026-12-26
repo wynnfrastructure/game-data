@@ -2,7 +2,7 @@
 
 Wynncraft's items, abilities, aspects, map places and loot as JSON files that any project can use.
 
-Names and data belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and nothing in it is about players or guilds.
+Names and texts belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and nothing in it is about players or guilds.
 
 ## Use it
 
@@ -20,6 +20,8 @@ console.log(gear.filter((item) => item.subType === 'bow' && item.tier === 'mythi
 ```
 
 Always start at `manifest.json`. It names the newest version and lists its files with their size and SHA-256.
+
+Published files also have an `index.json` at the root. It lists every dataset with its manifest, newest version, licence and two times: `fetchedAt`, when that version was fetched, and `checkedAt`, when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
 
 For TypeScript, copy the file you need from [`types/`](types/). It explains each field. [`schemas/`](schemas/) has the same as JSON Schema, for other languages.
 
@@ -48,7 +50,8 @@ Every file is a list of rows.
 | | `gathering-nodes.json` | Every ore, tree, crop and fish |
 | | `world-events.json`, `time-trials.json` | Where they are, what they need and what they give |
 | | `camps.json`, `raids.json` | Lootrun camps and raids |
-| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now |
+| | `territories.json` | The shape, neighbours and resources of each territory, for a war map |
+| `loot/v1` | `pools.json` | What each lootrun camp and raid drops now. It rotates, and `fetchedAt` in the manifest says how old it is |
 
 Things that hold in every file:
 
@@ -62,7 +65,8 @@ Things that hold in every file:
 - **Major IDs have an ID** such as `PHANTOM_SLIP`, the same on gear and on sets.
 - **Durability of recipes and ingredients is in thousandths:** 1000 is one point.
 - **Tomes with `oldCopyOf`** look like old copies of another tome, and it says which one. Hide them in a list, but keep them for players who own one.
-- **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. Raids show the rewards for the highest level.
+- **In `pools.json`, `file` and `id`** say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
+- **In `territories.json`, `perHour`** is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of the [`api`](https://github.com/wynnfrastructure/api) project, which web pages can read too. Both use the same names, so join them on `name`.
 
 ## Versions
 
@@ -85,7 +89,7 @@ To keep a copy up to date: read the manifest now and then, and when `current` is
 - **Numbers for abilities.** Wynncraft gives their effect only as text.
 - **Short numeric item IDs,** as some build links use. Wynncraft has none.
 - **Place names, map pictures and quest details.** Wynncraft's API doesn't give them.
-- **Territories and guilds.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
+- **Guilds, and who holds a territory.** The [`api`](https://github.com/wynnfrastructure/api) project records those.
 
 ## Update the data
 
@@ -96,7 +100,7 @@ npm ci
 npm run generate            # or only some: npm run generate -- items loot
 ```
 
-This takes about 40 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing.
+This takes about 45 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing.
 
 New data goes in by itself, unless a check stops it:
 
@@ -106,11 +110,11 @@ New data goes in by itself, unless a check stops it:
 | A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set or ability that doesn't exist, or loot has a reward we can't find and don't know | Waits for a person |
+| Something points at an item, set, ability or territory that doesn't exist, only one of two territories names the other as its neighbour, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, and a bonus or an attack speed in `src/bonuses.ts`.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus or an attack speed in `src/bonuses.ts`.
 
 `npm run check` runs the tests and checks every published file. After a change to `src/schemas.ts`, run `npm run schemas`.
 
@@ -134,10 +138,18 @@ Commit that. Turn the schedule off until the cause is fixed, or the next run bri
 npm run publish-to -- public
 ```
 
-This copies the files to the folder `public`, with the manifests last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. It also writes a `_headers` file, which tells Cloudflare how long to keep each file and lets any website read them. Nothing is sent anywhere.
+This copies the files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.
+
+It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
+
+- **`_headers`** lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 23 versions of each dataset are kept for a year. Older ones stay, but are asked for again each time.
+- **`_redirects`** leads the bare address to this README.
+
+The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched.
 
 ## Licence
 
-The code is AGPL-3.0, in [LICENSE](LICENSE). That doesn't cover the files in `data/`: the names and texts in them belong to Wynncraft, and no licence has been chosen for them yet.
-
-The numbers in `wynntilsNumber` are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
+- **The data, `schemas/` and `types/` are MIT,** in [LICENSE-DATA](LICENSE-DATA). So you can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
+- **The scripts are AGPL-3.0,** in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
+- **Names and texts from the game** belong to Wynncraft.
+- **The numbers in `wynntilsNumber`** are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.

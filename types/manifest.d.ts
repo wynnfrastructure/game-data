@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Written by "npm run schemas". Change src/schemas.ts instead.
 
 export type Changelog = {
@@ -16,6 +17,28 @@ export type Changelog = {
   }>
 }
 
+/** Every dataset that is published here */
+export type Index = {
+  notice: string
+  datasets: Array<{
+    dataset: string
+    /** The form of the data, such as "v1" */
+    version: string
+    /** Where its manifest is, seen from this index */
+    manifest: string
+    /** The newest version, and the name of its folder */
+    current: string
+    /** The newest game version Wynncraft had announced when this was fetched */
+    gameVersion: string
+    /** The licence of the files. Its text is in /LICENSE.txt */
+    license: string
+    /** When the newest version was fetched from Wynncraft */
+    fetchedAt: string
+    /** When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person */
+    checkedAt: string
+  }>
+}
+
 export type Manifest = {
   dataset: string
   /** The newest version, and the name of its folder */
@@ -23,6 +46,8 @@ export type Manifest = {
   /** The newest game version Wynncraft had announced when this was fetched */
   gameVersion: string
   fetchedAt: string
+  /** The licence of the files. Its text is in /LICENSE.txt */
+  license: string
   notice: string
   files: Array<{
     /** Seen from this manifest */

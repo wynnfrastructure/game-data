@@ -23,7 +23,8 @@
           "type": "string"
         },
         "level": {
-          "type": "number"
+          "type": "number",
+          "description": "The level of the event itself, which the game shows. The level that a player needs is the \"COMBAT_LEVEL\" in `requirements`, and is mostly lower"
         },
         "length": {
           "type": "string"

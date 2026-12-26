@@ -73,7 +73,7 @@
           "items": {
             "type": "string"
           },
-          "description": "IDs of abilities that can't be used together with it"
+          "description": "IDs of abilities that can't be used together with it. A lock is always on both abilities"
         },
         "page": {
           "type": "number"

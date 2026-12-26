@@ -1,10 +1,12 @@
 import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, relative } from 'node:path'
-import { DATASETS } from './datasets.ts'
+import { INDEX, indexOf } from './dataset-index.ts'
+import { DATASETS, type Dataset } from './datasets.ts'
 import { problemsIn } from './validate.ts'
-import { DATA, folderOf, readCurrent, replace } from './versions.ts'
+import { DATA, folderOf, readManifest, replace } from './versions.ts'
 
 const ROOT = join(import.meta.dirname, '..')
+const README = 'https://github.com/wynnfrastructure/game-data#readme'
 const isManifest = (path: string) => basename(path) === 'manifest.json'
 
 /** Manifests go last, so nobody is sent to a file that isn't there yet. */
@@ -17,30 +19,47 @@ async function filesIn(folder: string): Promise<string[]> {
 }
 
 /** Only what the manifests list, so leftovers of a crash stay here. */
-async function versionedFiles(data: string): Promise<string[]> {
+async function versionedFiles(data: string, datasets: Dataset[]): Promise<string[]> {
   const files: string[] = []
-  for (const dataset of DATASETS) {
+  for (const dataset of datasets) {
     const folder = folderOf(data, dataset)
-    const current = await readCurrent(data, dataset)
-    if (!current) continue
-    for (const version of current.manifest.versions) files.push(...(await filesIn(join(folder, version))))
+    const manifest = await readManifest(data, dataset)
+    if (!manifest) continue
+    for (const version of manifest.versions) files.push(...(await filesIn(join(folder, version))))
     files.push(join(folder, 'manifest.json'))
   }
   return files.filter((file) => file.endsWith('.json')).map((file) => relative(data, file))
 }
 
-/** Version folders never change, so they can be kept for a year. Manifests can't. Any website may read both. */
-const HEADERS = [
-  '/*\n  Access-Control-Allow-Origin: *\n',
-  ...DATASETS.flatMap(({ name, version }) => [
-    `/${name}/${version}/manifest.json\n  Cache-Control: public, max-age=300\n`,
-    `/${name}/${version}/:version/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
-  ]),
-].join('\n')
+const MOST_RULES = 100
+const BRIEFLY = 'Cache-Control: public, max-age=300'
+const FOR_A_YEAR = 'Cache-Control: public, max-age=31536000, immutable'
+
+/**
+ * Cloudflare adds these to every answer, also to "not found". So each version is named here: a rule for any version
+ * would let a browser keep "not found" for a year, when it asks for a new version before that has reached every place.
+ */
+async function headers(data: string, datasets: Dataset[]): Promise<string> {
+  const rules = [
+    ['/*', 'Access-Control-Allow-Origin: *'],
+    [`/${INDEX}`, BRIEFLY],
+    // Otherwise .ts is sent as a video.
+    ['/types/*', 'Content-Type: text/plain; charset=utf-8'],
+  ]
+  // ponytail: Cloudflare reads 100 rules, so only the newest versions are kept for a year. Older ones are asked for again.
+  const newest = Math.floor((MOST_RULES - rules.length) / datasets.length) - 1
+  for (const dataset of datasets) {
+    const folder = `/${dataset.name}/${dataset.version}`
+    const versions = (await readManifest(data, dataset))?.versions ?? []
+    rules.push([`${folder}/manifest.json`, BRIEFLY])
+    rules.push(...versions.slice(-newest).map((version) => [`${folder}/${version}/*`, FOR_A_YEAR]))
+  }
+  return rules.map(([address, header]) => `${address}\n  ${header}\n`).join('\n')
+}
 
 /** Copies what is new and gives back its paths. A file in a version folder is never replaced. */
-export async function publish(data: string, target: string): Promise<string[]> {
-  const problems = await problemsIn(data)
+export async function publish(data: string, target: string, datasets = DATASETS): Promise<string[]> {
+  const problems = await problemsIn(data, datasets)
   if (problems.length > 0) throw new Error(`Nothing was published:\n${problems.join('\n')}`)
 
   await mkdir(target, { recursive: true })
@@ -56,10 +75,17 @@ export async function publish(data: string, target: string): Promise<string[]> {
   }
   for (const folder of ['schemas', 'types'])
     for (const file of await filesIn(join(ROOT, folder))) await put(file, relative(ROOT, file), false)
+  await put(join(ROOT, 'LICENSE-DATA'), 'LICENSE.txt', false)
   await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
-  await writeFile(join(target, '_headers'), HEADERS)
-  for (const path of inPublishOrder(await versionedFiles(data)))
+  await writeFile(join(target, '_headers'), await headers(data, datasets))
+  await writeFile(join(target, '_redirects'), `/ ${README} 302\n`)
+  for (const path of inPublishOrder(await versionedFiles(data, datasets)))
     await put(join(data, path), path, !isManifest(path))
+  const index = await indexOf(data, datasets)
+  if (index !== (await readFile(join(target, INDEX), 'utf8').catch(() => undefined))) {
+    await replace(join(target, INDEX), (temporary) => writeFile(temporary, index))
+    published.push(INDEX)
+  }
   return published
 }
 

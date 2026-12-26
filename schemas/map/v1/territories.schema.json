@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Territory"
+  },
+  "description": "The territories of the war map, without who holds them",
+  "$defs": {
+    "Territory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The same as `name`, which is what Wynncraft's list of territories and other APIs use"
+        },
+        "name": {
+          "type": "string"
+        },
+        "area": {
+          "type": "object",
+          "properties": {
+            "minX": {
+              "type": "number"
+            },
+            "minZ": {
+              "type": "number"
+            },
+            "maxX": {
+              "type": "number"
+            },
+            "maxZ": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "minX",
+            "minZ",
+            "maxX",
+            "maxZ"
+          ],
+          "description": "A rectangle on the map, from its north-west corner to its south-east corner"
+        },
+        "neighbours": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of the territories it is joined to by a trading route"
+        },
+        "resources": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "EMERALD, ORE, WOOD, FISH or CROP"
+              },
+              "perHour": {
+                "type": "number",
+                "description": "Before any upgrade of the guild that holds it"
+              }
+            },
+            "required": [
+              "type",
+              "perHour"
+            ]
+          },
+          "description": "What it makes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "area",
+        "neighbours",
+        "resources"
+      ],
+      "description": "A territory that guilds fight for. Who holds it now is not here"
+    }
+  }
+}

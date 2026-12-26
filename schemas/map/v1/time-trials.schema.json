@@ -88,7 +88,12 @@
                         "type": "object",
                         "properties": {
                           "name": {
-                            "type": "string"
+                            "type": "string",
+                            "description": "The name to show. \"Unknown reward\" when Wynncraft only gives a code that we can't read"
+                          },
+                          "code": {
+                            "type": "string",
+                            "description": "What Wynncraft sends when it gives no name, such as \"GROOT IngredientBag1\". Two rewards can share a name and differ only here, such as the crafter bags of two raids"
                           },
                           "type": {
                             "type": "string"

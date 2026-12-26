@@ -118,6 +118,17 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
     ],
     [ENDPOINTS.camps, camps ?? [{ ...activity('Camp'), ...place }]],
     [ENDPOINTS.raids, [{ ...activity('Raid'), ...place }]],
+    [
+      ENDPOINTS.territories,
+      [
+        {
+          name: 'Field',
+          location: { start: [0, 0], end: [1, 1] },
+          resources: [{ type: 'EMERALD', generation: 9000, baseGeneration: 9000 }],
+          links: [],
+        },
+      ],
+    ],
   ]
   return new Map(bodies.map(([{ url }, body]) => [url, body]))
 }

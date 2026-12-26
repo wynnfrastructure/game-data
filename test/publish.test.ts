@@ -3,11 +3,13 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import files from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
-import { test } from 'node:test'
-import { DATASETS } from '../src/datasets.ts'
+import { test, type TestContext } from 'node:test'
+import { DATASETS, type Dataset, type Row } from '../src/datasets.ts'
+import { generate } from '../src/generate.ts'
 import { inPublishOrder, publish } from '../src/publish-to.ts'
 import { DATA, folderOf, readCurrent } from '../src/versions.ts'
-import { temporaryFolder } from './example.ts'
+import { Manifest } from '../src/schemas.ts'
+import { example, pebbles, source, temporaryFolder } from './example.ts'
 
 test('manifests are published last', () => {
   assert.deepEqual(inPublishOrder(['a/v1/manifest.json', 'b/v1/1-x/z.json', 'b/v1/manifest.json', 'a/v1/1-x/y.json']), [
@@ -21,7 +23,9 @@ test('manifests are published last', () => {
 test('publishing again copies nothing, and never replaces a published version', async (context) => {
   const target = await temporaryFolder(context)
   const first = await publish(DATA, target)
-  assert.match(first.at(-1) ?? '', /manifest\.json$/)
+  assert.equal(first.at(-1), 'index.json')
+  for (const path of first.filter((path) => path.endsWith('/manifest.json')))
+    assert.equal(Manifest.parse(JSON.parse(await readFile(join(target, path), 'utf8'))).license, 'MIT')
   assert.deepEqual(await publish(DATA, target), [])
 
   await writeFile(join(target, 'schemas/manifest.schema.json'), 'older')
@@ -67,7 +71,139 @@ test('a publish that was cut off can run again', async (context) => {
   await assert.rejects(publish(DATA, target), /disk is full/)
   copying.mock.restore()
   syncBuiltinESMExports()
-  assert.match((await publish(DATA, target)).at(-1) ?? '', /manifest\.json$/)
+  assert.equal((await publish(DATA, target)).at(-1), 'index.json')
+})
+
+const [MONDAY, TUESDAY, WEDNESDAY] = ['2026-01-05T06:00:00.000Z', '2026-01-06T06:00:00.000Z', '2026-01-07T06:00:00.000Z']
+const check = async (root: string, rows: Row[], at: string, newFields: string[] = []) =>
+  (await generate(example({ pebbles: rows }), { root, gameVersion: '1.2.3', source: source(newFields, at) })).outcome
+
+async function published(context: TestContext, root: string, datasets: Dataset[] = [example({})]) {
+  const target = await temporaryFolder(context)
+  const paths = await publish(root, target, datasets)
+  const read = (path: string) => readFile(join(target, path), 'utf8')
+  return { paths, read, index: JSON.parse(await read('index.json')) }
+}
+
+test('the index lists each dataset with its manifest, version, licence and age', async (context) => {
+  const root = await temporaryFolder(context)
+  assert.equal(await check(root, pebbles(100), MONDAY), 'written')
+  const { index, read, paths } = await published(context, root)
+  const manifest = JSON.parse(await read('pebbles/v1/manifest.json'))
+  assert.match(manifest.current, /^1\.2\.3-[0-9a-f]{8}$/)
+  assert.deepEqual(index.datasets, [
+    {
+      dataset: 'pebbles',
+      version: 'v1',
+      manifest: 'pebbles/v1/manifest.json',
+      current: manifest.current,
+      gameVersion: '1.2.3',
+      license: 'MIT',
+      fetchedAt: MONDAY,
+      checkedAt: MONDAY,
+    },
+  ])
+  assert.match(index.notice, /belong to Wynncraft/)
+  assert.equal(manifest.license, 'MIT')
+  assert.equal(paths.at(-1), 'index.json')
+})
+
+test('the time of the last check moves on when nothing changed, and stays when a check fails', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const checkedAt = async () => (await published(context, root)).index.datasets[0].checkedAt
+  assert.equal(await check(root, pebbles(100), TUESDAY), 'unchanged')
+  assert.equal(await checkedAt(), TUESDAY)
+
+  assert.equal(await check(root, pebbles(50), WEDNESDAY), 'waiting')
+  assert.equal(await check(root, pebbles(100), WEDNESDAY, ['/pebbles: [].colour']), 'waiting')
+  assert.equal(await check(root, [], WEDNESDAY), 'blocked')
+  assert.equal(await checkedAt(), TUESDAY)
+  assert.equal((await published(context, root)).index.datasets[0].fetchedAt, MONDAY)
+})
+
+test('a check of a newer version says nothing about the older one that a person went back to', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const before = await readFile(join(root, 'pebbles/v1/manifest.json'))
+  await check(root, pebbles(99), TUESDAY)
+  await check(root, pebbles(99), WEDNESDAY)
+  await writeFile(join(root, 'pebbles/v1/manifest.json'), before)
+  assert.equal((await published(context, root)).index.datasets[0].checkedAt, MONDAY)
+})
+
+test('without the kept times, or with damaged ones, the last check is when the data was fetched', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  await check(root, pebbles(100), TUESDAY)
+  const kept = await readFile(join(root, 'index.json'), 'utf8')
+  for (const damaged of ['<html>Not found</html>', kept.replace(TUESDAY ?? '', 'zzz')]) {
+    await writeFile(join(root, 'index.json'), damaged)
+    assert.equal((await published(context, root)).index.datasets[0].checkedAt, MONDAY)
+  }
+  await rm(join(root, 'index.json'))
+  assert.equal((await published(context, root)).index.datasets[0].checkedAt, MONDAY)
+})
+
+/** What Cloudflare adds to an address: every rule that matches counts, and * stands for anything. */
+function headersFor(rules: string, address: string): Record<string, string> {
+  const found: Record<string, string> = {}
+  for (const block of rules.trim().split(/\n(?=\S)/)) {
+    const [pattern = '', ...lines] = block.trim().split('\n')
+    const parts = pattern.split('*').map((part) => part.replaceAll(/[.+?^${}()|[\]\\]/g, '\\$&'))
+    if (!new RegExp(`^${parts.join('.*')}$`).test(address)) continue
+    for (const line of lines) {
+      const [name = '', value = ''] = line.trim().split(/: (.*)/)
+      found[name] = found[name] ? `${found[name]}, ${value}` : value
+    }
+  }
+  return found
+}
+
+test('caches keep versions for a year, and the index and manifests for five minutes', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  await check(root, pebbles(99), TUESDAY)
+  const { read, paths } = await published(context, root)
+  const rules = await read('_headers')
+  const anySite = { 'Access-Control-Allow-Origin': '*' }
+  const brief = { ...anySite, 'Cache-Control': 'public, max-age=300' }
+  assert.deepEqual(headersFor(rules, '/index.json'), brief)
+  assert.deepEqual(headersFor(rules, '/pebbles/v1/manifest.json'), brief)
+  const versioned = paths.filter((path) => path.endsWith('/pebbles.json'))
+  assert.equal(versioned.length, 2)
+  for (const path of versioned)
+    assert.deepEqual(headersFor(rules, `/${path}`), { ...anySite, 'Cache-Control': 'public, max-age=31536000, immutable' })
+  assert.deepEqual(headersFor(rules, '/schemas/manifest.schema.json'), anySite)
+  assert.deepEqual(headersFor(rules, '/types/manifest.d.ts'), { ...anySite, 'Content-Type': 'text/plain; charset=utf-8' })
+})
+
+test('a version that is not there yet gets no year in a cache', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const rules = await (await published(context, root)).read('_headers')
+  assert.equal(headersFor(rules, '/pebbles/v1/1.2.4-00000000/pebbles.json')['Cache-Control'], undefined)
+})
+
+test('there are never more header rules than Cloudflare reads', async (context) => {
+  const root = await temporaryFolder(context)
+  for (let count = 0; count < 110; count++)
+    assert.equal(await check(root, pebbles(100, (index) => (index === 0 ? { weight: count + 0.5 } : {})), MONDAY), 'written')
+  const { read, index } = await published(context, root)
+  const rules = await read('_headers')
+  assert.ok(rules.split('\n').filter((line) => line.startsWith('/')).length <= 100)
+  assert.match(headersFor(rules, `/pebbles/v1/${index.datasets[0].current}/pebbles.json`)['Cache-Control'] ?? '', /immutable/)
+})
+
+test('the bare address leads to the README, and the MIT licence is among the files', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  const { read } = await published(context, root)
+  assert.equal(await read('_redirects'), '/ https://github.com/wynnfrastructure/game-data#readme 302\n')
+  const licence = await read('LICENSE.txt')
+  assert.match(licence, /^MIT License\n/)
+  assert.match(licence, /texts from the game in them belong to Wynncraft/)
+  assert.match(await read('types/manifest.d.ts'), /^\/\/ SPDX-License-Identifier: MIT\n/)
 })
 
 test('the licence of the numbers from Wynntils is published with them', async (context) => {
