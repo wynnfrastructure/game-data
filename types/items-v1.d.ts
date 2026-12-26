@@ -28,6 +28,8 @@ export type Charm = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   tier: string
   /** The combat level it needs */
   level: number
@@ -58,6 +60,12 @@ export type DropSource = {
   }
 }
 
+export type EarlierName = {
+  name: string
+  /** The game version in which we first saw another name */
+  until: string
+}
+
 export type EnemyDrop = {
   /** The enemy, without colour codes */
   name: string
@@ -76,6 +84,10 @@ export type Gear = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Only for ascended mythics, such as "Ascended Warp" for the ID "Masterwork Warp". The item itself shows only "Warp" in the game, but items shared from Wynntils say "Ascended Warp". Before version 4.2.15 of Wynntils they said "Masterwork Warp" */
+  otherName?: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   /** weapon, armour or accessory */
   type: string
   /** Such as "bow", "helmet" or "ring" */
@@ -139,6 +151,8 @@ export type Ingredient = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   /** TIER_0 to TIER_3, the stars it has */
   tier: string
   /** The crafting level it needs */
@@ -188,6 +202,8 @@ export type Material = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   /** The profession that gathers it */
   subType: string
   /** The gathering level it needs */
@@ -253,6 +269,8 @@ export type Tome = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   /** Such as "weapon_tome" */
   subType: string
   tier: string
@@ -278,6 +296,8 @@ export type Tool = {
   id: string
   /** The name shown in the game. Two items can share one */
   name: string
+  /** Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". So look for an item by its present name first */
+  earlierNames: Array<EarlierName>
   /** axe, pickaxe, rod or scythe */
   subType: string
   tier: string

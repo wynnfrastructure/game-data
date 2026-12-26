@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { rememberCheck } from './dataset-index.ts'
 import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
+import { withEarlierNames } from './earlier-names.ts'
 import { compareRows, contentHash, DATA, freeName, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
 
@@ -51,7 +52,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
     return (name === dataset.name && own ? own : published.get(name))?.[file] ?? []
   }
 
-  const { rows, blocked } = checkShape(dataset, await dataset.build(source.read, lookupWith()))
+  const built = await dataset.build(source.read, lookupWith())
+  const { rows, blocked } = checkShape(dataset, await withEarlierNames(root, dataset, built, gameVersion))
   if (blocked.length > 0)
     return { outcome: 'blocked', text: report(dataset, 'blocked', blocked.map((line) => `- ${line}`)) }
 
@@ -99,6 +101,7 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
     changelog: {
       from: current?.manifest.current ?? null,
       to: version,
+      fetchedAt: source.fetchedAt(),
       files: Object.fromEntries(Object.entries(changes).map(([name, change]) => [`${name}.json`, change])),
     },
   })

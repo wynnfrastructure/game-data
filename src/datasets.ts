@@ -66,7 +66,7 @@ const range = ({ minimum = 0, maximum = 0 }) => ({ min: minimum, max: maximum })
 const distinct = <Place>(places: Place[]) =>
   [...new Map(places.map((place) => [JSON.stringify(place), place])).values()]
 
-const withoutMark = (name: string) => name.replaceAll('֎', '')
+export const withoutMark = (name: string) => name.replaceAll('֎', '')
 
 /** Quests that Wynncraft writes with other capitals in some places. */
 const QUEST_SPELLINGS: Record<string, string> = { 'Beyond The Grave': 'Beyond the Grave' }
@@ -115,6 +115,8 @@ type FoundItem = from.UpstreamGear | from.UpstreamTool | from.UpstreamTome | fro
 const listed = (item: FoundItem | from.UpstreamIngredient | from.UpstreamMaterial) => ({
   id: item.internalName,
   name: item.displayName,
+  /** Filled in later, from the versions made before. */
+  earlierNames: [] as shapes.EarlierName[],
   level: item.requirements.level,
   emblem: item.emblem,
   icon: item.icon,
@@ -134,8 +136,15 @@ const SKILL_POINTS = ['strength', 'dexterity', 'intelligence', 'defence', 'agili
 const isIdentified = ({ identified, identifications }: from.UpstreamGear) =>
   identified || Object.values(stats(identifications)).every(({ min, max }) => min === max)
 
+/** A mythic that a player ascended is another item with the same shown name. */
+const ascendedName = ({ internalName, displayName, tier }: from.UpstreamGear) =>
+  tier === 'mythic' && internalName.startsWith('Masterwork ') && !displayName.startsWith('Ascended ')
+    ? `Ascended ${displayName}`
+    : undefined
+
 const gear = (item: from.UpstreamGear, sets: from.UpstreamSets) => ({
   ...found(item),
+  otherName: ascendedName(item),
   type: item.type,
   subType: item.subType,
   class: item.requirements.classRequirement,

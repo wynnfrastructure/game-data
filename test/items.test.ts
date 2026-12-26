@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
@@ -136,12 +136,18 @@ function answers({ items = [], sets, camps }: MadeUp): Map<string, unknown> {
   return new Map(bodies.map(([{ url }, body]) => [url, body]))
 }
 
-async function run(root: string, name: string, madeUp: MadeUp, accept = false) {
+interface When {
+  accept?: boolean
+  gameVersion?: string
+  fetchedAt?: string
+}
+
+async function run(root: string, name: string, madeUp: MadeUp, { accept = false, gameVersion = '1.2.3', fetchedAt }: When = {}) {
   const dataset = DATASETS.find((one) => one.name === name)
   assert.ok(dataset)
   const bodies = answers(madeUp)
   const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url)) as never
-  const result = await generate(dataset, { root, accept, gameVersion: '1.2.3', source: { ...source(), read } })
+  const result = await generate(dataset, { root, accept, gameVersion, source: { ...source([], fetchedAt), read } })
   const current = (await readCurrent(root, dataset))?.manifest.current ?? ''
   const file = async (path: string) =>
     JSON.parse(await readFile(join(root, name, dataset.version, current, `${path}.json`), 'utf8'))
@@ -215,7 +221,7 @@ test('gear that gives the same major ID another name or text makes the update wa
   assert.match(text, /gear\.json gives more than one name or text for these major IDs: HASTE, SELF_AID\n/)
 
   const accepted = async (madeUp: MadeUp) =>
-    (await run(await temporaryFolder(context), 'items', madeUp, true)).file('major-ids')
+    (await run(await temporaryFolder(context), 'items', madeUp, { accept: true })).file('major-ids')
   assert.deepEqual(await accepted({ items }), await accepted({ items: items.toReversed() }))
 })
 
@@ -325,6 +331,110 @@ test('an old copy of a tome points at the tome that has its name now', async (co
     Renamed: undefined,
   })
 })
+
+test('a mythic that Wynncraft calls "Masterwork" has its "Ascended" name as well', async (context) => {
+  const mythic = { displayName: 'Warp', tier: 'mythic' }
+  const file = await written(context, {
+    items: [
+      helmet('Masterwork Maple Bow', { tier: 'normal' }),
+      helmet('Masterwork Warp', mythic),
+      helmet('Warp', mythic),
+      helmet('Masterwork Az', { displayName: 'Ascended Az', tier: 'mythic' }),
+    ],
+  })
+  assert.deepEqual(
+    (await file('gear')).map(({ id, name, otherName }: Gear) => [id, name, otherName]),
+    [
+      ['Masterwork Az', 'Ascended Az', undefined],
+      ['Masterwork Maple Bow', 'Masterwork Maple Bow', undefined],
+      ['Masterwork Warp', 'Warp', 'Ascended Warp'],
+      ['Warp', 'Warp', undefined],
+    ],
+  )
+})
+
+/** Updates the items several times, each time with the next game version: 1.0, 1.1 and so on. */
+async function updates(context: TestContext) {
+  const root = await temporaryFolder(context)
+  const manifest = join(root, 'items/v1/manifest.json')
+  let count = 0
+  return {
+    async update(items: { type: string }[]) {
+      const when = { gameVersion: `1.${count}`, fetchedAt: new Date(Date.UTC(2026, 0, 1, count)).toISOString() }
+      count++
+      return run(root, 'items', { items }, { accept: true, ...when })
+    },
+    readManifest: () => readFile(manifest, 'utf8'),
+    goBackTo: (older: string) => writeFile(manifest, older),
+  }
+}
+const shownAs = (name: string, more: object = {}) => helmet('Hat', { displayName: name, ...more })
+const namesIn = async ({ file }: { file: (path: string) => Promise<any> }, path = 'gear') =>
+  (await file(path)).map(({ name, earlierNames }: Gear) => [name, ...earlierNames.map((one) => `${one.name} until ${one.until}`)])
+
+test('an item keeps the names it had, with the game version until which each was used', async (context) => {
+  const { update } = await updates(context)
+  assert.deepEqual(await namesIn(await update([shownAs('Cap')])), [['Cap']])
+  assert.deepEqual(await namesIn(await update([shownAs('Hood')])), [['Hood', 'Cap until 1.1']])
+  assert.equal((await update([shownAs('Hood')])).outcome, 'unchanged')
+  assert.deepEqual(await namesIn(await update([shownAs('Crown')])), [['Crown', 'Cap until 1.1', 'Hood until 1.3']])
+})
+
+test('a name that changes back is not an earlier name, and no name is there twice', async (context) => {
+  const { update } = await updates(context)
+  const seen = []
+  for (const name of ['Cap', 'Hood', 'Cap', 'Hood', 'Crown']) seen.push(...(await namesIn(await update([shownAs(name)]))))
+  assert.deepEqual(seen, [
+    ['Cap'],
+    ['Hood', 'Cap until 1.1'],
+    ['Cap', 'Hood until 1.2'],
+    ['Hood', 'Cap until 1.3'],
+    ['Crown', 'Cap until 1.3', 'Hood until 1.4'],
+  ])
+})
+
+test('a name that moves to another item is an earlier name of the first one only', async (context) => {
+  const { update } = await updates(context)
+  const [paradox, dance] = ['Paradox', 'Dragon Dance']
+  await update([helmet('One For All'), helmet(paradox)])
+  const moved = await update([helmet('One For All', { displayName: paradox }), helmet(paradox, { displayName: dance })])
+  assert.deepEqual(await namesIn(moved), [[paradox, 'One For All until 1.1'], [dance, 'Paradox until 1.1']])
+})
+
+test('names are kept for every kind of item, and the mark at their end does not count', async (context) => {
+  const { update } = await updates(context)
+  const kinds = { gear: helmet, tools: tool, ingredients: ingredient, materials: material, tomes: tome, charms: charm }
+  const all = (displayName: string) => Object.values(kinds).map((kind) => ({ ...kind('One'), displayName }))
+  await update(all('Old'))
+  await update(all('Old֎'))
+  const last = await update(all('New֎'))
+  for (const file of Object.keys(kinds)) assert.deepEqual(await namesIn(last, file), [['New֎', 'Old until 1.2']], file)
+})
+
+test('going back to an older version loses no earlier names', async (context) => {
+  const { update, readManifest, goBackTo } = await updates(context)
+  await update([shownAs('Cap')])
+  const first = await readManifest()
+  await update([shownAs('Hood')])
+  await update([shownAs('Crown')])
+  await goBackTo(first)
+  assert.deepEqual(await namesIn(await update([shownAs('Crown')])), [['Crown', 'Cap until 1.1', 'Hood until 1.2']])
+  await goBackTo(first)
+  assert.deepEqual(await namesIn(await update([shownAs('Cap')])), [['Cap', 'Hood until 1.2', 'Crown until 1.4']])
+  await goBackTo(first)
+  const names = [['Helm', 'Hood until 1.2', 'Crown until 1.4', 'Cap until 1.5']]
+  assert.deepEqual(await namesIn(await update([shownAs('Helm')])), names)
+  assert.equal((await update([shownAs('Helm')])).outcome, 'unchanged')
+})
+
+test('an item that was gone for a while still has its earlier names', async (context) => {
+  const { update } = await updates(context)
+  await update([shownAs('Cap')])
+  await update([shownAs('Hood')])
+  await update([helmet('Other')])
+  assert.deepEqual(await namesIn(await update([shownAs('Crown')])), [['Crown', 'Cap until 1.1', 'Hood until 1.3']])
+})
+
 const bonusesOf = async (context: TestContext): Promise<Bonus[]> => (await written(context, {}))('bonuses')
 
 test('a bonus has the label and unit of the game, and its number in Wynntils', async (context) => {

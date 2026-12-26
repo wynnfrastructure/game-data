@@ -17,6 +17,13 @@
           "type": "string",
           "description": "The name shown in the game. Two items can share one"
         },
+        "earlierNames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EarlierName"
+          },
+          "description": "Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: \"Paradox\" is the name of the item with the ID \"One For All\", and the ID of the one called \"Dragon Dance\". So look for an item by its present name first"
+        },
         "subType": {
           "type": "string",
           "description": "Such as \"weapon_tome\""
@@ -66,6 +73,7 @@
       "required": [
         "id",
         "name",
+        "earlierNames",
         "subType",
         "tier",
         "level",
@@ -73,6 +81,22 @@
         "dropRestriction",
         "emblem",
         "icon"
+      ]
+    },
+    "EarlierName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "until": {
+          "type": "string",
+          "description": "The game version in which we first saw another name"
+        }
+      },
+      "required": [
+        "name",
+        "until"
       ]
     },
     "Stat": {

@@ -38,6 +38,7 @@ test('an ordinary change goes in by itself, and the old version stays', async (c
   assert.deepEqual(JSON.parse(await readFile(join(root, 'pebbles/v1', now?.current ?? '', 'changelog.json'), 'utf8')), {
     from: first,
     to: now?.current,
+    fetchedAt: '2026-01-02T03:04:05.000Z',
     files: {
       'pebbles.json': {
         added: ['new'],

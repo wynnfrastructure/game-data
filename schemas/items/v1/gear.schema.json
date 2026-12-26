@@ -17,6 +17,17 @@
           "type": "string",
           "description": "The name shown in the game. Two items can share one"
         },
+        "otherName": {
+          "type": "string",
+          "description": "Only for ascended mythics, such as \"Ascended Warp\" for the ID \"Masterwork Warp\". The item itself shows only \"Warp\" in the game, but items shared from Wynntils say \"Ascended Warp\". Before version 4.2.15 of Wynntils they said \"Masterwork Warp\""
+        },
+        "earlierNames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EarlierName"
+          },
+          "description": "Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. Such a name can belong to another item now: \"Paradox\" is the name of the item with the ID \"One For All\", and the ID of the one called \"Dragon Dance\". So look for an item by its present name first"
+        },
         "type": {
           "type": "string",
           "description": "weapon, armour or accessory"
@@ -136,6 +147,7 @@
       "required": [
         "id",
         "name",
+        "earlierNames",
         "type",
         "subType",
         "tier",
@@ -153,6 +165,22 @@
         "icon"
       ],
       "description": "A weapon, a piece of armour or an accessory"
+    },
+    "EarlierName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "until": {
+          "type": "string",
+          "description": "The game version in which we first saw another name"
+        }
+      },
+      "required": [
+        "name",
+        "until"
+      ]
     },
     "Stat": {
       "type": "object",

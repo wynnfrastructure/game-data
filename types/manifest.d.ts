@@ -5,6 +5,8 @@ export type Changelog = {
   /** The version before this one, or null for the first */
   from: string | null
   to: string
+  /** When this version was fetched from Wynncraft */
+  fetchedAt?: string
   /** By file. Files that stayed the same are left out */
   files: Record<string, {
     added: Array<string>

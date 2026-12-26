@@ -52,6 +52,16 @@ const Place = z.object({ x: z.number(), y: z.number(), z: z.number() }).meta({ i
 
 const itemId = text("Wynncraft's internal name. It stays the same when the shown name changes")
 const itemName = text('The name shown in the game. Two items can share one')
+const EarlierName = z
+  .object({ name: z.string(), until: text('The game version in which we first saw another name') })
+  .meta({ id: 'EarlierName' })
+export type EarlierName = z.infer<typeof EarlierName>
+const earlierNames = describe(
+  z.array(EarlierName),
+  'Names that it was shown with before, the oldest first. They come from our own versions, so nothing from before game version 2.2.7_5 is here. ' +
+    'Such a name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance". ' +
+    'So look for an item by its present name first',
+)
 const icon = Icon
 const level = number('The combat level it needs')
 const restriction = text('Such as "untradable". Missing when there is none').optional()
@@ -79,6 +89,11 @@ export const Gear = z
   .object({
     id: itemId,
     name: itemName,
+    otherName: text(
+      'Only for ascended mythics, such as "Ascended Warp" for the ID "Masterwork Warp". The item itself shows only "Warp" in the game, ' +
+        'but items shared from Wynntils say "Ascended Warp". Before version 4.2.15 of Wynntils they said "Masterwork Warp"',
+    ).optional(),
+    earlierNames,
     type: text('weapon, armour or accessory'),
     subType: text('Such as "bow", "helmet" or "ring"'),
     tier: z.string(),
@@ -116,6 +131,7 @@ export const Tool = z
   .object({
     id: itemId,
     name: itemName,
+    earlierNames,
     subType: text('axe, pickaxe, rod or scythe'),
     tier: z.string(),
     level: number('The gathering level it needs'),
@@ -143,6 +159,7 @@ export const Ingredient = z
   .object({
     id: itemId,
     name: itemName,
+    earlierNames,
     tier: text('TIER_0 to TIER_3, the stars it has'),
     level: number('The crafting level it needs'),
     skills: describe(z.array(z.string()), 'The professions that can use it'),
@@ -166,6 +183,7 @@ export const Material = z
   .object({
     id: itemId,
     name: itemName,
+    earlierNames,
     subType: text('The profession that gathers it'),
     level: number('The gathering level it needs'),
     chances: describe(z.record(z.string(), z.number()), 'The chance of each tier, as Wynncraft gives it'),
@@ -212,6 +230,7 @@ export const Tome = z
   .object({
     id: itemId,
     name: itemName,
+    earlierNames,
     subType: text('Such as "weapon_tome"'),
     tier: z.string(),
     level,
@@ -233,6 +252,7 @@ export const Charm = z
   .object({
     id: itemId,
     name: itemName,
+    earlierNames,
     tier: z.string(),
     level,
     base: stats('What it always gives'),
@@ -551,6 +571,7 @@ export const Changelog = z
   .object({
     from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
     to: z.string(),
+    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched from Wynncraft').optional(),
     files: describe(
       z.record(
         z.string(),

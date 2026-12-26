@@ -57,6 +57,9 @@ Every file is a list of rows.
 Things that hold in every file:
 
 - **`id` is what to store.** It is Wynncraft's own internal name and stays the same when the shown name changes. `name` is for showing, and two items can share one: "Warp" and "Masterwork Warp" are both called "Warp". Markers and gathering nodes have no ID, only a place.
+- **To find an item by a name,** look at `name` and `otherName` first, and only then at `earlierNames`:
+  - `otherName` is for ascended mythics. The item with the ID "Masterwork Warp" shows just "Warp" in the game, but items shared from [Wynntils](https://github.com/Wynntils/Wynntils) say "Ascended Warp".
+  - `earlierNames` has the names that an item was shown with before, each with the game version in which we first saw another one. They come from the versions here, so the list starts with 2.2.7_5. An earlier name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance".
 - **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
 - **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
 - **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. For ingredients and weapon damage, `min` and `max` are the range, and `raw` is only the same as `min`. Bonuses of sets are plain numbers, because they never vary.
@@ -81,7 +84,7 @@ items/v1/2.2.7_5-22fe6f05/gear.json
 - **`v1` is the form of the data.** New fields can appear in it at any time. Removing or changing one makes a `v2`, and `v1` keeps working for 90 days. Each dataset has its own.
 - **`2.2.7_5-22fe6f05` is the content:** the newest game version Wynncraft had announced, and a code that changes when any file does. Loot has the date in place of the game version. When a name is already taken, because data went back to how it was before, `-2`, `-3` and so on is added. A folder never changes once it is there, so you can keep it for as long as you like.
 
-Each folder has a `changelog.json` with what was added, removed and changed since the version before.
+Each folder has a `changelog.json` with when it was fetched, and what was added, removed and changed since the version before.
 
 To keep a copy up to date: read the manifest now and then, and when `current` is new, download the files, compare their SHA-256, and only then replace yours. Keep the old copy if anything fails.
 
@@ -133,6 +136,8 @@ git checkout <commit> -- data/items/v1/manifest.json
 ```
 
 Commit that. Turn the schedule off until the cause is fixed, or the next run brings the newer version back.
+
+Leave the folders of the newer versions in `data/`. They aren't published any more, but the next run reads the earlier names of items there. Only when the names in one were wrong, delete it before that run.
 
 ### Publish
 
