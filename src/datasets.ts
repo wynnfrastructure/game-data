@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import { readReward, UNREADABLE, withoutColours } from './rewards.ts'
 import * as shapes from './schemas.ts'
 import { parseText, plainText } from './text.ts'
 import { CLASSES, ENDPOINTS } from './wynncraft.ts'
@@ -89,8 +90,7 @@ function dropSource(source: from.UpstreamTome['dropMeta']) {
   }
 }
 
-/** Colour codes are in small letters, so the F in "§Fool Eater" belongs to the name. */
-const enemyName = (name: string) => name.replace(/§[0-9a-fk-or]?/g, '').replace(/[`´‘’]/g, "'").trim()
+const enemyName = (name: string) => withoutColours(name).replace(/[`´‘’]/g, "'").trim()
 
 function enemyDrops(droppedBy: from.UpstreamIngredient['droppedBy'] = []) {
   const spots = new Map<string, number[][]>()
@@ -298,8 +298,8 @@ const items: Dataset = {
 
 /** Names of abilities that no longer exist but that Wynncraft still sends as links or locks. */
 const GONE_ABILITIES = new Set([
-  '', ' ', 'bladeStorm', 'boomerang', 'darkArts', 'fluidHealing', 'goombaStomp', 'maskRotation', 'powershots',
-  'radiantDevotee', 'ridicule', 'seance', 'sharpHealing', 'timelock', 'warscreamGrade3',
+  '', ' ', 'bladeStorm', 'boomerang', 'darkArts', 'fluidHealing', 'goombaStomp', 'maskRotation', 'radiantDevotee',
+  'ridicule', 'seance', 'sharpHealing', 'timelock', 'warscreamGrade3',
 ])
 
 /** An ability's description names its archetype on a line of its own, such as "Trapper Archetype". */
@@ -321,8 +321,18 @@ async function buildAbilities(read: from.Read): Promise<Rows> {
       icon: archetype.icon,
     }))
     const nodes = Object.values(tree.pages).flatMap(Object.entries<(typeof tree.pages)[string][string]>)
-    const known = (links: string[] | null) => sorted((links ?? []).filter((id) => !GONE_ABILITIES.has(id) || nodes.some(([key]) => key === id)))
-    const isLinkedFrom = (id: string) => nodes.filter(([, node]) => node.links?.includes(id)).map(([key]) => key)
+    const ids = nodes.map(([id]) => id)
+    /** Wynncraft doesn't always write an ID with the same capitals. */
+    const spelled = (sent: string) =>
+      ids.find((id) => id === sent) ?? ids.find((id) => id.toLowerCase() === sent.toLowerCase()) ?? sent
+    /** Wynncraft often names a link or a lock on only one of its two abilities. */
+    const onBoth = (id: string, field: 'links' | 'locks') => {
+      const all = nodes.flatMap(([key, node]) => {
+        const named = (node[field] ?? []).map(spelled)
+        return key === id ? named : named.includes(id) ? [key] : []
+      })
+      return sorted([...new Set(all)].filter((other) => ids.includes(other) || !GONE_ABILITIES.has(other)))
+    }
     rows.archetypes.push(...archetypes)
     rows.abilities.push(
       ...nodes.map(([id, node]) => {
@@ -334,12 +344,12 @@ async function buildAbilities(read: from.Read): Promise<Rows> {
           archetype: archetypeIn(node.description, archetypes),
           cost: ABILITY_POINTS,
           requires: {
-            abilities: sorted(NODE),
+            abilities: sorted(NODE?.map(spelled)),
             archetype: ARCHETYPE && { id: ARCHETYPE.name, amount: ARCHETYPE.amount },
             combatLevel: COMBAT_LEVEL,
           },
-          links: known([...new Set([...(node.links ?? []), ...isLinkedFrom(id)])]),
-          blocks: known(node.locks),
+          links: onBoth(id, 'links'),
+          blocks: onBoth(id, 'locks'),
           page: node.page,
           position: node.coordinates,
           description: parseText(node.description),
@@ -455,6 +465,11 @@ const map: Dataset = {
       schema: shapes.TimeTrial,
       sources: [ENDPOINTS.timeTrials],
       key: byId,
+      references: (row: z.infer<typeof shapes.TimeTrial>) =>
+        row.medals
+          .flatMap(({ chests }) => chests.flatMap(({ items }) => items))
+          .filter(({ name }) => name === UNREADABLE)
+          .map(({ type, code = '' }) => ({ file: type, id: code })),
     },
     camps: { about: 'Lootrun camps', schema: shapes.Camp, sources: [ENDPOINTS.camps], key: byId },
     raids: { about: 'Raids', schema: shapes.Raid, sources: [ENDPOINTS.raids], key: byId },
@@ -495,7 +510,7 @@ const map: Dataset = {
           requiredTime: present(medal.requiredTime),
           chests: medal.chests.map((chest) => ({
             amount: chest.amount,
-            items: chest.items.map((item) => ({ ...item, tier: present(item.tier) })),
+            items: chest.items.map((item) => ({ ...item, tier: present(item.tier), ...readReward(item.name, item.tier) })),
           })),
         })),
         dailyRewards: {
@@ -522,22 +537,23 @@ const REWARD_FILES: Record<string, string[]> = {
 const UNDESCRIBED: Record<string, RegExp> = {
   WARD: /./,
   CURRENCY: /./,
-  INGREDIENT: / IngredientBag\d+$/,
-  ITEM: /^(MOUNT_FOOD|CORKIAN|AIR|EARTH|FIRE|THUNDER|WATER) | (Rune|Key)$|^(Ability Shard|Charm of the Corruption|FRUMA RiftModeTrinket)$/,
+  ITEM: / (Rune|Key)$|^(Ability Shard|Charm of the Corruption)$/,
 }
-const isUndescribed = ({ type, tier, name }: { type: string; tier?: string; name: string }) =>
-  !tier && (UNDESCRIBED[type]?.test(name) ?? false)
+type Reward = z.infer<typeof shapes.LootPool>['rewards'][number]
+const isUndescribed = ({ type, tier, name, code }: Reward) =>
+  !tier && name !== UNREADABLE && (code !== undefined || (UNDESCRIBED[type]?.test(name) ?? false))
 
 /** Wynncraft names a reward by its shown name when it gives a tier, and by its internal name when it doesn't. */
-function describedIn(reward: from.UpstreamReward, lookup: Lookup): Reference | undefined {
+function describedIn(reward: from.UpstreamReward, lookup: Lookup): (Reference & { name: string }) | undefined {
+  const sent = withoutColours(reward.name)
   for (const file of REWARD_FILES[reward.type] ?? []) {
     const rows = lookup(file)
     const tier = reward.tier?.toLowerCase()
-    const named = rows.filter((row) => row.name === reward.name && (row.tier ?? row.rarity) === tier)
+    const named = rows.filter((row) => row.name === sent && (row.tier ?? row.rarity) === tier)
     const row = tier
-      ? (named.find((row) => row.id === reward.name) ?? (named.length === 1 ? named[0] : undefined))
-      : rows.find((row) => row.id === reward.name)
-    if (row) return { file, id: String(row.id) }
+      ? (named.find((row) => row.id === sent) ?? (named.length === 1 ? named[0] : undefined))
+      : rows.find((row) => row.id === sent)
+    if (row) return { file, id: String(row.id), name: String(row.name) }
   }
   return undefined
 }
@@ -558,7 +574,7 @@ const loot: Dataset = {
           .map((reward) => ({
             file: reward.file ?? reward.type,
             // Not the bare name, which can be the ID of something else.
-            id: reward.id ?? `${reward.name} (${reward.tier ?? 'no tier'})`,
+            id: reward.id ?? `${reward.code ?? reward.name} (${reward.tier ?? 'no tier'})`,
           })),
       groups: (row: z.infer<typeof shapes.LootPool>) =>
         row.rewards.flatMap(({ type, tier }) => [`rewards in ${row.id}`, `${tier ?? 'other'} ${type} rewards`]),
@@ -575,7 +591,11 @@ const loot: Dataset = {
         type: pool.type,
         rewards: pool.rewards
           .toSorted((a, b) => compare(order(a), order(b)))
-          .map((reward) => ({ ...reward, tier: present(reward.tier), ...describedIn(reward, lookup) })),
+          .map((reward) => ({
+            ...reward,
+            tier: present(reward.tier),
+            ...(describedIn(reward, lookup) ?? readReward(reward.name, reward.tier)),
+          })),
       })),
     }
   },

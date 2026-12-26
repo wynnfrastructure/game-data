@@ -3,8 +3,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { TestContext } from 'node:test'
 import { z } from 'zod'
-import type { Dataset, Row, Rows } from '../src/datasets.ts'
-import type { Source } from '../src/wynncraft.ts'
+import { DATASETS, type Dataset, type Row, type Rows } from '../src/datasets.ts'
+import { generate } from '../src/generate.ts'
+import { readCurrent } from '../src/versions.ts'
+import type { Endpoint, Source } from '../src/wynncraft.ts'
 
 const Pebble = z.object({
   id: z.string(),
@@ -50,4 +52,14 @@ export async function temporaryFolder(context: TestContext): Promise<string> {
   const folder = await mkdtemp(join(tmpdir(), 'game-data-test-'))
   context.after(() => rm(folder, { recursive: true }))
   return folder
+}
+
+/** Runs the generator for one of the real datasets, with invented answers from Wynncraft. */
+export async function generateFrom(root: string, name: string, answers: [Endpoint, unknown][], accept = false) {
+  const dataset = DATASETS.find((one) => one.name === name)
+  if (!dataset) throw new Error(`No such dataset: ${name}`)
+  const bodies = new Map(answers.map(([{ url }, body]) => [url, body]))
+  const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url))
+  const answer = await generate(dataset, { root, accept, gameVersion: '1.2.3', source: { ...source(), read } })
+  return { ...answer, rows: (await readCurrent(root, dataset))?.rows }
 }

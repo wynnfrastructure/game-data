@@ -258,7 +258,7 @@ export const Ability = z
       combatLevel: z.number().optional(),
     }),
     links: describe(z.array(z.string()), 'IDs of the abilities it is joined to in the tree'),
-    blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it"),
+    blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it. A lock is always on both abilities"),
     page: z.number(),
     position: describe(z.object({ x: z.number(), y: z.number() }), 'On its page: x 1 to 9, y 1 to 6'),
     description: z.array(Text),
@@ -299,7 +299,10 @@ export const Marker = z
 
 export const GatheringNode = z
   .object({
-    resource: text('Such as "COPPER"'),
+    resource: text(
+      'Such as "COPPER". Wynncraft doesn\'t say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don\'t: ' +
+        '"DERNIC" can be all four, and "MOLTEN" can be ore or fish',
+    ),
     type: text('NODE, WALL or CORNER'),
     level: number('The gathering level it needs'),
     x: z.number(),
@@ -336,6 +339,12 @@ const Requirement = z
   .object({ type: text('Such as "COMBAT_LEVEL" or "QUEST"'), value: z.union([z.string(), z.number()]) })
   .meta({ id: 'Requirement', description: 'Names of quests are written as in items/v1' })
 
+const rewardName = text('The name to show. "Unknown reward" when Wynncraft only gives a code that we can\'t read')
+const rewardCode = text(
+  'What Wynncraft sends when it gives no name, such as "GROOT IngredientBag1". ' +
+    'Two rewards can share a name and differ only here, such as the crafter bags of two raids',
+).optional()
+
 const activity = {
   id: text("Wynncraft's own key"),
   name: z.string(),
@@ -349,6 +358,9 @@ const activity = {
 export const WorldEvent = z
   .object({
     ...activity,
+    level: number(
+      'The level of the event itself, which the game shows. The level that a player needs is the "COMBAT_LEVEL" in `requirements`, and is mostly lower',
+    ).optional(),
     rewardsByLevel: describe(
       z.record(z.string(), z.array(z.string())),
       'Reward text, by the level from which it applies',
@@ -374,7 +386,7 @@ export const Raid = z
     ...activity,
     location: describe(
       Place,
-      "As Wynncraft gives it: inside the raid. The entrance is in markers.json, with the raid's name",
+      "As Wynncraft gives it: inside the raid. Most entrances are in markers.json, with the raid's name. The one of Orphion's Nexus of Light isn't, because Wynncraft leaves it out",
     ).optional(),
   })
   .meta({ id: 'Raid', description: 'What it drops is in loot/v1' })
@@ -399,7 +411,8 @@ export const TimeTrial = z
             amount: Range,
             items: z.array(
               z.object({
-                name: z.string(),
+                name: rewardName,
+                code: rewardCode,
                 type: z.string(),
                 tier: z.string().optional(),
                 amount: z.number(),
@@ -428,7 +441,8 @@ export const LootPool = z
         z
           .object({
             type: text('ITEM, TOME, ASPECT, INGREDIENT, WARD or CURRENCY'),
-            name: z.string(),
+            name: rewardName,
+            code: rewardCode,
             file: text('Where the reward is described, such as "items/gear"').optional(),
             id: text("Its ID in that file. Missing for things Wynncraft doesn't list, such as keys").optional(),
             tier: z.string().optional(),
@@ -441,7 +455,11 @@ export const LootPool = z
       'What a player at the highest level can get. Raids give lower levels something else',
     ),
   })
-  .meta({ id: 'LootPool' })
+  .meta({
+    id: 'LootPool',
+    description:
+      'What a lootrun camp or a raid gives now. The rewards rotate, so an old copy is wrong. `fetchedAt` in manifest.json says how old this one is',
+  })
 
 const current = text('The newest version, and the name of its folder')
 const gameVersion = text('The newest game version Wynncraft had announced when this was fetched')

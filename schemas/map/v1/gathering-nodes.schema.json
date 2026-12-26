@@ -11,7 +11,7 @@
       "properties": {
         "resource": {
           "type": "string",
-          "description": "Such as \"COPPER\""
+          "description": "Such as \"COPPER\". Wynncraft doesn't say whether a node is ore, a tree, a crop or fish. Most names make it clear, but two don't: \"DERNIC\" can be all four, and \"MOLTEN\" can be ore or fish"
         },
         "type": {
           "type": "string",
