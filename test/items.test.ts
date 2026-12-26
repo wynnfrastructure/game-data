@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { isDeepStrictEqual } from 'node:util'
 import { DATASETS } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
 import type { Correction } from '../src/schemas.ts'
@@ -510,6 +511,26 @@ test('lower is better for damage taken and for what runs from high to low on gea
     (await bonusesOf(context)).flatMap(({ id, lowerIsBetter }) => (lowerIsBetter ? [id] : [])),
     [...costs, 'damageFromMobs'].sort(),
   )
+})
+
+/** The rule for rolls, as the README gives it in words. */
+function rolled(id: string, raw: number) {
+  const [low, high] = raw > 0 === id.endsWith('SpellCost') ? [130, 70] : [30, 130]
+  const roll = (percent: number) => Math.floor((raw * percent + 50) / 100) || Math.sign(raw)
+  return { min: roll(low), max: roll(high), raw }
+}
+
+test('the rule for rolls in the README gives the range of nearly every bonus that varies', async () => {
+  const items = DATASETS.find(({ name }) => name === 'items')
+  assert.ok(items)
+  const { gear = [], tomes = [], charms = [] } = (await readCurrent(DATA, items))?.rows ?? {}
+  const varying = ([...gear, ...tomes, ...charms] as unknown as Gear[]).flatMap(({ id: item, identifications }) =>
+    Object.entries(identifications).flatMap(([id, range]) => (range.min === range.max ? [] : [{ item, id, range }])),
+  )
+  const others = varying.filter(({ id, range }) => !isDeepStrictEqual(range, rolled(id, range.raw)))
+  assert.ok(varying.length > 10_000)
+  // Wynncraft can make another exception, and that is no reason to stop an update.
+  assert.ok(others.length < varying.length / 1_000, `${others.length} differ, such as ${JSON.stringify(others.slice(0, 5))}`)
 })
 
 test('each attack speed has its hits per second', async (context) => {
