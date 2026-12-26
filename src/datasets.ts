@@ -57,29 +57,53 @@ const stats = (values?: from.UpstreamStats) =>
 const sortedKeys = <Value>(record?: Record<string, Value>) => mapValues(record, (value) => value)
 const range = ({ minimum = 0, maximum = 0 }) => ({ min: minimum, max: maximum })
 
+/** Wynncraft lists some places several times. */
+const distinct = <Place>(places: Place[]) =>
+  [...new Map(places.map((place) => [JSON.stringify(place), place])).values()]
+
+const withoutMark = (name: string) => name.replaceAll('֎', '')
+
+/** Quests that Wynncraft writes with other capitals in some places. */
+const QUEST_SPELLINGS: Record<string, string> = { 'Beyond The Grave': 'Beyond the Grave' }
+function questName(sent: string) {
+  const name = withoutMark(sent).replaceAll('^', "'")
+  return QUEST_SPELLINGS[name] ?? name
+}
+
+/** Sets have codes such as PHANTOM_SLIP, and gear only has shown names such as "Phantom Slip". */
+const majorId = (codeOrName: string) => codeOrName.toUpperCase().replace(/['’]/g, '').replace(/[^A-Z0-9]+/g, '_')
+
+/** Wynncraft's coordinate for a source that isn't at one place, such as guild rewards. */
+const NOWHERE = 99999
+
 function dropSource(source: from.UpstreamTome['dropMeta']) {
   if (!source) return undefined
   const [x, y, z, radius] = source.coordinates ?? []
+  const types = [source.type].flat()
   return {
-    types: [source.type].flat(),
-    name: source.name,
+    types,
+    name: source.name && types.includes('quest') ? questName(source.name) : source.name,
     event: source.event,
-    location: source.coordinates && { x, y, z, radius },
+    location: source.coordinates && ![x, y, z].every((value) => value === NOWHERE) ? { x, y, z, radius } : undefined,
   }
 }
 
+const enemyName = (name: string) => withoutColours(name).replace(/[`´‘’]/g, "'").trim()
+
 function enemyDrops(droppedBy: from.UpstreamIngredient['droppedBy'] = []) {
-  return droppedBy
-    .map(({ name, coords }) => {
-      const spots = !coords ? [] : typeof coords[0] === 'number' ? [coords as number[]] : (coords as number[][])
-      return {
-        name,
-        locations: spots
-          .map(([x = 0, y = 0, z = 0, radius = 0]) => ({ x, y, z, radius }))
-          .sort((a, b) => a.x - b.x || a.y - b.y || a.z - b.z || a.radius - b.radius),
-      }
-    })
-    .sort((a, b) => compare(a.name, b.name) || compare(JSON.stringify(a), JSON.stringify(b)))
+  const spots = new Map<string, number[][]>()
+  for (const { name, coords } of droppedBy) {
+    const more = !coords ? [] : typeof coords[0] === 'number' ? [coords as number[]] : (coords as number[][])
+    spots.set(enemyName(name), [...(spots.get(enemyName(name)) ?? []), ...more])
+  }
+  return [...spots]
+    .map(([name, places]) => ({
+      name,
+      locations: distinct(places.map(([x = 0, y = 0, z = 0, radius = 0]) => ({ x, y, z, radius }))).sort(
+        (a, b) => a.x - b.x || a.y - b.y || a.z - b.z || a.radius - b.radius,
+      ),
+    }))
+    .sort((a, b) => compare(a.name, b.name))
 }
 
 type FoundItem = from.UpstreamGear | from.UpstreamTool | from.UpstreamTome | from.UpstreamCharm
@@ -93,7 +117,7 @@ const listed = (item: FoundItem | from.UpstreamIngredient | from.UpstreamMateria
 const found = (item: FoundItem) => ({
   ...listed(item),
   tier: item.tier,
-  restriction: item.restriction,
+  restriction: item.restriction === 'none' ? undefined : item.restriction,
   dropRestriction: item.dropRestriction,
   allowCraftsman: item.allowCraftsman,
 })
@@ -101,12 +125,16 @@ const found = (item: FoundItem) => ({
 const GEAR_TYPES = new Set<string>(['weapon', 'armour', 'accessory'])
 const SKILL_POINTS = ['strength', 'dexterity', 'intelligence', 'defence', 'agility'] as const
 
-const gear = (item: from.UpstreamGear) => ({
+/** Wynncraft doesn't say it for most of the items that have nothing to identify. */
+const isIdentified = ({ identified, identifications }: from.UpstreamGear) =>
+  identified || Object.values(stats(identifications)).every(({ min, max }) => min === max)
+
+const gear = (item: from.UpstreamGear, sets: from.UpstreamSets) => ({
   ...found(item),
   type: item.type,
   subType: item.subType,
   class: item.requirements.classRequirement,
-  quest: item.requirements.quest,
+  quest: item.requirements.quest && questName(item.requirements.quest),
   skillPoints: Object.fromEntries(
     SKILL_POINTS.flatMap((skill) => {
       const points = item.requirements[skill]
@@ -119,9 +147,13 @@ const gear = (item: from.UpstreamGear) => ({
   elements: item.elements ?? [],
   base: stats(item.base),
   identifications: stats(item.identifications),
-  identified: item.identified ?? false,
-  majorIds: mapValues(item.majorIds, parseText),
-  sets: sorted(item.sets),
+  identified: isIdentified(item),
+  majorIds: sortedKeys(
+    Object.fromEntries(
+      Object.entries(item.majorIds ?? {}).map(([name, text]) => [majorId(name), { name, description: parseText(text) }]),
+    ),
+  ),
+  sets: sorted(item.sets?.map((name) => sets[name]?.internalName ?? name)),
   dropSource: dropSource(item.dropMeta),
   lore: parseText(item.lore ?? ''),
 })
@@ -131,8 +163,16 @@ const tool = (item: from.UpstreamTool) => ({
   gatheringSpeed: item.gatheringSpeed,
   durability: item.durability,
 })
-const tome = (item: from.UpstreamTome) => ({
+
+/** When tomes share a shown name, the one that also has it as its internal name is the tome of today. */
+function oldCopyOf(tome: from.UpstreamTome, tomes: from.UpstreamTome[]) {
+  const name = withoutMark(tome.displayName)
+  const today = tomes.find(({ internalName, displayName }) => internalName === name && displayName === name)
+  return today && today !== tome ? today.internalName : undefined
+}
+const tome = (item: from.UpstreamTome, _: number, tomes: from.UpstreamTome[]) => ({
   ...found(item),
+  oldCopyOf: oldCopyOf(item, tomes),
   subType: item.subType,
   identifications: stats(item.identifications),
   dropSource: dropSource(item.dropMeta),
@@ -213,6 +253,7 @@ const items: Dataset = {
       schema: shapes.Tome,
       sources: [ENDPOINTS.items],
       key: byId,
+      references: (row) => (row.oldCopyOf ? [{ file: 'items/tomes', id: row.oldCopyOf }] : []),
       groups: by('subType', 'tier'),
     },
     charms: { about: 'Charms', schema: shapes.Charm, sources: [ENDPOINTS.items], key: byId },
@@ -222,7 +263,7 @@ const items: Dataset = {
     const recipes = await read(ENDPOINTS.recipes)
     const sets = await read(ENDPOINTS.sets)
     return {
-      gear: all.filter((item): item is from.UpstreamGear => GEAR_TYPES.has(item.type)).map(gear),
+      gear: all.filter((item): item is from.UpstreamGear => GEAR_TYPES.has(item.type)).map((item) => gear(item, sets)),
       tools: all.filter((item) => item.type === 'tool').map(tool),
       ingredients: all.filter((item) => item.type === 'ingredient').map(ingredient),
       materials: all.filter((item) => item.type === 'material').map(material),
@@ -240,11 +281,12 @@ const items: Dataset = {
         basicDuration: recipe.basicDuration && range(recipe.basicDuration),
         xp: recipe.xp,
       })),
-      sets: Object.entries(sets).map(([id, { parts, bonuses }]) => ({
-        id,
+      sets: Object.entries(sets).map(([name, { internalName, parts, bonuses }]) => ({
+        id: internalName,
+        name,
         parts: sorted(parts),
         bonuses: mapValues(bonuses, ({ major, minor }) => ({
-          majorIds: sorted(major),
+          majorIds: sorted(major.map(majorId)),
           identifications: sortedKeys(minor),
         })),
       })),
@@ -372,11 +414,11 @@ const activity = (row: from.UpstreamActivity) => ({
   difficulty: present(row.difficulty),
   level: present(row.level),
   length: present(row.length),
-  requirements: row.requirements ?? [],
+  requirements: (row.requirements ?? []).map(({ type, value }) => ({
+    type,
+    value: typeof value === 'string' && type.endsWith('QUEST') ? questName(value) : value,
+  })),
 })
-/** Wynncraft lists some places several times. */
-const distinct = <Place>(places: Place[]) =>
-  [...new Map(places.map((place) => [JSON.stringify(place), place])).values()]
 const at = ({ x, y, z }: { x: number; y: number; z: number }) => `${x},${y},${z}`
 
 const map: Dataset = {

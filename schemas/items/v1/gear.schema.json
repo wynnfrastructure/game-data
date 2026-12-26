@@ -38,7 +38,7 @@
         },
         "quest": {
           "type": "string",
-          "description": "The quest it needs"
+          "description": "The quest it needs, written as in the requirements in map/v1"
         },
         "skillPoints": {
           "type": "object",
@@ -87,7 +87,7 @@
         },
         "identified": {
           "type": "boolean",
-          "description": "True when it needs no identifying"
+          "description": "True when there is nothing to identify: you get it identified, or none of its bonuses vary"
         },
         "majorIds": {
           "type": "object",
@@ -95,12 +95,9 @@
             "type": "string"
           },
           "additionalProperties": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/Text"
-            }
+            "$ref": "#/$defs/MajorId"
           },
-          "description": "What each major ID does, by name"
+          "description": "By ID, such as \"PHANTOM_SLIP\". Wynncraft uses these IDs for sets. For gear it gives only the shown name, so we make the ID from that: in capitals, without apostrophes, and with _ between words"
         },
         "sets": {
           "type": "array",
@@ -111,7 +108,7 @@
         },
         "restriction": {
           "type": "string",
-          "description": "Such as \"untradable\""
+          "description": "Such as \"untradable\". Missing when there is none"
         },
         "dropRestriction": {
           "type": "string",
@@ -175,7 +172,26 @@
         "max",
         "raw"
       ],
-      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage, min and max are the range. All three are equal when the value never varies"
+      "description": "For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies"
+    },
+    "MajorId": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name shown in the game"
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ]
     },
     "Text": {
       "type": "object",
@@ -245,7 +261,8 @@
             "x",
             "y",
             "z"
-          ]
+          ],
+          "description": "Missing when it has no single place, such as for guild rewards"
         }
       },
       "required": [

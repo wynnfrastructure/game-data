@@ -60,6 +60,7 @@ export type Range = {
   max: number
 }
 
+/** Names of quests are written as in items/v1 */
 export type Requirement = {
   /** Such as "COMBAT_LEVEL" or "QUEST" */
   type: string

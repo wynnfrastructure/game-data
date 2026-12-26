@@ -25,7 +25,8 @@ const Stat = z
     id: 'Stat',
     description:
       'For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. ' +
-      'For weapon damage, min and max are the range. All three are equal when the value never varies',
+      'For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. ' +
+      'All three are equal when the value never varies',
   })
 const stats = (description: string) => describe(z.record(z.string(), Stat), description)
 
@@ -53,7 +54,7 @@ const itemId = text("Wynncraft's internal name. It stays the same when the shown
 const itemName = text('The name shown in the game. Two items can share one')
 const icon = Icon
 const level = number('The combat level it needs')
-const restriction = text('Such as "untradable"').optional()
+const restriction = text('Such as "untradable". Missing when there is none').optional()
 const dropRestriction = text('Where it drops, such as "normal", "lootchest" or "never"')
 const allowCraftsman = z.boolean().optional()
 const identifications = stats('The bonuses it gives, by name')
@@ -63,9 +64,14 @@ const DropSource = z
     types: describe(z.array(z.string()), 'Such as "raid" or "merchant"'),
     name: z.string().optional(),
     event: z.string().optional(),
-    location: Place.extend({ radius: z.number().optional() }).optional(),
+    location: describe(
+      Place.extend({ radius: z.number().optional() }),
+      'Missing when it has no single place, such as for guild rewards',
+    ).optional(),
   })
   .meta({ id: 'DropSource' })
+
+const MajorId = z.object({ name: text('The name shown in the game'), description: z.array(Text) }).meta({ id: 'MajorId' })
 
 export const Gear = z
   .object({
@@ -76,7 +82,7 @@ export const Gear = z
     tier: z.string(),
     level,
     class: text('The only class that can use it').optional(),
-    quest: text('The quest it needs').optional(),
+    quest: text('The quest it needs, written as in the requirements in map/v1').optional(),
     skillPoints: describe(z.record(z.string(), z.number()), 'The skill points it needs'),
     attackSpeed: z.string().optional(),
     averageDps: z.number().optional(),
@@ -84,8 +90,15 @@ export const Gear = z
     elements: z.array(z.string()),
     base: stats('Damage, health and defences before any bonus'),
     identifications,
-    identified: describe(z.boolean(), 'True when it needs no identifying'),
-    majorIds: describe(z.record(z.string(), z.array(Text)), 'What each major ID does, by name'),
+    identified: describe(
+      z.boolean(),
+      'True when there is nothing to identify: you get it identified, or none of its bonuses vary',
+    ),
+    majorIds: describe(
+      z.record(z.string(), MajorId),
+      'By ID, such as "PHANTOM_SLIP". Wynncraft uses these IDs for sets. For gear it gives only the shown name, ' +
+        'so we make the ID from that: in capitals, without apostrophes, and with _ between words',
+    ),
     sets: describe(z.array(z.string()), 'IDs in sets.json'),
     restriction,
     dropRestriction,
@@ -105,7 +118,7 @@ export const Tool = z
     tier: z.string(),
     level: number('The gathering level it needs'),
     gatheringSpeed: z.number(),
-    durability: z.number(),
+    durability: number('In points, not in thousandths as for recipes and ingredients'),
     restriction,
     dropRestriction,
     allowCraftsman,
@@ -116,7 +129,7 @@ export const Tool = z
 
 const EnemyDrop = z
   .object({
-    name: text('The enemy'),
+    name: text('The enemy, without colour codes'),
     locations: describe(
       z.array(Place.extend({ radius: z.number() })),
       "Empty when Wynncraft doesn't say where",
@@ -132,7 +145,10 @@ export const Ingredient = z
     level: number('The crafting level it needs'),
     skills: describe(z.array(z.string()), 'The professions that can use it'),
     identifications,
-    itemOnly: describe(z.record(z.string(), z.number()), 'Changes to crafted gear only'),
+    itemOnly: describe(
+      z.record(z.string(), z.number()),
+      'Changes to crafted gear only. durabilityModifier is in thousandths: -1000 is one point less',
+    ),
     consumableOnly: describe(z.record(z.string(), z.number()), 'Changes to food, potions and scrolls only'),
     positionModifiers: describe(
       z.record(z.string(), z.number()),
@@ -165,7 +181,7 @@ export const Recipe = z
     level: Range,
     materials: z.array(z.object({ material: text('An ID in materials.json'), amount: z.number() })),
     healthOrDamage: describe(Range, 'Missing for rings, bracelets and necklaces').optional(),
-    durability: describe(Range, '1000 is one point. Only for gear').optional(),
+    durability: describe(Range, 'In thousandths: 1000 is one point. Only for gear').optional(),
     duration: describe(Range, 'In seconds. Only for food, potions and scrolls').optional(),
     basicDuration: describe(Range, 'The duration when no ingredient is used').optional(),
     xp: z.number(),
@@ -174,13 +190,14 @@ export const Recipe = z
 
 export const ItemSet = z
   .object({
-    id: text('The name of the set'),
-    parts: describe(z.array(z.string()), 'IDs in gear.json'),
+    id: itemId,
+    name: text('The name shown in the game'),
+    parts: describe(z.array(z.string()), "IDs in gear.json. Empty for sets whose parts Wynncraft doesn't list"),
     bonuses: describe(
       z.record(
         z.string(),
         z.object({
-          majorIds: z.array(z.string()),
+          majorIds: describe(z.array(z.string()), 'IDs of major IDs, the same as in gear.json'),
           identifications: z.record(z.string(), z.number()),
         }),
       ),
@@ -196,6 +213,10 @@ export const Tome = z
     subType: text('Such as "weapon_tome"'),
     tier: z.string(),
     level,
+    oldCopyOf: text(
+      'Only for what looks like an old copy of another tome: the ID of the tome that has this name now. ' +
+        'Players can still own a copy. Its other values are nearly always the same',
+    ).optional(),
     identifications,
     restriction,
     dropRestriction,
@@ -293,7 +314,7 @@ export const GatheringNode = z
 
 const Requirement = z
   .object({ type: text('Such as "COMBAT_LEVEL" or "QUEST"'), value: z.union([z.string(), z.number()]) })
-  .meta({ id: 'Requirement' })
+  .meta({ id: 'Requirement', description: 'Names of quests are written as in items/v1' })
 
 const rewardName = text('The name to show. "Unknown reward" when Wynncraft only gives a code that we can\'t read')
 const rewardCode = text(

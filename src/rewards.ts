@@ -14,11 +14,12 @@ const CODES: [RegExp, (what: string, tier?: string) => string][] = [
   [/^[A-Z]+ IngredientBag([1-3])$/, (size) => `${CRAFTER_BAGS[Number(size) - 1]} Crafter Bag`],
   [/^FRUMA RiftModeTrinket$/, () => 'Frightful Fragment'],
 ]
-const LOOKS_LIKE_A_CODE = /^[A-Z_]{2,}\b|^[a-z]|[a-z][A-Z]|[_§]|[a-z]\d$/
+const LOOKS_LIKE_A_CODE = /^[A-Z_]{2,}\b|^[a-z]|[a-z][A-Z]|_|[a-z]\d$/
 
 export const UNREADABLE = 'Unknown reward'
 
-export const withoutColours = (name: string) => name.replaceAll(/§(#[0-9a-f]{8}|[0-9a-z])/gi, '')
+/** Colour codes are in small letters, so the F in "§Fool Eater" belongs to the name. */
+export const withoutColours = (name: string) => name.replaceAll(/§(#[0-9a-f]{8}|[0-9a-fk-or])?/g, '')
 
 /** The name to show for a reward, and Wynncraft's code when it sent one. With a tier it is always a name. */
 export function readReward(sent: string, tier?: string | null): { name: string; code?: string } {

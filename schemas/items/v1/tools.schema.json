@@ -32,11 +32,12 @@
           "type": "number"
         },
         "durability": {
-          "type": "number"
+          "type": "number",
+          "description": "In points, not in thousandths as for recipes and ingredients"
         },
         "restriction": {
           "type": "string",
-          "description": "Such as \"untradable\""
+          "description": "Such as \"untradable\". Missing when there is none"
         },
         "dropRestriction": {
           "type": "string",
