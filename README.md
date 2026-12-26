@@ -74,8 +74,8 @@ Every file is a list of rows.
 | | `major-ids.json` | Every major ID on gear or on sets, with its name and text |
 | | `bonuses.json` | The label, unit and order of each bonus in the game, whether lower is better, and its number in Wynntils |
 | | `attack-speeds.json` | The hits per second of each attack speed |
-| `abilities/v1` | `abilities.json` | Every ability in the five class trees |
-| | `archetypes.json` | The three archetypes of each class |
+| `abilities/v1` | `abilities.json` | Every ability in the five class trees. `cost` is in ability points. The mana a spell costs is only in the text of `description` |
+| | `archetypes.json` | The three archetypes of each class. An ID can differ from the name: `blitz` is shown as Riftwalker |
 | | `aspects.json` | Aspects and what each tier does |
 | `map/v1` | `markers.json` | Shops, crafting stations, quests and other icons on the official map |
 | | `gathering-nodes.json` | Every ore, tree, crop and fish |
