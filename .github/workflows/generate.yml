@@ -1,7 +1,9 @@
 name: Generate data
 on:
   workflow_dispatch:
-  # Off, so it uses no minutes. To turn it on, remove the # from the next two lines.
+  # Off until the files go public. To turn it on, remove the # from the next four lines.
+  # push:
+  #   branches: [main]
   # schedule:
   #   - cron: '17 * * * *'
 permissions:
@@ -14,16 +16,30 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      index: ${{ steps.times.outputs.index }}
+      # Waiting for a person is not a fault, and a pull request or this job's failure says so.
+      worked: ${{ steps.rest.outcome == 'success' && contains(fromJSON('["0", "2"]'), steps.passing.outputs.code) }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          # A run that had to wait for another one would start from an older commit.
+          ref: main
       - uses: actions/setup-node@v6
         with:
           node-version: 26
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Get the times of the last checks
+        if: vars.DATA_ADDRESS != ''
+        env:
+          DATA_ADDRESS: ${{ vars.DATA_ADDRESS }}
+        run: |
+          curl -fsS -m 20 --retry 3 "$DATA_ADDRESS/index.json" -o data/index.json ||
+            echo '::warning::The public index could not be read, so some checks look older than they are.'
       - name: Take in everything that passes the checks
         id: passing
         run: |
@@ -36,16 +52,22 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data
           git diff --cached --quiet || git commit -m 'chore(data): update from Wynncraft'
+      - name: Keep the times of the last checks, before anything that waits is taken in
+        id: times
+        if: ${{ !cancelled() }}
+        run: echo "index=$(jq -c . data/index.json)" >> "$GITHUB_OUTPUT"
       - name: Commit it, when the variable COMMIT_PASSING_DATA is true
         if: vars.COMMIT_PASSING_DATA == 'true'
         run: git push origin HEAD:main
       - name: Open a pull request for whatever is left
+        id: rest
         env:
           # 0 is fine, 1 is blocked, 2 is waiting and 3 is both.
           CODE: ${{ steps.passing.outputs.code }}
         run: |
           if [ "$CODE" -ge 2 ]; then
-            npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ "$CODE" = 3 ]
+            # A correction that no longer fits still waits, so 2 is fine here too.
+            npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ $? = 2 ] || [ "$CODE" = 3 ]
             npm run validate
             git add data
             git diff --cached --quiet || git commit -m 'chore(data): update from Wynncraft that a person has to check'
@@ -60,7 +82,7 @@ jobs:
             fi
             if [ "$CODE" != 0 ]; then
               echo '::error::Nothing to update, but something needs a person. See the summary.'
-              exit 1
+              echo 'unseen=true' >> "$GITHUB_OUTPUT"
             fi
             exit 0
           fi
@@ -70,6 +92,42 @@ jobs:
           else
             gh pr edit "$open" --body-file "$RUNNER_TEMP/report.md"
           fi
-      - name: Fail when something was blocked
-        if: steps.passing.outputs.code == '1' || steps.passing.outputs.code == '3'
+      - name: Fail when something was blocked, or waits without a pull request
+        if: steps.passing.outputs.code == '1' || steps.passing.outputs.code == '3' || steps.rest.outputs.unseen == 'true'
         run: exit 1
+  publish:
+    needs: generate
+    # Also when the update failed, because main can hold something else that is new, such as a correction.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && vars.DATA_ADDRESS != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Put all versions of main in one folder
+        env:
+          INDEX: ${{ needs.generate.outputs.index }}
+        run: |
+          printf '%s' "$INDEX" > data/index.json
+          npm run publish-to -- public
+      - name: Send the folder to Cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.177.0 deploy
+      - name: Report to Healthchecks.io that the update worked
+        if: needs.generate.outputs.worked == 'true'
+        env:
+          CHECK_URL: ${{ secrets.GAME_DATA_CHECK_URL }}
+        run: |
+          printf 'url = "%s"\n' "$CHECK_URL" | curl -K - -sf -o /dev/null -m 10 --retry 5 --retry-max-time 45 ||
+            echo "::warning::Healthchecks.io was not reached (curl error $?)."

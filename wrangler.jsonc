@@ -1,0 +1,8 @@
+{
+  // One Worker without code. Its address is set at Cloudflare, so that the token here needs no right to change it.
+  "name": "game-data",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public" },
+  "workers_dev": false,
+  "preview_urls": false
+}
