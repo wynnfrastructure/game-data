@@ -113,7 +113,7 @@ Every file is a list of rows.
 
 ### Bonuses and rolls
 
-- **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player.
+- **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label. Then their unit differs, except for `gatherXpBonus` and `gatheringExperience`, which share that too. Where `lowerIsBetter` is true, a lower number is good for the player.
 - **A bonus of gear, tomes and charms is `{ min, max, raw }`.** `min` is the worst roll, `max` the best, and `raw` the value before rolling. All three are equal when the value never varies. A spell cost has a higher `min` than `max`. Only for `damageFromMobs`, on charms, is `min` the best roll. Charms have most of their bonuses in `base`.
 - **Bonuses of ingredients and the damage of weapons** have the same three numbers, but there `min` and `max` are just the range, and `raw` is the same as `min`.
 - **Bonuses of sets are plain numbers,** because they never vary.
