@@ -2,7 +2,7 @@
 
 Wynncraft's items, abilities, aspects, map places and loot as JSON files that any project can use.
 
-Names and texts belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and nothing in it is about players or guilds.
+Names and texts belong to Wynncraft. This is not an official Wynncraft project. Everything here comes from [Wynncraft's public API](https://docs.wynncraft.com/), except `bonuses.json` and `attack-speeds.json`, which are kept by hand, and the single mistakes we corrected, which are listed in [`corrections.json`](corrections.json). Nothing in it is about players or guilds.
 
 ## Use it
 
@@ -22,6 +22,8 @@ console.log(gear.filter((item) => item.subType === 'bow' && item.tier === 'mythi
 Always start at `manifest.json`. It names the newest version and lists its files with their size and SHA-256.
 
 Published files also have an `index.json` at the root. It lists every dataset with its manifest, newest version, licence and two times: `fetchedAt`, when that version was fetched, and `checkedAt`, when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
+
+Beside it is `corrections.json`, with every mistake of Wynncraft's that is right in our files: Wynncraft's value, ours, the reason and the proof.
 
 For TypeScript, copy the file you need from [`types/`](types/). It explains each field. [`schemas/`](schemas/) has the same as JSON Schema, for other languages.
 
@@ -61,7 +63,7 @@ Things that hold in every file:
   - `otherName` is for ascended mythics. The item with the ID "Masterwork Warp" shows just "Warp" in the game, but items shared from [Wynntils](https://github.com/Wynntils/Wynntils) say "Ascended Warp".
   - `earlierNames` has the names that an item was shown with before, each with the game version in which we first saw another one. They come from the versions here, so the list starts with 2.2.7_5. An earlier name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance".
 - **IDs are unique in their file,** not between files. "Charred Bone" is a spear and an ingredient.
-- **Values are Wynncraft's own.** Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
+- **Values are Wynncraft's own,** except those in `corrections.json`. Expect new ones, such as a new tier. A value that isn't there is left out. A field that the types mark as optional can be missing, and any other is always there, even when it is an empty list.
 - **Bonuses of items are always `{ min, max, raw }`:** the worst roll, the best roll and the value before rolling. All three are equal when the value never varies. For a cost, `min` is higher than `max`. For ingredients and weapon damage, `min` and `max` are the range, and `raw` is only the same as `min`. Bonuses of sets are plain numbers, because they never vary.
 - **To show a bonus,** find its key in `bonuses.json`, and write its `label`, the number and its `unit`, such as "Mana Regen +12/5s". Two bonuses can share a label and differ only in their unit. Where `lowerIsBetter` is true, a lower number is good for the player. `damageFromMobs` on charms is the only bonus whose best roll is `min`.
 - **Texts such as `lore` are lists of pieces,** each with its own colour and style. For plain text, use `lore.map((piece) => piece.text).join('')`. A piece with a `font` needs [Wynncraft's font](https://docs.wynncraft.com/welcome#api-markup-parser) to show its icons.
@@ -114,14 +116,25 @@ New data goes in by itself, unless a check stops it:
 | A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | Wynncraft sends a field we don't know | Waits for a person |
-| Something points at an item, set, ability or territory that doesn't exist, only one of two territories names the other as its neighbour, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
+| Something points at an item, set, ability or territory that doesn't exist, only one of two territories or abilities names the other as its neighbour, link or lock, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
 | Two pieces of gear give a different name or text for the same major ID | Waits for a person |
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
+| A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
 | An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
 If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus or an attack speed in `src/bonuses.ts`.
 
-`npm run check` runs the tests and checks every published file. After a change to `src/schemas.ts`, run `npm run schemas`.
+`npm run check` runs the tests and checks every published file and every correction. After a change to `src/schemas.ts`, run `npm run schemas`.
+
+### Correct a mistake
+
+Add it to [`corrections.json`](corrections.json), then run `npm run generate` and `npm run check`. [`types/manifest.d.ts`](types/manifest.d.ts) explains each field.
+
+- Only for a single wrong or missing fact. What follows from a rule, such as removing colour codes, belongs in `src/datasets.ts`.
+- The proof says where you saw it, with links, and whether anyone has looked in the game.
+- When the field is a list, give only the entry that is wrong. Leave out `ours` to remove it, and `wynncraft` to add one.
+- A link or a lock between two abilities needs a correction for each of the two.
+- A corrected name or text of a major ID on gear also changes `major-ids.json`. No other field follows by itself.
 
 ### On GitHub
 
@@ -136,6 +149,8 @@ git checkout <commit> -- data/items/v1/manifest.json
 ```
 
 Commit that. Turn the schedule off until the cause is fixed, or the next run brings the newer version back.
+
+If `npm run check` then says that a correction has no such row, that version is older than the row. Take the correction out for as long.
 
 Leave the folders of the newer versions in `data/`. They aren't published any more, but the next run reads the earlier names of items there. Only when the names in one were wrong, delete it before that run.
 

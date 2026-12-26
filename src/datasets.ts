@@ -10,6 +10,12 @@ export type Row = Record<string, unknown>
 export type Rows = Record<string, Row[]>
 /** Finds the rows of another file, such as "items/gear". */
 export type Lookup = (file: string) => Row[]
+export const lookupIn =
+  (datasets: Map<string, Rows>): Lookup =>
+  (path) => {
+    const [name = '', file = ''] = path.split('/')
+    return datasets.get(name)?.[file] ?? []
+  }
 export interface Reference {
   file: string
   id: string
@@ -24,6 +30,8 @@ export interface DataFile {
   references?: (row: any) => Reference[]
   /** IDs in the same file that should name this row as well. */
   mutual?: (row: any) => string[]
+  /** Makes the rows from the files listed before it, after those are corrected. */
+  madeFrom?: (rows: any) => Row[]
   /** Groups that must not shrink unseen inside a larger file, such as mythic gear. */
   groups?: (row: any) => string[]
 }
@@ -68,12 +76,7 @@ const distinct = <Place>(places: Place[]) =>
 
 export const withoutMark = (name: string) => name.replaceAll('֎', '')
 
-/** Quests that Wynncraft writes with other capitals in some places. */
-const QUEST_SPELLINGS: Record<string, string> = { 'Beyond The Grave': 'Beyond the Grave' }
-function questName(sent: string) {
-  const name = withoutMark(sent).replaceAll('^', "'")
-  return QUEST_SPELLINGS[name] ?? name
-}
+const questName = (sent: string) => withoutMark(sent).replaceAll('^', "'")
 
 /** Sets have codes such as PHANTOM_SLIP, and gear only has shown names such as "Phantom Slip". */
 const majorId = (codeOrName: string) => codeOrName.toUpperCase().replace(/['’]/g, '').replace(/[^A-Z0-9]+/g, '_')
@@ -302,6 +305,7 @@ const items: Dataset = {
       schema: shapes.MajorId,
       sources: [ENDPOINTS.items, ENDPOINTS.sets],
       key: byId,
+      madeFrom: majorIds,
     },
     bonuses: { about: 'How the game shows each bonus', schema: shapes.Bonus, sources: [], key: byId },
     'attack-speeds': {
@@ -316,7 +320,7 @@ const items: Dataset = {
     const all = await read(ENDPOINTS.items)
     const recipes = await read(ENDPOINTS.recipes)
     const sets = await read(ENDPOINTS.sets)
-    const rows = {
+    return {
       gear: all.filter((item): item is from.UpstreamGear => GEAR_TYPES.has(item.type)).map((item) => gear(item, sets)),
       tools: all.filter((item) => item.type === 'tool').map(tool),
       ingredients: all.filter((item) => item.type === 'ingredient').map(ingredient),
@@ -347,7 +351,6 @@ const items: Dataset = {
       bonuses: BONUSES,
       'attack-speeds': Object.entries(HITS_PER_SECOND).map(([id, hitsPerSecond]) => ({ id, hitsPerSecond })),
     }
-    return { ...rows, 'major-ids': majorIds(rows) }
   },
 }
 
@@ -445,6 +448,7 @@ const abilities: Dataset = {
           .filter(Boolean)
           .map((id) => ({ file: 'abilities/archetypes', id })),
       ],
+      mutual: (row) => [...row.links, ...row.blocks],
       groups: by('class', 'archetype'),
     },
     archetypes: {

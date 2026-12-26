@@ -51,4 +51,5 @@ export const same: [
   Same<common.Index, In<'Index'>>,
   Same<common.Manifest, In<'Manifest'>>,
   Same<common.Changelog, In<'Changelog'>>,
-] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+  Same<common.Correction, In<'Correction'>>,
+] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]

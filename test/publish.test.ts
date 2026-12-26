@@ -4,7 +4,7 @@ import files from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
-import { DATASETS, type Dataset, type Row } from '../src/datasets.ts'
+import { DATASETS, type Row } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
 import { inPublishOrder, publish } from '../src/publish-to.ts'
 import { DATA, folderOf, readCurrent } from '../src/versions.ts'
@@ -78,9 +78,11 @@ const [MONDAY, TUESDAY, WEDNESDAY] = ['2026-01-05T06:00:00.000Z', '2026-01-06T06
 const check = async (root: string, rows: Row[], at: string, newFields: string[] = []) =>
   (await generate(example({ pebbles: rows }), { root, gameVersion: '1.2.3', source: source(newFields, at) })).outcome
 
-async function published(context: TestContext, root: string, datasets: Dataset[] = [example({})]) {
+async function published(context: TestContext, root: string, corrections: object[] = []) {
   const target = await temporaryFolder(context)
-  const paths = await publish(root, target, datasets)
+  const list = join(await temporaryFolder(context), 'corrections.json')
+  await writeFile(list, JSON.stringify(corrections))
+  const paths = await publish(root, target, [example({})], list)
   const read = (path: string) => readFile(join(target, path), 'utf8')
   return { paths, read, index: JSON.parse(await read('index.json')) }
 }
@@ -212,4 +214,53 @@ test('the licence of the numbers from Wynntils is published with them', async (c
   const licence = await readFile(join(target, 'LICENSE-WYNNTILS.txt'), 'utf8')
   assert.match(licence, /Copyright \(c\) 2026 Wynntils Team/)
   assert.match(licence, /The above copyright notice and this permission notice shall be included/)
+})
+
+const correction = {
+  file: 'pebbles/pebbles',
+  id: 'pebble-3',
+  field: 'weight',
+  wynncraft: 3,
+  ours: 300,
+  reason: 'It was weighed wrongly',
+  proof: 'Two scales agree',
+}
+
+test('the corrections are published with the files, before or after the data has them', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100), MONDAY)
+  assert.deepEqual(JSON.parse(await (await published(context, root, [correction])).read('corrections.json')), [correction])
+  await check(root, pebbles(100, (index) => (index === 3 ? { weight: 300 } : {})), TUESDAY)
+  await published(context, root, [correction])
+})
+
+test('a correction with a mistake in it stops the checks', async (context) => {
+  const root = await temporaryFolder(context)
+  await check(root, pebbles(100, (index) => (index === 3 ? { note: 'Grey' } : {})), MONDAY)
+  const { wynncraft, ...added } = correction
+  const { ours, ...removed } = correction
+  const { proof, ...unproven } = correction
+  const mistakes: [object[], RegExp][] = [
+    [[{ ...correction, id: 'pebble-999' }], /weight of "pebble-999" in pebbles\/pebbles: there is no such row/],
+    [[{ ...correction, file: 'pebbles/stones' }], /in pebbles\/stones: there is no such file/],
+    [[{ ...correction, field: 'wieght' }], /wieght of "pebble-3" .*: no row has this field/],
+    [[{ ...removed, field: 'nota', wynncraft: 'Grey' }], /nota of "pebble-3" .*: no row has this field/],
+    [[{ ...correction, wynncraft: 4 }], /the file has `3`, which is neither Wynncraft's value nor ours/],
+    [[{ ...correction, ours: 'heavy' }], /pebbles\.json doesn't match its schema/],
+    [[{ ...correction, ours: 3 }], /Wynncraft's value and ours are the same/],
+    [[correction, { ...correction, ours: 30 }], /weight of "pebble-3" .*: it is in the list twice/],
+    [[{ ...added, field: 'touches', ours: 'pebble-999' }], /points at things that don't exist: pebble-3 -> .* pebble-999/],
+    [[unproven], /corrections\.json .*proof/s],
+    [[{ ...correction, reason: ' ' }], /corrections\.json .*reason/s],
+  ]
+  for (const [list, message] of mistakes) await assert.rejects(published(context, root, list), message)
+})
+
+test('a correction may not hold more than the files can', async (context) => {
+  const root = await temporaryFolder(context)
+  const finders = [{ name: 'Ada', places: [1] }]
+  await check(root, pebbles(100, (index) => (index === 3 ? { finders } : {})), MONDAY)
+  const ours = { name: 'Bob', places: [2], colour: 'red' }
+  const { wynncraft, ...added } = correction
+  await assert.rejects(published(context, root, [{ ...added, field: 'finders', ours }]), /our value has something that the file can't hold/)
 })

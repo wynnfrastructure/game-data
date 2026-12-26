@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, relative } from 'node:path'
+import { CORRECTIONS } from './corrections.ts'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
 import { problemsIn } from './validate.ts'
@@ -58,8 +59,13 @@ async function headers(data: string, datasets: Dataset[]): Promise<string> {
 }
 
 /** Copies what is new and gives back its paths. A file in a version folder is never replaced. */
-export async function publish(data: string, target: string, datasets = DATASETS): Promise<string[]> {
-  const problems = await problemsIn(data, datasets)
+export async function publish(
+  data: string,
+  target: string,
+  datasets = DATASETS,
+  list = CORRECTIONS,
+): Promise<string[]> {
+  const problems = await problemsIn(data, datasets, list)
   if (problems.length > 0) throw new Error(`Nothing was published:\n${problems.join('\n')}`)
 
   await mkdir(target, { recursive: true })
@@ -77,6 +83,7 @@ export async function publish(data: string, target: string, datasets = DATASETS)
     for (const file of await filesIn(join(ROOT, folder))) await put(file, relative(ROOT, file), false)
   await put(join(ROOT, 'LICENSE-DATA'), 'LICENSE.txt', false)
   await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
+  await put(list, 'corrections.json', false)
   await writeFile(join(target, '_headers'), await headers(data, datasets))
   await writeFile(join(target, '_redirects'), `/ ${README} 302\n`)
   for (const path of inPublishOrder(await versionedFiles(data, datasets)))

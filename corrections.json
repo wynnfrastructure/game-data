@@ -1,0 +1,315 @@
+[
+  {
+    "file": "abilities/abilities",
+    "id": "arcaneOverflow",
+    "field": "links",
+    "ours": "rewind",
+    "reason": "Arcane Overflow and Paradox are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "rewind",
+    "field": "links",
+    "ours": "arcaneOverflow",
+    "reason": "Arcane Overflow and Paradox are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "uprootCost1",
+    "field": "links",
+    "ours": "zealotsBolts",
+    "reason": "Cheaper Uproot and Zealot's Bolts are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). WynnBuilder calls it \"Cheaper Uproot I\". Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "zealotsBolts",
+    "field": "links",
+    "ours": "uprootCost1",
+    "reason": "Cheaper Uproot and Zealot's Bolts are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). WynnBuilder calls it \"Cheaper Uproot I\". Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "bafflingBlows",
+    "field": "links",
+    "ours": "monkUlt",
+    "reason": "Baffling Blows and Zenith Stance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "monkUlt",
+    "field": "links",
+    "ours": "bafflingBlows",
+    "reason": "Baffling Blows and Zenith Stance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "bloodlust",
+    "field": "links",
+    "ours": "betterEnragedBlow",
+    "reason": "Bloodlust and Overwhelming Rage are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "betterEnragedBlow",
+    "field": "links",
+    "ours": "bloodlust",
+    "reason": "Bloodlust and Overwhelming Rage are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "uppercutCost2",
+    "field": "links",
+    "ours": "malcontentDissonance",
+    "reason": "Cheaper Uppercut II and Reverberance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "abilities/abilities",
+    "id": "malcontentDissonance",
+    "field": "links",
+    "ours": "uppercutCost2",
+    "reason": "Cheaper Uppercut II and Reverberance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+    "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Bamboo",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it is gathered from bamboo trees: https://wynncraft.wiki.gg/wiki/Bamboo. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Bloodstained Remains",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs around the Olux Swamp drop it: https://wynncraft.wiki.gg/wiki/Bloodstained_Remains. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Cleaned Saccharum",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it was a reward from an old form of the quest Infested Plants, and nothing gives it now: https://wynncraft.wiki.gg/wiki/Cleaned_Saccharum. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Familiar Essence",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that only the quest Deja Vu gives it: https://wynncraft.wiki.gg/wiki/Familiar_Essence. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Metal Scraps",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Swamp Ogres drop it: https://wynncraft.wiki.gg/wiki/Metal_Scraps. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Panda King's Crown",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Giant Panda Kings drop it: https://wynncraft.wiki.gg/wiki/Panda_King%27s_Crown. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Potato",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Potato Merchants sell it: https://wynncraft.wiki.gg/wiki/Potato. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Rusty Axe Head",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the Olux Swamp drop it: https://wynncraft.wiki.gg/wiki/Rusty_Axe_Head. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Shattered Memory Shard",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the quest Recover the Past gives it: https://wynncraft.wiki.gg/wiki/Shattered_Memory_Shard. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Soft Blue Wool",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Blue_Wool. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Soft Green Wool",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Green_Wool. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Soft Red Wool",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Red_Wool. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Soft White Wool",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_White_Wool. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Soft Yellow Wool",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Yellow_Wool. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "The Grootslang's Heart",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Young Grootslangs and the raid Nest of the Grootslangs give it: https://wynncraft.wiki.gg/wiki/The_Grootslang%27s_Heart. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Vibrant Augment",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it was a reward from the quest Elemental Exercise, and nothing gives it now: https://wynncraft.wiki.gg/wiki/Vibrant_Augment. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Weakening Catalyst",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the quest Potion Making gives it, and mobs don't drop it: https://wynncraft.wiki.gg/wiki/Weakening_Catalyst. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Coral Piece",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Coral_Piece. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Herbal Mix",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Brew-it-Yourself Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Herbal_Mix. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Shiny Stone",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Shiny_Stone. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Weird Magic Rock",
+    "field": "droppedBy",
+    "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+    "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Weird_Magic_Rock. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Bat Ear",
+    "field": "droppedBy",
+    "wynncraft": { "name": "null", "locations": [] },
+    "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that bats near Ragni and Detlas drop it: https://wynncraft.wiki.gg/wiki/Bat_Ear. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Earthly Aura",
+    "field": "droppedBy",
+    "wynncraft": { "name": "null", "locations": [] },
+    "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the cave Seismic Bore Hole drop it: https://wynncraft.wiki.gg/wiki/Earthly_Aura. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Pigman Meat",
+    "field": "droppedBy",
+    "wynncraft": { "name": "null", "locations": [] },
+    "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Zombie Pigmen near Ragni and in the Pigmen's Ravine drop it: https://wynncraft.wiki.gg/wiki/Pigman_Meat. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Rotten Flesh",
+    "field": "droppedBy",
+    "wynncraft": { "name": "null", "locations": [] },
+    "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that low-level zombies drop it: https://wynncraft.wiki.gg/wiki/Rotten_Flesh. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Watery Aura",
+    "field": "droppedBy",
+    "wynncraft": { "name": "null", "locations": [] },
+    "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the cave Abyssal Shine drop it: https://wynncraft.wiki.gg/wiki/Watery_Aura. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Rotten Flesh",
+    "field": "droppedBy",
+    "wynncraft": { "name": "ERROR", "locations": [] },
+    "reason": "\"ERROR\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+    "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that low-level zombies drop it: https://wynncraft.wiki.gg/wiki/Rotten_Flesh. Nobody has looked in the game."
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Unholy Water",
+    "field": "droppedBy",
+    "wynncraft": { "name": "", "locations": [] },
+    "reason": "An enemy without a name. Wynncraft gives it no place either.",
+    "proof": "The Wynncraft wiki names only the Spectral Fairy, which stays in the list: https://wynncraft.wiki.gg/wiki/Unholy_Water. Nobody has looked in the game."
+  },
+  {
+    "file": "map/camps",
+    "id": "SCotlCamp1",
+    "field": "requirements",
+    "wynncraft": { "type": "GLOBAL_QUEST", "value": "Beyond The Grave" },
+    "ours": { "type": "GLOBAL_QUEST", "value": "Beyond the Grave" },
+    "reason": "The quest is written with a small \"the\" everywhere else, so the two could not be joined.",
+    "proof": "Wynncraft's API itself has \"Beyond the Grave\" in the markers of its map and in what gear needs. So has the game's content book, in Wynntils' copy: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Data-Storage/raw/content/content_book_dump.json"
+  }
+]

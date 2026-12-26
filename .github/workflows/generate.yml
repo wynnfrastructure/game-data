@@ -45,7 +45,8 @@ jobs:
           CODE: ${{ steps.passing.outputs.code }}
         run: |
           if [ "$CODE" -ge 2 ]; then
-            npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ "$CODE" = 3 ]
+            # A correction that no longer fits still waits, so 2 is fine here too.
+            npm run generate -- --accept --answers "$RUNNER_TEMP/answers" || [ $? = 2 ] || [ "$CODE" = 3 ]
             npm run validate
             git add data
             git diff --cached --quiet || git commit -m 'chore(data): update from Wynncraft that a person has to check'

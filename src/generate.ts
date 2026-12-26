@@ -1,9 +1,11 @@
 import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
+import { correct, readCorrections } from './corrections.ts'
 import { rememberCheck } from './dataset-index.ts'
-import { DATASETS, type Dataset, type Lookup, type Rows } from './datasets.ts'
+import { DATASETS, lookupIn, type Dataset, type Rows } from './datasets.ts'
 import { withEarlierNames } from './earlier-names.ts'
+import type { Correction } from './schemas.ts'
 import { compareRows, contentHash, DATA, freeName, hashOf, readCurrent, render, writeVersion, type FileChange } from './versions.ts'
 import { ENDPOINTS, wynncraft, type Source } from './wynncraft.ts'
 
@@ -17,6 +19,7 @@ interface Options {
   accept?: boolean
   gameVersion: string
   source: Source
+  corrections?: Correction[]
 }
 
 /** Wynncraft's API doesn't name the game version, but its news does. */
@@ -47,13 +50,11 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
     const current = await readCurrent(root, other)
     if (current) published.set(other.name, current.rows)
   }
-  const lookupWith = (own?: Rows): Lookup => (path) => {
-    const [name = '', file = ''] = path.split('/')
-    return (name === dataset.name && own ? own : published.get(name))?.[file] ?? []
-  }
+  const lookupWith = (own: Rows) => lookupIn(new Map(published).set(dataset.name, own))
 
-  const built = await dataset.build(source.read, lookupWith())
-  const { rows, blocked } = checkShape(dataset, await withEarlierNames(root, dataset, built, gameVersion))
+  const built = await dataset.build(source.read, lookupIn(published))
+  const corrected = correct(dataset, built, options.corrections)
+  const { rows, blocked } = checkShape(dataset, await withEarlierNames(root, dataset, corrected.rows, gameVersion))
   if (blocked.length > 0)
     return { outcome: 'blocked', text: report(dataset, 'blocked', blocked.map((line) => `- ${line}`)) }
 
@@ -61,11 +62,13 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const files = render(dataset, rows)
   const hash = contentHash(files)
   const newFields = source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`)
+  /** The list has to be right before anything goes in, so accepting doesn't help here. */
+  const mustWait = (reasons: string[]) => corrected.outdated.length > 0 || (reasons.length > 0 && !options.accept)
   const asReasons = (found: string[]) => found.map((line) => `- **Look at this:** ${line}`)
   if (current && hashOf(current.manifest.current) === hash) {
-    const outcome = newFields.length > 0 && !options.accept ? 'waiting' : 'unchanged'
+    const outcome = mustWait(newFields) ? 'waiting' : 'unchanged'
     if (outcome === 'unchanged') await rememberCheck(root, dataset, source.fetchedAt())
-    return { outcome, text: report(dataset, `still ${current.manifest.current}`, asReasons(newFields)) }
+    return { outcome, text: report(dataset, `still ${current.manifest.current}`, asReasons([...newFields, ...corrected.outdated])) }
   }
 
   const label = dataset.rotates ? source.fetchedAt().slice(0, 10) : gameVersion
@@ -79,17 +82,18 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   )
   const waiting = [
     ...newFields,
+    ...corrected.outdated,
     ...(dataset.gaps?.(rows) ?? []),
     ...brokenReferences(
       dataset,
       { rows, lookup: lookupWith(rows) },
-      current && { rows: current.rows, lookup: lookupWith() },
+      current && { rows: current.rows, lookup: lookupIn(published) },
     ),
     ...unusualChanges(dataset, current?.rows ?? {}, rows, changes),
   ]
   const summary = current ? countChanges(changes) : ['- The first version']
   const reasons = asReasons(waiting)
-  if (waiting.length > 0 && !options.accept)
+  if (mustWait(waiting))
     return { outcome: 'waiting', text: report(dataset, `${version} waits for a person`, [...summary, ...reasons]) }
 
   await writeVersion(root, dataset, {
@@ -126,6 +130,7 @@ async function main() {
     Object.values(results).map(({ title }) => title),
     published.flatMap((current) => (current ? [current.manifest.gameVersion] : [])),
   )
+  const corrections = await readCorrections()
   const outcomes: Outcome[] = []
   for (const dataset of DATASETS) {
     if (positionals.length > 0 && !positionals.includes(dataset.name)) continue
@@ -134,6 +139,7 @@ async function main() {
       accept: values.accept ?? false,
       gameVersion,
       source: wynncraft(values.answers),
+      corrections,
     }).catch((error: Error) => ({
       outcome: 'blocked' as const,
       text: report(dataset, 'blocked', [`- ${error.message}`]),

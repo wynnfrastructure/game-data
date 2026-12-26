@@ -5,6 +5,7 @@ import type { TestContext } from 'node:test'
 import { z } from 'zod'
 import { DATASETS, type Dataset, type Row, type Rows } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
+import type { Correction } from '../src/schemas.ts'
 import { readCurrent } from '../src/versions.ts'
 import type { Endpoint, Source } from '../src/wynncraft.ts'
 
@@ -13,6 +14,7 @@ const Pebble = z.object({
   weight: z.number(),
   touches: z.array(z.string()),
   note: z.string().optional(),
+  finders: z.array(z.object({ name: z.string(), places: z.array(z.number()) })).optional(),
 })
 
 /** Invented rows named pebble-0, pebble-1 and so on, each with a note that isn't there. */
@@ -55,11 +57,17 @@ export async function temporaryFolder(context: TestContext): Promise<string> {
 }
 
 /** Runs the generator for one of the real datasets, with invented answers from Wynncraft. */
-export async function generateFrom(root: string, name: string, answers: [Endpoint, unknown][], accept = false) {
+export async function generateFrom(
+  root: string,
+  name: string,
+  answers: [Endpoint, unknown][],
+  accept = false,
+  corrections: Correction[] = [],
+) {
   const dataset = DATASETS.find((one) => one.name === name)
   if (!dataset) throw new Error(`No such dataset: ${name}`)
   const bodies = new Map(answers.map(([{ url }, body]) => [url, body]))
   const read: Source['read'] = async ({ url, schema }) => schema.parse(bodies.get(url))
-  const answer = await generate(dataset, { root, accept, gameVersion: '1.2.3', source: { ...source(), read } })
+  const answer = await generate(dataset, { root, accept, corrections, gameVersion: '1.2.3', source: { ...source(), read } })
   return { ...answer, rows: (await readCurrent(root, dataset))?.rows }
 }
