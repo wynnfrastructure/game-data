@@ -27,7 +27,7 @@ New data goes in by itself, unless a check stops it:
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
 | More than 1 in 1,000 rolls don't follow the rule in the README, or a bonus runs from high to low on most gear without being a spell cost, or the other way round | Waits for a person |
 | A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
-| An answer or a row has the wrong form, an ID is there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
+| An answer or a row has the wrong form, an ID is empty or there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
 If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. The README gives that rule as well.
 

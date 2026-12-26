@@ -602,11 +602,16 @@ export const Changelog = z
 export type Changelog = z.infer<typeof Changelog>
 
 const filled = (description: string) => describe(z.string().regex(/\S/), description)
+/** Setting one of these would change every row, or the scripts themselves. */
+const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
 export const Correction = z
   .object({
     file: text('The dataset and the file, such as "items/gear"'),
     id: text('The ID of the row'),
-    field: text('Written as in changelog.json, such as "links" or "identifications.rawHealth"'),
+    field: describe(
+      z.string().refine((field) => !field.split('.').some((key) => NOT_FIELDS.includes(key)), 'This is not a field of a row'),
+      'Written as in changelog.json, such as "links" or "identifications.rawHealth"',
+    ),
     wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
     ours: describe(side, 'The value in our file. Missing when we leave it out'),
     reason: filled('Why we changed it'),

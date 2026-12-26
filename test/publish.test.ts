@@ -274,6 +274,9 @@ test('a correction with a mistake in it stops the checks', async (context) => {
     [[{ ...added, field: 'touches', ours: 'pebble-999' }], /points at things that don't exist: pebble-3 -> .* pebble-999/],
     [[unproven], /corrections\.json .*proof/s],
     [[{ ...correction, reason: ' ' }], /corrections\.json .*reason/s],
+    [[{ ...added, field: '__proto__.note' }], /corrections\.json .*field/s],
+    [[{ ...added, field: 'finders.constructor' }], /corrections\.json .*field/s],
+    [[{ ...added, field: 'prototype' }], /corrections\.json .*field/s],
   ]
   for (const [list, message] of mistakes) await assert.rejects(published(context, root, list), message)
 })

@@ -106,11 +106,12 @@ test('a new broken reference waits, but only until someone accepts it', async (c
   assert.equal((await run(root, example({ pebbles: pebbles(101, broken) }))).outcome, 'written')
 })
 
-test('a wrong shape, a repeated ID and an empty file are blocked, even when accepted', async (context) => {
+test('a wrong shape, a repeated or empty ID and an empty file are blocked, even when accepted', async (context) => {
   const root = await temporaryFolder(context)
   const bad = [
     [pebbles(100, (index) => (index === 7 ? { weight: 'heavy' } : {})), /doesn't match its schema/],
     [pebbles(100, (index) => (index === 7 ? { id: 'pebble-8' } : {})), /same ID twice: pebble-8/],
+    [pebbles(100, (index) => (index === 7 ? { id: ' ' } : {})), /has a row without an ID/],
     [[], /is empty/],
   ] as const
   for (const [rows, reason] of bad) {

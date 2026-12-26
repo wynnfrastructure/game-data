@@ -29,6 +29,7 @@ export function checkShape(dataset: Dataset, rows: Rows): { rows: Rows; blocked:
     checked[name] = JSON.parse(JSON.stringify(parsed.data)) as Row[]
     const seen = new Set<string>()
     const twice = checked[name].map(file.key).filter((key) => seen.has(key) || !seen.add(key))
+    if (seen.values().some((key) => !key.trim())) blocked.push(`${name}.json has a row without an ID`)
     if (checked[name].length === 0) blocked.push(`${name}.json is empty`)
     if (twice.length > 0) blocked.push(`${name}.json has the same ID twice: ${some(twice)}`)
   }
