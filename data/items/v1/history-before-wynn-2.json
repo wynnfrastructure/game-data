@@ -18102,17 +18102,12 @@
             "identifications.mainAttackDamage": { "to": { "raw": -10 } },
             "identifications.spellDamage": { "to": { "raw": -10 } },
             "identifications.walkSpeed": { "to": { "raw": 15 } },
+            "identifications.stealing": { "to": { "raw": 8 } },
             "identifications.rawDexterity": { "to": { "raw": 10 } },
             "identifications.rawAgility": { "to": { "raw": 10 } },
             "identifications.lifeSteal": { "to": { "raw": 335 } },
             "identifications.manaSteal": { "to": { "raw": 2 } }
           }
-        },
-        {
-          "what": "changed",
-          "after": "2020-04-26T04:00:06.000Z",
-          "seenAt": "2021-01-27T05:00:07.000Z",
-          "fields": { "identifications.stealing": { "to": { "raw": 8 } } }
         },
         {
           "what": "changed",
@@ -18715,6 +18710,7 @@
             "identifications.manaSteal.raw": { "from": -1, "to": 1 },
             "identifications.rawMainAttackDamage": { "to": { "raw": 255 } },
             "identifications.walkSpeed": { "to": { "raw": 16 } },
+            "identifications.stealing": { "to": { "raw": 6 } },
             "identifications.thunderDamage": { "to": { "raw": 16 } },
             "identifications.fireDefence": { "to": { "raw": -20 } },
             "identifications.airDamage": { "to": { "raw": 16 } },
@@ -18732,7 +18728,6 @@
             "identifications.thunderDamage": { "from": { "raw": 16 } },
             "identifications.airDamage": { "from": { "raw": 16 } },
             "identifications.rawSpellDamage": { "to": { "raw": 225 } },
-            "identifications.stealing": { "to": { "raw": 6 } },
             "identifications.sprintRegen": { "to": { "raw": 12 } }
           }
         },
@@ -81380,15 +81375,7 @@
       "file": "gear",
       "id": "Reverie",
       "name": "Reverie",
-      "changes": [
-        { "what": "added", "after": "2019-06-09T04:00:06.000Z", "seenAt": "2019-12-10T18:33:41.000Z" },
-        {
-          "what": "changed",
-          "after": "2019-12-10T18:33:41.000Z",
-          "seenAt": "2019-12-18T07:25:16.000Z",
-          "fields": { "identifications.rawIntelligence": { "to": { "raw": 8 } } }
-        }
-      ]
+      "changes": [{ "what": "added", "after": "2019-06-09T04:00:06.000Z", "seenAt": "2019-12-10T18:33:41.000Z" }]
     },
     {
       "file": "gear",
@@ -83142,20 +83129,7 @@
       "file": "gear",
       "id": "Demon Tide",
       "name": "Demon Tide",
-      "changes": [
-        { "what": "added", "after": "2020-02-07T17:00:03.000Z", "seenAt": "2020-04-25T04:00:05.000Z" },
-        {
-          "what": "changed",
-          "after": "2020-04-26T04:00:06.000Z",
-          "seenAt": "2021-01-27T05:00:07.000Z",
-          "fields": {
-            "identifications.1stSpellCost": { "to": { "raw": -30 } },
-            "identifications.2ndSpellCost": { "to": { "raw": -20 } },
-            "identifications.3rdSpellCost": { "to": { "raw": -25 } },
-            "identifications.4thSpellCost": { "to": { "raw": -30 } }
-          }
-        }
-      ]
+      "changes": [{ "what": "added", "after": "2020-02-07T17:00:03.000Z", "seenAt": "2020-04-25T04:00:05.000Z" }]
     },
     {
       "file": "gear",

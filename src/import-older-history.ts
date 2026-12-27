@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { questName, type Row } from './datasets.ts'
 import { OLDER } from './history.ts'
-import { changesOf, inTodaysWords, on, renameKeys, type Copy, type Rule } from './import-history.ts'
+import { changesOf, inTodaysWords, on, type Copy, type Rule } from './import-history.ts'
 import { History } from './schemas.ts'
 import { DATA, format, NOTICE } from './versions.ts'
 
@@ -52,8 +52,8 @@ const INGREDIENT_BONUSES: Record<string, string> = {
   STAMINA: 'sprint',
   STAMINAREGEN: 'sprintRegen',
 }
-/** One or two items each had these. The next copy has the same value under the right name. */
-const MISSPELLED = {
+/** One or two items each had these. The next copy has the same value under the right name, which often had a 0 until then. */
+const MISSPELLED: Record<string, string> = {
   droptype: 'dropType',
   sropType: 'dropType',
   posion: 'poison',
@@ -94,7 +94,11 @@ const KNOWN = new Set([
 ])
 
 export function oldGear(sent: any): Row {
-  const item: any = renameKeys(sent, MISSPELLED)
+  const item: any = Object.fromEntries(
+    Object.entries(sent)
+      .map(([key, value]) => [MISSPELLED[key] ?? key, value] as const)
+      .filter(([key, value]) => value !== 0 || !(key in BONUSES)),
+  )
   const unknown = Object.keys(item).find((key) => !KNOWN.has(key))
   if (unknown) throw new Error(`${item.name} has "${unknown}", which has no known name today`)
   const subType = lowerCase(item.type ?? item.accessoryType)

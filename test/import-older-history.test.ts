@@ -31,6 +31,13 @@ test('an old item is written with the names of today', () => {
   assert.deepEqual([type, subType, base], ['armour', 'helmet', { baseHealth: { raw: 9 }, baseAirDefence: { raw: -3 } }])
 })
 
+test('a misspelled bonus counts, unless the right name has a value beside it', () => {
+  const both = { emeraldStealing: 0, stealing: 5, intelligenceBonus: 0, intelligencePoints: 7 }
+  const expected = { stealing: { raw: 5 }, rawIntelligence: { raw: 7 } }
+  assert.deepEqual(oldGear({ ...stick, ...both }).identifications, expected)
+  assert.deepEqual(oldGear({ ...stick, ...Object.fromEntries(Object.entries(both).reverse()) }).identifications, expected)
+})
+
 test('what nobody can read for certain is not guessed', () => {
   assert.equal(oldGear({ ...stick, earthDamage: '90-1-5' }).base, undefined)
   assert.equal(oldGear(stick).dropRestriction, undefined)
