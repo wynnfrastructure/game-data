@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/LootPool"
   },
-  "description": "The rewards of each lootrun camp and raid",
+  "description": "What each lootrun camp and raid drops now. It rotates, so look at how old it is",
   "$defs": {
     "LootPool": {
       "type": "object",

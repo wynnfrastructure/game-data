@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/Archetype"
   },
-  "description": "The three archetypes of each class",
+  "description": "The three archetypes of each class. An ID can differ from the name: `blitz` is shown as Riftwalker",
   "$defs": {
     "Archetype": {
       "type": "object",

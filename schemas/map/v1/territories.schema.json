@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/Territory"
   },
-  "description": "The territories of the war map, without who holds them",
+  "description": "The shape, neighbours and resources of each territory, for a war map. Without who holds it",
   "$defs": {
     "Territory": {
       "type": "object",

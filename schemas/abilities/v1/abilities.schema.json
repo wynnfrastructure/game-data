@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/Ability"
   },
-  "description": "Every ability in the five class trees",
+  "description": "Every ability in the five class trees. `cost` is in ability points. The mana a spell costs is only in the text of `description`",
   "$defs": {
     "Ability": {
       "type": "object",

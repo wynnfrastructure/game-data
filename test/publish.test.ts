@@ -27,7 +27,7 @@ async function published(context: TestContext, root: string, corrections: object
   target ??= await temporaryFolder(context)
   const list = join(await temporaryFolder(context), 'corrections.json')
   await writeFile(list, JSON.stringify(corrections))
-  const paths = await publish(root, target, [example({})], list)
+  const paths = await publish(root, target, 'https://data.example.com', [example({})], list)
   const read = (path: string) => readFile(join(target, path), 'utf8')
   return { paths, read, index: JSON.parse(await read('index.json')) }
 }
@@ -193,7 +193,7 @@ test('caches keep versions for a year, and the index and manifests for five minu
   const rules = await read('_headers')
   const anySite = { 'Access-Control-Allow-Origin': '*' }
   const brief = { ...anySite, 'Cache-Control': 'public, max-age=300' }
-  assert.deepEqual(headersFor(rules, '/index.json'), brief)
+  for (const address of ['/index.json', '/openapi.json']) assert.deepEqual(headersFor(rules, address), brief)
   assert.deepEqual(headersFor(rules, '/pebbles/v1/manifest.json'), brief)
   const versioned = paths.filter((path) => path.endsWith('/pebbles.json'))
   assert.equal(versioned.length, 2)
@@ -274,11 +274,11 @@ test('a damaged list of months stops everything, because the months would disapp
   await assert.rejects(published(context, root, [], target), /months\/v1\/index\.json isn't in the form we expect/)
 })
 
-test('the bare address leads to the README, and the MIT licence is among the files', async (context) => {
+test('the bare address leads to the docs, and the MIT licence is among the files', async (context) => {
   const root = await temporaryFolder(context)
   await check(root, pebbles(100), MONDAY)
   const { read } = await published(context, root)
-  assert.equal(await read('_redirects'), '/ https://github.com/wynnfrastructure/game-data#readme 302\n')
+  assert.equal(await read('_redirects'), '/ https://api-test.scyu.dev/docs#files 302\n')
   const licence = await read('LICENSE.txt')
   assert.match(licence, /^MIT License\n/)
   assert.match(licence, /texts from the game in them belong to Wynncraft/)

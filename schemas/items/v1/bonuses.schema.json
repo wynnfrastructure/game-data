@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/Bonus"
   },
-  "description": "How the game shows each bonus",
+  "description": "The label, unit and order of each bonus in the game, whether lower is better, and its number in Wynntils. Kept by hand, because Wynncraft's API doesn't have it",
   "$defs": {
     "Bonus": {
       "type": "object",
