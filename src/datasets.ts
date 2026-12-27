@@ -526,13 +526,13 @@ const map: Dataset = {
       groups: by('resource'),
     },
     'world-events': {
-      about: 'World events, without their next start time',
+      about: 'World events: where they are, what they need and what they give. Without their next start time',
       schema: shapes.WorldEvent,
       sources: [ENDPOINTS.worldEvents],
       key: byId,
     },
     'time-trials': {
-      about: 'Mount time trials with their medals and rewards',
+      about: 'Mount time trials: where they are, what they need, and their medals and rewards',
       schema: shapes.TimeTrial,
       sources: [ENDPOINTS.timeTrials],
       key: byId,

@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/WorldEvent"
   },
-  "description": "World events, without their next start time",
+  "description": "World events: where they are, what they need and what they give. Without their next start time",
   "$defs": {
     "WorldEvent": {
       "type": "object",

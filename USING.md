@@ -17,7 +17,7 @@ This is not an official Wynncraft project. Names and texts from the game belong 
 | `/corrections.json` | Every mistake of Wynncraft's that is right here |
 | `/types/items-v1.d.ts` | Types for TypeScript, which also explain each field |
 | `/schemas/items/v1/gear.schema.json` | The same as JSON Schema, for other languages |
-| `/openapi.json` | This description and every address, as OpenAPI 3.1. A tool can write code from it |
+| `/openapi.json` | This description and every data file, as OpenAPI 3.1. A tool can write code from it |
 | `/LICENSE.txt` | The licence |
 
 The index gives two times. `fetchedAt` is when that version was fetched, and `checkedAt` is when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
@@ -66,6 +66,7 @@ Each month also has a `manifest.json`, which says the same as its entry in the l
 
 ### In every file
 
+- `bonuses.json` and `attack-speeds.json` are kept by hand, because Wynncraft's API doesn't have them. All the rest is Wynncraft's, except the corrections.
 - Every file with items, abilities, places or loot is a list of rows.
 - A value that isn't there is left out. A field that the types mark as optional can be missing. Any other is always there, even when it is an empty list.
 - Expect new values, such as a new tier.

@@ -56,7 +56,10 @@ test('each example fits its schema, and every file of rows shows its first one',
   let rows = 0
   for (const { path, get } of operationsIn(document)) {
     const { schema, example } = get.responses[200].content['application/json'] ?? {}
-    if (example === undefined) continue
+    if (example === undefined) {
+      assert.match(path, /\/changelog\.json$|\{file\}$/)
+      continue
+    }
     const inOne = JSON.parse(JSON.stringify({ ...schema, $defs }).replaceAll('#/components/schemas/', '#/$defs/'))
     const { error } = z.fromJSONSchema(inOne).safeParse(example)
     assert.equal(error && z.prettifyError(error), undefined, path)
