@@ -5,8 +5,12 @@ export type Changelog = {
   /** The version before this one, or null for the first */
   from: string | null
   to: string
-  /** When this version was fetched from Wynncraft */
+  /** When this version was fetched */
   fetchedAt: string
+  /** When the source was last seen to still give the version before */
+  checkedAt?: string
+  /** Those of corrections.json that this version has */
+  corrections?: Array<Correction>
   /** By file. Files that stayed the same are left out */
   files: Record<string, {
     added: Array<string>
@@ -50,11 +54,11 @@ export type Index = {
     current: string
     /** The newest game version Wynncraft had announced when this was fetched */
     gameVersion: string
-    /** The licence of the files. Its text is in /LICENSE.txt */
+    /** The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit */
     license: string
-    /** When the newest version was fetched from Wynncraft */
+    /** When the newest version was fetched */
     fetchedAt: string
-    /** When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person */
+    /** When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person */
     checkedAt: string
   }>
   /** The history of each finished month */
@@ -75,7 +79,7 @@ export type Manifest = {
   /** The newest game version Wynncraft had announced when this was fetched */
   gameVersion: string
   fetchedAt: string
-  /** The licence of the files. Its text is in /LICENSE.txt */
+  /** The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit */
   license: string
   notice: string
   files: Array<{
@@ -85,7 +89,7 @@ export type Manifest = {
     size: number
     sha256: string
     rows?: number
-    /** The Wynncraft addresses it was made from */
+    /** The addresses it was made from */
     sources?: Array<string>
   }>
   /** Every version still served, oldest first */

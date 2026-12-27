@@ -1,0 +1,30 @@
+{
+  "dataset": "noncommercial",
+  "current": "2.2.7_5-399763e4",
+  "gameVersion": "2.2.7_5",
+  "fetchedAt": "2026-12-27T20:20:40.182Z",
+  "license": "CC-BY-NC-SA-4.0",
+  "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file. This data is not MIT. It is under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): give credit, make no commercial use of it, and share your changes under the same licence. Credit goes to the authors of the Wynncraft Wiki (https://wynncraft.wiki.gg/) and to Wynntils (https://github.com/Wynntils/Static-Storage). We changed the form. More is in /noncommercial/LICENSE.txt.",
+  "files": [
+    {
+      "path": "2.2.7_5-399763e4/item-sources.json",
+      "size": 125042,
+      "sha256": "ff32b84808b36b5ca45829aa76eb9bceb702608d3f07aaee8a406a5cc55a650f",
+      "rows": 903,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/item_obtain_v2.json"]
+    },
+    {
+      "path": "2.2.7_5-399763e4/lootrun-tasks.json",
+      "size": 28512,
+      "sha256": "d7c0056f2447d73214b36cb31d8263093e85fd2ac4825130997fe0fbaece958d",
+      "rows": 158,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/lootrun_tasks_named_v2.json"]
+    },
+    {
+      "path": "2.2.7_5-399763e4/changelog.json",
+      "size": 105,
+      "sha256": "84e459d91a2106d607813ef9c3b6b6d659eb13044f51aab1cee90760d4bef8b2"
+    }
+  ],
+  "versions": ["2.2.7_5-399763e4"]
+}

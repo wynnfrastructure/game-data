@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/MountFood"
+  },
+  "description": "How much each material upgrades a mount that eats it. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
+  "$defs": {
+    "MountFood": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "An ID in items/materials.json"
+        },
+        "traits": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "By trait, written as in the `dailyRewards` of map/time-trials.json. Horses and adasaurs show ALTITUDE as Jump Height"
+        }
+      },
+      "required": [
+        "id",
+        "traits"
+      ],
+      "description": "What a material gives a mount that eats it"
+    }
+  }
+}

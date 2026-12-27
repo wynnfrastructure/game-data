@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/History",
+  "$defs": {
+    "History": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "recorded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "from": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "description": "The first copy. What an item was like before is unknown"
+              },
+              "until": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "description": "The last copy. Missing for the one that goes on"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "files",
+              "from",
+              "source"
+            ]
+          },
+          "description": "The times that we have copies of, and where they are from"
+        },
+        "leftOut": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeftOut"
+          },
+          "description": "What isn't listed, although it differs between two copies, with the reason"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemHistory"
+          },
+          "description": "Every item that was added, removed or changed, or that has `firstSeenAt`. One that is not here stayed the same, except for what `leftOut` names"
+        }
+      },
+      "required": [
+        "notice",
+        "recorded",
+        "leftOut",
+        "items"
+      ]
+    },
+    "LeftOut": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Paths in the row, with everything below them. * stands for any key"
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "Changes seen from this time on are left out. Missing for: from the start"
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "The last time that this counts for. Missing for: until today"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "files",
+        "fields",
+        "reason"
+      ]
+    },
+    "ItemHistory": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The file that has or had the item, such as \"gear\" for gear.json"
+        },
+        "id": {
+          "type": "string",
+          "description": "The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name it is shown with now, or was when it went"
+        },
+        "firstSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "The time of the first copy with this item, when we can't tell if it was added then. An older copy had another item with the same shown name, and could only hold one of them"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HistoryChange"
+          },
+          "description": "The oldest first. Empty for an item that is only here because of `firstSeenAt`"
+        }
+      },
+      "required": [
+        "file",
+        "id",
+        "name",
+        "changes"
+      ]
+    },
+    "HistoryChange": {
+      "type": "object",
+      "properties": {
+        "what": {
+          "type": "string",
+          "enum": [
+            "added",
+            "removed",
+            "changed"
+          ]
+        },
+        "after": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "When we last know that it was still as before. It happened between this time and `seenAt`"
+        },
+        "seenAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "When we first saw it like this"
+        },
+        "gameVersion": {
+          "type": "string",
+          "description": "The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further"
+        },
+        "fields": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "from": {},
+              "to": {}
+            }
+          },
+          "description": "By path in the row, as in changelog.json. A missing \"from\" or \"to\" means the field was not there. Only for \"changed\""
+        }
+      },
+      "required": [
+        "what",
+        "after",
+        "seenAt"
+      ]
+    }
+  }
+}

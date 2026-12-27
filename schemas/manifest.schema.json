@@ -21,7 +21,7 @@
         },
         "license": {
           "type": "string",
-          "description": "The licence of the files. Its text is in /LICENSE.txt"
+          "description": "The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit"
         },
         "notice": {
           "type": "string"
@@ -50,7 +50,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The Wynncraft addresses it was made from"
+                "description": "The addresses it was made from"
               }
             },
             "required": [

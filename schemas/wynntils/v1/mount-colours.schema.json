@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/MountColour"
+  },
+  "description": "The colours of mounts, with their numbers in items shared from Wynntils. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
+  "$defs": {
+    "MountColour": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynntils' own key. Wynncraft's API doesn't have the colours"
+        },
+        "name": {
+          "type": "string"
+        },
+        "wynntilsNumber": {
+          "type": "number",
+          "description": "Its number in items shared from Wynntils"
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mount": {
+                "type": "string",
+                "description": "horse, wyvern or adasaur"
+              },
+              "type": {
+                "type": "string",
+                "description": "primary or secondary"
+              }
+            },
+            "required": [
+              "mount",
+              "type"
+            ]
+          },
+          "description": "The mounts that can have it, and as which of their two colours"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "wynntilsNumber",
+        "mounts"
+      ]
+    }
+  }
+}

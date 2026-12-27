@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/SeaskipperDestination"
+  },
+  "description": "Where the V.S.S. Seaskipper sails to. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
+  "$defs": {
+    "SeaskipperDestination": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The same as `name`"
+        },
+        "name": {
+          "type": "string",
+          "description": "As on the boat pass"
+        },
+        "level": {
+          "type": "number",
+          "description": "The combat level that Wynntils shows for it. We don't know whether the game asks for it"
+        },
+        "area": {
+          "type": "object",
+          "properties": {
+            "minX": {
+              "type": "number"
+            },
+            "minZ": {
+              "type": "number"
+            },
+            "maxX": {
+              "type": "number"
+            },
+            "maxZ": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "minX",
+            "minZ",
+            "maxX",
+            "maxZ"
+          ],
+          "description": "A rectangle on the map, from its north-west corner to its south-east corner"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "level",
+        "area"
+      ],
+      "description": "A place that the V.S.S. Seaskipper sails to. Its dock is the marker called \"Seaskipper Fast Travel\" inside `area`"
+    }
+  }
+}

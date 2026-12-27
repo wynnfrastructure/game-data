@@ -59,7 +59,7 @@ export const render = (dataset: Dataset, rows: Rows) =>
 const isObject = (value: unknown): value is Row =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-function changedFields(from: Row, to: Row, path = ''): Record<string, { from?: unknown; to?: unknown }> {
+export function changedFields(from: Row, to: Row, path = ''): Record<string, { from?: unknown; to?: unknown }> {
   const keys = [...new Set([...Object.keys(from), ...Object.keys(to)])]
   return Object.fromEntries(
     keys.flatMap((key) => {
@@ -176,8 +176,8 @@ export async function writeVersion(root: string, dataset: Dataset, next: NewVers
     current: next.version,
     gameVersion: next.gameVersion,
     fetchedAt: next.fetchedAt,
-    license: LICENSE,
-    notice: NOTICE,
+    license: dataset.license ?? LICENSE,
+    notice: [NOTICE, dataset.credit].filter(Boolean).join(' '),
     files: await Promise.all([...Object.keys(next.files), 'changelog.json'].map(describe)),
     versions: [...earlier, next.version],
   }

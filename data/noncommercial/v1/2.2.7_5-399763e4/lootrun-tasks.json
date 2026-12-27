@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "Abandoned Steelworks -1833,30,-794",
+    "name": "Abandoned Steelworks",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1833, "y": 30, "z": -794 }
+  },
+  {
+    "id": "Absorbing Slime 474,28,-4995",
+    "name": "Absorbing Slime",
+    "camp": "SCotlCamp1",
+    "type": "destroy",
+    "location": { "x": 474, "y": 28, "z": -4995 }
+  },
+  {
+    "id": "Abyssal Shine 604,27,-5074",
+    "name": "Abyssal Shine",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 604, "y": 27, "z": -5074 }
+  },
+  {
+    "id": "Aelumia Gatekeepers -1492,11,-1004",
+    "name": "Aelumia Gatekeepers",
+    "camp": "EFrumaCamp1",
+    "type": "target",
+    "location": { "x": -1492, "y": 11, "z": -1004 }
+  },
+  {
+    "id": "Aldwell Invasion -1300,42,-755",
+    "name": "Aldwell Invasion",
+    "camp": "EFrumaCamp1",
+    "type": "defend",
+    "location": { "x": -1300, "y": 42, "z": -755 }
+  },
+  {
+    "id": "Ancient Arthropods -2058,25,-1479",
+    "name": "Ancient Arthropods",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -2058, "y": 25, "z": -1479 }
+  },
+  {
+    "id": "Angel Falls 1026,107,-4693",
+    "name": "Angel Falls",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1026, "y": 107, "z": -4693 }
+  },
+  {
+    "id": "Angelic Site 1068,106,-4748",
+    "name": "Angelic Site",
+    "camp": "SKYCamp1",
+    "type": "slay",
+    "location": { "x": 1068, "y": 106, "z": -4748 }
+  },
+  {
+    "id": "Aquaculture Aquifer -1930,83,-3325",
+    "name": "Aquaculture Aquifer",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1930, "y": 83, "z": -3325 }
+  },
+  {
+    "id": "Armistice Sapling -1757,73,-2608",
+    "name": "Armistice Sapling",
+    "camp": "CorkusCamp1",
+    "type": "defend",
+    "location": { "x": -1757, "y": 73, "z": -2608 }
+  },
+  {
+    "id": "Astralaus' Comet 1189,129,-4930",
+    "name": "Astralaus' Comet",
+    "camp": "SKYCamp1",
+    "type": "target",
+    "location": { "x": 1189, "y": 129, "z": -4930 }
+  },
+  {
+    "id": "Auburn Lumbermill -1836,9,-1035",
+    "name": "Auburn Lumbermill",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1836, "y": 9, "z": -1035 }
+  },
+  {
+    "id": "Auburn Patrol -1876,25,-1398",
+    "name": "Auburn Patrol",
+    "camp": "WFrumaCamp1",
+    "type": "slay",
+    "location": { "x": -1876, "y": 25, "z": -1398 }
+  },
+  {
+    "id": "Autumnal Ruins -1671,20,-1248",
+    "name": "Autumnal Ruins",
+    "camp": "WFrumaCamp1",
+    "type": "target",
+    "location": { "x": -1671, "y": 20, "z": -1248 }
+  },
+  {
+    "id": "Avos Animation Totem -1759,35,-2450",
+    "name": "Avos Animation Totem",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1759, "y": 35, "z": -2450 }
+  },
+  {
+    "id": "Azer Arsenal 1422,47,-5210",
+    "name": "Azer Arsenal",
+    "camp": "MHCamp1",
+    "type": "slay",
+    "location": { "x": 1422, "y": 47, "z": -5210 }
+  },
+  {
+    "id": "Azer Athaenaeum 1511,46,-5176",
+    "name": "Azer Athaenaeum",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1511, "y": 46, "z": -5176 }
+  },
+  {
+    "id": "Azurite Island 953,139,-4761",
+    "name": "Azurite Island",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 953, "y": 139, "z": -4761 }
+  },
+  {
+    "id": "Biofilm Overgrowth -2188,20,-566",
+    "name": "Biofilm Overgrowth",
+    "camp": "WFrumaCamp1",
+    "type": "defend",
+    "location": { "x": -2188, "y": 20, "z": -566 }
+  },
+  {
+    "id": "Black & White 524,31,-5449",
+    "name": "Black & White",
+    "camp": "NCotlCamp1",
+    "type": "target",
+    "location": { "x": 524, "y": 31, "z": -5449 }
+  },
+  {
+    "id": "Blaze Springs 828,45,-5353",
+    "name": "Blaze Springs",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 828, "y": 45, "z": -5353 }
+  },
+  {
+    "id": "Blind Burrow 1393,163,-1055",
+    "name": "Blind Burrow",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1393, "y": 163, "z": -1055 }
+  },
+  {
+    "id": "Bogged Spirits -2165,20,-1318",
+    "name": "Bogged Spirits",
+    "camp": "WFrumaCamp1",
+    "type": "slay",
+    "location": { "x": -2165, "y": 20, "z": -1318 }
+  },
+  {
+    "id": "Brigands' Hideaway -1775,60,-2704",
+    "name": "Brigands' Hideaway",
+    "camp": "CorkusCamp1",
+    "type": "slay",
+    "location": { "x": -1775, "y": 60, "z": -2704 }
+  },
+  {
+    "id": "Broodmother's Bestiary 645,88,-5328",
+    "name": "Broodmother's Bestiary",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 645, "y": 88, "z": -5328 }
+  },
+  {
+    "id": "Builder-Bot Central -1674,52,-3060",
+    "name": "Builder-Bot Central",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1674, "y": 52, "z": -3060 }
+  },
+  {
+    "id": "Cable Coolers -1447,47,-3161",
+    "name": "Cable Coolers",
+    "camp": "CorkusCamp1",
+    "type": "target",
+    "location": { "x": -1447, "y": 47, "z": -3161 }
+  },
+  {
+    "id": "Caged Creatures 1132,132,-1127",
+    "name": "Caged Creatures",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1132, "y": 132, "z": -1127 }
+  },
+  {
+    "id": "Canary's Recall 679,78,-4982",
+    "name": "Canary's Recall",
+    "camp": "NCotlCamp1",
+    "type": "defend",
+    "location": { "x": 679, "y": 78, "z": -4982 }
+  },
+  {
+    "id": "Canopy Ambush -1152,57,-870",
+    "name": "Canopy Ambush",
+    "camp": "EFrumaCamp1",
+    "type": "slay",
+    "location": { "x": -1152, "y": 57, "z": -870 }
+  },
+  {
+    "id": "Cave of Doom 1405,25,-5067",
+    "name": "Cave of Doom",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1405, "y": 25, "z": -5067 }
+  },
+  {
+    "id": "Chiseler's Cavern 622,28,-4695",
+    "name": "Chiseler's Cavern",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 622, "y": 28, "z": -4695 }
+  },
+  {
+    "id": "Citadel Catacombs -1505,78,-733",
+    "name": "Citadel Catacombs",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1505, "y": 78, "z": -733 }
+  },
+  {
+    "id": "City Statue 691,92,-375",
+    "name": "City Statue",
+    "camp": "SICamp1",
+    "type": "defend",
+    "location": { "x": 691, "y": 92, "z": -375 }
+  },
+  {
+    "id": "Collapsed Passage 822,123,-903",
+    "name": "Collapsed Passage",
+    "camp": "SICamp1",
+    "type": "defend",
+    "location": { "x": 822, "y": 123, "z": -903 }
+  },
+  {
+    "id": "Colossal Synapse 535,50,-4448",
+    "name": "Colossal Synapse",
+    "camp": "SCotlCamp1",
+    "type": "target",
+    "location": { "x": 535, "y": 50, "z": -4448 }
+  },
+  {
+    "id": "Colossi Rune 924,108,-4689",
+    "name": "Colossi Rune",
+    "camp": "SKYCamp1",
+    "type": "destroy",
+    "location": { "x": 924, "y": 108, "z": -4689 }
+  },
+  {
+    "id": "Colossus Islet 1428,141,-4579",
+    "name": "Colossus Islet",
+    "camp": "SKYCamp1",
+    "type": "target",
+    "location": { "x": 1428, "y": 141, "z": -4579 }
+  },
+  {
+    "id": "Communication Monopole -1565,75,-2206",
+    "name": "Communication Monopole",
+    "camp": "CorkusCamp1",
+    "type": "destroy",
+    "location": { "x": -1565, "y": 75, "z": -2206 }
+  },
+  {
+    "id": "Corkus Quarry -1365,93,-2736",
+    "name": "Corkus Quarry",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1365, "y": 93, "z": -2736 }
+  },
+  {
+    "id": "Cryovern Covert 1527,63,-5427",
+    "name": "Cryovern Covert",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1527, "y": 63, "z": -5427 }
+  },
+  {
+    "id": "Cyclonic Spirit Trap 600,37,-5266",
+    "name": "Cyclonic Spirit Trap",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 600, "y": 37, "z": -5266 }
+  },
+  {
+    "id": "Debris of Furcation 1427,1,-4866",
+    "name": "Debris of Furcation",
+    "camp": "SKYCamp1",
+    "type": "slay",
+    "location": { "x": 1427, "y": 1, "z": -4866 }
+  },
+  {
+    "id": "Demolition Derby 590,25,-4625",
+    "name": "Demolition Derby",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 590, "y": 25, "z": -4625 }
+  },
+  {
+    "id": "Deserter's Camp 506,78,-5299",
+    "name": "Deserter's Camp",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 506, "y": 78, "z": -5299 }
+  },
+  {
+    "id": "Draconic Graveyard 1433,10,-5481",
+    "name": "Draconic Graveyard",
+    "camp": "MHCamp1",
+    "type": "slay",
+    "location": { "x": 1433, "y": 10, "z": -5481 }
+  },
+  {
+    "id": "Dragon Delta 1244,48,-5343",
+    "name": "Dragon Delta",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1244, "y": 48, "z": -5343 }
+  },
+  {
+    "id": "Electrifying Outpost -1916,23,-1198",
+    "name": "Electrifying Outpost",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1916, "y": 23, "z": -1198 }
+  },
+  {
+    "id": "Elemental Spring 526,110,-4801",
+    "name": "Elemental Spring",
+    "camp": "SCotlCamp1",
+    "type": "defend",
+    "location": { "x": 526, "y": 110, "z": -4801 }
+  },
+  {
+    "id": "Eltom Discoverers 984,98,-5420",
+    "name": "Eltom Discoverers",
+    "camp": "NCotlCamp1",
+    "type": "destroy",
+    "location": { "x": 984, "y": 98, "z": -5420 }
+  },
+  {
+    "id": "Empty Nest 1088,169,-5003",
+    "name": "Empty Nest",
+    "camp": "SKYCamp1",
+    "type": "defend",
+    "location": { "x": 1088, "y": 169, "z": -5003 }
+  },
+  {
+    "id": "Entombed Elementals 1015,39,-5287",
+    "name": "Entombed Elementals",
+    "camp": "NCotlCamp1",
+    "type": "target",
+    "location": { "x": 1015, "y": 39, "z": -5287 }
+  },
+  {
+    "id": "Entombed Elementals 1057,39,-5297",
+    "name": "Entombed Elementals",
+    "camp": "MHCamp1",
+    "type": "target",
+    "location": { "x": 1057, "y": 39, "z": -5297 }
+  },
+  {
+    "id": "Entozoon Takeover -1186,47,-640",
+    "name": "Entozoon Takeover",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1186, "y": 47, "z": -640 }
+  },
+  {
+    "id": "Estalis Gallery -1323,81,-912",
+    "name": "Estalis Gallery",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1323, "y": 81, "z": -912 }
+  },
+  {
+    "id": "Exiled Garden 1093,135,-1137",
+    "name": "Exiled Garden",
+    "camp": "SICamp1",
+    "type": "slay",
+    "location": { "x": 1093, "y": 135, "z": -1137 }
+  },
+  {
+    "id": "Eyeball Gauntlet 1088,137,-345",
+    "name": "Eyeball Gauntlet",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1088, "y": 137, "z": -345 }
+  },
+  {
+    "id": "False Respite 1121,103,-1092",
+    "name": "False Respite",
+    "camp": "SICamp1",
+    "type": "target",
+    "location": { "x": 1121, "y": 103, "z": -1092 }
+  },
+  {
+    "id": "Fanatic Nest -1867,77,-3172",
+    "name": "Fanatic Nest",
+    "camp": "CorkusCamp1",
+    "type": "slay",
+    "location": { "x": -1867, "y": 77, "z": -3172 }
+  },
+  {
+    "id": "Farmer's Harvest 385,28,-4896",
+    "name": "Farmer's Harvest",
+    "camp": "SCotlCamp1",
+    "type": "defend",
+    "location": { "x": 385, "y": 28, "z": -4896 }
+  },
+  {
+    "id": "Flammagenitus 1290,26,-5544",
+    "name": "Flammagenitus",
+    "camp": "MHCamp1",
+    "type": "slay",
+    "location": { "x": 1290, "y": 26, "z": -5544 }
+  },
+  {
+    "id": "Flerisi Sapling 1321,7,-5427",
+    "name": "Flerisi Sapling",
+    "camp": "MHCamp1",
+    "type": "defend",
+    "location": { "x": 1321, "y": 7, "z": -5427 }
+  },
+  {
+    "id": "Floating Aerie 1274,162,-4626",
+    "name": "Floating Aerie",
+    "camp": "SKYCamp1",
+    "type": "slay",
+    "location": { "x": 1274, "y": 162, "z": -4626 }
+  },
+  {
+    "id": "Flock Gathering 701,208,-5203",
+    "name": "Flock Gathering",
+    "camp": "NCotlCamp1",
+    "type": "slay",
+    "location": { "x": 701, "y": 208, "z": -5203 }
+  },
+  {
+    "id": "Forgotten Excavation 988,63,-4978",
+    "name": "Forgotten Excavation",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 988, "y": 63, "z": -4978 }
+  },
+  {
+    "id": "Forlorn Library 866,101,-331",
+    "name": "Forlorn Library",
+    "camp": "SICamp1",
+    "type": "defend",
+    "location": { "x": 866, "y": 101, "z": -331 }
+  },
+  {
+    "id": "Fort Corkia -1317,104,-2252",
+    "name": "Fort Corkia",
+    "camp": "CorkusCamp1",
+    "type": "target",
+    "location": { "x": -1317, "y": 104, "z": -2252 }
+  },
+  {
+    "id": "Fort Hegea Defense -1148,62,-758",
+    "name": "Fort Hegea Defense",
+    "camp": "EFrumaCamp1",
+    "type": "slay",
+    "location": { "x": -1148, "y": 62, "z": -758 }
+  },
+  {
+    "id": "Freight Interchange -1658,3,-516",
+    "name": "Freight Interchange",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1658, "y": 3, "z": -516 }
+  },
+  {
+    "id": "Frigid Hollow 1481,17,-5388",
+    "name": "Frigid Hollow",
+    "camp": "MHCamp1",
+    "type": "target",
+    "location": { "x": 1481, "y": 17, "z": -5388 }
+  },
+  {
+    "id": "Fruit Basket -1759,73,-2769",
+    "name": "Fruit Basket",
+    "camp": "CorkusCamp1",
+    "type": "defend",
+    "location": { "x": -1759, "y": 73, "z": -2769 }
+  },
+  {
+    "id": "Gateway to Nothing 1147,78,-954",
+    "name": "Gateway to Nothing",
+    "camp": "SICamp1",
+    "type": "destroy",
+    "location": { "x": 1147, "y": 78, "z": -954 }
+  },
+  {
+    "id": "Geodesic -1369,117,-3060",
+    "name": "Geodesic",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1369, "y": 117, "z": -3060 }
+  },
+  {
+    "id": "Glacier Tunnels -1020,125,-1335",
+    "name": "Glacier Tunnels",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1020, "y": 125, "z": -1335 }
+  },
+  {
+    "id": "Gorgon Gorge 715,47,-5495",
+    "name": "Gorgon Gorge",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 715, "y": 47, "z": -5495 }
+  },
+  {
+    "id": "Graveyard of the Thousand 1117,86,-992",
+    "name": "Graveyard of the Thousand",
+    "camp": "SICamp1",
+    "type": "target",
+    "location": { "x": 1117, "y": 86, "z": -992 }
+  },
+  {
+    "id": "Guard Supply Wagon -1221,78,-1189",
+    "name": "Guard Supply Wagon",
+    "camp": "EFrumaCamp1",
+    "type": "destroy",
+    "location": { "x": -1221, "y": 78, "z": -1189 }
+  },
+  {
+    "id": "Haze Cave 948,93,-1049",
+    "name": "Haze Cave",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 948, "y": 93, "z": -1049 }
+  },
+  {
+    "id": "Hornet Nest -1302,48,-598",
+    "name": "Hornet Nest",
+    "camp": "EFrumaCamp1",
+    "type": "destroy",
+    "location": { "x": -1302, "y": 48, "z": -598 }
+  },
+  {
+    "id": "Impending Eviction 462,67,-5292",
+    "name": "Impending Eviction",
+    "camp": "NCotlCamp1",
+    "type": "destroy",
+    "location": { "x": 462, "y": 67, "z": -5292 }
+  },
+  {
+    "id": "Interconnected Incomprehensibility 598,93,-295",
+    "name": "Interconnected Incomprehensibility",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 598, "y": 93, "z": -295 }
+  },
+  {
+    "id": "Irtitack Infestation 496,86,-482",
+    "name": "Irtitack Infestation",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 496, "y": 86, "z": -482 }
+  },
+  {
+    "id": "Junk Pit -1782,61,-2569",
+    "name": "Junk Pit",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1782, "y": 61, "z": -2569 }
+  },
+  {
+    "id": "Kandon-Beda Beanstalk 731,147,-4574",
+    "name": "Kandon-Beda Beanstalk",
+    "camp": "SKYCamp1",
+    "type": "slay",
+    "location": { "x": 731, "y": 147, "z": -4574 }
+  },
+  {
+    "id": "Krisa Manor -1366,107,-1019",
+    "name": "Krisa Manor",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1366, "y": 107, "z": -1019 }
+  },
+  {
+    "id": "Lamprophis Lair 1054,44,-4961",
+    "name": "Lamprophis Lair",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1054, "y": 44, "z": -4961 }
+  },
+  {
+    "id": "Liftal Castle -1443,107,-1033",
+    "name": "Liftal Castle",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1443, "y": 107, "z": -1033 }
+  },
+  {
+    "id": "Loot Symposium 775,153,-950",
+    "name": "Loot Symposium",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 775, "y": 153, "z": -950 }
+  },
+  {
+    "id": "Marsh Assault -2142,11,-1379",
+    "name": "Marsh Assault",
+    "camp": "WFrumaCamp1",
+    "type": "target",
+    "location": { "x": -2142, "y": 11, "z": -1379 }
+  },
+  {
+    "id": "Melting Architecture 1014,94,-1053",
+    "name": "Melting Architecture",
+    "camp": "SICamp1",
+    "type": "defend",
+    "location": { "x": 1014, "y": 94, "z": -1053 }
+  },
+  {
+    "id": "Mycelial Alcove 438,72,-4391",
+    "name": "Mycelial Alcove",
+    "camp": "SCotlCamp1",
+    "type": "slay",
+    "location": { "x": 438, "y": 72, "z": -4391 }
+  },
+  {
+    "id": "Mycolite Mountain 1015,101,-4355",
+    "name": "Mycolite Mountain",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1015, "y": 101, "z": -4355 }
+  },
+  {
+    "id": "Natural Sanctuary 346,31,-4606",
+    "name": "Natural Sanctuary",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 346, "y": 31, "z": -4606 }
+  },
+  {
+    "id": "Nest & Bones 1462,44,-5575",
+    "name": "Nest & Bones",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1462, "y": 44, "z": -5575 }
+  },
+  {
+    "id": "Nesting Place -1542,51,-551",
+    "name": "Nesting Place",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1542, "y": 51, "z": -551 }
+  },
+  {
+    "id": "Northern Outpost -1112,87,-1407",
+    "name": "Northern Outpost",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1112, "y": 87, "z": -1407 }
+  },
+  {
+    "id": "Overflowing Magma 1465,21,-5108",
+    "name": "Overflowing Magma",
+    "camp": "MHCamp1",
+    "type": "destroy",
+    "location": { "x": 1465, "y": 21, "z": -5108 }
+  },
+  {
+    "id": "Overgrown Rubble 742,85,-4890",
+    "name": "Overgrown Rubble",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 742, "y": 85, "z": -4890 }
+  },
+  {
+    "id": "Ovine Spire 779,79,-4720",
+    "name": "Ovine Spire",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 779, "y": 79, "z": -4720 }
+  },
+  {
+    "id": "Ozoth Poachers 241,119,-5218",
+    "name": "Ozoth Poachers",
+    "camp": "NCotlCamp1",
+    "type": "defend",
+    "location": { "x": 241, "y": 119, "z": -5218 }
+  },
+  {
+    "id": "Pesticide Ventilation -2101,67,-650",
+    "name": "Pesticide Ventilation",
+    "camp": "WFrumaCamp1",
+    "type": "destroy",
+    "location": { "x": -2101, "y": 67, "z": -650 }
+  },
+  {
+    "id": "Phantasmic Field 977,38,-4454",
+    "name": "Phantasmic Field",
+    "camp": "SKYCamp1",
+    "type": "target",
+    "location": { "x": 977, "y": 38, "z": -4454 }
+  },
+  {
+    "id": "Pirate Lattice -1394,63,-2393",
+    "name": "Pirate Lattice",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1394, "y": 63, "z": -2393 }
+  },
+  {
+    "id": "Pirate Toll -1440,69,-2438",
+    "name": "Pirate Toll",
+    "camp": "CorkusCamp1",
+    "type": "target",
+    "location": { "x": -1440, "y": 69, "z": -2438 }
+  },
+  {
+    "id": "Plasmatic Gouge 411,39,-5168",
+    "name": "Plasmatic Gouge",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 411, "y": 39, "z": -5168 }
+  },
+  {
+    "id": "Propaganda Vandal -1891,39,-695",
+    "name": "Propaganda Vandal",
+    "camp": "WFrumaCamp1",
+    "type": "defend",
+    "location": { "x": -1891, "y": 39, "z": -695 }
+  },
+  {
+    "id": "Puppetry Performance 695,88,-496",
+    "name": "Puppetry Performance",
+    "camp": "SICamp1",
+    "type": "destroy",
+    "location": { "x": 695, "y": 88, "z": -496 }
+  },
+  {
+    "id": "Pyreant Anthill 1229,22,-5312",
+    "name": "Pyreant Anthill",
+    "camp": "MHCamp1",
+    "type": "destroy",
+    "location": { "x": 1229, "y": 22, "z": -5312 }
+  },
+  {
+    "id": "Queen's Statue -1392,97,-1088",
+    "name": "Queen's Statue",
+    "camp": "EFrumaCamp1",
+    "type": "destroy",
+    "location": { "x": -1392, "y": 97, "z": -1088 }
+  },
+  {
+    "id": "Raiders' Plaza 1443,83,-4353",
+    "name": "Raiders' Plaza",
+    "camp": "SKYCamp1",
+    "type": "slay",
+    "location": { "x": 1443, "y": 83, "z": -4353 }
+  },
+  {
+    "id": "Railway Furnace -2093,42,-704",
+    "name": "Railway Furnace",
+    "camp": "WFrumaCamp1",
+    "type": "destroy",
+    "location": { "x": -2093, "y": 42, "z": -704 }
+  },
+  {
+    "id": "Rare Dragon Bone 1352,7,-5284",
+    "name": "Rare Dragon Bone",
+    "camp": "MHCamp1",
+    "type": "defend",
+    "location": { "x": 1352, "y": 7, "z": -5284 }
+  },
+  {
+    "id": "Reject Grove 895,78,-527",
+    "name": "Reject Grove",
+    "camp": "SICamp1",
+    "type": "slay",
+    "location": { "x": 895, "y": 78, "z": -527 }
+  },
+  {
+    "id": "Relos Underpass -1740,63,-2452",
+    "name": "Relos Underpass",
+    "camp": "CorkusCamp1",
+    "type": "slay",
+    "location": { "x": -1740, "y": 63, "z": -2452 }
+  },
+  {
+    "id": "Rocky Peril 330,64,-4916",
+    "name": "Rocky Peril",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 330, "y": 64, "z": -4916 }
+  },
+  {
+    "id": "Rogue Intel Core 292,136,-4686",
+    "name": "Rogue Intel Core",
+    "camp": "SCotlCamp1",
+    "type": "destroy",
+    "location": { "x": 292, "y": 136, "z": -4686 }
+  },
+  {
+    "id": "Runaway Fleris Cranny 323,65,-4633",
+    "name": "Runaway Fleris Cranny",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 323, "y": 65, "z": -4633 }
+  },
+  {
+    "id": "Saltpetre Mine -1288,86,-1319",
+    "name": "Saltpetre Mine",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1288, "y": 86, "z": -1319 }
+  },
+  {
+    "id": "Scared Wybel 1223,142,-4419",
+    "name": "Scared Wybel",
+    "camp": "SKYCamp1",
+    "type": "defend",
+    "location": { "x": 1223, "y": 142, "z": -4419 }
+  },
+  {
+    "id": "Scarred Ingress 1264,146,-4646",
+    "name": "Scarred Ingress",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1264, "y": 146, "z": -4646 }
+  },
+  {
+    "id": "Seismic Bore Hole 638,54,-4719",
+    "name": "Seismic Bore Hole",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 638, "y": 54, "z": -4719 }
+  },
+  {
+    "id": "Shackles of the Past -1686,60,-3291",
+    "name": "Shackles of the Past",
+    "camp": "CorkusCamp1",
+    "type": "destroy",
+    "location": { "x": -1686, "y": 60, "z": -3291 }
+  },
+  {
+    "id": "Shadow Altar 1271,92,-5427",
+    "name": "Shadow Altar",
+    "camp": "MHCamp1",
+    "type": "loot",
+    "location": { "x": 1271, "y": 92, "z": -5427 }
+  },
+  {
+    "id": "Siltswimmer Den -2207,32,-1381",
+    "name": "Siltswimmer Den",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -2207, "y": 32, "z": -1381 }
+  },
+  {
+    "id": "Sky Shroom 1199,104,-4289",
+    "name": "Sky Shroom",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1199, "y": 104, "z": -4289 }
+  },
+  {
+    "id": "Sleeping Fox -1467,51,-611",
+    "name": "Sleeping Fox",
+    "camp": "EFrumaCamp1",
+    "type": "defend",
+    "location": { "x": -1467, "y": 51, "z": -611 }
+  },
+  {
+    "id": "Sludge Locus 885,125,-1013",
+    "name": "Sludge Locus",
+    "camp": "SICamp1",
+    "type": "target",
+    "location": { "x": 885, "y": 125, "z": -1013 }
+  },
+  {
+    "id": "Sorcerer's Rave 306,93,-4980",
+    "name": "Sorcerer's Rave",
+    "camp": "SCotlCamp1",
+    "type": "slay",
+    "location": { "x": 306, "y": 93, "z": -4980 }
+  },
+  {
+    "id": "Spire of Eyes 957,93,-410",
+    "name": "Spire of Eyes",
+    "camp": "SICamp1",
+    "type": "destroy",
+    "location": { "x": 957, "y": 93, "z": -410 }
+  },
+  {
+    "id": "Spiteful Crossing 854,81,-668",
+    "name": "Spiteful Crossing",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 854, "y": 81, "z": -668 }
+  },
+  {
+    "id": "Statue Necropolis 602,85,-407",
+    "name": "Statue Necropolis",
+    "camp": "SICamp1",
+    "type": "slay",
+    "location": { "x": 602, "y": 85, "z": -407 }
+  },
+  {
+    "id": "Statue Opening 826,79,-429",
+    "name": "Statue Opening",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 826, "y": 79, "z": -429 }
+  },
+  {
+    "id": "Steamworks -1471,61,-2376",
+    "name": "Steamworks",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1471, "y": 61, "z": -2376 }
+  },
+  {
+    "id": "Supply Wagon 1309,9,-5191",
+    "name": "Supply Wagon",
+    "camp": "MHCamp1",
+    "type": "defend",
+    "location": { "x": 1309, "y": 9, "z": -5191 }
+  },
+  {
+    "id": "Tericen Stables -1159,70,-1014",
+    "name": "Tericen Stables",
+    "camp": "EFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1159, "y": 70, "z": -1014 }
+  },
+  {
+    "id": "The Armory 334,81,-4515",
+    "name": "The Armory",
+    "camp": "SCotlCamp1",
+    "type": "slay",
+    "location": { "x": 334, "y": 81, "z": -4515 }
+  },
+  {
+    "id": "The Donjon 900,95,-4408",
+    "name": "The Donjon",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 900, "y": 95, "z": -4408 }
+  },
+  {
+    "id": "The Flush -1754,21,-490",
+    "name": "The Flush",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -1754, "y": 21, "z": -490 }
+  },
+  {
+    "id": "The Gwanari 983,38,-470",
+    "name": "The Gwanari",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 983, "y": 38, "z": -470 }
+  },
+  {
+    "id": "The Lantern Keeper's Abode 1285,103,-1060",
+    "name": "The Lantern Keeper's Abode",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1285, "y": 103, "z": -1060 }
+  },
+  {
+    "id": "The Place Coalesced 879,79,-803",
+    "name": "The Place Coalesced",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 879, "y": 79, "z": -803 }
+  },
+  {
+    "id": "The Place Condensed 1038,84,-692",
+    "name": "The Place Condensed",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1038, "y": 84, "z": -692 }
+  },
+  {
+    "id": "The Place Conglomerated 1319,143,-1047",
+    "name": "The Place Conglomerated",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 1319, "y": 143, "z": -1047 }
+  },
+  {
+    "id": "The Warehouse -1847,39,-2641",
+    "name": "The Warehouse",
+    "camp": "CorkusCamp1",
+    "type": "loot",
+    "location": { "x": -1847, "y": 39, "z": -2641 }
+  },
+  {
+    "id": "Thug Ambush -2201,41,-671",
+    "name": "Thug Ambush",
+    "camp": "WFrumaCamp1",
+    "type": "slay",
+    "location": { "x": -2201, "y": 41, "z": -671 }
+  },
+  {
+    "id": "Training Exercise 396,32,-5479",
+    "name": "Training Exercise",
+    "camp": "NCotlCamp1",
+    "type": "slay",
+    "location": { "x": 396, "y": 32, "z": -5479 }
+  },
+  {
+    "id": "Treasure Trove -1603,36,-3438",
+    "name": "Treasure Trove",
+    "camp": "CorkusCamp1",
+    "type": "defend",
+    "location": { "x": -1603, "y": 36, "z": -3438 }
+  },
+  {
+    "id": "Tributary Waterfall 536,27,-5363",
+    "name": "Tributary Waterfall",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 536, "y": 27, "z": -5363 }
+  },
+  {
+    "id": "Troll Burrows 858,77,-5198",
+    "name": "Troll Burrows",
+    "camp": "NCotlCamp1",
+    "type": "loot",
+    "location": { "x": 858, "y": 77, "z": -5198 }
+  },
+  {
+    "id": "Troll Den 537,24,-4927",
+    "name": "Troll Den",
+    "camp": "SCotlCamp1",
+    "type": "slay",
+    "location": { "x": 537, "y": 24, "z": -4927 }
+  },
+  {
+    "id": "Tuff & Rumble 727,45,-5301",
+    "name": "Tuff & Rumble",
+    "camp": "NCotlCamp1",
+    "type": "target",
+    "location": { "x": 727, "y": 45, "z": -5301 }
+  },
+  {
+    "id": "Uncovered Excavation 680,76,-606",
+    "name": "Uncovered Excavation",
+    "camp": "SICamp1",
+    "type": "loot",
+    "location": { "x": 680, "y": 76, "z": -606 }
+  },
+  {
+    "id": "Voltaic Crag 632,44,-4947",
+    "name": "Voltaic Crag",
+    "camp": "SCotlCamp1",
+    "type": "loot",
+    "location": { "x": 632, "y": 44, "z": -4947 }
+  },
+  {
+    "id": "Water Tower -2121,57,-802",
+    "name": "Water Tower",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -2121, "y": 57, "z": -802 }
+  },
+  {
+    "id": "Weapons Factory -2187,34,-751",
+    "name": "Weapons Factory",
+    "camp": "WFrumaCamp1",
+    "type": "loot",
+    "location": { "x": -2187, "y": 34, "z": -751 }
+  },
+  {
+    "id": "Windwalker Temple 1358,105,-4743",
+    "name": "Windwalker Temple",
+    "camp": "SKYCamp1",
+    "type": "loot",
+    "location": { "x": 1358, "y": 105, "z": -4743 }
+  },
+  {
+    "id": "Wireless Commander -1569,28,-3143",
+    "name": "Wireless Commander",
+    "camp": "CorkusCamp1",
+    "type": "destroy",
+    "location": { "x": -1569, "y": 28, "z": -3143 }
+  },
+  {
+    "id": "Wybel Satellite 1327,82,-4624",
+    "name": "Wybel Satellite",
+    "camp": "SKYCamp1",
+    "type": "defend",
+    "location": { "x": 1327, "y": 82, "z": -4624 }
+  }
+]

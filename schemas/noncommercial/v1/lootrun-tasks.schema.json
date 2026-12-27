@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/LootrunTask"
+  },
+  "description": "The tasks of each lootrun camp, with their names and places. This data is not MIT. It is under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): give credit, make no commercial use of it, and share your changes under the same licence. Credit goes to the authors of the Wynncraft Wiki (https://wynncraft.wiki.gg/) and to Wynntils (https://github.com/Wynntils/Static-Storage). We changed the form. More is in /noncommercial/LICENSE.txt.",
+  "$defs": {
+    "LootrunTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Made from its name and place. It changes when one of them does"
+        },
+        "name": {
+          "type": "string"
+        },
+        "camp": {
+          "type": "string",
+          "description": "The ID of its lootrun camp in map/camps.json, which is also the one in loot/pools.json"
+        },
+        "type": {
+          "type": "string",
+          "description": "What to do there, such as \"loot\""
+        },
+        "location": {
+          "$ref": "#/$defs/Place"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "camp",
+        "type",
+        "location"
+      ],
+      "description": "A task that a lootrun can lead to"
+    },
+    "Place": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  }
+}

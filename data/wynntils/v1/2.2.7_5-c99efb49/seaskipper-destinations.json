@@ -1,0 +1,112 @@
+[
+  {
+    "id": "Bear Zoo Island",
+    "name": "Bear Zoo Island",
+    "level": 15,
+    "area": { "minX": -409, "minZ": -2539, "maxX": -283, "maxZ": -2414 }
+  },
+  {
+    "id": "Dead Island",
+    "name": "Dead Island",
+    "level": 70,
+    "area": { "minX": 745, "minZ": -4040, "maxX": 1000, "maxZ": -3810 }
+  },
+  {
+    "id": "Durum Isles",
+    "name": "Durum Isles",
+    "level": 20,
+    "area": { "minX": 347, "minZ": -2988, "maxX": 595, "maxZ": -2791 }
+  },
+  {
+    "id": "Fruma Gate",
+    "name": "Fruma Gate",
+    "level": 105,
+    "area": { "minX": -2014, "minZ": -2044, "maxX": -1814, "maxZ": -1874 }
+  },
+  {
+    "id": "Galleon's Graveyard",
+    "name": "Galleon's Graveyard",
+    "level": 60,
+    "area": { "minX": -688, "minZ": -3615, "maxX": -472, "maxZ": -3385 }
+  },
+  {
+    "id": "Half Moon Island",
+    "name": "Half Moon Island",
+    "level": 30,
+    "area": { "minX": 900, "minZ": -2660, "maxX": 1100, "maxZ": -2480 }
+  },
+  {
+    "id": "Isles of Fiction",
+    "name": "Isles of Fiction",
+    "level": 35,
+    "area": { "minX": -435, "minZ": -4139, "maxX": -115, "maxZ": -3938 }
+  },
+  {
+    "id": "Jofash Docks",
+    "name": "Jofash Docks",
+    "level": 90,
+    "area": { "minX": 1178, "minZ": -4175, "maxX": 1445, "maxZ": -4012 }
+  },
+  {
+    "id": "Llevigar",
+    "name": "Llevigar",
+    "level": 40,
+    "area": { "minX": -2048, "minZ": -4403, "maxX": -1910, "maxZ": -4206 }
+  },
+  {
+    "id": "Mage Island",
+    "name": "Mage Island",
+    "level": 30,
+    "area": { "minX": 805, "minZ": -2960, "maxX": 983, "maxZ": -2787 }
+  },
+  {
+    "id": "Maro Peaks",
+    "name": "Maro Peaks",
+    "level": 60,
+    "area": { "minX": -41, "minZ": -4174, "maxX": 453, "maxZ": -3788 }
+  },
+  { "id": "Nemract", "name": "Nemract", "level": 20, "area": { "minX": 10, "minZ": -2300, "maxX": 210, "maxZ": -2070 } },
+  { "id": "Nesaak", "name": "Nesaak", "level": 40, "area": { "minX": 20, "minZ": -960, "maxX": 100, "maxZ": -880 } },
+  {
+    "id": "Nodguj Island",
+    "name": "Nodguj Island",
+    "level": 45,
+    "area": { "minX": 695, "minZ": -3470, "maxX": 917, "maxZ": -3210 }
+  },
+  {
+    "id": "Pirate Cove",
+    "name": "Pirate Cove",
+    "level": 60,
+    "area": { "minX": -750, "minZ": -3251, "maxX": -580, "maxZ": -3006 }
+  },
+  {
+    "id": "Rooster Island",
+    "name": "Rooster Island",
+    "level": 20,
+    "area": { "minX": -128, "minZ": -2538, "maxX": -30, "maxZ": -2448 }
+  },
+  {
+    "id": "Selchar",
+    "name": "Selchar",
+    "level": 25,
+    "area": { "minX": -100, "minZ": -3290, "maxX": 210, "maxZ": -3046 }
+  },
+  {
+    "id": "Skiens Island",
+    "name": "Skiens Island",
+    "level": 55,
+    "area": { "minX": 297, "minZ": -3739, "maxX": 577, "maxZ": -3367 }
+  },
+  {
+    "id": "Volcanic Isles",
+    "name": "Volcanic Isles",
+    "level": 55,
+    "area": { "minX": -1164, "minZ": -3870, "maxX": -722, "maxZ": -3530 }
+  },
+  {
+    "id": "Zhight Island",
+    "name": "Zhight Island",
+    "level": 55,
+    "area": { "minX": -727, "minZ": -2990, "maxX": -440, "maxZ": -2629 }
+  }
+]

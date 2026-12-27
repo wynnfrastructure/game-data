@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/ShinyStat"
+  },
+  "description": "What a shiny mythic can count, with its number in items shared from Wynntils. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
+  "$defs": {
+    "ShinyStat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Wynntils' own key. Wynncraft's API doesn't have these"
+        },
+        "label": {
+          "type": "string",
+          "description": "As the game shows it"
+        },
+        "wynntilsNumber": {
+          "type": "number",
+          "description": "Its number in items shared from Wynntils"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "wynntilsNumber"
+      ],
+      "description": "Something that a shiny mythic can count, such as \"Raids Won\""
+    }
+  }
+}

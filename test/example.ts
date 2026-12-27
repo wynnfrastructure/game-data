@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { TestContext } from 'node:test'
@@ -11,6 +11,7 @@ import type { Endpoint, Source } from '../src/wynncraft.ts'
 
 const Pebble = z.object({
   id: z.string(),
+  name: z.string().optional(),
   weight: z.number(),
   touches: z.array(z.string()),
   note: z.string().optional(),
@@ -54,6 +55,19 @@ export async function temporaryFolder(context: TestContext): Promise<string> {
   const folder = await mkdtemp(join(tmpdir(), 'game-data-test-'))
   context.after(() => rm(folder, { recursive: true }))
   return folder
+}
+
+/** A folder that has already published these rows, such as those of "items/gear", and nothing else. */
+export async function withPublished(context: TestContext, files: Record<string, Row[]>): Promise<string> {
+  const root = await temporaryFolder(context)
+  for (const [path, rows] of Object.entries(files)) {
+    const [dataset = '', file] = path.split('/')
+    await mkdir(join(root, dataset, 'v1/1'), { recursive: true })
+    const manifest = { dataset, current: '1', gameVersion: '1', fetchedAt: '', license: '', notice: '', files: [], versions: ['1'] }
+    await writeFile(join(root, dataset, 'v1/manifest.json'), JSON.stringify(manifest))
+    await writeFile(join(root, dataset, `v1/1/${file}.json`), JSON.stringify(rows))
+  }
+  return root
 }
 
 /** Runs the generator for one of the real datasets, with invented answers from Wynncraft. */

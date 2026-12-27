@@ -10,6 +10,8 @@ import type * as items from '../types/items-v1.d.ts'
 import type * as loot from '../types/loot-v1.d.ts'
 import type * as common from '../types/manifest.d.ts'
 import type * as map from '../types/map-v1.d.ts'
+import type * as noncommercial from '../types/noncommercial-v1.d.ts'
+import type * as wynntils from '../types/wynntils-v1.d.ts'
 
 test('the published schemas and types match the code', async () => {
   for (const [path, content] of Object.entries(schemaFiles()))
@@ -37,6 +39,7 @@ export const same: [
   Same<items.MajorId, In<'MajorId'>>,
   Same<items.Bonus, In<'Bonus'>>,
   Same<items.AttackSpeed, In<'AttackSpeed'>>,
+  Same<items.History, In<'History'>>,
   Same<abilities.Ability, In<'Ability'>>,
   Same<abilities.Archetype, In<'Archetype'>>,
   Same<abilities.Aspect, In<'Aspect'>>,
@@ -48,8 +51,14 @@ export const same: [
   Same<map.Raid, In<'Raid'>>,
   Same<map.Territory, In<'Territory'>>,
   Same<loot.LootPool, In<'LootPool'>>,
+  Same<wynntils.MountFood, In<'MountFood'>>,
+  Same<wynntils.MountColour, In<'MountColour'>>,
+  Same<wynntils.ShinyStat, In<'ShinyStat'>>,
+  Same<wynntils.SeaskipperDestination, In<'SeaskipperDestination'>>,
+  Same<noncommercial.ItemSources, In<'ItemSources'>>,
+  Same<noncommercial.LootrunTask, In<'LootrunTask'>>,
   Same<common.Index, In<'Index'>>,
   Same<common.Manifest, In<'Manifest'>>,
   Same<common.Changelog, In<'Changelog'>>,
   Same<common.Correction, In<'Correction'>>,
-] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
