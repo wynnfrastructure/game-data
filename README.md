@@ -163,7 +163,7 @@ This is right for every bonus on gear and tomes. The exception is what charms gi
 ### Map and loot
 
 - A world event has two levels. `level` is that of the event, which the game shows. The one that a player needs is the `COMBAT_LEVEL` in `requirements`, and is mostly lower.
-- In `territories.json`, `perHour` is what a territory makes without upgrades. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api-test.scyu.dev/docs), which web pages can read too. Both use the same names, so join them on `name`.
+- In `territories.json`, `perHour` is what a territory makes without upgrades. It lists only what the territory makes. Wynncraft's own list also gives a `baseGeneration` above 0 for what it doesn't, and only `generation` is 0 there. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api-test.scyu.dev/docs), which web pages can read too. Both use the same names, so join them on `name`.
 - In `pools.json`, `file` and `id` say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
 
 ### Pictures of items
