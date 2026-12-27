@@ -86,6 +86,8 @@ The README explains [how to add one](README.md#correct-a-mistake), and [`types/m
 - `data/items/v1/earlier-history.json`: what happened before our first version. `src/import-history.ts` made it once, and no update writes it.
 - The `changelog.json` of every version in the manifest.
 
+Two fields of `changelog.json` are there for the history. `checkedAt` is the last time that Wynncraft still sent the version before, so a change came after that. `corrections` has our corrections in that version. When they differ between two versions, the history leaves out what only changed because of them.
+
 So a failed update can't damage older history, and a version that a person went back from isn't in it.
 
 `npm run check` compares the last value of each field in the earlier history with our first version. If they differ, nothing is published.

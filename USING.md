@@ -57,9 +57,12 @@ The first line is `2025-04-18 averageDps 589 to 558`.
 - `what` is "added", "removed" or "changed". The names in `fields` are those of the item's own file, as in `changelog.json`. A field that wasn't there before has no `from`, and one that went has no `to`.
 - A change happened between `after` and `seenAt`. `after` is the time of the last copy without it, and `seenAt` that of the first copy with it. There can be months between them, because a copy was only kept when something had changed, and some are missing.
 - `gameVersion` is the newest version in Wynncraft's news at `seenAt`. If several came out since `after`, the change can belong to any of them. Before October 2025 it is missing, because the news goes back no further.
-- To see what came with one version, take the changes with that `gameVersion`. For the versions here, their `changelog.json` says it for all files.
-- An item that isn't in the list didn't change. One without "added" was already there in the first copy.
+- To see what came with one version, include its hotfixes. All changes of 2.2.6 are under 2.2.6_2 and 2.2.6_3, because the first copies after it are from then. This finds the items: `items.filter(({ changes }) => changes.some(({ gameVersion }) => gameVersion?.split('_')[0] === '2.2.6'))`.
+- An item that isn't in the list didn't change. One without "added" and without `firstSeenAt` was already there in the first copy.
+- 26 items have `firstSeenAt`, such as Masterwork Apocalypse. Of two items with the same shown name, the older copies only had one. So we know when we first saw the other, but not when it was added.
 - An item that got another name keeps its history, because the `id` stays the same. The new name is a change of `name`: Quartzite Bow became Disintegrator by 2 February 2025.
+- Voidstone Lersing is listed as removed, but only its ID went. The item is still there with the ID "Voidstone Lensing".
+- What we correct ourselves isn't in the list, because Wynncraft didn't change it. That is in `/corrections.json`.
 - `leftOut` names what isn't listed, with the reason. Mostly Wynncraft's API began to write something differently, and the items stayed the same.
 - New versions are added by themselves, and the file is cached for five minutes.
 
