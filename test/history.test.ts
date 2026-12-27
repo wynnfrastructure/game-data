@@ -8,18 +8,19 @@ import type { Row } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
 import { EARLIER, historyOf, OLDER } from '../src/history.ts'
 import { publish } from '../src/publish-to.ts'
-import type { History, ItemHistory } from '../src/schemas.ts'
+import type { Correction, History, ItemHistory } from '../src/schemas.ts'
 import { problemsIn } from '../src/validate.ts'
 import { example, pebbles, source, temporaryFolder } from './example.ts'
 
 const [MAY, SUNDAY] = ['2025-05-01T06:00:00.000Z', '2026-01-04T06:00:00.000Z']
 const [MONDAY, TUESDAY, WEDNESDAY] = ['2026-01-05T06:00:00.000Z', '2026-01-06T06:00:00.000Z', '2026-01-07T06:00:00.000Z']
+const [THURSDAY, FRIDAY, SATURDAY] = ['2026-01-08T06:00:00.000Z', '2026-01-09T06:00:00.000Z', '2026-01-10T06:00:00.000Z']
 const withHistory = (rows: Row[] = []) => example({ pebbles: rows }, { history: ['pebbles'] })
 const named = (change: (index: number) => Row = () => ({}), count = 100) =>
   pebbles(count, (index) => ({ name: `Pebble ${index}`, ...change(index) }))
 const heavier = (weight: number) => named((index) => (index === 3 ? { weight } : {}))
 
-const update = async (root: string, rows: Row[], at: string, more: { gameVersion?: string; accept?: boolean } = {}) =>
+const update = async (root: string, rows: Row[], at: string, more: { gameVersion?: string; accept?: boolean; corrections?: Correction[] } = {}) =>
   (await generate(withHistory(rows), { root, gameVersion: '1.2.3', source: source([], at), ...more })).outcome
 
 const grewInMay: ItemHistory = {
@@ -59,6 +60,38 @@ test('each new version adds to the history by itself', async (context) => {
     },
     { file: 'pebbles', id: 'pebble-50', name: 'Pebble 50', changes: [{ what: 'removed', ...at(TUESDAY, WEDNESDAY, '1.2.5') }] },
   ])
+})
+
+test('a change came after the last check that found nothing new', async (context) => {
+  const root = await begun(context)
+  assert.equal(await update(root, named(), TUESDAY), 'unchanged')
+  await update(root, heavier(3.5), WEDNESDAY)
+  const [, newest] = (await changesOf(root, 'pebble-3')) ?? []
+  assert.deepEqual([newest?.after, newest?.seenAt], [TUESDAY, WEDNESDAY])
+  await rm(join(root, 'index.json'))
+  assert.equal((await changesOf(root, 'pebble-3'))?.[1]?.after, TUESDAY, 'the version keeps it')
+})
+
+test("a correction of ours isn't a change by Wynncraft, neither when it comes nor when it goes", async (context) => {
+  const about = { file: 'pebbles/pebbles', id: 'pebble-3', reason: 'Weighed wrongly', proof: 'Two scales' }
+  const finder = (name: string) => ({ name, places: [1] })
+  const found = (...names: string[]) => ({ finders: names.map(finder) })
+  const rows = (weight: number, note?: string) =>
+    named((index) => ({ ...found('Ann', 'Bob'), ...(index === 3 && { weight }), ...(index === 5 && note && { note }) }))
+  const weight = { ...about, field: 'weight', wynncraft: 3, ours: 3.5 }
+  const entry = { ...about, field: 'finders', wynncraft: finder('Bob') }
+  const root = await begun(context, earlier({ items: [] }))
+  assert.equal(await update(root, rows(3), TUESDAY, { accept: true }), 'written')
+  const before = (await itemsIn(root)).length
+  await update(root, rows(3, 'New'), WEDNESDAY, { corrections: [weight, entry] })
+  const changesIn = async (id: string) => (await changesOf(root, id))?.map(({ fields }) => fields).slice(1)
+  assert.equal((await itemsIn(root)).length, before)
+  assert.deepEqual([await changesIn('pebble-3'), await changesIn('pebble-5')], [[], [{ note: { to: 'New' } }]])
+  await update(root, rows(3, 'Newer'), THURSDAY)
+  assert.deepEqual([await changesIn('pebble-3'), (await changesIn('pebble-5'))?.length], [[], 2])
+  await update(root, rows(3, 'Newer'), FRIDAY, { corrections: [weight] })
+  assert.equal(await update(root, rows(3.75, 'Newer'), SATURDAY), 'written')
+  assert.deepEqual(await changesIn('pebble-3'), [{ weight: { from: 3.5, to: 3.75 } }], 'Wynncraft changed it itself')
 })
 
 test('an update that is blocked, waits or breaks off changes nothing in the history', async (context) => {

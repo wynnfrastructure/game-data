@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import type { Row } from '../src/datasets.ts'
-import { changesOf, type Copy, type Rule } from '../src/import-history.ts'
+import { changesOf, fetchesIn, fromCdn, sameLetters, type Copy, type Rule } from '../src/import-history.ts'
+import { temporaryFolder } from './example.ts'
 
 const [AUGUST, SEPTEMBER, OCTOBER, NOVEMBER] = ['2024-08-31', '2024-09-08', '2024-10-19', '2024-11-13'].map(
   (day) => `${day}T06:00:00.000Z`,
@@ -59,10 +63,19 @@ test('a renamed item stays one item, under its newest name', () => {
 test("an item that another one with the same shown name hides isn't gone, and isn't new when it comes back", () => {
   const twin = bow({ id: 'Twin', name: 'Old Bow', level: 7 })
   const byName = { hides: true }
-  assert.deepEqual(read([copy(AUGUST, [bow()], byName), copy(SEPTEMBER, [twin], byName), copy(OCTOBER, [bow()], byName)]), [])
+  const taken = read([copy(AUGUST, [bow()], byName), copy(SEPTEMBER, [twin], byName), copy(OCTOBER, [bow()], byName)])
+  assert.deepEqual(taken.map(({ id, changes }) => [id, changes]), [['Twin', []]])
   const renamed = bow({ name: 'Twin' })
   const [item] = read([copy(AUGUST, [bow()], byName), copy(SEPTEMBER, [bow({ id: 'Twin', name: 'Twin' })], byName), copy(OCTOBER, [renamed, bow({ id: 'Twin', name: 'Twin' })])])
   assert.deepEqual(item?.changes.map(({ what, after }) => [what, after]), [['changed', AUGUST]], 'it took the shown name of another item')
+})
+
+test('an item that another one hid in the first copy says when it was first seen, also when it never changed', () => {
+  const twin = bow({ id: 'Twin', level: 7 })
+  const copies = [copy(AUGUST, [bow()], { hides: true }), copy(SEPTEMBER, [bow(), twin], { hides: true }), copy(OCTOBER, [bow(), twin])]
+  assert.deepEqual(read(copies), [{ file: 'gear', id: 'Twin', name: 'Old Bow', firstSeenAt: SEPTEMBER, changes: [] }])
+  const [changed] = read([...copies, copy(NOVEMBER, [bow(), { ...twin, level: 8 }])])
+  assert.deepEqual([changed?.firstSeenAt, changed?.changes.map(({ what }) => what)], [SEPTEMBER, ['changed']])
 })
 
 test("a field that a copy doesn't have, or a rule doesn't trust, keeps the value from before", () => {
@@ -85,6 +98,20 @@ test('a change in how something is written is left out, and what changes later i
   ])
 })
 
+test('a new look is left out, but not new words that came with it', () => {
+  const rule = { files: ['gear'], fields: ['lore'], from: SEPTEMBER, until: SEPTEMBER, reason: 'Only the look', isSame: sameLetters }
+  const twoWith = (one: Row[], two: Row[]) => [bow({ lore: one }), bow({ id: 'Other', name: 'Other', lore: two })]
+  const [item, ...others] = read(
+    [
+      copy(AUGUST, twoWith([{ text: '\\[Winner\\] ' }, { text: 'It’s\nold' }], [{ text: '\\[Winner\\]' }])),
+      copy(SEPTEMBER, twoWith([{ text: "winner\n\nit's old", color: '#fff' }], [{ text: 'winner, named by someone' }])),
+    ],
+    [rule],
+  )
+  assert.deepEqual([item?.id, others], ['Other', []])
+  assert.deepEqual(Object.keys(item?.changes[0]?.fields ?? {}), ['lore'])
+})
+
 test('a major ID counts, but not the words of its text', () => {
   const worded = (id: string, text: string) => bow({ majorIds: { [id]: { name: id, description: [{ text }] } } })
   const copies = [copy(AUGUST, [worded('OLD', 'one')]), copy(SEPTEMBER, [worded('OLD', 'two')]), copy(OCTOBER, [worded('NEW', 'three')])]
@@ -103,4 +130,27 @@ test('a copy that only fills in what another one lacks says nothing else', () =>
     [AUGUST, SEPTEMBER, ['level']],
     [AUGUST, OCTOBER, ['quest']],
   ])
+})
+
+test('a bonus that Wynncraft misspelled has its right name and no range', () => {
+  const signet = { name: 'Signet', type: 'accessory', subType: 'ring', tier: 'Rare', requirements: {} }
+  const identifications = { DEXETERITY: { min: -5, max: -3, raw: -4 }, walkSpeed: { min: 2, max: 10, raw: 8 } }
+  assert.deepEqual(fromCdn('gear', { ...signet, identifications }).identifications, { rawDexterity: -4, walkSpeed: { min: 2, max: 10, raw: 8 } })
+})
+
+test('every time that the CDN was fetched counts, also when no item changed, but nothing before its first good version', async (context) => {
+  const folder = await temporaryFolder(context)
+  const git = (...args: string[]) =>
+    execFileSync('git', ['-C', folder, '-c', 'user.name=test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false', ...args])
+  git('init', '-q')
+  await mkdir(join(folder, 'data/pending'), { recursive: true })
+  const times = ['2026-07-01T00:00:00.000Z', '2026-07-05T00:00:00.000Z', '2026-07-06T00:00:00.000Z']
+  for (const fetchedAt of times) {
+    await writeFile(join(folder, 'data/pending/items.json'), fetchedAt < '2026-07-06' ? fetchedAt : (times[1] ?? ''))
+    await writeFile(join(folder, 'data/pending/metadata.json'), JSON.stringify({ fetchedAt }))
+    git('add', '.')
+    git('commit', '-qm', 'update')
+  }
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+  assert.deepEqual(fetchesIn(folder).map(({ at }) => at), times.slice(1))
 })

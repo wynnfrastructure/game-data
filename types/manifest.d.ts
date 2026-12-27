@@ -7,6 +7,10 @@ export type Changelog = {
   to: string
   /** When this version was fetched */
   fetchedAt: string
+  /** When the source was last seen to still give the version before */
+  checkedAt?: string
+  /** Those of corrections.json that this version has */
+  corrections?: Array<Correction>
   /** By file. Files that stayed the same are left out */
   files: Record<string, {
     added: Array<string>

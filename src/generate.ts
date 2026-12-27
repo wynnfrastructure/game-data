@@ -2,7 +2,7 @@ import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { correct, readCorrections } from './corrections.ts'
-import { rememberCheck } from './dataset-index.ts'
+import { lastCheckOf, rememberCheck } from './dataset-index.ts'
 import { DATASETS, lookupIn, type Dataset, type Rows } from './datasets.ts'
 import { wentBackFrom, withEarlierNames } from './earlier-names.ts'
 import type { Correction } from './schemas.ts'
@@ -101,6 +101,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   if (mustWait(waiting))
     return { outcome: 'waiting', text: report(dataset, `${version} waits for a person`, [...summary, ...reasons]) }
 
+  const checkedAt = await lastCheckOf(root, dataset)
+  const corrections = options.corrections?.filter(({ file }) => file.startsWith(`${dataset.name}/`)) ?? []
   await writeVersion(root, dataset, {
     version,
     gameVersion,
@@ -111,6 +113,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
       from: current?.manifest.current ?? null,
       to: version,
       fetchedAt: source.fetchedAt(),
+      ...(checkedAt && { checkedAt }),
+      ...(corrections.length > 0 && { corrections }),
       files: Object.fromEntries(Object.entries(changes).map(([name, change]) => [`${name}.json`, change])),
     },
   })

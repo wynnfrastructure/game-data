@@ -13,8 +13,8 @@ const ITEMS = DATASETS.find(({ name }) => name === 'items') as Dataset
 const FIRST_OF_CDN = '2026-07-04T14:42:38.669Z'
 const cdnPath = (file: string) => `data/pending/${file === 'gear' ? 'items' : file}.json`
 
-/** Without `unread`, a change seen in that time is left out. With it, the copies of that time aren't read at all. */
-export type Rule = LeftOut & { unread?: (row: Row) => boolean }
+/** A change seen in that time is left out: all, or with `isSame` those it is true for. With `unread`, such copies aren't read at all. */
+export type Rule = LeftOut & { isSame?: (before: unknown, after: unknown) => boolean; unread?: (row: Row) => boolean }
 
 export interface Copy {
   at: string
@@ -33,6 +33,15 @@ const withOldTexts = (before: unknown, after: unknown) => {
   const old = before as Row
   return Object.fromEntries(Object.entries(after as Row).map(([id, shown]) => [id, old[id] ?? shown]))
 }
+
+const lettersOf = (texts: unknown) =>
+  (Array.isArray(texts) ? (texts as Row[]) : [])
+    .map(({ text }) => text)
+    .join('')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}]/gu, '')
+export const sameLetters = (before: unknown, after: unknown) => lettersOf(before) === lettersOf(after)
 
 export function changesOf(file: string, copies: Copy[], rules: Rule[]): ItemHistory[] {
   const read = copies.map(({ at, rows, hides = false, only = () => true }) => ({
@@ -59,6 +68,9 @@ export function changesOf(file: string, copies: Copy[], rules: Rule[]): ItemHist
       if (!before || before.rows.has(id) === rows.has(id)) continue
       changes.push({ what: rows.has(id) ? 'added' : 'removed', after: before.at, seenAt: at })
     }
+    const [firstTelling] = telling
+    const wasHidden = read[0] && !telling.includes(read[0]) && read[0].only('id', id)
+    const firstSeenAt = wasHidden && firstTelling?.rows.has(id) ? firstTelling.at : undefined
 
     const found = new Map<string, HistoryChange>()
     for (const field of fields) {
@@ -74,7 +86,12 @@ export function changesOf(file: string, copies: Copy[], rules: Rule[]): ItemHist
         const real =
           last &&
           !isDeepStrictEqual(last.value, value) &&
-          realChanges(file, changedFields({ [field]: last.value }, { [field]: value }) as Fields, leftOut, at)
+          realChanges(
+            file,
+            changedFields({ [field]: last.value }, { [field]: value }) as Fields,
+            leftOut.filter(({ isSame }) => !isSame || isSame(last?.value, value)),
+            at,
+          )
         if (last && real) {
           const key = `${last.at} ${at}`
           const change = found.get(key) ?? { what: 'changed', after: last.at, seenAt: at, fields: {} }
@@ -84,10 +101,10 @@ export function changesOf(file: string, copies: Copy[], rules: Rule[]): ItemHist
       }
     }
     changes.push(...found.values())
-    if (changes.length === 0) return []
+    if (changes.length === 0 && !firstSeenAt) return []
     const name = read.findLast(({ rows }) => rows.has(id))?.rows.get(id)?.name
     const inOrder = changes.sort((a, b) => a.seenAt.localeCompare(b.seenAt) || a.after.localeCompare(b.after))
-    return [{ file, id, name: String(name), changes: inOrder }]
+    return [{ file, id, name: String(name), ...(firstSeenAt && { firstSeenAt }), changes: inOrder }]
   })
 }
 
@@ -99,7 +116,7 @@ const commitsOf = (folder: string, path: string) =>
     .split('\n')
     .map((line) => line.split(' ') as [string, string])
 const jsonAt = (folder: string, commit: string, path: string) => JSON.parse(git(folder, 'show', `${commit}:${path}`))
-export const renameKeys = (record: Row | undefined, names: Record<string, string>) =>
+const renameKeys = (record: Row | undefined, names: Record<string, string>) =>
   record && Object.fromEntries(Object.entries(record).map(([key, value]) => [names[key] ?? key, value]))
 
 /** One item each had the last four, with the same values as under the name of today. */
@@ -122,8 +139,11 @@ const OLD_WORDS: Record<string, string> = {
 }
 export const inTodaysWords = (word?: string) => (word === undefined ? undefined : (OLD_WORDS[word] ?? word))
 const MADE_BY_HAND = ['Inhibitor', 'Charm of the Corruption']
-/** Four in an older form that we can't read without guessing, and two of gear that were corrected within hours. */
-const UNUSABLE = ['22ac01c', 'ec738f8', '5bd3259', '9a0b047', 'db5a235', '7699175']
+const UNUSABLE = [
+  ...['22ac01c', 'ec738f8', '5bd3259', '9a0b047'], // An older form that we can't read without guessing
+  ...['db5a235', '7699175'], // Corrected within hours
+  ...['817c79c', 'ad95943', 'b092e83'], // Edited by hand, so its time doesn't say when the rest was fetched
+]
 
 function fromStaticStorage(shownName: string, item: any) {
   const isMythicCopy = item.internalName.startsWith('Masterwork ') && item.tier === 'mythic'
@@ -149,13 +169,16 @@ function fromStaticStorage(shownName: string, item: any) {
 }
 
 const TYPES: Record<string, string> = { tomes: 'tome', charms: 'charm', ingredients: 'ingredient' }
-function fromCdn(file: string, item: any) {
+export function fromCdn(file: string, item: any) {
   const capital = ([first = '', ...rest]: string) => first.toUpperCase() + rest.join('')
+  /** Wynncraft's API misspelled it once, so the CDN didn't know that it has no range. */
+  const { DEXETERITY: misspelled, ...identifications } = item.identifications ?? {}
   return {
     ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== null)),
     internalName: item.name,
     type: TYPES[file] ?? item.type,
     subType: item.subType ?? item.type,
+    identifications: { ...identifications, ...(misspelled && { rawDexterity: misspelled.raw }) },
     tier: typeof item.tier === 'number' ? `TIER_${item.tier}` : item.tier.toLowerCase(),
     powderSlots: item.powderSlots || undefined,
     base:
@@ -211,9 +234,9 @@ const rulesUntil = (ourFirst: string): Rule[] => [
   },
   {
     files: ['gear'],
-    fields: ['majorIds.*.description'],
+    fields: ['majorIds.*.name', 'majorIds.*.description'],
     until: ourFirst,
-    reason: 'The text of a major ID was written anew several times. The history says when an item got or lost a major ID',
+    reason: 'The texts of major IDs were written anew several times. The history says when an item got or lost a major ID',
   },
   {
     files: FILES,
@@ -228,23 +251,26 @@ const rulesUntil = (ourFirst: string): Rule[] => [
     reason: 'Items of a set had the tier "set" instead of their own',
     unread: ({ tier }) => tier === undefined,
   },
-  ...['2025-08-11', '2026-04-04', '2026-08-23'].map((day) => ({
+  {
     files: ['gear'],
     fields: ['lore'],
-    ...on(day),
-    reason: 'The colours, quotation marks or line breaks changed in the lore of many items at once',
-  })),
+    ...on('2026-04-04'),
+    reason: 'Only where the words stayed the same: the colours, punctuation or line breaks changed for about 800 items at once',
+    isSame: sameLetters,
+  },
   {
     files: ['gear'],
     fields: ['dropSource'],
     ...on('2025-04-18'),
     reason: 'Items with the source "Lootrun Rewards" got the name of a camp instead, 35 of 36 at once',
+    isSame: (before) => before !== undefined,
   },
   {
     files: ['gear'],
     fields: ['averageDps'],
     ...on('2026-04-04'),
-    reason: 'It is rounded differently since then. It changed for 284 weapons whose damage stayed the same',
+    reason: "Only where it comes from the attack speed normal: Wynncraft's API counts 2.05 hits per second for it since then, and counted 2.06 before",
+    isSame: (before, after) => Math.abs((Number(before) / 2.06) * 2.05 - Number(after)) <= 1,
   },
   {
     files: ['gear'],
@@ -254,7 +280,12 @@ const rulesUntil = (ourFirst: string): Rule[] => [
     reason: 'Only for accessories: their health and defences were missing, and came back on 16 April',
     unread: ({ type }) => type === 'accessory',
   },
-  { files: ['gear'], fields: ['quest'], ...on('2026-12-14'), reason: 'The names of 25 quests were written differently' },
+  {
+    files: ['gear'],
+    fields: ['quest'],
+    ...on('2026-12-14'),
+    reason: 'The names of 8 quests were written differently, such as "From The Bottom" and "From the Bottom", on 25 items',
+  },
   { files: ['charms'], fields: ['restriction'], ...on('2024-09-22'), reason: '"soulbound" became "untradable" for every charm' },
 ]
 
@@ -340,10 +371,11 @@ const textsIn = (list: any[]) =>
       ]),
   )
 
-/** All files were fetched together, so each commit also says which of them stayed the same. */
-const fetchesIn = (folder: string) =>
-  [...new Set(FILES.flatMap((file) => commitsOf(folder, cdnPath(file)).map(([commit]) => commit)))]
-    .map((commit) => ({ commit, at: String(jsonAt(folder, commit, 'data/pending/metadata.json').fetchedAt ?? '') }))
+const METADATA = 'data/pending/metadata.json'
+/** All files are fetched together, and this one changes each time, also when the items stayed the same. */
+export const fetchesIn = (folder: string) =>
+  commitsOf(folder, METADATA)
+    .map(([commit]) => ({ commit, at: String(jsonAt(folder, commit, METADATA).fetchedAt ?? '') }))
     .filter(({ at }) => at >= FIRST_OF_CDN)
 
 async function readCdn(folder: string, file: string, sets: Row[]): Promise<Copy[]> {
@@ -412,7 +444,7 @@ async function main() {
     { files: FILES, ...during(times.cdn), source: "wynn.tools, copied from Wynncraft's API" },
     { files: FILES, from: fetchedAt, source: "Our own versions, made from Wynncraft's API" },
   ].filter(({ from }) => from)
-  const leftOut = rules.map(({ unread, ...rule }) => rule)
+  const leftOut = rules.map(({ isSame, unread, ...rule }) => rule)
   const history = History.parse({ notice: NOTICE, recorded, leftOut, items })
   await writeFile(join(folderOf(DATA, ITEMS), EARLIER), `${format(history)}\n`)
 }

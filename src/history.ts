@@ -1,9 +1,11 @@
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
+import { correct } from './corrections.ts'
 import { withoutMark, type Dataset, type Row, type Rows } from './datasets.ts'
-import { History, type Changelog, type HistoryChange, type ItemHistory, type LeftOut } from './schemas.ts'
+import { History, type Changelog, type Correction, type HistoryChange, type ItemHistory, type LeftOut } from './schemas.ts'
 import { changedFields, folderOf, hashOf, readManifest, readRows } from './versions.ts'
 
 export const HISTORY = 'history.json'
@@ -50,6 +52,22 @@ export async function olderHistoryOf(root: string, dataset: Dataset): Promise<Hi
 const changelogOf = async (folder: string, version: string): Promise<Changelog> =>
   JSON.parse(await readFile(join(folder, version, 'changelog.json'), 'utf8'))
 
+const valueAt = (row: Row | undefined, path: string) => path.split('.').reduce<any>((holder, key) => holder?.[key], row)
+
+/** Finds the changes that only come from corrections.json, because what Wynncraft sent stayed the same. */
+async function ourChanges(folder: string, dataset: Dataset, before: Changelog, now: Changelog) {
+  if (isDeepStrictEqual(before.corrections, now.corrections)) return () => false
+  const asSent = async ({ to, corrections = [] }: Changelog) => {
+    const turnedBack = corrections.map((one): Correction => ({ ...one, wynncraft: one.ours, ours: one.wynncraft }))
+    return correct(dataset, await readRows(join(folder, to), dataset), turnedBack).rows
+  }
+  const [old, sent] = [await asSent(before), await asSent(now)]
+  return (file: string, id: string, path: string) => {
+    const valueIn = (rows: Rows) => valueAt(rows[file]?.find((row) => dataset.files[file]?.key(row) === id), path)
+    return isDeepStrictEqual(valueIn(old), valueIn(sent))
+  }
+}
+
 /** Joins what is known from before with the changelog of every version. */
 export async function historyOf(root: string, dataset: Dataset): Promise<History | undefined> {
   const manifest = await readManifest(root, dataset)
@@ -70,16 +88,20 @@ export async function historyOf(root: string, dataset: Dataset): Promise<History
       }
   }
   for (const version of manifest.versions) {
-    const { from, fetchedAt: seenAt, files } = await changelogOf(folder, version)
+    const changelog = await changelogOf(folder, version)
+    const { from, fetchedAt: seenAt, files } = changelog
     if (!from) continue
+    const before = await changelogOf(folder, from)
+    const isOurs = await ourChanges(folder, dataset, before, changelog)
     const gameVersion = version.slice(0, version.lastIndexOf(`-${hashOf(version)}`))
-    const when = { after: (await changelogOf(folder, from)).fetchedAt, seenAt, gameVersion }
+    const when = { after: changelog.checkedAt ?? before.fetchedAt, seenAt, gameVersion }
     for (const file of order) {
       const { added = [], removed = [], changed = {} } = files[`${file}.json`] ?? {}
       for (const id of added) add(file, id, { what: 'added', ...when })
       for (const id of removed) add(file, id, { what: 'removed', ...when })
       for (const [id, all] of Object.entries(changed)) {
-        const fields = realChanges(file, all, earlier.leftOut, seenAt)
+        const sent = Object.fromEntries(Object.entries(all).filter(([path]) => !isOurs(file, id, path)))
+        const fields = realChanges(file, sent, earlier.leftOut, seenAt)
         if (fields) add(file, id, { what: 'changed', ...when, fields })
       }
       if (removed.length > 0) nameAsIn(await readRows(join(folder, from), dataset))
@@ -89,8 +111,6 @@ export async function historyOf(root: string, dataset: Dataset): Promise<History
   const place = ({ file, id }: ItemHistory) => `${order.indexOf(file)} ${id}`
   return { ...earlier, items: [...items.values()].sort((a, b) => (place(a) < place(b) ? -1 : 1)) }
 }
-
-const valueAt = (row: Row, path: string) => path.split('.').reduce<any>((holder, key) => holder?.[key], row)
 
 const isInOrder = ({ changes }: ItemHistory, end: string) =>
   changes.every(({ after, seenAt }, index) => after < seenAt && seenAt <= end && seenAt >= (changes[index - 1]?.seenAt ?? ''))

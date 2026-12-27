@@ -21,6 +21,19 @@
           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
           "description": "When this version was fetched"
         },
+        "checkedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "When the source was last seen to still give the version before"
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Correction"
+          },
+          "description": "Those of corrections.json that this version has"
+        },
         "files": {
           "type": "object",
           "propertyNames": {
@@ -77,6 +90,47 @@
         "fetchedAt",
         "files"
       ]
+    },
+    "Correction": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The dataset and the file, such as \"items/gear\""
+        },
+        "id": {
+          "type": "string",
+          "description": "The ID of the row"
+        },
+        "field": {
+          "type": "string",
+          "description": "Written as in changelog.json, such as \"links\" or \"identifications.rawHealth\""
+        },
+        "wynncraft": {
+          "description": "Wynncraft's value, in the form of our files. Missing when it has none"
+        },
+        "ours": {
+          "description": "The value in our file. Missing when we leave it out"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Why we changed it"
+        },
+        "proof": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "How we know, with links. It says so when nobody has looked in the game"
+        }
+      },
+      "required": [
+        "file",
+        "id",
+        "field",
+        "reason",
+        "proof"
+      ],
+      "description": "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves"
     }
   }
 }

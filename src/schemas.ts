@@ -655,11 +655,36 @@ export const Index = z
 export type Index = z.infer<typeof Index>
 
 const side = z.unknown().optional()
+const filled = (description: string) => describe(z.string().regex(/\S/), description)
+/** Setting one of these would change every row, or the scripts themselves. */
+const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
+export const Correction = z
+  .object({
+    file: text('The dataset and the file, such as "items/gear"'),
+    id: text('The ID of the row'),
+    field: describe(
+      z.string().refine((field) => !field.split('.').some((key) => NOT_FIELDS.includes(key)), 'This is not a field of a row'),
+      'Written as in changelog.json, such as "links" or "identifications.rawHealth"',
+    ),
+    wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
+    ours: describe(side, 'The value in our file. Missing when we leave it out'),
+    reason: filled('Why we changed it'),
+    proof: filled('How we know, with links. It says so when nobody has looked in the game'),
+  })
+  .meta({
+    id: 'Correction',
+    description:
+      "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves",
+  })
+export type Correction = z.infer<typeof Correction>
+
 export const Changelog = z
   .object({
     from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
     to: z.string(),
     fetchedAt: describe(z.iso.datetime(), 'When this version was fetched'),
+    checkedAt: describe(z.iso.datetime(), 'When the source was last seen to still give the version before').optional(),
+    corrections: describe(z.array(Correction), 'Those of corrections.json that this version has').optional(),
     files: describe(
       z.record(
         z.string(),
@@ -699,7 +724,11 @@ const ItemHistory = z
     file: text('The file that has or had the item, such as "gear" for gear.json'),
     id: text('The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then'),
     name: text('The name it is shown with now, or was when it went'),
-    changes: describe(z.array(HistoryChange), 'The oldest first'),
+    firstSeenAt: describe(
+      z.iso.datetime(),
+      'The time of the first copy with this item, when we can\'t tell if it was added then. An older copy had another item with the same shown name, and could only hold one of them',
+    ).optional(),
+    changes: describe(z.array(HistoryChange), 'The oldest first. Empty for an item that is only here because of `firstSeenAt`'),
   })
   .meta({ id: 'ItemHistory' })
 export type ItemHistory = z.infer<typeof ItemHistory>
@@ -730,7 +759,7 @@ export const History = z
       'The times that we have copies of, and where they are from',
     ),
     leftOut: describe(z.array(LeftOut), "What isn't listed, although it differs between two copies, with the reason"),
-    items: describe(z.array(ItemHistory), 'Every item that was added, removed or changed. One that is not here stayed the same, except for what `leftOut` names'),
+    items: describe(z.array(ItemHistory), 'Every item that was added, removed or changed, or that has `firstSeenAt`. One that is not here stayed the same, except for what `leftOut` names'),
   })
   .meta({ id: 'History' })
 export type History = z.infer<typeof History>
@@ -779,26 +808,3 @@ export const MonthList = z
   })
   .meta({ id: 'MonthList', description: 'Every finished month that is published here' })
 export type MonthList = z.infer<typeof MonthList>
-
-const filled = (description: string) => describe(z.string().regex(/\S/), description)
-/** Setting one of these would change every row, or the scripts themselves. */
-const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
-export const Correction = z
-  .object({
-    file: text('The dataset and the file, such as "items/gear"'),
-    id: text('The ID of the row'),
-    field: describe(
-      z.string().refine((field) => !field.split('.').some((key) => NOT_FIELDS.includes(key)), 'This is not a field of a row'),
-      'Written as in changelog.json, such as "links" or "identifications.rawHealth"',
-    ),
-    wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
-    ours: describe(side, 'The value in our file. Missing when we leave it out'),
-    reason: filled('Why we changed it'),
-    proof: filled('How we know, with links. It says so when nobody has looked in the game'),
-  })
-  .meta({
-    id: 'Correction',
-    description:
-      "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves",
-  })
-export type Correction = z.infer<typeof Correction>

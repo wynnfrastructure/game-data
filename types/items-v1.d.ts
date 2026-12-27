@@ -145,7 +145,7 @@ export type History = {
   }>
   /** What isn't listed, although it differs between two copies, with the reason */
   leftOut: Array<LeftOut>
-  /** Every item that was added, removed or changed. One that is not here stayed the same, except for what `leftOut` names */
+  /** Every item that was added, removed or changed, or that has `firstSeenAt`. One that is not here stayed the same, except for what `leftOut` names */
   items: Array<ItemHistory>
 }
 
@@ -211,7 +211,9 @@ export type ItemHistory = {
   id: string
   /** The name it is shown with now, or was when it went */
   name: string
-  /** The oldest first */
+  /** The time of the first copy with this item, when we can't tell if it was added then. An older copy had another item with the same shown name, and could only hold one of them */
+  firstSeenAt?: string
+  /** The oldest first. Empty for an item that is only here because of `firstSeenAt` */
   changes: Array<HistoryChange>
 }
 
