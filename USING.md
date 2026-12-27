@@ -19,8 +19,9 @@ This is not an official Wynncraft project. Names and texts from the game belong 
 | `/schemas/items/v1/gear.schema.json` | The same as JSON Schema, for other languages |
 | `/openapi.json` | This description and every data file, as OpenAPI 3.1. A tool can write code from it |
 | `/LICENSE.txt` | The licence |
+| `/LICENSE-WYNNTILS.txt` | The licence of what is from Wynntils |
 
-The index gives two times. `fetchedAt` is when that version was fetched, and `checkedAt` is when Wynncraft was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
+The index gives two times. `fetchedAt` is when that version was fetched, and `checkedAt` is when its source, mostly Wynncraft, was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
 
 For TypeScript, copy the file you need from [`types/`](https://github.com/wynnfrastructure/game-data/tree/main/types):
 
@@ -66,7 +67,7 @@ Each month also has a `manifest.json`, which says the same as its entry in the l
 
 ### In every file
 
-- `bonuses.json` and `attack-speeds.json` are kept by hand, because Wynncraft's API doesn't have them. All the rest is Wynncraft's, except the corrections.
+- `bonuses.json` and `attack-speeds.json` are kept by hand, because Wynncraft's API doesn't have them. The files of `wynntils` are from Wynntils. All the rest is Wynncraft's, except the corrections.
 - Every file with items, abilities, places or loot is a list of rows.
 - A value that isn't there is left out. A field that the types mark as optional can be missing. Any other is always there, even when it is an empty list.
 - Expect new values, such as a new tier.
@@ -114,6 +115,22 @@ This is right for every bonus on gear and tomes. The exception is what charms gi
 - In `territories.json`, `perHour` is what a territory makes without upgrades. It lists only what the territory makes. Wynncraft's own list also gives a `baseGeneration` above 0 for what it doesn't, and only `generation` is 0 there. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api-test.scyu.dev/docs), which web pages can read too. Both use the same names, so join them on `name`.
 - In `pools.json`, `file` and `id` say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
 
+### Tables from Wynntils
+
+`/wynntils/v1` has four tables that Wynncraft's API lacks. They are from [Wynntils](https://github.com/Wynntils/Static-Storage), and are updated when theirs are. They are MIT too, but with the text in `/LICENSE-WYNNTILS.txt`. Keep that text when you copy them.
+
+| File | One row for each |
+|---|---|
+| `mount-food.json` | Material, with how much it upgrades each trait of a mount. The `id` is the one in `materials.json` |
+| `mount-colours.json` | Colour, with the mounts that can have it |
+| `shiny-stats.json` | Thing that a shiny mythic can count, such as "Raids Won" |
+| `seaskipper-destinations.json` | Place that the V.S.S. Seaskipper sails to |
+
+- Acacia Paper gives 14 `ALTITUDE` and 6 `BOOST`. Horses and adasaurs show `ALTITUDE` as Jump Height.
+- For all 112 materials, Wynncraft's own text names the same traits, with the largest first. We haven't checked the numbers in the game.
+- `wynntilsNumber` is what items shared from Wynntils use for a colour or a shiny stat, as in `bonuses.json`.
+- The dock of a destination is the marker called "Seaskipper Fast Travel" inside its `area`. Each area has exactly one.
+
 ### Pictures of items
 
 The files have no pictures, but Wynncraft has some for its own item guide. When `icon.format` is `attribute`, the address is made from `icon.value.name`:
@@ -141,8 +158,8 @@ Counted on 2026-12-26.
 | Effects of abilities, major IDs and aspects as numbers. Here they are only text | [WynnBuilder](https://github.com/wynnbuilder/wynnbuilder.github.io/tree/master/data), under GPL-3.0. `majid.json` in the folder of each game version has the major IDs. Join them on the name and not on the ID, because a few of its IDs differ from ours, such as `HERO` for "Saviour's Sacrifice" |
 | Short numeric item IDs, as some build links use | WynnBuilder too. Wynncraft has none |
 | Names of caves and places, quest levels and map pictures. Here every cave is just called "Cave", and not every quest has a marker | [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage/tree/main/Reference), under MIT |
-| How much a material gives a mount. Wynncraft only says which two stats it raises | [A table in Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/mount_food.json), by kind and level. The kind is the last word of the material's name, in capitals, such as `PAPER` for Acacia Paper. That finds all 112 materials. We haven't checked the numbers in the game |
-| Where 935 pieces of gear come from. They have `"dropRestriction": "never"` and no `dropSource` | [A list in Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/item_obtain_v2.json), made by hand, has most of them |
+| Where 935 pieces of gear come from. They have `"dropRestriction": "never"` and no `dropSource` | [A list in Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/item_obtain_v2.json) has most of them. We only link to it, because most of it was typed over from the [wiki](https://wynncraft.wiki.gg/), whose licence (CC BY-NC-SA 4.0) forbids commercial use |
+| Names and places of the tasks in a lootrun | [Another list in Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/lootrun_tasks_named_v2.json). As far as we know the game shows no names, and some of these are from the same wiki |
 | Two items that Wynncraft's API leaves out: Inhibitor and Charm of the Corruption | [Inhibitor](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/gear_missing.json) and [the charm](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/charm_missing.json) in Static-Storage |
 | What 590 gathering nodes are: ore, a tree, a crop or fish. Wynncraft only says `DERNIC` (251) or `MOLTEN` (339) | Nobody we know of |
 | Parts of sets. Builder and gm list none. Black Catalyst, Constellation, Cosmic Foundations, Flashfire, Jester and Silverfish have a bonus for more parts than they list | WynnBuilder has one of them: Dark Matter belongs to Cosmic Foundations |
