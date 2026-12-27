@@ -11,7 +11,7 @@ import { temporaryFolder } from './example.ts'
 
 const SITE = 'https://data.example.com'
 const MONTH = 'months/v1/2026-12/1'
-const NOT_DATA = /^(schemas|types)\/|^LICENSE|^openapi\.json$/
+const NOT_DATA = /^(schemas|types)\/|^(noncommercial\/)?LICENSE|^openapi\.json$/
 
 /** The real files with an invented month, or before there is one. */
 async function published(context: TestContext, withMonth: boolean) {
@@ -50,14 +50,14 @@ for (const withMonth of [true, false])
     assert.deepEqual([...new Set(operations.flatMap(({ get }) => get.tags))], tags)
   })
 
-test('each example fits its schema, and every file of rows shows its first one', async (context) => {
+test('each example fits its schema, and every MIT file of rows shows its first one', async (context) => {
   const { document } = await published(context, true)
   const $defs = document.components.schemas
   let rows = 0
   for (const { path, get } of operationsIn(document)) {
     const { schema, example } = get.responses[200].content['application/json'] ?? {}
     if (example === undefined) {
-      assert.match(path, /\/changelog\.json$|\{file\}$/)
+      assert.match(path, /\/changelog\.json$|\{file\}$|^\/noncommercial\//)
       continue
     }
     const inOne = JSON.parse(JSON.stringify({ ...schema, $defs }).replaceAll('#/components/schemas/', '#/$defs/'))
@@ -65,7 +65,7 @@ test('each example fits its schema, and every file of rows shows its first one',
     assert.equal(error && z.prettifyError(error), undefined, path)
     if (path.includes('{version}')) rows += example.length
   }
-  assert.equal(rows, DATASETS.flatMap(({ files }) => Object.keys(files)).length)
+  assert.equal(rows, DATASETS.flatMap(({ files, license }) => (license ? [] : Object.keys(files))).length)
 })
 
 test('a type has the same content as in the published schemas, so no two share a name', async (context) => {

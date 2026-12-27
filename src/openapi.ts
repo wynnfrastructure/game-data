@@ -3,7 +3,7 @@ import { basename, join } from 'node:path'
 import { z } from 'zod'
 import { readCorrections } from './corrections.ts'
 import { INDEX } from './dataset-index.ts'
-import type { Dataset } from './datasets.ts'
+import { withCredit, type Dataset } from './datasets.ts'
 import { HISTORY, historyOf, OLDER, olderHistoryOf } from './history.ts'
 import { API, MONTHS } from './months.ts'
 import { Changelog, Correction, History, Index, Manifest, MonthList } from './schemas.ts'
@@ -28,6 +28,7 @@ async function entriesOf(data: string, dataset: Dataset): Promise<Entry[]> {
   const published = await readCurrent(data, dataset)
   if (!published) return []
   const { manifest, rows } = published
+  const { license, credit } = dataset
   const folder = `${dataset.name}/${dataset.version}`
   const tag = dataset.name.charAt(0).toUpperCase() + dataset.name.slice(1)
   const [history, older] = [await historyOf(data, dataset), await olderHistoryOf(data, dataset)]
@@ -48,22 +49,23 @@ async function entriesOf(data: string, dataset: Dataset): Promise<Entry[]> {
     {
       path: `${folder}/manifest.json`,
       tag,
-      about: 'The newest version, and its files with their size and SHA-256. The example shows only one file and one version',
+      about: withCredit('The newest version, and its files with their size and SHA-256. The example shows only one file and one version', credit),
       schema: Manifest,
       example: { ...manifest, files: manifest.files.slice(0, 1), versions: [manifest.current] },
     },
     ...Object.entries(dataset.files).map(([file, { about, schema }]) => ({
       path: `${folder}/{version}/${file}.json`,
       tag,
-      about,
+      about: withCredit(about, credit),
       schema: z.array(schema),
-      example: rows[file]?.slice(0, 1),
+      // This description is MIT, so no row of a file with another licence can be in it.
+      example: license ? undefined : rows[file]?.slice(0, 1),
       parts,
     })),
     {
       path: `${folder}/{version}/changelog.json`,
       tag,
-      about: 'What was added, removed and changed since the version before',
+      about: withCredit('What was added, removed and changed since the version before', credit),
       schema: Changelog,
       parts,
     },
@@ -150,7 +152,7 @@ export async function openapiOf(
   return `${JSON.stringify({
     // Common generators refuse 3.2.
     openapi: '3.1.0',
-    info: { title, version: '1', license: { name: LICENSE, url: `${site}/LICENSE.txt` }, description },
+    info: { title, version: '1', license: { name: `${LICENSE}, except for the files under /noncommercial`, url: `${site}/LICENSE.txt` }, description },
     servers: [{ url: site }],
     tags: [...new Set(entries.map(({ tag }) => tag))].map((name) => ({ name })),
     paths: Object.fromEntries(entries.map((entry) => [`/${entry.path}`, { get: operation(entry) }])),

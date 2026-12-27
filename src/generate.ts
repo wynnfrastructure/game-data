@@ -49,7 +49,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const published = new Map<string, Rows>()
   for (const other of DATASETS) {
     const current = await readCurrent(root, other)
-    if (current) published.set(other.name, current.rows)
+    const isForOthers = !other.license || other.name === dataset.name
+    if (current && isForOthers) published.set(other.name, current.rows)
   }
   const lookupWith = (own: Rows) => lookupIn(new Map(published).set(dataset.name, own))
 

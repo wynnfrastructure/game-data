@@ -3,7 +3,7 @@ import type { Dataset, Lookup, Row } from './datasets.ts'
 import * as shapes from './schemas.ts'
 import type { Read } from './wynncraft.ts'
 
-const table = <Schema extends z.ZodType>(name: string, schema: Schema) => ({
+export const table = <Schema extends z.ZodType>(name: string, schema: Schema) => ({
   url: `https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/${name}.json`,
   schema,
 })
@@ -13,7 +13,7 @@ const mountStats = z
   .record(z.string(), z.number())
   .refine(({ ALTITUDE, JUMP_HEIGHT }) => ALTITUDE === JUMP_HEIGHT, 'ALTITUDE and JUMP_HEIGHT are no longer the same')
 
-/** Only tables whose history names no other source. MAINTAINING.md says which ones do. */
+/** Only tables whose history names no other source. Those with content from the wiki are in noncommercial.ts. */
 export const TABLES = {
   /** By kind, such as PAPER, and then by the level of the material. */
   mountFood: table('mount_food', z.record(z.string(), z.record(z.string(), z.object({ mountStats })))),
@@ -68,26 +68,26 @@ export const wynntils: Dataset = {
   credit: "These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
   files: {
     'mount-food': {
-      about: 'How much each material upgrades a mount that eats it. From Wynntils',
+      about: 'How much each material upgrades a mount that eats it',
       schema: shapes.MountFood,
       sources: [TABLES.mountFood],
       key: byId,
       references: ({ id }) => [{ file: 'items/materials', id }],
     },
     'mount-colours': {
-      about: 'The colours of mounts, with their numbers in items shared from Wynntils. From Wynntils',
+      about: 'The colours of mounts, with their numbers in items shared from Wynntils',
       schema: shapes.MountColour,
       sources: [TABLES.mountColours],
       key: byId,
     },
     'shiny-stats': {
-      about: 'What a shiny mythic can count, with its number in items shared from Wynntils. From Wynntils',
+      about: 'What a shiny mythic can count, with its number in items shared from Wynntils',
       schema: shapes.ShinyStat,
       sources: [TABLES.shinyStats],
       key: byId,
     },
     'seaskipper-destinations': {
-      about: 'Where the V.S.S. Seaskipper sails to. From Wynntils',
+      about: 'Where the V.S.S. Seaskipper sails to',
       schema: shapes.SeaskipperDestination,
       sources: [TABLES.seaskipperDestinations],
       key: byId,

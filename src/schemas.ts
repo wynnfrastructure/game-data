@@ -574,10 +574,33 @@ export const SeaskipperDestination = z
     description: 'A place that the V.S.S. Seaskipper sails to. Its dock is the marker called "Seaskipper Fast Travel" inside `area`',
   })
 
+export const ItemSources = z
+  .object({
+    file: text('The file that has the item, such as "items/gear"'),
+    id: text('Its ID in that file'),
+    sources: z.array(
+      z.object({
+        type: text('Such as "raid" or "merchant". The same words as `types` in `dropSource` of gear, and some more'),
+        name: text('Of the place, enemy, quest or event. Missing when there is no single one').optional(),
+      }),
+    ),
+  })
+  .meta({ id: 'ItemSources', description: "An item that has no source in Wynncraft's API, with the places it comes from" })
+
+export const LootrunTask = z
+  .object({
+    id: text('Made from its name and place. It changes when one of them does'),
+    name: z.string(),
+    camp: text('The ID of its lootrun camp in map/camps.json, which is also the one in loot/pools.json'),
+    type: text('What to do there, such as "loot"'),
+    location: Place,
+  })
+  .meta({ id: 'LootrunTask', description: 'A task that a lootrun can lead to' })
+
 const current = text('The newest version, and the name of its folder')
 const gameVersion = text('The newest game version Wynncraft had announced when this was fetched')
 const license = text('The licence of the files. Its text is in /LICENSE.txt')
-const datasetLicense = text('The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils"')
+const datasetLicense = text('The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit')
 
 export const Manifest = z
   .object({

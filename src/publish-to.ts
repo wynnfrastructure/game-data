@@ -93,6 +93,7 @@ export async function publish(
     for (const file of await filesIn(join(ROOT, folder))) await put(file, relative(ROOT, file), false)
   await put(join(ROOT, 'LICENSE-DATA'), 'LICENSE.txt', false)
   await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
+  await put(join(DATA, 'noncommercial/LICENSE'), 'noncommercial/LICENSE.txt', false)
   await put(list, 'corrections.json', false)
   for (const dataset of datasets) {
     const path = `${dataset.name}/${dataset.version}/${OLDER}`

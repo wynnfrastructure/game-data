@@ -281,7 +281,7 @@ test('the bare address leads to the docs, and the MIT licence is among the files
   assert.equal(await read('_redirects'), '/ https://api-test.scyu.dev/docs#files 302\n')
   const licence = await read('LICENSE.txt')
   assert.match(licence, /^MIT License\n/)
-  assert.match(licence, /texts from the game in them belong to Wynncraft/)
+  assert.match(licence, /texts from the game in the files belong to Wynncraft/)
   assert.match(await read('types/manifest.d.ts'), /^\/\/ SPDX-License-Identifier: MIT\n/)
 })
 

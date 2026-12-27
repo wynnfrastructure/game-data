@@ -50,7 +50,7 @@ export type Index = {
     current: string
     /** The newest game version Wynncraft had announced when this was fetched */
     gameVersion: string
-    /** The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils" */
+    /** The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit */
     license: string
     /** When the newest version was fetched */
     fetchedAt: string
@@ -75,7 +75,7 @@ export type Manifest = {
   /** The newest game version Wynncraft had announced when this was fetched */
   gameVersion: string
   fetchedAt: string
-  /** The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils" */
+  /** The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit */
   license: string
   notice: string
   files: Array<{

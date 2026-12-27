@@ -87,6 +87,8 @@ export function mistakesIn(corrections: Correction[], datasets: Dataset[], publi
   const say = (correction: Correction, what: string) => mistakes.push(`${about(correction)}: ${what}`)
   for (const [index, correction] of corrections.entries()) {
     if (!files.includes(correction.file)) say(correction, 'there is no such file')
+    if (datasets.some(({ name, license }) => license && correction.file.startsWith(`${name}/`)))
+      say(correction, 'corrections.json is MIT, so nothing from a file with another licence can be in it')
     if (isDeepStrictEqual(correction.wynncraft, correction.ours)) say(correction, "Wynncraft's value and ours are the same")
     if (places.indexOf(places[index] ?? '') < index) say(correction, 'it is in the list twice')
   }

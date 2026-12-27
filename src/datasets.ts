@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 import { BONUSES, HITS_PER_SECOND, gapsInTables } from './bonuses.ts'
+import { noncommercial } from './noncommercial.ts'
 import { readReward, UNREADABLE } from './rewards.ts'
 import * as shapes from './schemas.ts'
 import { parseText, plainText, withoutColours } from './text.ts'
@@ -40,7 +41,9 @@ export interface DataFile {
 export interface Dataset {
   name: string
   version: string
-  /** Who made it, when that isn't Wynncraft or us, and where their licence is. */
+  /** The SPDX name of its licence when that isn't MIT. Then nothing from it may go into any other file. */
+  license?: string
+  /** Who made it, when that isn't Wynncraft or us, and what their licence asks. */
   credit?: string
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
@@ -51,6 +54,8 @@ export interface Dataset {
   gaps?: (rows: Rows) => string[]
   build: (read: from.Read, lookup: Lookup) => Promise<Rows>
 }
+
+export const withCredit = (about: string, credit?: string) => (credit ? `${about}. ${credit}` : about)
 
 const byId = (row: { id: string }) => row.id
 const by =
@@ -679,7 +684,7 @@ const loot: Dataset = {
 }
 
 /** A dataset that points at another one comes after it. */
-export const DATASETS: Dataset[] = [items, abilities, map, loot, wynntils]
+export const DATASETS: Dataset[] = [items, abilities, map, loot, wynntils, noncommercial]
 
 export const sortRows = (file: DataFile, rows: Row[]) =>
   rows.toSorted((a, b) => compare(file.key(a), file.key(b)))

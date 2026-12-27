@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Written by "npm run schemas". Change src/schemas.ts instead.
+//
+// The licence above is for these types. For the data:
+// These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.
 
 export type MountColour = {
   /** Wynntils' own key. Wynncraft's API doesn't have the colours */

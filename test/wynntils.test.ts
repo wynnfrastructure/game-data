@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { DATASETS } from '../src/datasets.ts'
@@ -7,7 +7,7 @@ import { generate } from '../src/generate.ts'
 import { damagedFiles, readCurrent } from '../src/versions.ts'
 import { wynncraft, type Endpoint } from '../src/wynncraft.ts'
 import { TABLES } from '../src/wynntils.ts'
-import { temporaryFolder } from './example.ts'
+import { temporaryFolder, withPublished } from './example.ts'
 
 const found = DATASETS.find(({ name }) => name === 'wynntils')
 assert.ok(found)
@@ -27,15 +27,7 @@ const materials = [
   { id: 'Refined Fern Gem', name: 'Fern Gem', level: 10 },
 ]
 
-/** A folder that has already published items, with only these materials. */
-async function withMaterials(context: TestContext) {
-  const root = await temporaryFolder(context)
-  await mkdir(join(root, 'items/v1/1'), { recursive: true })
-  const manifest = { dataset: 'items', current: '1', gameVersion: '1', fetchedAt: '', license: '', notice: '', files: [], versions: ['1'] }
-  await writeFile(join(root, 'items/v1/manifest.json'), JSON.stringify(manifest))
-  await writeFile(join(root, 'items/v1/1/materials.json'), JSON.stringify(materials))
-  return root
-}
+const withMaterials = (context: TestContext) => withPublished(context, { 'items/materials': materials })
 
 /** Runs the update on what Wynntils has. A table that is undefined isn't there any more. */
 async function update(context: TestContext, root: string, changed: Partial<Record<keyof typeof plain, unknown>> = {}) {
@@ -140,7 +132,13 @@ test('food for a material that Wynncraft does not have waits, and is named', asy
   assert.match(answer.text, /mount-food\.json points at things that don't exist: KIBBLE 5 -> items\/materials KIBBLE 5$/m)
 })
 
-test('no table is read that Wynntils has from someone else', () => {
-  const addresses = DATASETS.flatMap(({ files }) => Object.values(files).flatMap(({ sources }) => sources.map(({ url }) => url)))
-  assert.deepEqual(addresses.filter((url) => /item_obtain|lootrun_tasks|wynnbuilder/i.test(url)), [])
+test('no MIT file is made from a table that Wynntils has from someone else', () => {
+  const addressesOf = (datasets: typeof DATASETS) =>
+    datasets.flatMap(({ files }) => Object.values(files).flatMap(({ sources }) => sources.map(({ url }) => url)))
+  const fromElsewhere = (urls: string[]) => urls.filter((url) => /item_obtain|lootrun_tasks|wynnbuilder/i.test(url))
+  assert.deepEqual(fromElsewhere(addressesOf(DATASETS.filter(({ license }) => !license))), [])
+  assert.deepEqual(
+    fromElsewhere(addressesOf(DATASETS)).map((url) => url.split('/').at(-1)),
+    ['item_obtain_v2.json', 'lootrun_tasks_named_v2.json'],
+  )
 })

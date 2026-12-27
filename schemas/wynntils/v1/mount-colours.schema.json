@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/MountColour"
   },
-  "description": "The colours of mounts, with their numbers in items shared from Wynntils. From Wynntils",
+  "description": "The colours of mounts, with their numbers in items shared from Wynntils. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
   "$defs": {
     "MountColour": {
       "type": "object",

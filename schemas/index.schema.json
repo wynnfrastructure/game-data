@@ -34,7 +34,7 @@
               },
               "license": {
                 "type": "string",
-                "description": "The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset \"wynntils\""
+                "description": "The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit"
               },
               "fetchedAt": {
                 "type": "string",
