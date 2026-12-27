@@ -4,8 +4,9 @@ import { z } from 'zod'
 import { readCorrections } from './corrections.ts'
 import { INDEX } from './dataset-index.ts'
 import type { Dataset } from './datasets.ts'
+import { HISTORY, historyOf } from './history.ts'
 import { API, MONTHS } from './months.ts'
-import { Changelog, Correction, Index, Manifest, MonthList } from './schemas.ts'
+import { Changelog, Correction, History, Index, Manifest, MonthList } from './schemas.ts'
 import { LICENSE, readCurrent } from './versions.ts'
 
 export const OPENAPI = 'openapi.json'
@@ -29,6 +30,7 @@ async function entriesOf(data: string, dataset: Dataset): Promise<Entry[]> {
   const { manifest, rows } = published
   const folder = `${dataset.name}/${dataset.version}`
   const tag = dataset.name.charAt(0).toUpperCase() + dataset.name.slice(1)
+  const history = await historyOf(data, dataset)
   const parts = { version: { about: `A version, such as \`current\` in \`/${folder}/manifest.json\``, example: manifest.current } }
   return [
     {
@@ -53,6 +55,17 @@ async function entriesOf(data: string, dataset: Dataset): Promise<Entry[]> {
       schema: Changelog,
       parts,
     },
+    ...(history
+      ? [
+          {
+            path: `${folder}/${HISTORY}`,
+            tag,
+            about: `How each row of ${dataset.history?.map((file) => `${file}.json`).join(', ')} changed over time. The example shows only one item`,
+            schema: History,
+            example: { ...history, leftOut: history.leftOut.slice(0, 1), items: history.items.slice(0, 1) },
+          },
+        ]
+      : []),
   ]
 }
 

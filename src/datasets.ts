@@ -42,6 +42,8 @@ export interface Dataset {
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
   files: Record<string, DataFile>
+  /** The files whose rows get a history. */
+  history?: string[]
   /** What our own tables lack or have wrong, and what the rows disagree about. A person has to look at it. */
   gaps?: (rows: Rows) => string[]
   build: (read: from.Read, lookup: Lookup) => Promise<Rows>
@@ -322,6 +324,7 @@ const items: Dataset = {
       key: byId,
     },
   },
+  history: ['gear', 'tomes', 'charms', 'ingredients'],
   gaps: (rows) => [...gapsInTables(rows), ...unclearMajorIds(rows)],
   async build(read) {
     const all = await read(ENDPOINTS.items)

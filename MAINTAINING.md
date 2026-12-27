@@ -42,6 +42,27 @@ The README explains [how to add one](README.md#correct-a-mistake), and [`types/m
 - When the entry to remove isn't copied exactly, only the next update notices. It then says that the correction can go.
 - A corrected name or text of a major ID on gear also changes `major-ids.json`. No other field follows by itself.
 
+## The history of items
+
+`npm run publish-to` makes `items/v1/history.json` each time, from two things:
+
+- `data/items/v1/earlier-history.json`: what happened before our first version. `src/import-history.ts` made it once, and no update writes it.
+- The `changelog.json` of every version in the manifest.
+
+So a failed update can't damage older history, and a version that a person went back from isn't in it.
+
+`npm run check` compares the last value of each field in the earlier history with our first version. If they differ, nothing is published.
+
+When Wynncraft writes a field differently for many items at once, that isn't a change to the items. Add it to `leftOut` in `earlier-history.json`, with the files, the fields, the time and a reason. The next publish leaves it out, and the `changelog.json` of that version keeps it. Such an update mostly waits for a person anyway, because it changes more than a quarter of a file.
+
+To make the earlier history again, you need the Git history of both sources:
+
+```sh
+node src/import-history.ts <cdn.wynn.tools> <Static-Storage>
+```
+
+It writes the file anew, so entries that you added to `leftOut` by hand have to go in again.
+
 ## On GitHub
 
 The workflow "Generate data" does the same, and then publishes what is on `main`. It runs after each merge into `main`, so a merged correction goes out at once, and by itself several times a day. We ask GitHub for three runs an hour, but it skips many of them. You can also start it by hand. It publishes on every run, also when nothing changed, because the index says when the data was last checked. Such a run takes about two minutes and commits nothing.

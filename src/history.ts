@@ -1,0 +1,125 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { z } from 'zod'
+import { withoutMark, type Dataset, type Row, type Rows } from './datasets.ts'
+import { History, type Changelog, type HistoryChange, type ItemHistory, type LeftOut } from './schemas.ts'
+import { changedFields, folderOf, hashOf, readManifest, readRows } from './versions.ts'
+
+export const HISTORY = 'history.json'
+/** What happened before our first version. It was made once, and the update never writes it. */
+export const EARLIER = 'earlier-history.json'
+
+export type Fields = NonNullable<HistoryChange['fields']>
+
+const matches = (path: string, field: string) =>
+  new RegExp(`^${field.split('*').map(RegExp.escape).join('[^.]+')}(\\.|$)`).test(path)
+
+/** Drops what only looks like a change to the item, and gives nothing back when that was all. */
+export function realChanges(
+  file: string,
+  fields: Fields,
+  leftOut: LeftOut[],
+  seenAt: string,
+  orUntil = seenAt,
+): Fields | undefined {
+  const rules = leftOut.filter(
+    ({ files, from = seenAt, until = orUntil }) => files.includes(file) && from <= orUntil && seenAt <= until,
+  )
+  const left = Object.entries(fields).filter(
+    ([path, { from, to }]) =>
+      !rules.some((rule) => rule.fields.some((field) => matches(path, field))) &&
+      !(path === 'name' && withoutMark(String(from)) === withoutMark(String(to))),
+  )
+  return left.length > 0 ? Object.fromEntries(left) : undefined
+}
+
+async function readEarlier(folder: string): Promise<History> {
+  const parsed = History.safeParse(JSON.parse(await readFile(join(folder, EARLIER), 'utf8')))
+  if (!parsed.success) throw new Error(z.prettifyError(parsed.error))
+  return parsed.data
+}
+
+const changelogOf = async (folder: string, version: string): Promise<Changelog> =>
+  JSON.parse(await readFile(join(folder, version, 'changelog.json'), 'utf8'))
+
+/** Joins what is known from before with the changelog of every version. */
+export async function historyOf(root: string, dataset: Dataset): Promise<History | undefined> {
+  const manifest = await readManifest(root, dataset)
+  if (!dataset.history || !manifest) return undefined
+  const order = dataset.history
+  const folder = folderOf(root, dataset)
+  const earlier = await readEarlier(folder)
+  const items = new Map(earlier.items.map((item) => [`${item.file} ${item.id}`, item]))
+  const add = (file: string, id: string, change: HistoryChange) => {
+    const item: ItemHistory = items.get(`${file} ${id}`) ?? { file, id, name: id, changes: [] }
+    items.set(`${file} ${id}`, { ...item, changes: [...item.changes, change] })
+  }
+  const nameAsIn = (rows: Rows) => {
+    for (const file of order)
+      for (const row of rows[file] ?? []) {
+        const item = items.get(`${file} ${row.id}`)
+        if (item) item.name = String(row.name)
+      }
+  }
+  for (const version of manifest.versions) {
+    const { from, fetchedAt: seenAt, files } = await changelogOf(folder, version)
+    if (!from) continue
+    const gameVersion = version.slice(0, version.lastIndexOf(`-${hashOf(version)}`))
+    const when = { after: (await changelogOf(folder, from)).fetchedAt, seenAt, gameVersion }
+    for (const file of order) {
+      const { added = [], removed = [], changed = {} } = files[`${file}.json`] ?? {}
+      for (const id of added) add(file, id, { what: 'added', ...when })
+      for (const id of removed) add(file, id, { what: 'removed', ...when })
+      for (const [id, all] of Object.entries(changed)) {
+        const fields = realChanges(file, all, earlier.leftOut, seenAt)
+        if (fields) add(file, id, { what: 'changed', ...when, fields })
+      }
+      if (removed.length > 0) nameAsIn(await readRows(join(folder, from), dataset))
+    }
+  }
+  nameAsIn(await readRows(join(folder, manifest.current), dataset))
+  const place = ({ file, id }: ItemHistory) => `${order.indexOf(file)} ${id}`
+  return { ...earlier, items: [...items.values()].sort((a, b) => (place(a) < place(b) ? -1 : 1)) }
+}
+
+const valueAt = (row: Row, path: string) => path.split('.').reduce<any>((holder, key) => holder?.[key], row)
+
+/** The last thing that happened to an item before our versions has to lead to the first of them. */
+function mistakesIn({ file, id, changes }: ItemHistory, row: Row | undefined, first: Changelog, leftOut: LeftOut[]) {
+  const about = `"${id}" in ${file}`
+  if (changes.some(({ after, seenAt }) => after >= seenAt || seenAt > first.fetchedAt))
+    return [`the times of ${about} are not in order`]
+  const isGone = changes.findLast(({ what }) => what !== 'changed')?.what === 'removed'
+  if (isGone && row) return [`${about} went, but the first version has it`]
+  if (!row) return isGone ? [] : [`${about} is still there, but the first version doesn't have it`]
+  const newer: string[] = []
+  return changes.toReversed().flatMap(({ seenAt, fields = {} }) =>
+    Object.entries(fields).flatMap(([path, { to }]) => {
+      const isOver = newer.some((one) => one === path || one.startsWith(`${path}.`) || path.startsWith(`${one}.`))
+      newer.push(path)
+      const other = changedFields({ [path]: to }, { [path]: valueAt(row, path) }) as Fields
+      if (isOver || !realChanges(file, other, leftOut, seenAt, first.fetchedAt)) return []
+      return [`the ${path} of ${about} isn't what the first version has`]
+    }),
+  )
+}
+
+export async function problemsInHistory(root: string, dataset: Dataset): Promise<string[]> {
+  const [version] = (await readManifest(root, dataset))?.versions ?? []
+  if (!dataset.history || !version) return []
+  const folder = folderOf(root, dataset)
+  try {
+    const { items, leftOut } = await readEarlier(folder)
+    const first = await changelogOf(folder, version)
+    const rows = new Map(
+      Object.entries(await readRows(join(folder, version), dataset)).flatMap(([file, all]) =>
+        all.map((row) => [`${file} ${row.id}`, row]),
+      ),
+    )
+    return items
+      .flatMap((item) => mistakesIn(item, rows.get(`${item.file} ${item.id}`), first, leftOut))
+      .map((mistake) => `${EARLIER}: ${mistake}`)
+  } catch (error) {
+    return [`${EARLIER} can't be read: ${(error as Error).message}`]
+  }
+}

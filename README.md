@@ -2,6 +2,8 @@
 
 Facts about [Wynncraft](https://wynncraft.com/) as JSON files: items, abilities, the map and loot. Any project can read them, also from a web page. You need no key and don't have to ask anyone.
 
+[`history.json`](USING.md#history-of-items) says how each item changed since August 2024.
+
 The same address has [history by month](USING.md#history-by-month): captures of territories, how guilds grew, and how many players there were.
 
 The facts come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and [`index.json`](USING.md#addresses) says when each was last checked against it. Where we found a mistake in that API, the files have the right value, and [`corrections.json`](corrections.json) gives the reason and the proof. They also have tables that many projects make by hand: names and units of bonuses, hits per second, major IDs and territories.
@@ -112,4 +114,4 @@ Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothin
 - The data, [`schemas/`](schemas/) and [`types/`](types/) are MIT, in [LICENSE-DATA](LICENSE-DATA). You can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
 - The scripts are AGPL-3.0, in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
 - Names and texts from the game belong to Wynncraft.
-- The numbers in `wynntilsNumber` are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
+- The numbers in `wynntilsNumber`, and most of the item history before July 2026, are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.

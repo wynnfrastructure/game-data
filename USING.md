@@ -12,6 +12,7 @@ This is not an official Wynncraft project. Names and texts from the game belong 
 | `/items/v1/manifest.json` | The newest version of one dataset, and its files with their size and SHA-256 |
 | `/items/v1/<version>/gear.json` | One file. It never changes |
 | `/items/v1/<version>/changelog.json` | What was added, removed and changed since the version before |
+| `/items/v1/history.json` | How each item changed since August 2024 |
 | `/months/v1/index.json` | Every finished month, with its files, their size and SHA-256 |
 | `/months/v1/2026-12/1/changes.csv.gz` | One file of a month, in its first revision. It never changes |
 | `/corrections.json` | Every mistake of Wynncraft's that is right here |
@@ -35,6 +36,30 @@ The address is temporary. When the files move, the old address forwards to the n
 - Your tool should also work when the address doesn't. Keep the last files you read, and ship a copy with anything that people install, such as a mod.
 - To keep a copy up to date, read the manifest now and then. When `current` is new, download the files, compare their SHA-256, and only then replace yours. Keep the old copy if anything fails.
 - Read the manifest at most every five minutes. It is cached for that long. A version never changes, so you need each of its files only once. The largest, `gear.json`, is 6.5 MB.
+
+## History of items
+
+`/items/v1/history.json` says how gear, tomes, charms and ingredients changed since 30 August 2024. It is one file for all items: 5.3 MB, or 0.4 MB compressed. This lists what happened to Warp, with `read` from [the example in the README](https://github.com/wynnfrastructure/game-data#try-it):
+
+```js
+const { items } = await read('items/v1/history.json')
+const warp = items.find((item) => item.file === 'gear' && item.id === 'Warp')
+for (const { seenAt, fields = {} } of warp.changes)
+  for (const [field, { from, to }] of Object.entries(fields)) console.log(seenAt.slice(0, 10), field, from, 'to', to)
+```
+
+The first line is `2025-04-18 averageDps 589 to 558`.
+
+- `what` is "added", "removed" or "changed". The names in `fields` are those of the item's own file, as in `changelog.json`. A field that wasn't there before has no `from`, and one that went has no `to`.
+- A change happened between `after` and `seenAt`. `after` is the time of the last copy without it, and `seenAt` that of the first copy with it. There can be months between them, because a copy was only kept when something had changed, and some are missing.
+- `gameVersion` is the newest version in Wynncraft's news at `seenAt`. If several came out since `after`, the change can belong to any of them. Before October 2025 it is missing, because the news goes back no further.
+- To see what came with one version, take the changes with that `gameVersion`. For the versions here, their `changelog.json` says it for all files.
+- An item that isn't in the list didn't change. One without "added" was already there in the first copy.
+- An item that got another name keeps its history, because the `id` stays the same. The new name is a change of `name`: Quartzite Bow became Disintegrator by 2 February 2025.
+- `leftOut` names what isn't listed, with the reason. Mostly Wynncraft's API began to write something differently, and the items stayed the same.
+- New versions are added by themselves, and the file is cached for five minutes.
+
+Our own copies begin on 26 December 2026. The older ones are from [Wynntils](https://github.com/Wynntils/Static-Storage) and, since July 2026, from wynn.tools, who both copied Wynncraft's API. `recorded` has the times of each. Those of Wynntils are when a copy was put in its repository, some hours or days after it was read. So a change can also be a little older than `after`.
 
 ## History by month
 
