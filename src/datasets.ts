@@ -45,6 +45,8 @@ export interface Dataset {
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
   files: Record<string, DataFile>
+  /** The files whose rows get a history. */
+  history?: string[]
   /** What our own tables lack or have wrong, and what the rows disagree about. A person has to look at it. */
   gaps?: (rows: Rows) => string[]
   build: (read: from.Read, lookup: Lookup) => Promise<Rows>
@@ -79,7 +81,7 @@ const distinct = <Place>(places: Place[]) =>
 
 export const withoutMark = (name: string) => name.replaceAll('֎', '')
 
-const questName = (sent: string) => withoutMark(sent).replaceAll('^', "'")
+export const questName = (sent: string) => withoutMark(sent).replaceAll('^', "'")
 
 /** Sets have codes such as PHANTOM_SLIP, and gear only has shown names such as "Phantom Slip". */
 const majorId = (codeOrName: string) => codeOrName.toUpperCase().replace(/['’]/g, '').replace(/[^A-Z0-9]+/g, '_')
@@ -325,6 +327,7 @@ const items: Dataset = {
       key: byId,
     },
   },
+  history: ['gear', 'tomes', 'charms', 'ingredients'],
   gaps: (rows) => [...gapsInTables(rows), ...unclearMajorIds(rows)],
   async build(read) {
     const all = await read(ENDPOINTS.items)

@@ -11,6 +11,7 @@ import type { Endpoint, Source } from '../src/wynncraft.ts'
 
 const Pebble = z.object({
   id: z.string(),
+  name: z.string().optional(),
   weight: z.number(),
   touches: z.array(z.string()),
   note: z.string().optional(),

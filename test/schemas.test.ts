@@ -38,6 +38,7 @@ export const same: [
   Same<items.MajorId, In<'MajorId'>>,
   Same<items.Bonus, In<'Bonus'>>,
   Same<items.AttackSpeed, In<'AttackSpeed'>>,
+  Same<items.History, In<'History'>>,
   Same<abilities.Ability, In<'Ability'>>,
   Same<abilities.Archetype, In<'Archetype'>>,
   Same<abilities.Aspect, In<'Aspect'>>,
@@ -57,4 +58,4 @@ export const same: [
   Same<common.Manifest, In<'Manifest'>>,
   Same<common.Changelog, In<'Changelog'>>,
   Same<common.Correction, In<'Correction'>>,
-] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+] = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]

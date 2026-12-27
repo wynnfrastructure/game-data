@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { z } from 'zod'
 import { DATASETS } from './datasets.ts'
-import { Changelog, Correction, Index, Manifest, MonthList } from './schemas.ts'
+import { Changelog, Correction, History, Index, Manifest, MonthList } from './schemas.ts'
 
 type Schema = z.core.JSONSchema.JSONSchema
 
@@ -16,6 +16,7 @@ export function typeOf(schema: Schema, indent = ''): string {
   if (schema.$ref) return schema.$ref.split('/').at(-1) ?? 'unknown'
   if (schema.allOf?.length === 1) return typeOf(schema.allOf[0] as Schema, indent)
   if (schema.anyOf) return schema.anyOf.map((option) => typeOf(option as Schema, indent)).join(' | ')
+  if (schema.enum) return schema.enum.map((value) => `'${value}'`).join(' | ')
   if (schema.type === 'array') return `Array<${typeOf(schema.items as Schema, indent)}>`
   if (schema.type === 'object' && schema.properties) {
     const inner = `${indent}  `
@@ -54,10 +55,12 @@ export function schemaFiles(): Record<string, string> {
     'schemas/months/v1/index.schema.json': asFile(jsonSchema(MonthList)),
     'types/months-v1.d.ts': typesFile([MonthList]),
   }
-  for (const { name, version, files: dataFiles } of DATASETS) {
+  for (const { name, version, files: dataFiles, history } of DATASETS) {
     for (const [file, { schema, about }] of Object.entries(dataFiles))
       files[`schemas/${name}/${version}/${file}.schema.json`] = asFile(jsonSchema(z.array(schema).describe(about)))
-    files[`types/${name}-${version}.d.ts`] = typesFile(Object.values(dataFiles).map(({ schema }) => schema))
+    if (history) files[`schemas/${name}/${version}/history.schema.json`] = asFile(jsonSchema(History))
+    const schemas = [...Object.values(dataFiles).map(({ schema }) => schema), ...(history ? [History] : [])]
+    files[`types/${name}-${version}.d.ts`] = typesFile(schemas)
   }
   return files
 }

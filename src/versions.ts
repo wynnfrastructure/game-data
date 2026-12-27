@@ -59,7 +59,7 @@ export const render = (dataset: Dataset, rows: Rows) =>
 const isObject = (value: unknown): value is Row =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-function changedFields(from: Row, to: Row, path = ''): Record<string, { from?: unknown; to?: unknown }> {
+export function changedFields(from: Row, to: Row, path = ''): Record<string, { from?: unknown; to?: unknown }> {
   const keys = [...new Set([...Object.keys(from), ...Object.keys(to)])]
   return Object.fromEntries(
     keys.flatMap((key) => {

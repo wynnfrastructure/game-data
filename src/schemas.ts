@@ -655,6 +655,63 @@ export const Changelog = z
   .meta({ id: 'Changelog' })
 export type Changelog = z.infer<typeof Changelog>
 
+const HistoryChange = z
+  .object({
+    what: z.enum(['added', 'removed', 'changed']),
+    after: describe(z.iso.datetime(), 'When we last know that it was still as before. It happened between this time and `seenAt`'),
+    seenAt: describe(z.iso.datetime(), 'When we first saw it like this'),
+    gameVersion: text(
+      'The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further',
+    ).optional(),
+    fields: describe(
+      z.record(z.string(), z.object({ from: side, to: side })),
+      'By path in the row, as in changelog.json. A missing "from" or "to" means the field was not there. Only for "changed"',
+    ).optional(),
+  })
+  .meta({ id: 'HistoryChange' })
+export type HistoryChange = z.infer<typeof HistoryChange>
+
+const ItemHistory = z
+  .object({
+    file: text('The file that has or had the item, such as "gear" for gear.json'),
+    id: text('The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then'),
+    name: text('The name it is shown with now, or was when it went'),
+    changes: describe(z.array(HistoryChange), 'The oldest first'),
+  })
+  .meta({ id: 'ItemHistory' })
+export type ItemHistory = z.infer<typeof ItemHistory>
+
+const LeftOut = z
+  .object({
+    files: z.array(z.string()),
+    fields: describe(z.array(z.string()), 'Paths in the row, with everything below them. * stands for any key'),
+    from: describe(z.iso.datetime(), 'Changes seen from this time on are left out. Missing for: from the start').optional(),
+    until: describe(z.iso.datetime(), 'The last time that this counts for. Missing for: until today').optional(),
+    reason: z.string(),
+  })
+  .meta({ id: 'LeftOut' })
+export type LeftOut = z.infer<typeof LeftOut>
+
+export const History = z
+  .object({
+    notice: z.string(),
+    recorded: describe(
+      z.array(
+        z.object({
+          files: z.array(z.string()),
+          from: describe(z.iso.datetime(), 'The first copy. What an item was like before is unknown'),
+          until: describe(z.iso.datetime(), 'The last copy. Missing for the one that goes on').optional(),
+          source: z.string(),
+        }),
+      ),
+      'The times that we have copies of, and where they are from',
+    ),
+    leftOut: describe(z.array(LeftOut), "What isn't listed, although it differs between two copies, with the reason"),
+    items: describe(z.array(ItemHistory), 'Every item that was added, removed or changed. One that is not here stayed the same, except for what `leftOut` names'),
+  })
+  .meta({ id: 'History' })
+export type History = z.infer<typeof History>
+
 const time = (description: string) => describe(z.iso.datetime(), description)
 /** Written by our live API and passed on as it is. Old months never change, so a new field has to be optional. */
 export const Month = z

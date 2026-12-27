@@ -132,6 +132,38 @@ export type GearMajorId = {
   description: Array<Text>
 }
 
+export type History = {
+  notice: string
+  /** The times that we have copies of, and where they are from */
+  recorded: Array<{
+    files: Array<string>
+    /** The first copy. What an item was like before is unknown */
+    from: string
+    /** The last copy. Missing for the one that goes on */
+    until?: string
+    source: string
+  }>
+  /** What isn't listed, although it differs between two copies, with the reason */
+  leftOut: Array<LeftOut>
+  /** Every item that was added, removed or changed. One that is not here stayed the same, except for what `leftOut` names */
+  items: Array<ItemHistory>
+}
+
+export type HistoryChange = {
+  what: 'added' | 'removed' | 'changed'
+  /** When we last know that it was still as before. It happened between this time and `seenAt` */
+  after: string
+  /** When we first saw it like this */
+  seenAt: string
+  /** The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further */
+  gameVersion?: string
+  /** By path in the row, as in changelog.json. A missing "from" or "to" means the field was not there. Only for "changed" */
+  fields?: Record<string, {
+    from?: unknown
+    to?: unknown
+  }>
+}
+
 export type Icon = {
   /** "attribute" for a Minecraft item with model data, "skin" for a player head */
   format: string
@@ -172,6 +204,17 @@ export type Ingredient = {
   icon: Icon
 }
 
+export type ItemHistory = {
+  /** The file that has or had the item, such as "gear" for gear.json */
+  file: string
+  /** The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then */
+  id: string
+  /** The name it is shown with now, or was when it went */
+  name: string
+  /** The oldest first */
+  changes: Array<HistoryChange>
+}
+
 export type ItemSet = {
   /** Wynncraft's internal name. It stays the same when the shown name changes */
   id: string
@@ -185,6 +228,17 @@ export type ItemSet = {
     majorIds: Array<string>
     identifications: Record<string, number>
   }>
+}
+
+export type LeftOut = {
+  files: Array<string>
+  /** Paths in the row, with everything below them. * stands for any key */
+  fields: Array<string>
+  /** Changes seen from this time on are left out. Missing for: from the start */
+  from?: string
+  /** The last time that this counts for. Missing for: until today */
+  until?: string
+  reason: string
 }
 
 export type MajorId = {
