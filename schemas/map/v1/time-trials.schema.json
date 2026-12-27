@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/TimeTrial"
   },
-  "description": "Mount time trials with their medals and rewards",
+  "description": "Mount time trials: where they are, what they need, and their medals and rewards",
   "$defs": {
     "TimeTrial": {
       "type": "object",

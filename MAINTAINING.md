@@ -1,6 +1,6 @@
 # Maintaining game-data
 
-How the files are made, checked and published. To use them or to correct a mistake, see the [README](README.md).
+How the files are made, checked and published. To use them, see [USING.md](USING.md). To correct a mistake, see the [README](README.md#correct-a-mistake).
 
 ## Update the data
 
@@ -25,11 +25,11 @@ New data goes in by itself, unless a check stops it:
 | Something points at an item, set, ability or territory that doesn't exist, only one of two territories or abilities names the other as its neighbour, link or lock, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
 | Two pieces of gear give a different name or text for the same major ID | Waits for a person |
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
-| More than 1 in 1,000 rolls don't follow the rule in the README, or a bonus runs from high to low on most gear without being a spell cost, or the other way round | Waits for a person |
+| More than 1 in 1,000 rolls don't follow the rule in USING.md, or a bonus runs from high to low on most gear without being a spell cost, or the other way round | Waits for a person |
 | A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
 | An answer or a row has the wrong form, an ID is empty or there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. The README gives that rule as well.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. USING.md gives that rule as well.
 
 `npm run check` runs the tests and checks every published file and every correction. After a change to `src/schemas.ts`, run `npm run schemas`.
 
@@ -118,6 +118,8 @@ The workflow sends that folder to one Cloudflare Worker without code, which [`wr
 It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
 
 - `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 18 versions of each dataset and the newest 18 months are kept for a year. Older ones stay, but are asked for again each time.
-- `_redirects` leads the bare address to the README.
+- `_redirects` leads the bare address to the docs.
+
+And it writes `openapi.json`, from the datasets, the schemas and the manifests. [`USING.md`](USING.md) is its introduction. The docs of the live API read it from the public address, and show it as "Data files". So a new file, field or version shows up there by itself. In `USING.md`, only link to full addresses, because the docs are on another one.
 
 The time of the last check is in `data/index.json`, which isn't in git, because it changes with every check. It moves on when an update passes or finds nothing new, and stays when one waits or is blocked. Without that file, the index shows when the data was fetched. On GitHub, each run starts with the public index.

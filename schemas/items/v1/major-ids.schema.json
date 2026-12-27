@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/MajorId"
   },
-  "description": "Every major ID on gear or on sets",
+  "description": "Every major ID on gear or on sets, with its name and text",
   "$defs": {
     "MajorId": {
       "type": "object",

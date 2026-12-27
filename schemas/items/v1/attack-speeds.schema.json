@@ -4,7 +4,7 @@
   "items": {
     "$ref": "#/$defs/AttackSpeed"
   },
-  "description": "How often each attack speed hits",
+  "description": "The hits per second of each attack speed. Kept by hand, because Wynncraft's API doesn't have them",
   "$defs": {
     "AttackSpeed": {
       "type": "object",

@@ -484,7 +484,7 @@ test('every field of a marker and a gathering node can be corrected, and their I
   const list = join(await temporaryFolder(context), 'corrections.json')
   await writeFile(list, JSON.stringify(corrections))
   const publishMap = async () =>
-    publish(root, await temporaryFolder(context), DATASETS.filter(({ name }) => name === 'map'), list)
+    publish(root, await temporaryFolder(context), 'https://data.example.com', DATASETS.filter(({ name }) => name === 'map'), list)
 
   assert.equal((await run(root, 'map', madeUp)).outcome, 'written')
   await publishMap()
@@ -575,7 +575,7 @@ test('a bonus that on most gear runs the other way than the table says makes the
   assert.match(text, /lowerIsBetter in bonuses\.json doesn't fit how these run on most gear: thorns, 1stSpellCost\n/)
 })
 
-test('rolls that do not follow the rule in the README make the update wait', async (context) => {
+test('rolls that do not follow the rule in USING.md make the update wait', async (context) => {
   const fitting = [
     wearing('A', 'thorns', 3, 10, 13),
     wearing('B', 'manaRegen', -58, -45, -31),
@@ -588,7 +588,7 @@ test('rolls that do not follow the rule in the README make the update wait', asy
   assert.equal((await after()).outcome, 'written')
   const { outcome, text } = await after(charm('Odd', { identifications: { lootBonus: { min: 5, raw: 10, max: 12 } } }))
   assert.equal(outcome, 'waiting')
-  assert.match(text, /rule for rolls in the README doesn't fit 1 of 5 bonuses that vary, such as lootBonus on Odd\n/)
+  assert.match(text, /rule for rolls in USING\.md doesn't fit 1 of 5 bonuses that vary, such as lootBonus on Odd\n/)
 })
 
 test('a rare exception to the rule for rolls does not make the update wait', async (context) => {

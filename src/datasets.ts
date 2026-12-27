@@ -301,15 +301,22 @@ const items: Dataset = {
     },
     charms: { about: 'Charms', schema: shapes.Charm, sources: [ENDPOINTS.items], key: byId },
     'major-ids': {
-      about: 'Every major ID on gear or on sets',
+      about: 'Every major ID on gear or on sets, with its name and text',
       schema: shapes.MajorId,
       sources: [ENDPOINTS.items, ENDPOINTS.sets],
       key: byId,
       madeFrom: majorIds,
     },
-    bonuses: { about: 'How the game shows each bonus', schema: shapes.Bonus, sources: [], key: byId },
+    bonuses: {
+      about:
+        'The label, unit and order of each bonus in the game, whether lower is better, and its number in Wynntils. ' +
+        "Kept by hand, because Wynncraft's API doesn't have it",
+      schema: shapes.Bonus,
+      sources: [],
+      key: byId,
+    },
     'attack-speeds': {
-      about: 'How often each attack speed hits',
+      about: "The hits per second of each attack speed. Kept by hand, because Wynncraft's API doesn't have them",
       schema: shapes.AttackSpeed,
       sources: [],
       key: byId,
@@ -438,7 +445,9 @@ const abilities: Dataset = {
   version: 'v1',
   files: {
     abilities: {
-      about: 'Every ability in the five class trees',
+      about:
+        'Every ability in the five class trees. `cost` is in ability points. ' +
+        'The mana a spell costs is only in the text of `description`',
       schema: shapes.Ability,
       sources: CLASSES.map(ENDPOINTS.abilityTree),
       key: byId,
@@ -452,7 +461,7 @@ const abilities: Dataset = {
       groups: by('class', 'archetype'),
     },
     archetypes: {
-      about: 'The three archetypes of each class',
+      about: 'The three archetypes of each class. An ID can differ from the name: `blitz` is shown as Riftwalker',
       schema: shapes.Archetype,
       sources: CLASSES.map(ENDPOINTS.abilityTree),
       key: byId,
@@ -517,13 +526,13 @@ const map: Dataset = {
       groups: by('resource'),
     },
     'world-events': {
-      about: 'World events, without their next start time',
+      about: 'World events: where they are, what they need and what they give. Without their next start time',
       schema: shapes.WorldEvent,
       sources: [ENDPOINTS.worldEvents],
       key: byId,
     },
     'time-trials': {
-      about: 'Mount time trials with their medals and rewards',
+      about: 'Mount time trials: where they are, what they need, and their medals and rewards',
       schema: shapes.TimeTrial,
       sources: [ENDPOINTS.timeTrials],
       key: byId,
@@ -536,7 +545,7 @@ const map: Dataset = {
     camps: { about: 'Lootrun camps', schema: shapes.Camp, sources: [ENDPOINTS.camps], key: byId },
     raids: { about: 'Raids', schema: shapes.Raid, sources: [ENDPOINTS.raids], key: byId },
     territories: {
-      about: 'The territories of the war map, without who holds them',
+      about: 'The shape, neighbours and resources of each territory, for a war map. Without who holds it',
       schema: shapes.Territory,
       sources: [ENDPOINTS.territories],
       key: byId,
@@ -626,7 +635,7 @@ const loot: Dataset = {
   rotates: true,
   files: {
     pools: {
-      about: 'The rewards of each lootrun camp and raid',
+      about: 'What each lootrun camp and raid drops now. It rotates, so look at how old it is',
       schema: shapes.LootPool,
       sources: [ENDPOINTS.lootPools],
       key: byId,

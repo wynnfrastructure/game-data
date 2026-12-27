@@ -3,13 +3,14 @@ import { basename, dirname, join, relative } from 'node:path'
 import { CORRECTIONS } from './corrections.ts'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
-import { checkMonths, folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
+import { API, checkMonths, folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
+import { OPENAPI, openapiOf } from './openapi.ts'
 import type { MonthList } from './schemas.ts'
 import { problemsIn } from './validate.ts'
 import { DATA, everyFolder, folderOf, LICENSE, readManifest, replace } from './versions.ts'
 
 const ROOT = join(import.meta.dirname, '..')
-const README = 'https://github.com/wynnfrastructure/game-data#readme'
+const DOCS = `${API}/docs#files`
 const isManifest = (path: string) => basename(path) === 'manifest.json'
 
 /** Manifests go last, so nobody is sent to a file that isn't there yet. */
@@ -45,6 +46,7 @@ async function headers(data: string, datasets: Dataset[], history?: MonthList): 
   const rules = [
     ['/*', 'Access-Control-Allow-Origin: *'],
     [`/${INDEX}`, BRIEFLY],
+    [`/${OPENAPI}`, BRIEFLY],
     // Otherwise .ts is sent as a video.
     ['/types/*', 'Content-Type: text/plain; charset=utf-8'],
   ]
@@ -63,10 +65,11 @@ async function headers(data: string, datasets: Dataset[], history?: MonthList): 
   return rules.map(([address, header]) => `${address}\n  ${header}\n`).join('\n')
 }
 
-/** Copies what is new and gives back its paths. A file in a version folder is never replaced. Months are in the target already. */
+/** Copies what is new and gives back its paths. A file in a version folder is never replaced. Months are in the target already. `site` is the public address. */
 export async function publish(
   data: string,
   target: string,
+  site: string,
   datasets = DATASETS,
   list = CORRECTIONS,
 ): Promise<string[]> {
@@ -91,15 +94,17 @@ export async function publish(
   await put(list, 'corrections.json', false)
   const history = await listIn(target)
   await writeFile(join(target, '_headers'), await headers(data, datasets, history))
-  await writeFile(join(target, '_redirects'), `/ ${README} 302\n`)
+  await writeFile(join(target, '_redirects'), `/ ${DOCS} 302\n`)
   for (const path of inPublishOrder(await versionedFiles(data, datasets)))
     await put(join(data, path), path, !isManifest(path))
   const newest = history?.data[0]?.month
   const months = history && { list: MONTHS, ...(newest && { newest }), license: LICENSE }
   const index = await indexOf(data, datasets, months)
-  if (index !== (await readFile(join(target, INDEX), 'utf8').catch(() => undefined))) {
-    await replace(join(target, INDEX), (temporary) => writeFile(temporary, index))
-    published.push(INDEX)
+  const openapi = await openapiOf(data, site, { datasets, index: JSON.parse(index), list, history })
+  for (const [path, content] of [[OPENAPI, openapi], [INDEX, index]] as const) {
+    if (content === (await readFile(join(target, path), 'utf8').catch(() => undefined))) continue
+    await replace(join(target, path), (temporary) => writeFile(temporary, content))
+    published.push(path)
   }
   return published
 }
@@ -108,6 +113,6 @@ if (import.meta.main) {
   const [target, site] = process.argv.slice(2)
   if (!target || !site) throw new Error('Name a folder and the public address: npm run publish-to -- public https://…')
   await checkMonths(target, { site })
-  const published = await publish(DATA, target)
+  const published = await publish(DATA, target, site)
   console.log(published.join('\n') || 'Nothing new.')
 }

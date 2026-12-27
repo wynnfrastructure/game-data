@@ -150,7 +150,7 @@ function unfitDirections(gear: any[]): string[] {
 
 const MOST_EXCEPTIONS = 0.001
 
-/** The rule for rolls, as the README gives it in words. */
+/** The rule for rolls, as USING.md gives it in words. */
 function rolled(id: string, raw: number) {
   const [low, high] = raw > 0 === isSpellCost(id) ? [130, 70] : [30, 130]
   const roll = (percent: number) => Math.floor((raw * percent + 50) / 100) || Math.sign(raw)
@@ -165,11 +165,11 @@ function unfitRolls(items: any[]): string[] {
   )
   const unfit = varying.filter(({ min, max, rule }) => min !== rule.min || max !== rule.max)
   return unfit.length > varying.length * MOST_EXCEPTIONS
-    ? [`The rule for rolls in the README doesn't fit ${unfit.length} of ${varying.length} bonuses that vary, such as ${unfit[0]?.shown}`]
+    ? [`The rule for rolls in USING.md doesn't fit ${unfit.length} of ${varying.length} bonuses that vary, such as ${unfit[0]?.shown}`]
     : []
 }
 
-/** What a person has to correct in the tables here or in the README, because Wynncraft has it another way. */
+/** What a person has to correct in the tables here or in USING.md, because Wynncraft has it another way. */
 export function gapsInTables(rows: Rows): string[] {
   const { gear = [], ingredients = [], tomes = [], charms = [], sets = [] } = rows as Record<string, any[]>
   const bonuses = [
