@@ -146,6 +146,7 @@ test('the licence, the credit and what they ask are wherever someone could find 
   assert.equal(JSON.parse(read('index.json')).datasets[0].license, 'CC-BY-NC-SA-4.0')
   saysTheLicence(manifest.notice)
   saysTheLicence(read('noncommercial/LICENSE.txt'))
+  assert.match(read('noncommercial/LICENSE.txt'), /\/LICENSE-WYNNTILS\.txt/)
   saysTheLicence(read('types/noncommercial-v1.d.ts'))
   saysTheLicence(read('schemas/noncommercial/v1/item-sources.schema.json'))
   saysTheLicence(read('schemas/noncommercial/v1/lootrun-tasks.schema.json'))

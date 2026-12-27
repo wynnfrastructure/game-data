@@ -15,7 +15,7 @@ Credit goes to:
   each page there names them.
 - Wynntils, for the tables item_obtain_v2.json and lootrun_tasks_named_v2.json in
   https://github.com/Wynntils/Static-Storage. Copyright (c) 2026 Wynntils Team.
-  Their own work is MIT, with the text in
+  Their own work is MIT, with the text in /LICENSE-WYNNTILS.txt and in
   https://github.com/Wynntils/Static-Storage/blob/main/LICENSE
 
 What we changed: items and camps have the IDs of our other files, fields have
