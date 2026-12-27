@@ -49,6 +49,10 @@ const Icon = z
 
 const Range = z.object({ min: z.number(), max: z.number() }).meta({ id: 'Range' })
 const Place = z.object({ x: z.number(), y: z.number(), z: z.number() }).meta({ id: 'Place' })
+const area = describe(
+  z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }),
+  'A rectangle on the map, from its north-west corner to its south-east corner',
+)
 
 const itemId = text("Wynncraft's internal name. It stays the same when the shown name changes")
 const itemName = text('The name shown in the game. Two items can share one')
@@ -384,10 +388,7 @@ export const Territory = z
   .object({
     id: text("The same as `name`, which is what Wynncraft's list of territories and other APIs use"),
     name: z.string(),
-    area: describe(
-      z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }),
-      'A rectangle on the map, from its north-west corner to its south-east corner',
-    ),
+    area,
     neighbours: describe(z.array(z.string()), 'IDs of the territories it is joined to by a trading route'),
     resources: describe(
       z
@@ -529,9 +530,54 @@ export const LootPool = z
       'What a lootrun camp or a raid gives now. The rewards rotate, so an old copy is wrong. `fetchedAt` in manifest.json says how old this one is',
   })
 
+export const MountFood = z
+  .object({
+    id: text('An ID in items/materials.json'),
+    traits: describe(
+      z.record(z.string(), z.number()),
+      'By trait, written as in the `dailyRewards` of map/time-trials.json. Horses and adasaurs show ALTITUDE as Jump Height',
+    ),
+  })
+  .meta({ id: 'MountFood', description: 'What a material gives a mount that eats it' })
+
+const wynntilsNumber = number('Its number in items shared from Wynntils')
+
+export const MountColour = z
+  .object({
+    id: text("Wynntils' own key. Wynncraft's API doesn't have the colours"),
+    name: z.string(),
+    wynntilsNumber,
+    mounts: describe(
+      z.array(z.object({ mount: text('horse, wyvern or adasaur'), type: text('primary or secondary') })),
+      'The mounts that can have it, and as which of their two colours',
+    ),
+  })
+  .meta({ id: 'MountColour' })
+
+export const ShinyStat = z
+  .object({
+    id: text("Wynntils' own key. Wynncraft's API doesn't have these"),
+    label: text('As the game shows it'),
+    wynntilsNumber,
+  })
+  .meta({ id: 'ShinyStat', description: 'Something that a shiny mythic can count, such as "Raids Won"' })
+
+export const SeaskipperDestination = z
+  .object({
+    id: text('The same as `name`'),
+    name: text('As on the boat pass'),
+    level: number("The combat level that Wynntils shows for it. We don't know whether the game asks for it"),
+    area,
+  })
+  .meta({
+    id: 'SeaskipperDestination',
+    description: 'A place that the V.S.S. Seaskipper sails to. Its dock is the marker called "Seaskipper Fast Travel" inside `area`',
+  })
+
 const current = text('The newest version, and the name of its folder')
 const gameVersion = text('The newest game version Wynncraft had announced when this was fetched')
 const license = text('The licence of the files. Its text is in /LICENSE.txt')
+const datasetLicense = text('The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils"')
 
 export const Manifest = z
   .object({
@@ -539,7 +585,7 @@ export const Manifest = z
     current,
     gameVersion,
     fetchedAt: z.string(),
-    license,
+    license: datasetLicense,
     notice: z.string(),
     files: z.array(
       z.object({
@@ -547,7 +593,7 @@ export const Manifest = z
         size: number('Bytes'),
         sha256: z.string(),
         rows: z.number().optional(),
-        sources: describe(z.array(z.string()), 'The Wynncraft addresses it was made from').optional(),
+        sources: describe(z.array(z.string()), 'The addresses it was made from').optional(),
       }),
     ),
     versions: describe(z.array(z.string()), 'Every version still served, oldest first'),
@@ -565,11 +611,11 @@ export const Index = z
         manifest: text('Where its manifest is, seen from this index'),
         current,
         gameVersion,
-        license,
-        fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched from Wynncraft'),
+        license: datasetLicense,
+        fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched'),
         checkedAt: describe(
           z.iso.datetime(),
-          'When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person',
+          'When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person',
         ),
       }),
     ),
@@ -590,7 +636,7 @@ export const Changelog = z
   .object({
     from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
     to: z.string(),
-    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched from Wynncraft'),
+    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched'),
     files: describe(
       z.record(
         z.string(),

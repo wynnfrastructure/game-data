@@ -5,6 +5,7 @@ import * as shapes from './schemas.ts'
 import { parseText, plainText, withoutColours } from './text.ts'
 import { CLASSES, ENDPOINTS } from './wynncraft.ts'
 import type * as from from './wynncraft.ts'
+import { wynntils } from './wynntils.ts'
 
 export type Row = Record<string, unknown>
 export type Rows = Record<string, Row[]>
@@ -39,6 +40,8 @@ export interface DataFile {
 export interface Dataset {
   name: string
   version: string
+  /** Who made it, when that isn't Wynncraft or us, and where their licence is. */
+  credit?: string
   /** Rotating data is new every time, so changed rows are no reason to stop. */
   rotates?: boolean
   files: Record<string, DataFile>
@@ -672,8 +675,8 @@ const loot: Dataset = {
   },
 }
 
-/** Loot comes last, because it points at items and aspects. */
-export const DATASETS: Dataset[] = [items, abilities, map, loot]
+/** A dataset that points at another one comes after it. */
+export const DATASETS: Dataset[] = [items, abilities, map, loot, wynntils]
 
 export const sortRows = (file: DataFile, rows: Row[]) =>
   rows.toSorted((a, b) => compare(file.key(a), file.key(b)))

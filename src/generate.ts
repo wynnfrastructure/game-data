@@ -62,7 +62,7 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const current = await readCurrent(root, dataset)
   const files = render(dataset, rows)
   const hash = contentHash(files)
-  const newFields = source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`)
+  const newFields = source.newFields.map((field) => `There is a field we don't know: ${field}`)
   /** The list has to be right before anything goes in, so accepting doesn't help here. */
   const mustWait = (reasons: string[]) => corrected.outdated.length > 0 || (reasons.length > 0 && !options.accept)
   const asReasons = (found: string[]) => found.map((line) => `- **Look at this:** ${line}`)

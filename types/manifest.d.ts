@@ -5,7 +5,7 @@ export type Changelog = {
   /** The version before this one, or null for the first */
   from: string | null
   to: string
-  /** When this version was fetched from Wynncraft */
+  /** When this version was fetched */
   fetchedAt: string
   /** By file. Files that stayed the same are left out */
   files: Record<string, {
@@ -50,11 +50,11 @@ export type Index = {
     current: string
     /** The newest game version Wynncraft had announced when this was fetched */
     gameVersion: string
-    /** The licence of the files. Its text is in /LICENSE.txt */
+    /** The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils" */
     license: string
-    /** When the newest version was fetched from Wynncraft */
+    /** When the newest version was fetched */
     fetchedAt: string
-    /** When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person */
+    /** When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person */
     checkedAt: string
   }>
   /** The history of each finished month */
@@ -75,7 +75,7 @@ export type Manifest = {
   /** The newest game version Wynncraft had announced when this was fetched */
   gameVersion: string
   fetchedAt: string
-  /** The licence of the files. Its text is in /LICENSE.txt */
+  /** The licence of the files. Its text is in /LICENSE.txt, or in /LICENSE-WYNNTILS.txt for the dataset "wynntils" */
   license: string
   notice: string
   files: Array<{
@@ -85,7 +85,7 @@ export type Manifest = {
     size: number
     sha256: string
     rows?: number
-    /** The Wynncraft addresses it was made from */
+    /** The addresses it was made from */
     sources?: Array<string>
   }>
   /** Every version still served, oldest first */

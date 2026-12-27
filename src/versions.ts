@@ -177,7 +177,7 @@ export async function writeVersion(root: string, dataset: Dataset, next: NewVers
     gameVersion: next.gameVersion,
     fetchedAt: next.fetchedAt,
     license: LICENSE,
-    notice: NOTICE,
+    notice: [NOTICE, dataset.credit].filter(Boolean).join(' '),
     files: await Promise.all([...Object.keys(next.files), 'changelog.json'].map(describe)),
     versions: [...earlier, next.version],
   }

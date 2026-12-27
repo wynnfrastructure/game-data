@@ -390,13 +390,16 @@ async function download(url: string): Promise<unknown> {
   }
 }
 
+/** What to call an address in a report. Wynncraft's all begin the same way. */
+const shortened = (url: string) => url.replace(API, '')
+
 /** Reads each address once. With a folder, answers are kept there and used again by the next run. */
 export function wynncraft(folder?: string): Source {
   const answers = new Map<string, { fetchedAt: string; body: unknown }>()
   const newFields: string[] = []
 
   async function answer({ url, clean = (body) => body }: Endpoint) {
-    const file = folder && join(folder, `${url.slice(API.length).replaceAll(/\W+/g, '_')}.json`)
+    const file = folder && join(folder, `${shortened(url).replaceAll(/\W+/g, '_')}.json`)
     const kept = file && (await readFile(file, 'utf8').catch(() => undefined))
     if (kept) return JSON.parse(kept) as { fetchedAt: string; body: unknown }
     if (answers.size > 0) await wait(PAUSE)
@@ -418,8 +421,7 @@ export function wynncraft(folder?: string): Source {
         throw new Error(`${endpoint.url} changed its shape:\n${z.prettifyError(parsed.error).slice(0, 1_500)}`)
       if (!answers.has(endpoint.url)) {
         answers.set(endpoint.url, kept)
-        const path = endpoint.url.slice(API.length)
-        newFields.push(...unknownFields(kept.body, parsed.data).map((field) => `${path}: ${field}`))
+        newFields.push(...unknownFields(kept.body, parsed.data).map((field) => `${shortened(endpoint.url)}: ${field}`))
       }
       return parsed.data
     },

@@ -1,0 +1,44 @@
+{
+  "dataset": "wynntils",
+  "current": "2.2.7_5-c99efb49",
+  "gameVersion": "2.2.7_5",
+  "fetchedAt": "2026-12-27T19:57:27.697Z",
+  "license": "MIT",
+  "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file. These tables are from Wynntils' Static-Storage. Their licence is in /LICENSE-WYNNTILS.txt.",
+  "files": [
+    {
+      "path": "2.2.7_5-c99efb49/mount-food.json",
+      "size": 9751,
+      "sha256": "ae61d2732c78184378b5bec3b262f59ce87c18f8a356efab5817567e4c6b2a81",
+      "rows": 112,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/mount_food.json"]
+    },
+    {
+      "path": "2.2.7_5-c99efb49/mount-colours.json",
+      "size": 6700,
+      "sha256": "50ea720c247f419aae49cedbf08ea3fe049785e115335159b0e727eea3fd9985",
+      "rows": 56,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/mount_colors.json"]
+    },
+    {
+      "path": "2.2.7_5-c99efb49/shiny-stats.json",
+      "size": 908,
+      "sha256": "3df434513a79f519204139429c5fb9fdc90849b6a3c1d95f9595015e5c7a7dd6",
+      "rows": 12,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/shiny_stats.json"]
+    },
+    {
+      "path": "2.2.7_5-c99efb49/seaskipper-destinations.json",
+      "size": 3005,
+      "sha256": "ac77798bab389eb597ee4e5afb3d942af9d83dc3601e0e12c9caa47fed201917",
+      "rows": 20,
+      "sources": ["https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/seaskipper_destinations.json"]
+    },
+    {
+      "path": "2.2.7_5-c99efb49/changelog.json",
+      "size": 105,
+      "sha256": "f986c4f35a741e2f69d99e0369c49a1aa4601d1ecd22839ef53fc3aded1f32d4"
+    }
+  ],
+  "versions": ["2.2.7_5-c99efb49"]
+}

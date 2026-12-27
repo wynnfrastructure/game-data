@@ -1,0 +1,14 @@
+[
+  { "id": "bossAltarsWon", "label": "Boss Altars Won", "wynntilsNumber": 9 },
+  { "id": "chestsOpened", "label": "Chests Opened", "wynntilsNumber": 3 },
+  { "id": "deaths", "label": "Deaths", "wynntilsNumber": 7 },
+  { "id": "dungeonsWon", "label": "Dungeons Won", "wynntilsNumber": 6 },
+  { "id": "guildRaidsWon", "label": "Guild Raids Won", "wynntilsNumber": 10 },
+  { "id": "lootrunsCompleted", "label": "Lootruns Completed", "wynntilsNumber": 8 },
+  { "id": "majorWorldEventsWon", "label": "Major World Events Won", "wynntilsNumber": 12 },
+  { "id": "mobsKilled", "label": "Mobs Killed", "wynntilsNumber": 1 },
+  { "id": "playersKilled", "label": "Players Killed", "wynntilsNumber": 5 },
+  { "id": "raidsWon", "label": "Raids Won", "wynntilsNumber": 2 },
+  { "id": "warsWon", "label": "Wars Won", "wynntilsNumber": 4 },
+  { "id": "worldEventsWon", "label": "World Events Won", "wynntilsNumber": 11 }
+]
