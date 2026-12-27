@@ -112,7 +112,7 @@
         },
         "id": {
           "type": "string",
-          "description": "The same ID as in that file"
+          "description": "The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then"
         },
         "name": {
           "type": "string",

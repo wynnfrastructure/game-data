@@ -207,7 +207,7 @@ export type Ingredient = {
 export type ItemHistory = {
   /** The file that has or had the item, such as "gear" for gear.json */
   file: string
-  /** The same ID as in that file */
+  /** The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then */
   id: string
   /** The name it is shown with now, or was when it went */
   name: string

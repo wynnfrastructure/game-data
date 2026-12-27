@@ -78,7 +78,7 @@ const distinct = <Place>(places: Place[]) =>
 
 export const withoutMark = (name: string) => name.replaceAll('֎', '')
 
-const questName = (sent: string) => withoutMark(sent).replaceAll('^', "'")
+export const questName = (sent: string) => withoutMark(sent).replaceAll('^', "'")
 
 /** Sets have codes such as PHANTOM_SLIP, and gear only has shown names such as "Phantom Slip". */
 const majorId = (codeOrName: string) => codeOrName.toUpperCase().replace(/['’]/g, '').replace(/[^A-Z0-9]+/g, '_')

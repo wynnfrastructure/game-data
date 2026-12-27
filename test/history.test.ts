@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import type { Row } from '../src/datasets.ts'
 import { generate } from '../src/generate.ts'
-import { EARLIER, historyOf } from '../src/history.ts'
+import { EARLIER, historyOf, OLDER } from '../src/history.ts'
 import { publish } from '../src/publish-to.ts'
 import type { History, ItemHistory } from '../src/schemas.ts'
 import { problemsIn } from '../src/validate.ts'
@@ -147,6 +147,23 @@ test('the history is published at an address of its own, and again when it grew'
   await update(root, heavier(3.5), TUESDAY)
   assert.ok((await again()).includes('pebbles/v1/history.json'))
   assert.equal((await read()).items[0]?.changes.length, 2)
-  assert.match(await readFile(join(target, '_headers'), 'utf8'), /^\/pebbles\/v1\/history\.json\n {2}Cache-Control: public, max-age=300$/m)
+  assert.match(await readFile(join(target, '_headers'), 'utf8'), /^\/pebbles\/v1\/history\*\n {2}Cache-Control: public, max-age=300$/m)
   assert.equal(await readFile(join(target, 'pebbles/v1', EARLIER), 'utf8').catch(() => 'not there'), 'not there')
+})
+
+test('the history from before Wynn 2.0 is checked, and published as it is', async (context) => {
+  const [root, target] = [await begun(context), await temporaryFolder(context)]
+  const list = join(await temporaryFolder(context), 'corrections.json')
+  await writeFile(list, '[]')
+  const older = (after: string) => JSON.stringify(earlier({ items: [{ ...grewInMay, changes: [{ what: 'added', after, seenAt: '2020-02-01T00:00:00.000Z' }] }] }))
+  const write = (content: string) => writeFile(join(root, 'pebbles/v1', OLDER), content)
+  await write('{')
+  assert.match((await problemsIn(root, [withHistory()], list)).join(), /history-before-wynn-2\.json can't be read/)
+  await write(older('2020-03-01T00:00:00.000Z'))
+  assert.match((await problemsIn(root, [withHistory()], list)).join(), /history-before-wynn-2\.json: the times of "pebble-3"/)
+  await write(older('2020-01-01T00:00:00.000Z'))
+  const published = await publish(root, target, 'https://data.example.com', [withHistory()], list)
+  assert.ok(published.includes(`pebbles/v1/${OLDER}`))
+  assert.equal(await readFile(join(target, 'pebbles/v1', OLDER), 'utf8'), older('2020-01-01T00:00:00.000Z'))
+  assert.deepEqual(await itemsIn(root), [grewInMay])
 })

@@ -63,6 +63,8 @@ node src/import-history.ts <cdn.wynn.tools> <Static-Storage>
 
 It writes the file anew, so entries that you added to `leftOut` by hand have to go in again.
 
+`data/items/v1/history-before-wynn-2.json` is published as it is. `src/import-older-history.ts` made it once from old answers of Wynncraft's API, which WynnData kept. It needs them in two folders, one for items and one for ingredients. Copies that WynnData completed by hand were not used.
+
 ## On GitHub
 
 The workflow "Generate data" does the same, and then publishes what is on `main`. It runs after each merge into `main`, so a merged correction goes out at once, and by itself several times a day. We ask GitHub for three runs an hour, but it skips many of them. You can also start it by hand. It publishes on every run, also when nothing changed, because the index says when the data was last checked. Such a run takes about two minutes and commits nothing.

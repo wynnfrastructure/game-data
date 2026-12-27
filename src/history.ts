@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
@@ -8,6 +9,8 @@ import { changedFields, folderOf, hashOf, readManifest, readRows } from './versi
 export const HISTORY = 'history.json'
 /** What happened before our first version. It was made once, and the update never writes it. */
 export const EARLIER = 'earlier-history.json'
+/** The items before Wynn 2.0. It was made once too, and is published as it is. */
+export const OLDER = 'history-before-wynn-2.json'
 
 export type Fields = NonNullable<HistoryChange['fields']>
 
@@ -33,10 +36,15 @@ export function realChanges(
   return left.length > 0 ? Object.fromEntries(left) : undefined
 }
 
-async function readEarlier(folder: string): Promise<History> {
-  const parsed = History.safeParse(JSON.parse(await readFile(join(folder, EARLIER), 'utf8')))
+async function readHistory(path: string): Promise<History> {
+  const parsed = History.safeParse(JSON.parse(await readFile(path, 'utf8')))
   if (!parsed.success) throw new Error(z.prettifyError(parsed.error))
   return parsed.data
+}
+
+export async function olderHistoryOf(root: string, dataset: Dataset): Promise<History | undefined> {
+  const path = join(folderOf(root, dataset), OLDER)
+  return existsSync(path) ? readHistory(path) : undefined
 }
 
 const changelogOf = async (folder: string, version: string): Promise<Changelog> =>
@@ -48,7 +56,7 @@ export async function historyOf(root: string, dataset: Dataset): Promise<History
   if (!dataset.history || !manifest) return undefined
   const order = dataset.history
   const folder = folderOf(root, dataset)
-  const earlier = await readEarlier(folder)
+  const earlier = await readHistory(join(folder, EARLIER))
   const items = new Map(earlier.items.map((item) => [`${item.file} ${item.id}`, item]))
   const add = (file: string, id: string, change: HistoryChange) => {
     const item: ItemHistory = items.get(`${file} ${id}`) ?? { file, id, name: id, changes: [] }
@@ -84,11 +92,14 @@ export async function historyOf(root: string, dataset: Dataset): Promise<History
 
 const valueAt = (row: Row, path: string) => path.split('.').reduce<any>((holder, key) => holder?.[key], row)
 
+const isInOrder = ({ changes }: ItemHistory, end: string) =>
+  changes.every(({ after, seenAt }, index) => after < seenAt && seenAt <= end && seenAt >= (changes[index - 1]?.seenAt ?? ''))
+
 /** The last thing that happened to an item before our versions has to lead to the first of them. */
-function mistakesIn({ file, id, changes }: ItemHistory, row: Row | undefined, first: Changelog, leftOut: LeftOut[]) {
+function mistakesIn(item: ItemHistory, row: Row | undefined, first: Changelog, leftOut: LeftOut[]) {
+  const { file, id, changes } = item
   const about = `"${id}" in ${file}`
-  if (changes.some(({ after, seenAt }) => after >= seenAt || seenAt > first.fetchedAt))
-    return [`the times of ${about} are not in order`]
+  if (!isInOrder(item, first.fetchedAt)) return [`the times of ${about} are not in order`]
   const isGone = changes.findLast(({ what }) => what !== 'changed')?.what === 'removed'
   if (isGone && row) return [`${about} went, but the first version has it`]
   if (!row) return isGone ? [] : [`${about} is still there, but the first version doesn't have it`]
@@ -108,18 +119,27 @@ export async function problemsInHistory(root: string, dataset: Dataset): Promise
   const [version] = (await readManifest(root, dataset))?.versions ?? []
   if (!dataset.history || !version) return []
   const folder = folderOf(root, dataset)
+  let file = OLDER
   try {
-    const { items, leftOut } = await readEarlier(folder)
+    const older = await olderHistoryOf(root, dataset)
+    file = EARLIER
+    const { items, leftOut, recorded } = await readHistory(join(folder, EARLIER))
     const first = await changelogOf(folder, version)
     const rows = new Map(
       Object.entries(await readRows(join(folder, version), dataset)).flatMap(([file, all]) =>
         all.map((row) => [`${file} ${row.id}`, row]),
       ),
     )
-    return items
-      .flatMap((item) => mistakesIn(item, rows.get(`${item.file} ${item.id}`), first, leftOut))
-      .map((mistake) => `${EARLIER}: ${mistake}`)
+    const begin = recorded.map(({ from }) => from).sort()[0] ?? first.fetchedAt
+    return [
+      ...(older?.items ?? [])
+        .filter((item) => !isInOrder(item, begin))
+        .map(({ id, file }) => `${OLDER}: the times of "${id}" in ${file} are not in order`),
+      ...items
+        .flatMap((item) => mistakesIn(item, rows.get(`${item.file} ${item.id}`), first, leftOut))
+        .map((mistake) => `${EARLIER}: ${mistake}`),
+    ]
   } catch (error) {
-    return [`${EARLIER} can't be read: ${(error as Error).message}`]
+    return [`${file} can't be read: ${(error as Error).message}`]
   }
 }

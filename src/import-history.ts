@@ -99,7 +99,7 @@ const commitsOf = (folder: string, path: string) =>
     .split('\n')
     .map((line) => line.split(' ') as [string, string])
 const jsonAt = (folder: string, commit: string, path: string) => JSON.parse(git(folder, 'show', `${commit}:${path}`))
-const renameKeys = (record: Row | undefined, names: Record<string, string>) =>
+export const renameKeys = (record: Row | undefined, names: Record<string, string>) =>
   record && Object.fromEntries(Object.entries(record).map(([key, value]) => [names[key] ?? key, value]))
 
 /** One item each had the last four, with the same values as under the name of today. */
@@ -120,7 +120,7 @@ const OLD_WORDS: Record<string, string> = {
   soulbound: 'untradable',
   'quest item': 'quest_item',
 }
-const inTodaysWords = (word?: string) => (word === undefined ? undefined : (OLD_WORDS[word] ?? word))
+export const inTodaysWords = (word?: string) => (word === undefined ? undefined : (OLD_WORDS[word] ?? word))
 const MADE_BY_HAND = ['Inhibitor', 'Charm of the Corruption']
 /** Four in an older form that we can't read without guessing, and two of gear that were corrected within hours. */
 const UNUSABLE = ['22ac01c', 'ec738f8', '5bd3259', '9a0b047', 'db5a235', '7699175']
@@ -200,7 +200,7 @@ async function rowsOf(file: string, raw: any[], sets: Row[], taken = new Map<str
 }
 
 const FILES = ITEMS.history ?? []
-const on = (day: string) => ({ from: `${day}T00:00:00.000Z`, until: `${day}T23:59:59.999Z` })
+export const on = (day: string) => ({ from: `${day}T00:00:00.000Z`, until: `${day}T23:59:59.999Z` })
 const rulesUntil = (ourFirst: string): Rule[] => [
   { files: FILES, fields: ['icon'], reason: 'Numbers of the resource pack, which often move for all items at once' },
   { files: FILES, fields: ['earlierNames', 'otherName', 'oldCopyOf'], reason: 'We make them from the other fields' },

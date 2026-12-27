@@ -2,7 +2,7 @@
 
 Facts about [Wynncraft](https://wynncraft.com/) as JSON files: items, abilities, the map and loot. Any project can read them, also from a web page. You need no key and don't have to ask anyone.
 
-[`history.json`](USING.md#history-of-items) says how each item changed since August 2024.
+[Two more files](USING.md#history-of-items) say how each item changed since August 2024, and from 2017 to 2021.
 
 The same address has [history by month](USING.md#history-by-month): captures of territories, how guilds grew, and how many players there were.
 
@@ -115,3 +115,4 @@ Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothin
 - The scripts are AGPL-3.0, in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
 - Names and texts from the game belong to Wynncraft.
 - The numbers in `wynntilsNumber`, and most of the item history before July 2026, are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
+- The item history from before Wynn 2.0 is made from answers of Wynncraft's API that WynnData kept, and used with its permission.

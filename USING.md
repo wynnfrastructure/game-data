@@ -13,6 +13,7 @@ This is not an official Wynncraft project. Names and texts from the game belong 
 | `/items/v1/<version>/gear.json` | One file. It never changes |
 | `/items/v1/<version>/changelog.json` | What was added, removed and changed since the version before |
 | `/items/v1/history.json` | How each item changed since August 2024 |
+| `/items/v1/history-before-wynn-2.json` | How gear and ingredients changed from 2017 to 2021 |
 | `/months/v1/index.json` | Every finished month, with its files, their size and SHA-256 |
 | `/months/v1/2026-12/1/changes.csv.gz` | One file of a month, in its first revision. It never changes |
 | `/corrections.json` | Every mistake of Wynncraft's that is right here |
@@ -60,6 +61,17 @@ The first line is `2025-04-18 averageDps 589 to 558`.
 - New versions are added by themselves, and the file is cached for five minutes.
 
 Our own copies begin on 26 December 2026. The older ones are from [Wynntils](https://github.com/Wynntils/Static-Storage) and, since July 2026, from wynn.tools, who both copied Wynncraft's API. `recorded` has the times of each. Those of Wynntils are when a copy was put in its repository, some hours or days after it was read. So a change can also be a little older than `after`.
+
+### Before Wynn 2.0
+
+`/items/v1/history-before-wynn-2.json` has the same form. It covers gear from 20 October 2017 to 3 November 2021, and ingredients from 21 May 2019 to 17 December 2021. It is 3.3 MB, or 0.2 MB compressed, and never grows. WynnData kept the answers of Wynncraft's API from that time.
+
+We have no copies from then until 30 August 2024. Wynn 2.0 came in that time and changed many items, so the two files aren't compared with each other.
+
+- Items had no ID then, so `id` is the name that the API gave. Nearly all of these names are IDs today: 3,625 of the last 3,648 pieces of gear. An item that got another name there is listed as "removed" and "added". When only the shown name changed, that is a change of `name`.
+- The fields have the names of today, but the bonuses, health and defences of gear only have `raw`, because the API gave one number. `soulPoints` is a bonus that is gone.
+- The units in `bonuses.json` are those of today. Some were others then, such as "/4s" for life steal.
+- There is no `gameVersion`, because the API didn't say it.
 
 ## History by month
 

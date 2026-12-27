@@ -3,7 +3,7 @@ import { basename, dirname, join, relative } from 'node:path'
 import { CORRECTIONS } from './corrections.ts'
 import { INDEX, indexOf } from './dataset-index.ts'
 import { DATASETS, type Dataset } from './datasets.ts'
-import { HISTORY, historyOf } from './history.ts'
+import { HISTORY, historyOf, OLDER, olderHistoryOf } from './history.ts'
 import { API, checkMonths, folderOf as folderOfMonth, listIn, MONTHS } from './months.ts'
 import { OPENAPI, openapiOf } from './openapi.ts'
 import type { MonthList } from './schemas.ts'
@@ -48,7 +48,7 @@ async function headers(data: string, datasets: Dataset[], history?: MonthList): 
     ['/*', 'Access-Control-Allow-Origin: *'],
     [`/${INDEX}`, BRIEFLY],
     [`/${OPENAPI}`, BRIEFLY],
-    ...datasets.flatMap((dataset) => (dataset.history ? [[`/${dataset.name}/${dataset.version}/${HISTORY}`, BRIEFLY]] : [])),
+    ...datasets.flatMap((dataset) => (dataset.history ? [[`/${dataset.name}/${dataset.version}/history*`, BRIEFLY]] : [])),
     // Otherwise .ts is sent as a video.
     ['/types/*', 'Content-Type: text/plain; charset=utf-8'],
   ]
@@ -94,6 +94,10 @@ export async function publish(
   await put(join(ROOT, 'LICENSE-DATA'), 'LICENSE.txt', false)
   await put(join(ROOT, 'LICENSE-WYNNTILS'), 'LICENSE-WYNNTILS.txt', false)
   await put(list, 'corrections.json', false)
+  for (const dataset of datasets) {
+    const path = `${dataset.name}/${dataset.version}/${OLDER}`
+    if (await olderHistoryOf(data, dataset)) await put(join(data, path), path, false)
+  }
   const history = await listIn(target)
   await writeFile(join(target, '_headers'), await headers(data, datasets, history))
   await writeFile(join(target, '_redirects'), `/ ${DOCS} 302\n`)

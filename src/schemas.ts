@@ -628,7 +628,7 @@ export type HistoryChange = z.infer<typeof HistoryChange>
 const ItemHistory = z
   .object({
     file: text('The file that has or had the item, such as "gear" for gear.json'),
-    id: text('The same ID as in that file'),
+    id: text('The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then'),
     name: text('The name it is shown with now, or was when it went'),
     changes: describe(z.array(HistoryChange), 'The oldest first'),
   })
