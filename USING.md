@@ -81,7 +81,7 @@ We have no copies from then until 30 August 2024. Wynn 2.0 came in that time and
 
 ## History by month
 
-Our [live API](https://api-test.scyu.dev/docs) records who takes which territory, how guilds grow, and how many players there are. When a month is over, it makes files of it, and they are published here.
+Our [live API](https://api.wynnic.com/docs) records who takes which territory, how guilds grow, and how many players there are. When a month is over, it makes files of it, and they are published here.
 
 A month comes on the 2nd of the next one, or later if something was wrong with it. The first is December 2026, on 2 January 2027. Until then the list is empty. December isn't whole: we started recording on the 25th, and the players on the 26th.
 
@@ -97,7 +97,7 @@ Get `/months/v1/index.json` first. Its `data` has the newest month at the top, a
 | `total-hours.csv.gz` | Hour, with all players |
 | `world-hours.csv.gz` | World and hour, with its visible players |
 
-Each month also has a `manifest.json`, which says the same as its entry in the list. The [docs of the live API](https://api-test.scyu.dev/docs?api=api#tag/monthly-files) explain the columns, under "Monthly files".
+Each month also has a `manifest.json`, which says the same as its entry in the list. The [docs of the live API](https://api.wynnic.com/docs?api=api#tag/monthly-files) explain the columns, under "Monthly files".
 
 - Look at `whole` before you add up a month. When it is false, `notRecorded` says how much is missing.
 - We read the totals of guilds just after midnight UTC. So to know what a guild gained in a month, you also need the first day of the next one.
@@ -154,7 +154,7 @@ This is right for every bonus on gear and tomes. The exception is what charms gi
 ### Map and loot
 
 - A world event has two levels. `level` is that of the event, which the game shows. The one that a player needs is the `COMBAT_LEVEL` in `requirements`, and is mostly lower.
-- In `territories.json`, `perHour` is what a territory makes without upgrades. It lists only what the territory makes. Wynncraft's own list also gives a `baseGeneration` above 0 for what it doesn't, and only `generation` is 0 there. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api-test.scyu.dev/docs), which web pages can read too. Both use the same names, so join them on `name`.
+- In `territories.json`, `perHour` is what a territory makes without upgrades. It lists only what the territory makes. Wynncraft's own list also gives a `baseGeneration` above 0 for what it doesn't, and only `generation` is 0 there. Who holds it isn't here, because that changes by the minute. Get the owners from [Wynncraft's own list](https://api.wynncraft.com/v3/guild/list/territory), or from `/territories/v1` of [our live API](https://api.wynnic.com/docs), which web pages can read too. Both use the same names, so join them on `name`.
 - In `pools.json`, `file` and `id` say where a reward is described. Some rewards have neither, such as keys, runes, powders, wards and emeralds, because Wynncraft doesn't list them as items. When Wynncraft sends a code and not a name, such as `MOUNT_FOOD heartyKibble2`, `name` is what the game shows, "Hearty Kibble II", and `code` keeps the code. Raids show the rewards for the highest level.
 
 ### Tables from Wynntils
@@ -223,7 +223,7 @@ Counted on 2026-12-26.
 | Bonuses of four sets that may be wrong: Corrupted, Snail, Spore and Toxic. Nobody has looked in the game | WynnBuilder has other numbers |
 | Names of 16 major IDs that are only on sets. Wynncraft gives just their ID | WynnBuilder's `majid.json`, except for `DUNERIDER` and `SLEET_SHIELD` |
 | The entrance of Orphion's Nexus of Light. It isn't among the markers | [Static-Storage](https://github.com/Wynntils/Static-Storage/blob/main/Reference/combat_mapfeatures.json): -732, 100, -6438 |
-| Who holds a territory now, and guilds in the month that isn't over yet | [Our live API](https://api-test.scyu.dev/docs) |
+| Who holds a territory now, and guilds in the month that isn't over yet | [Our live API](https://api.wynnic.com/docs) |
 
 Labels and units of bonuses come from what others wrote down from the game. We haven't compared them all with the game ourselves.
 

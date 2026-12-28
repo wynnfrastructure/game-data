@@ -15,7 +15,7 @@ The files are [MIT](#licence), except for [two tables with content from the wiki
 This shows every mythic bow with its level:
 
 ```js
-const address = 'https://data-test.scyu.dev'
+const address = 'https://data.wynnic.com'
 
 async function read(path) {
   const answer = await fetch(`${address}/${path}`)
@@ -36,7 +36,7 @@ It begins with "Az, level 74". In any other language it works the same way: get 
 
 ## Use the files
 
-[The docs](https://api-test.scyu.dev/docs#files) list every file with its fields, and explain addresses, names and rolls. You can also read the explanations [here on GitHub](USING.md).
+[The docs](https://api.wynnic.com/docs#files) list every file with its fields, and explain addresses, names and rolls. You can also read the explanations [here on GitHub](USING.md).
 
 ## Correct a mistake
 
@@ -100,12 +100,12 @@ git clone https://github.com/wynnic/game-data.git
 cd game-data
 npm ci
 npm run check                     # tests, and a look at every file and correction
-npm run collect-months -- public https://data-test.scyu.dev      # downloads the public months to the folder "public"
-npm run publish-to -- public https://data-test.scyu.dev          # copies everything else to it, and checks that no month is missing
+npm run collect-months -- public https://data.wynnic.com      # downloads the public months to the folder "public"
+npm run publish-to -- public https://data.wynnic.com          # copies everything else to it, and checks that no month is missing
 npx wrangler dev                  # serves that folder as Cloudflare would
 ```
 
-Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothing is published.
+Now use `http://127.0.0.1:8787` in place of `https://data.wynnic.com`. Nothing is published.
 
 `npm run generate` gets new data from Wynncraft. [MAINTAINING.md](MAINTAINING.md) explains that, and how the files are checked and published.
 

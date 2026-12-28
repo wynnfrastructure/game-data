@@ -278,7 +278,7 @@ test('the bare address leads to the docs, and the MIT licence is among the files
   const root = await temporaryFolder(context)
   await check(root, pebbles(100), MONDAY)
   const { read } = await published(context, root)
-  assert.equal(await read('_redirects'), '/ https://api-test.scyu.dev/docs#files 302\n')
+  assert.equal(await read('_redirects'), '/ https://api.wynnic.com/docs#files 302\n')
   const licence = await read('LICENSE.txt')
   assert.match(licence, /^MIT License\n/)
   assert.match(licence, /texts from the game in the files belong to Wynncraft/)

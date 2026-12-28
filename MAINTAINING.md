@@ -170,8 +170,8 @@ Leave the folders of the newer versions in `data/`. They stay public for tools t
 ## Publish
 
 ```sh
-npm run collect-months -- public https://data-test.scyu.dev
-npm run publish-to -- public https://data-test.scyu.dev
+npm run collect-months -- public https://data.wynnic.com
+npm run publish-to -- public https://data.wynnic.com
 ```
 
 The first command gets [the months](#the-months). The second copies the other files to the folder `public`, with the manifests and then the index last, so nobody is sent to a file that isn't there yet. It refuses to replace a version that is already there. Nothing is sent anywhere.

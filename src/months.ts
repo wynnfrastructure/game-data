@@ -7,7 +7,7 @@ import { INDEX } from './dataset-index.ts'
 import { Index, Month, MonthList } from './schemas.ts'
 import { format, sha256 } from './versions.ts'
 
-export const API = 'https://api-test.scyu.dev'
+export const API = 'https://api.wynnic.com'
 const FOLDER = 'months/v1'
 export const MONTHS = `${FOLDER}/${INDEX}`
 const FIRST = '2026-12'
