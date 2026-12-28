@@ -11,7 +11,7 @@ npm ci
 npm run generate            # or only some: npm run generate -- items loot
 ```
 
-This takes about 45 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing. With `--answers <folder>`, Wynncraft's answers are kept in that folder, and the next run with it uses them again.
+This takes about 50 seconds, because it leaves two seconds between requests. When nothing changed, it writes nothing. With `--answers <folder>`, the answers are kept in that folder, and the next run with it uses them again.
 
 New data goes in by itself, unless a check stops it:
 
@@ -21,17 +21,54 @@ New data goes in by itself, unless a check stops it:
 | A group in a file, such as mythic gear, or the rows that have some field, disappears or shrinks by 5%, if that is three rows or more. For loot: by half, if that is ten rewards or more | Waits for a person |
 | More than a quarter of a file is new or changed, or more than half when that is 10 rows or fewer. Not for loot, which rotates | Waits for a person |
 | A person went back to an older version, and hasn't accepted a newer one since | Waits for a person |
-| Wynncraft sends a field we don't know | Waits for a person |
+| Wynncraft or Wynntils sends a field we don't know | Waits for a person |
 | Something points at an item, set, ability or territory that doesn't exist, only one of two territories or abilities names the other as its neighbour, link or lock, or a reward is one we can't find and don't know, or has a code we can't read | Waits for a person |
 | Two pieces of gear give a different name or text for the same major ID | Waits for a person |
 | A bonus or an attack speed isn't in our tables, or the hits per second don't fit the average DPS of most weapons | Waits for a person |
 | More than 1 in 1,000 rolls don't follow the rule in USING.md, or a bonus runs from high to low on most gear without being a spell cost, or the other way round | Waits for a person |
 | A correction no longer fits: Wynncraft now sends our value, or a new one, or the row is gone | Waits until `corrections.json` is changed. `--accept` doesn't help |
-| An answer or a row has the wrong form, an ID is empty or there twice, or a file is empty | Blocked until the code or Wynncraft's answer is fixed |
+| An address is gone, an answer or a row has the wrong form, an ID is empty or there twice, or a file is empty | Blocked until the code or the answer is fixed |
 
-If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. USING.md gives that rule as well.
+If you looked and the change is right, run the same command with `--accept`. A field we don't know belongs in `src/wynncraft.ts`, `src/wynntils.ts` or `src/noncommercial.ts` first, a code we can't read in `src/rewards.ts`, and a bonus, an attack speed or a new rule for rolls in `src/bonuses.ts`. USING.md gives that rule as well.
 
 `npm run check` runs the tests and checks every published file and every correction. After a change to `src/schemas.ts`, run `npm run schemas`.
+
+## Tables from Wynntils
+
+The dataset `wynntils` is made from four files in the folder `Data-Storage` of [Static-Storage](https://github.com/Wynntils/Static-Storage/tree/main/Data-Storage). Each update reads them again, and the rules above are the same for them. The last good version stays public when a file is gone, has another form or gets smaller.
+
+They are a dataset of their own, so trouble there never holds back what comes from Wynncraft. The run still fails while `wynntils` is blocked, so that somebody looks.
+
+Food is listed there by kind and level, such as `PAPER` and 30, and [`src/wynntils.ts`](src/wynntils.ts) finds the material. When there is none, the update waits and names it.
+
+Static-Storage also has files that are not Wynntils' own work. Before you add one, read its history and the pull requests. These two only go into [`noncommercial`](#tables-that-are-not-mit):
+
+| File | Why |
+|---|---|
+| `item_obtain_v2.json` | Its maker says that it is [from the wiki](https://github.com/Wynntils/Static-Storage/pull/327#issuecomment-3342118030) |
+| `lootrun_tasks_named_v2.json` | Names were changed to those of the wiki, in [February 2025](https://github.com/Wynntils/Static-Storage/pull/229) and [January 2026](https://github.com/Wynntils/Static-Storage/pull/365) |
+
+Never take these, not even there:
+
+| File | Why not |
+|---|---|
+| `item_obtain.json` | Older, with links to pictures and wiki pages |
+| What `update_wynnbuilder_data.sh` and `update_wynnbuilder_custom_item_fields.sh` make | From WynnBuilder, under GPL-3.0 |
+
+## Tables that are not MIT
+
+The dataset `noncommercial` has what is from the wiki, whose licence is CC BY-NC-SA 4.0. [`src/noncommercial.ts`](src/noncommercial.ts) makes it, and it is updated like `wynntils`. The licence and the credit are in `license` and `credit` there. From these they go into the manifest, the index, the schemas, the types and `openapi.json`. [`data/noncommercial/LICENSE`](data/noncommercial/LICENSE) is published beside the files.
+
+Nothing from it may go into an MIT file, not even joined to a row there. The scripts and tests make sure of this:
+
+- No other dataset can look its rows up.
+- `openapi.json` has no example row of it.
+- A correction can't be about it, because `corrections.json` is MIT.
+- A link, or anything longer than 60 characters, in place of a name blocks the update. This keeps out pictures and texts of the wiki.
+
+Don't quote its rows in the docs either.
+
+An item that Wynncraft gives a source for is left out. When Wynncraft adds many sources at once, the table loses many rows, and the update waits for a person.
 
 ## Corrections
 
@@ -41,6 +78,31 @@ The README explains [how to add one](README.md#correct-a-mistake), and [`types/m
 - Only for a single wrong or missing fact. What follows from a rule, such as removing colour codes, belongs in `src/datasets.ts`.
 - When the entry to remove isn't copied exactly, only the next update notices. It then says that the correction can go.
 - A corrected name or text of a major ID on gear also changes `major-ids.json`. No other field follows by itself.
+
+## The history of items
+
+`npm run publish-to` makes `items/v1/history.json` each time, from two things:
+
+- `data/items/v1/earlier-history.json`: what happened before our first version. `src/import-history.ts` made it once, and no update writes it.
+- The `changelog.json` of every version in the manifest.
+
+Two fields of `changelog.json` are there for the history. `checkedAt` is the last time that Wynncraft still sent the version before, so a change came after that. `corrections` has our corrections in that version. When they differ between two versions, the history leaves out what only changed because of them.
+
+So a failed update can't damage older history, and a version that a person went back from isn't in it.
+
+`npm run check` compares the last value of each field in the earlier history with our first version. If they differ, nothing is published.
+
+When Wynncraft writes a field differently for many items at once, that isn't a change to the items. Add it to `leftOut` in `earlier-history.json`, with the files, the fields, the time and a reason. The next publish leaves it out, and the `changelog.json` of that version keeps it. Such an update mostly waits for a person anyway, because it changes more than a quarter of a file.
+
+To make the earlier history again, you need the Git history of both sources:
+
+```sh
+node src/import-history.ts <cdn.wynn.tools> <Static-Storage>
+```
+
+It writes the file anew, so entries that you added to `leftOut` by hand have to go in again.
+
+`data/items/v1/history-before-wynn-2.json` is published as it is. `src/import-older-history.ts` made it once from old answers of Wynncraft's API, which WynnData kept. It needs them in two folders, one for items and one for ingredients. Copies that WynnData completed by hand were not used.
 
 ## On GitHub
 
@@ -117,7 +179,7 @@ The workflow sends that folder to one Cloudflare Worker without code, which [`wr
 
 It also writes two files that [Cloudflare reads](https://developers.cloudflare.com/workers/static-assets/headers/) and doesn't serve:
 
-- `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 18 versions of each dataset and the newest 18 months are kept for a year. Older ones stay, but are asked for again each time.
+- `_headers` lets any website read the files, and tells caches to keep a version for a year and the index and manifests for five minutes. Cloudflare reads at most 100 rules, so only the newest 12 versions of each dataset and the newest 12 months are kept for a year. Older ones stay, but are asked for again each time.
 - `_redirects` leads the bare address to the docs.
 
 And it writes `openapi.json`, from the datasets, the schemas and the manifests. [`USING.md`](USING.md) is its introduction. The docs of the live API read it from the public address, and show it as "Data files". So a new file, field or version shows up there by itself. In `USING.md`, only link to full addresses, because the docs are on another one.

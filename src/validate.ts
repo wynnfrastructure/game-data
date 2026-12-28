@@ -1,6 +1,7 @@
 import { checkShape } from './checks.ts'
 import { CORRECTIONS, mistakesIn, readCorrections } from './corrections.ts'
 import { DATASETS, type Rows } from './datasets.ts'
+import { problemsInHistory } from './history.ts'
 import { damagedFiles, DATA, readCurrent } from './versions.ts'
 
 export async function problemsIn(root: string, datasets = DATASETS, list = CORRECTIONS): Promise<string[]> {
@@ -9,7 +10,11 @@ export async function problemsIn(root: string, datasets = DATASETS, list = CORRE
   for (const dataset of datasets) {
     const current = await readCurrent(root, dataset)
     if (!current) continue
-    const found = [...(await damagedFiles(root, dataset)), ...checkShape(dataset, current.rows).blocked]
+    const found = [
+      ...(await damagedFiles(root, dataset)),
+      ...checkShape(dataset, current.rows).blocked,
+      ...(await problemsInHistory(root, dataset)),
+    ]
     problems.push(...found.map((problem) => `${dataset.name}: ${problem}`))
     if (found.length === 0) sound.set(dataset.name, current.rows)
   }

@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { z } from 'zod'
-import { DATASETS } from './datasets.ts'
-import { Changelog, Correction, Index, Manifest, MonthList } from './schemas.ts'
+import { DATASETS, withCredit } from './datasets.ts'
+import { Changelog, Correction, History, Index, Manifest, MonthList } from './schemas.ts'
 
 type Schema = z.core.JSONSchema.JSONSchema
 
@@ -25,6 +25,7 @@ export function typeOf(schema: Schema, indent = ''): string {
   if (schema.$ref) return schema.$ref.split('/').at(-1) ?? 'unknown'
   if (schema.allOf?.length === 1) return typeOf(schema.allOf[0] as Schema, indent)
   if (schema.anyOf) return schema.anyOf.map((option) => typeOf(option as Schema, indent)).join(' | ')
+  if (schema.enum) return schema.enum.map((value) => `'${value}'`).join(' | ')
   if (schema.type === 'array') return `Array<${typeOf(schema.items as Schema, indent)}>`
   if (schema.type === 'object' && schema.properties) {
     const inner = `${indent}  `
@@ -42,12 +43,13 @@ export function typeOf(schema: Schema, indent = ''): string {
   return 'unknown'
 }
 
-function typesFile(schemas: z.ZodType[]): string {
+function typesFile(schemas: z.ZodType[], credit?: string): string {
   const named = Object.assign({}, ...schemas.map((schema) => jsonSchema(z.array(schema)).$defs)) as Record<string, Schema>
   const types = Object.entries(named)
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([name, schema]) => `${comment(schema, '')}export type ${name} = ${typeOf(schema)}\n`)
-  return `// SPDX-License-Identifier: MIT\n// Written by "npm run schemas". Change src/schemas.ts instead.\n\n${types.join('\n')}`
+  const ofData = credit ? `//\n// The licence above is for these types. For the data:\n// ${credit}\n` : ''
+  return `// SPDX-License-Identifier: MIT\n// Written by "npm run schemas". Change src/schemas.ts instead.\n${ofData}\n${types.join('\n')}`
 }
 
 /** Every schema and type file, by its path in the repository. */
@@ -64,10 +66,12 @@ export function schemaFiles(): Record<string, string> {
     'schemas/months/v1/index.schema.json': asFile(jsonSchema(MonthList)),
     'types/months-v1.d.ts': typesFile([MonthList]),
   }
-  for (const { name, version, files: dataFiles } of DATASETS) {
+  for (const { name, version, files: dataFiles, history, credit } of DATASETS) {
     for (const [file, { schema, about }] of Object.entries(dataFiles))
-      files[`schemas/${name}/${version}/${file}.schema.json`] = asFile(jsonSchema(z.array(schema).describe(about)))
-    files[`types/${name}-${version}.d.ts`] = typesFile(Object.values(dataFiles).map(({ schema }) => schema))
+      files[`schemas/${name}/${version}/${file}.schema.json`] = asFile(jsonSchema(z.array(schema).describe(withCredit(about, credit))))
+    if (history) files[`schemas/${name}/${version}/history.schema.json`] = asFile(jsonSchema(History))
+    const schemas = [...Object.values(dataFiles).map(({ schema }) => schema), ...(history ? [History] : [])]
+    files[`types/${name}-${version}.d.ts`] = typesFile(schemas, credit)
   }
   return files
 }

@@ -1,0 +1,2640 @@
+[
+  {
+    "file": "items/charms",
+    "id": "Charm of the Light",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  { "file": "items/charms", "id": "Charm of the Stone", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/charms", "id": "Charm of the Void", "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }] },
+  {
+    "file": "items/charms",
+    "id": "Charm of the Worm",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "A16-L31 Handheld Mortar",
+    "sources": [{ "type": "worldEvent", "name": "Decommissioned War Machines" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Aberrant Clock",
+    "sources": [{ "type": "timeTrial", "name": "Rush Around the Ruins" }]
+  },
+  { "file": "items/gear", "id": "Abiogenesis", "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }] },
+  { "file": "items/gear", "id": "Ablution", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "Abominator", "sources": [{ "type": "worldEvent", "name": "Territorial Trolls" }] },
+  { "file": "items/gear", "id": "Abyssal Amulet", "sources": [{ "type": "merchant", "name": "Lexdale" }] },
+  { "file": "items/gear", "id": "Abysso Galoshes", "sources": [{ "type": "quest", "name": "Beneath the Depths" }] },
+  { "file": "items/gear", "id": "Acidosis", "sources": [{ "type": "worldEvent", "name": "Pestilential Downpour" }] },
+  {
+    "file": "items/gear",
+    "id": "Act Break",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Adhered Plate", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Adherence", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  { "file": "items/gear", "id": "Aerolia Boots", "sources": [{ "type": "caveCompletion", "name": "Mossy Grotto" }] },
+  { "file": "items/gear", "id": "Aestival Solstice", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Afelis's Locket", "sources": [{ "type": "interaction", "name": "Afelis" }] },
+  {
+    "file": "items/gear",
+    "id": "Agglomerate Apex",
+    "sources": [{ "type": "worldEvent", "name": "Otherworldly Exhibition" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Alpenglow",
+    "sources": [{ "type": "caveCompletion", "name": "Ovine Spire" }, { "type": "mobDropRegion", "name": "Ovine Spire" }]
+  },
+  { "file": "items/gear", "id": "Altum Spatium", "sources": [{ "type": "quest", "name": "???" }] },
+  { "file": "items/gear", "id": "Amorphous", "sources": [{ "type": "worldEvent", "name": "Maar Ashpit" }] },
+  { "file": "items/gear", "id": "Amulet of Rejuvenation", "sources": [{ "type": "merchant", "name": "Aldorei Town" }] },
+  { "file": "items/gear", "id": "Anaklusmos", "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }] },
+  {
+    "file": "items/gear",
+    "id": "Ancient Jazerant",
+    "sources": [{ "type": "worldEvent", "name": "Improper Burial Rites" }, { "type": "worldEvent", "name": "Blazing Combustion" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Ancient Runic Relik",
+    "sources": [{ "type": "merchant", "name": "Temple of the Legends" }]
+  },
+  { "file": "items/gear", "id": "Angel Wing Shroud", "sources": [{ "type": "worldEvent", "name": "Risen Return" }] },
+  {
+    "file": "items/gear",
+    "id": "Animosity",
+    "sources": [
+      { "type": "worldEvent", "name": "Incomprehensible Cynosure" },
+      { "type": "worldEvent", "name": "Shapes in the Dark" },
+      { "type": "worldEvent", "name": "All Eyes on Me" },
+      { "type": "worldEvent", "name": "Pestilential Downpour" },
+      { "type": "worldEvent", "name": "Monument to Loss" }
+    ]
+  },
+  { "file": "items/gear", "id": "Antebellum", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/gear",
+    "id": "Antihero",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Anya's Penumbra", "sources": [{ "type": "discovery", "name": "Fate of the Olm" }] },
+  { "file": "items/gear", "id": "Aphorism", "sources": [{ "type": "worldEvent", "name": "Light Emissaries" }] },
+  {
+    "file": "items/gear",
+    "id": "Apotheosis",
+    "sources": [{ "type": "worldEvent", "name": "Light Emissaries" }, { "type": "worldEvent", "name": "Realmic Antigen" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Arctic Vixen's Pelt",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Arrester Pot", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  {
+    "file": "items/gear",
+    "id": "Arterial Spray",
+    "sources": [
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Canine Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" },
+      { "type": "worldEvent", "name": "Slimy Schism" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Ascendant Starwalkers",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Ashes", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  { "file": "items/gear", "id": "Avalanche", "sources": [{ "type": "quest", "name": "Fate of the Fallen" }] },
+  { "file": "items/gear", "id": "Average Golden Boots", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Average Golden Chestplate",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Average Golden Helmet",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Average Golden Leggings",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Aviform", "sources": [{ "type": "worldEvent", "name": "Enraged Eagle" }] },
+  { "file": "items/gear", "id": "Azotar", "sources": [{ "type": "dungeonMerchant", "name": "Galleon's Graveyard" }] },
+  { "file": "items/gear", "id": "Ba'al's Betrayal", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Babel",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Backbiter",
+    "sources": [
+      { "type": "worldEvent", "name": "Necromantic Site" },
+      { "type": "worldEvent", "name": "Risen Return" },
+      { "type": "worldEvent", "name": "Encroaching Misery" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bandit's Bangle",
+    "sources": [{ "type": "specificMobDrop", "name": "Emerald Knives Bandit" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bandit's Knuckle",
+    "sources": [{ "type": "specificMobDrop", "name": "Quicksand Carvers Bandit" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bandit's Locket",
+    "sources": [{ "type": "specificMobDrop", "name": "Sandstorm Vandals Leader Randall" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bandit's Ring",
+    "sources": [{ "type": "specificMobDrop", "name": "Shadow Spears Bandit" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bane",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  { "file": "items/gear", "id": "Bear Body", "sources": [{ "type": "merchant", "name": "The Bear Zoo" }] },
+  { "file": "items/gear", "id": "Bear Head", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Bear Mask", "sources": [{ "type": "merchant", "name": "The Bear Zoo" }] },
+  { "file": "items/gear", "id": "Beige Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Besieged Sanctum", "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }] },
+  {
+    "file": "items/gear",
+    "id": "Bifrost",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bitter Cold",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Black Ice", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Black Lily",
+    "sources": [
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  { "file": "items/gear", "id": "Black Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Black Skull",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Black Space", "sources": [{ "type": "worldEvent", "name": "Shapes in the Dark" }] },
+  { "file": "items/gear", "id": "Black Veil", "sources": [{ "type": "quest", "name": "The Maiden Tower" }] },
+  { "file": "items/gear", "id": "Black Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Blank Stare", "sources": [{ "type": "worldEvent", "name": "Ahms Monuments" }] },
+  {
+    "file": "items/gear",
+    "id": "Blazing Bangle",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Canine Ambush" }
+    ]
+  },
+  { "file": "items/gear", "id": "Blessing", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  {
+    "file": "items/gear",
+    "id": "Blighted Seraph",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }, { "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  { "file": "items/gear", "id": "Blissful Solace", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Blitzen", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Blob Monster Mask",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Blood Moon", "sources": [{ "type": "specificMobDrop", "name": "Werewolf" }] },
+  { "file": "items/gear", "id": "Blood-Tinted Necklace", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  {
+    "file": "items/gear",
+    "id": "Bloodbag",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  { "file": "items/gear", "id": "Bloodbath", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  {
+    "file": "items/gear",
+    "id": "Bloodied Chaps",
+    "sources": [
+      { "type": "worldEvent", "name": "Bowels of the Roots" },
+      { "type": "worldEvent", "name": "Encroaching Reanimation" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bloodied Wreath",
+    "sources": [
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Canine Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" }
+    ]
+  },
+  { "file": "items/gear", "id": "Blue Ornament", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Blue Team Boots", "sources": [{ "type": "merchant", "name": "North Lusuco" }] },
+  { "file": "items/gear", "id": "Blue Team Chestplate", "sources": [{ "type": "merchant", "name": "North Lusuco" }] },
+  { "file": "items/gear", "id": "Blue Team Helmet", "sources": [{ "type": "merchant", "name": "North Lusuco" }] },
+  { "file": "items/gear", "id": "Blue Team Leggings", "sources": [{ "type": "merchant", "name": "North Lusuco" }] },
+  { "file": "items/gear", "id": "Blue Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Blunt Force",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  { "file": "items/gear", "id": "Bob's Battle Chestplate", "sources": [{ "type": "quest", "name": "Bob's Lost Soul" }] },
+  {
+    "file": "items/gear",
+    "id": "Bob's Mythic Bow",
+    "sources": [{ "type": "merchant", "name": "Temple of the Legends" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bob's Mythic Daggers",
+    "sources": [{ "type": "merchant", "name": "Temple of the Legends" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bob's Mythic Spear",
+    "sources": [{ "type": "merchant", "name": "Temple of the Legends" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Bob's Mythic Wand",
+    "sources": [{ "type": "merchant", "name": "Temple of the Legends" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Boil Lance",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Destruction" }, { "type": "worldEvent", "name": "Dark Deacons" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Botched Experiment",
+    "sources": [{ "type": "worldEvent", "name": "Desperate Ambush" }]
+  },
+  { "file": "items/gear", "id": "Bovine Cuff", "sources": [{ "type": "specificMobDrop", "name": "Mooington" }] },
+  {
+    "file": "items/gear",
+    "id": "Brainbleed",
+    "sources": [
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" },
+      { "type": "worldEvent", "name": "Canine Ambush" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Brainy Beanie",
+    "sources": [
+      { "type": "worldEvent", "name": "Necromantic Site" },
+      { "type": "worldEvent", "name": "Risen Return" },
+      { "type": "worldEvent", "name": "Encroaching Misery" }
+    ]
+  },
+  { "file": "items/gear", "id": "Breathing Helmet I", "sources": [{ "type": "quest", "name": "Underwater" }] },
+  { "file": "items/gear", "id": "Breathing Helmet II", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  { "file": "items/gear", "id": "Brown Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Bugbite",
+    "sources": [
+      { "type": "worldEvent", "name": "Bowels of the Roots" },
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Improper Burial Rites" }
+    ]
+  },
+  { "file": "items/gear", "id": "Buoyant Balmorals", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Bush Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Calamaro's Bow", "sources": [{ "type": "merchant", "name": "Squid Village" }] },
+  { "file": "items/gear", "id": "Calamaro's Relik", "sources": [{ "type": "merchant", "name": "Squid Village" }] },
+  { "file": "items/gear", "id": "Calamaro's Spear", "sources": [{ "type": "merchant", "name": "Squid Village" }] },
+  { "file": "items/gear", "id": "Calamaro's Staff", "sources": [{ "type": "merchant", "name": "Squid Village" }] },
+  { "file": "items/gear", "id": "Calamaro's Sword", "sources": [{ "type": "merchant", "name": "Squid Village" }] },
+  { "file": "items/gear", "id": "Candy Cane", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Cannonade", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/gear", "id": "Captain's Razor", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  {
+    "file": "items/gear",
+    "id": "Carbon",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Arachnid Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" },
+      { "type": "worldEvent", "name": "Aeon Origin" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Carnage Agglomerate",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }, { "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  { "file": "items/gear", "id": "Catamaran", "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }] },
+  { "file": "items/gear", "id": "Cauterizer", "sources": [{ "type": "worldEvent", "name": "Encroaching Blaze" }] },
+  {
+    "file": "items/gear",
+    "id": "Cerberus",
+    "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }, { "type": "worldEvent", "name": "Infernal Caldera" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Ceremonial Skirt",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Cerid's Ingenuity",
+    "sources": [{ "type": "dungeon", "name": "Ice Barrows" }, { "type": "forgeryChest" }]
+  },
+  { "file": "items/gear", "id": "Cerulean Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Cessation",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Champion Boots", "sources": [{ "type": "quest", "name": "Tower of Ascension" }] },
+  { "file": "items/gear", "id": "Champion Chestplate", "sources": [{ "type": "quest", "name": "Tower of Ascension" }] },
+  { "file": "items/gear", "id": "Champion Helmet", "sources": [{ "type": "quest", "name": "Tower of Ascension" }] },
+  { "file": "items/gear", "id": "Champion Leggings", "sources": [{ "type": "quest", "name": "Tower of Ascension" }] },
+  {
+    "file": "items/gear",
+    "id": "Changeling's Chestplate",
+    "sources": [{ "type": "quest", "name": "General's Orders" }]
+  },
+  { "file": "items/gear", "id": "Charcoal", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Charity", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Chef Hamsey's Apron", "sources": [{ "type": "quest", "name": "Recipe For Disaster" }] },
+  { "file": "items/gear", "id": "Chipped Leather Boots", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Chipped Leather Cap", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Chipped Leather Pants", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Chipped Leather Tunic", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Cinders", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  {
+    "file": "items/gear",
+    "id": "Circlet of Silver Feathers",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Claws of Atypical Expanse",
+    "sources": [{ "type": "caveCompletion", "name": "Fire Swamp" }, { "type": "mobDropRegion", "name": "Fire Swamp" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Clearsight Spectacles",
+    "sources": [{ "type": "quest", "name": "Realm of Light IV - Finding the Light" }]
+  },
+  { "file": "items/gear", "id": "Climbing Helmet", "sources": [{ "type": "quest", "name": "Ice Nations" }] },
+  {
+    "file": "items/gear",
+    "id": "Cloak of Luminosity",
+    "sources": [{ "type": "quest", "name": "Realm of Light III - A Headless History" }]
+  },
+  { "file": "items/gear", "id": "Clock Amulet", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Clock Boots", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Clock Helm", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Clock Leggings", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Clock Mail", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Clockwork Ring", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Cnidarian Hellspawn",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Coal Cadaver",
+    "sources": [{ "type": "caveCompletion", "name": "Sink Hole" }, { "type": "mobDropRegion", "name": "Sink Hole" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Coeur Brise",
+    "sources": [{ "type": "caveCompletion", "name": "Lovers' Cavern" }, { "type": "mobDropRegion", "name": "Lovers' Cavern" }]
+  },
+  { "file": "items/gear", "id": "Comet", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Confused Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  { "file": "items/gear", "id": "Confusing Cap", "sources": [{ "type": "specificMobDrop", "name": "Confused Zombie" }] },
+  { "file": "items/gear", "id": "Conifer", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Contamination", "sources": [{ "type": "specificMobDrop", "name": "Jungle Fetishes" }] },
+  { "file": "items/gear", "id": "Contest Wynner Cap", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Cornucopia", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Corrupted Nii Shako",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Corrupted Witherhead's Bow",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  { "file": "items/gear", "id": "Cosmic Vest", "sources": [{ "type": "quest", "name": "???" }] },
+  { "file": "items/gear", "id": "Cosmic Visor", "sources": [{ "type": "quest", "name": "???" }] },
+  { "file": "items/gear", "id": "Cosmic Walkers", "sources": [{ "type": "quest", "name": "???" }] },
+  { "file": "items/gear", "id": "Cosmic Ward", "sources": [{ "type": "quest", "name": "???" }] },
+  { "file": "items/gear", "id": "Cracked Oak Bow", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Cracked Oak Dagger", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Cracked Oak Relik", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Cracked Oak Spear", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Cracked Oak Wand", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Creeper Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Cremation",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Crumbling Foundation",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }]
+  },
+  { "file": "items/gear", "id": "Crystal-Blend Pendant", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "Cupid", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Cursed Jackboots", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  { "file": "items/gear", "id": "Cypress Amber", "sources": [{ "type": "worldEvent", "name": "Maar Ashpit" }] },
+  { "file": "items/gear", "id": "Dancer", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Dark Diadem", "sources": [{ "type": "quest", "name": "The Dark Descent" }] },
+  {
+    "file": "items/gear",
+    "id": "Darksteel Centrifuge",
+    "sources": [
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  { "file": "items/gear", "id": "Dasher", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Death Grasp", "sources": [{ "type": "worldEvent", "name": "Shapes in the Dark" }] },
+  { "file": "items/gear", "id": "Decaybound Spindle", "sources": [{ "type": "worldEvent", "name": "Rogue Wyrmling" }] },
+  { "file": "items/gear", "id": "Deliverance", "sources": [{ "type": "worldEvent", "name": "Realmic Antigen" }] },
+  { "file": "items/gear", "id": "Delusion", "sources": [{ "type": "worldEvent", "name": "Shapes in the Dark" }] },
+  {
+    "file": "items/gear",
+    "id": "Demonio",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Depth",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Desert Cyclone",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Desert Sands", "sources": [{ "type": "worldEvent", "name": "Blazing Combustion" }] },
+  {
+    "file": "items/gear",
+    "id": "Desert Sepulcher",
+    "sources": [{ "type": "worldEvent", "name": "Improper Burial Rites" }]
+  },
+  { "file": "items/gear", "id": "Desert Stalker", "sources": [{ "type": "worldEvent", "name": "Failed Hunt" }] },
+  {
+    "file": "items/gear",
+    "id": "Desert Winds",
+    "sources": [{ "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Desert Wretch",
+    "sources": [{ "type": "worldEvent", "name": "Improper Burial Rites" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Desperate Facsimile",
+    "sources": [{ "type": "worldEvent", "name": "Despermech Occupation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Destructor",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  { "file": "items/gear", "id": "Detective's Ring", "sources": [{ "type": "quest", "name": "Murder Mystery" }] },
+  { "file": "items/gear", "id": "Diaconate", "sources": [{ "type": "worldEvent", "name": "Dark Deacons" }] },
+  {
+    "file": "items/gear",
+    "id": "Digested Corpse",
+    "sources": [{ "type": "specificMobDrop", "name": "Tribal Cannibals" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Disfigured Vessel",
+    "sources": [{ "type": "worldEvent", "name": "Unsettling Encounters" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Dissever",
+    "sources": [
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" },
+      { "type": "worldEvent", "name": "Canine Ambush" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Dodegar's Ultimate Weapon",
+    "sources": [{ "type": "quest", "name": "The Ultimate Weapon" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Dogfight",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Canine Ambush" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Dogun Sautoir",
+    "sources": [
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  { "file": "items/gear", "id": "Donner", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Doomed Journey",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Doomsday Omen", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  {
+    "file": "items/gear",
+    "id": "Double Vision",
+    "sources": [{ "type": "quest", "name": "Realm of Light V - The Realm of Light" }]
+  },
+  { "file": "items/gear", "id": "Douglas Fir", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Dragon Hide Plate", "sources": [{ "type": "quest", "name": "The Thanos Depository" }] },
+  {
+    "file": "items/gear",
+    "id": "Dragon's Eye Bracelet",
+    "sources": [{ "type": "quest", "name": "The Order of the Grook" }]
+  },
+  { "file": "items/gear", "id": "Dragster", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Draoi Fair", "sources": [{ "type": "quest", "name": "The Order of the Grook" }] },
+  { "file": "items/gear", "id": "Dull Ancient Helmet", "sources": [{ "type": "quest", "name": "Purple and Blue" }] },
+  {
+    "file": "items/gear",
+    "id": "Dwindled Knowledge",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Earthmover",
+    "sources": [{ "type": "worldEvent", "name": "Rogue Wyrmling" }, { "type": "worldEvent", "name": "Desperate Ambush" }]
+  },
+  { "file": "items/gear", "id": "Earthsky Eclipse", "sources": [{ "type": "worldEvent", "name": "Colossi Ingrain" }] },
+  { "file": "items/gear", "id": "Electro Mage's Boots", "sources": [{ "type": "quest", "name": "The Envoy Part II" }] },
+  { "file": "items/gear", "id": "Elemental Training Bow", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Elemental Training Dagger", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Elemental Training Relik", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Elemental Training Spear", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Elemental Training Wand", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Elf Cap", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Elf Pants", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Elf Robe", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Elf Shoes", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Elk's Hoof",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Emerald Knife",
+    "sources": [{ "type": "specificMobDrop", "name": "Emerald Knives Bandi" }]
+  },
+  { "file": "items/gear", "id": "Emerald-Tinted Charm", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  {
+    "file": "items/gear",
+    "id": "Empathy Purge",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Empowered Ancient Helmet",
+    "sources": [{ "type": "quest", "name": "Purple and Blue" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Ensa's Faith",
+    "sources": [
+      { "type": "dungeon", "name": "Corrupted Decrepit Sewers" },
+      { "type": "dungeon", "name": "Corrupted Infested Pit" },
+      { "type": "forgeryChest" }
+    ]
+  },
+  { "file": "items/gear", "id": "Entamyx", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  { "file": "items/gear", "id": "Ephemeris", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  {
+    "file": "items/gear",
+    "id": "Equinox Blossom",
+    "sources": [
+      { "type": "caveCompletion", "name": "Cave of the Seasons" },
+      { "type": "mobDropRegion", "name": "Cave of the Seasons" }
+    ]
+  },
+  { "file": "items/gear", "id": "Eradian Cuissards", "sources": [{ "type": "worldEvent", "name": "Maar Ashpit" }] },
+  { "file": "items/gear", "id": "Essren's Coat", "sources": [{ "type": "quest", "name": "Potion Making" }] },
+  {
+    "file": "items/gear",
+    "id": "Esteemed Bronze Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  { "file": "items/gear", "id": "Etiolation", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Evapar", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  { "file": "items/gear", "id": "Evergreen", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Factory Helmet", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Fantasy",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Fellowship", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Female Pirate Wig", "sources": [{ "type": "merchant", "name": "Ahmsord" }] },
+  {
+    "file": "items/gear",
+    "id": "Fiend",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Misery" },
+      { "type": "worldEvent", "name": "Risen Return" },
+      { "type": "worldEvent", "name": "Bowels of the Roots" }
+    ]
+  },
+  { "file": "items/gear", "id": "Fiery Bow", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Fiery Dagger", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Fiery Relik", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Fiery Spear", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Fiery Wand", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Fire Brand", "sources": [{ "type": "worldEvent", "name": "Encroaching Blaze" }] },
+  { "file": "items/gear", "id": "Fire Wire", "sources": [{ "type": "quest", "name": "From the Mountains" }] },
+  {
+    "file": "items/gear",
+    "id": "Firebird",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Firewood", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Firework", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "First Steps", "sources": [{ "type": "quest", "name": "Enzan's Brother" }] },
+  { "file": "items/gear", "id": "Flaming Wing", "sources": [{ "type": "worldEvent", "name": "Failed Hunt" }] },
+  {
+    "file": "items/gear",
+    "id": "Flawed Golden Chestplate",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Flawed Golden Leggings",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Flawed Leather Boots", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Flawed Leather Cap", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Flawless Chain Boots", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Flawless Chain Chestplate",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Flawless Chain Helmet",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Flawless Chain Leggings",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Foehn Wind", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  { "file": "items/gear", "id": "Fool's Errand", "sources": [{ "type": "miniboss", "name": "Fool Eater" }] },
+  { "file": "items/gear", "id": "Foreword", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Forlorn Pursuit",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Found Footage",
+    "sources": [{ "type": "worldEvent", "name": "Despermech Occupation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Fractured Lyre",
+    "sources": [{ "type": "worldEvent", "name": "Improper Burial Rites" }]
+  },
+  { "file": "items/gear", "id": "Frankincense", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Frigg's Vow",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Frost", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Frostburn", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Funambulist", "sources": [{ "type": "worldEvent", "name": "Failed Hunt" }] },
+  {
+    "file": "items/gear",
+    "id": "Future Shock Plating",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Fuunyet", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Gadgeteer",
+    "sources": [
+      { "type": "worldEvent", "name": "Despermech Occupation" },
+      { "type": "worldEvent", "name": "Decommissioned War Machines" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Gale's Sight",
+    "sources": [
+      { "type": "dungeon", "name": "Corrupted Infested Pit" },
+      { "type": "dungeon", "name": "Corrupted Lost Sanctuary" },
+      { "type": "forgeryChest" }
+    ]
+  },
+  { "file": "items/gear", "id": "Garland", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Generator Amulet", "sources": [{ "type": "quest", "name": "Heart of Llevigar" }] },
+  {
+    "file": "items/gear",
+    "id": "Geode Fluxplate",
+    "sources": [{ "type": "caveCompletion", "name": "Geodesic" }, { "type": "mobDropRegion", "name": "Geodesic" }]
+  },
+  { "file": "items/gear", "id": "Gernald's Amulet", "sources": [{ "type": "quest", "name": "Underice" }] },
+  { "file": "items/gear", "id": "Gert Boots", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Gert Bow", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Gert Hammer", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Gert Knife", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Gert Leggings", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Gert Relik", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  {
+    "file": "items/gear",
+    "id": "Gert Super Special Magic Ultistick",
+    "sources": [{ "type": "merchant", "name": "Gert Camp" }]
+  },
+  { "file": "items/gear", "id": "Gert Wand", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  {
+    "file": "items/gear",
+    "id": "Gerten Ritual Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part II" }]
+  },
+  { "file": "items/gear", "id": "Ghorme Ndaizma", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  { "file": "items/gear", "id": "Ghostly Quasar", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  {
+    "file": "items/gear",
+    "id": "Giant's Kneecap",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" },
+      { "type": "worldEvent", "name": "Bowels of the Roots" }
+    ]
+  },
+  { "file": "items/gear", "id": "Giant's Ring", "sources": [{ "type": "quest", "name": "The Bigger Picture" }] },
+  { "file": "items/gear", "id": "Gift of the Magi", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Glaciate", "sources": [{ "type": "quest", "name": "Frost Bite" }] },
+  {
+    "file": "items/gear",
+    "id": "Glaring Issue",
+    "sources": [
+      { "type": "worldEvent", "name": "Necromantic Site" },
+      { "type": "worldEvent", "name": "Corrupted Spring" },
+      { "type": "worldEvent", "name": "Encroaching Misery" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Glass Skin",
+    "sources": [
+      { "type": "worldEvent", "name": "Bowels of the Roots" },
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Gneiss Belt", "sources": [{ "type": "worldEvent", "name": "Ruff & Tumble" }] },
+  { "file": "items/gear", "id": "Gnome's Ring", "sources": [{ "type": "quest", "name": "The Bigger Picture" }] },
+  { "file": "items/gear", "id": "Gnomish Topper", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Goblin Arm Bracer", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin Cloak", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin Hex Focus", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin Hood", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin Luck Charm", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin Runners", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Goblin-Silver Ring", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Golem's Arm",
+    "sources": [{ "type": "merchant", "name": "Encroaching Destruction" }, { "type": "merchant", "name": "Corrupted Spring" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Goredrinker",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Grand Design", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Granitic Mettle", "sources": [{ "type": "worldEvent", "name": "Ruff & Tumble" }] },
+  { "file": "items/gear", "id": "Greatbird Eyrie", "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }] },
+  { "file": "items/gear", "id": "Greaves of Honor", "sources": [{ "type": "quest", "name": "An Iron Heart Part II" }] },
+  { "file": "items/gear", "id": "Green Ornament", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Green Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Grisly Gauntlet",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Encroaching Conflagration" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Guard's Garment",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" }
+    ]
+  },
+  { "file": "items/gear", "id": "Guard's Uniform", "sources": [{ "type": "quest", "name": "Forbidden Prison" }] },
+  { "file": "items/gear", "id": "Gysdep", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  {
+    "file": "items/gear",
+    "id": "H-209 Miniature Defibrillator",
+    "sources": [{ "type": "worldEvent", "name": "Decommissioned War Machines" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "H-215 Plasmatic Exograft",
+    "sources": [
+      { "type": "worldEvent", "name": "Despermech Occupation" },
+      { "type": "worldEvent", "name": "Decommissioned War Machines" }
+    ]
+  },
+  { "file": "items/gear", "id": "Halation", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Hallowynn Mask", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Hanafubuki", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  {
+    "file": "items/gear",
+    "id": "Happy Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  { "file": "items/gear", "id": "Harmstick", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Hearthkeeper", "sources": [{ "type": "event", "name": "bonfire" }] },
+  {
+    "file": "items/gear",
+    "id": "Hecatomb",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  { "file": "items/gear", "id": "Helios Lux", "sources": [{ "type": "worldEvent", "name": "Light Emissaries" }] },
+  { "file": "items/gear", "id": "Helmet of Legends", "sources": [{ "type": "quest", "name": "Temple of the Legends" }] },
+  { "file": "items/gear", "id": "Helmet of Shimmering Light", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Hembwal", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Herald of Ruin",
+    "sources": [{ "type": "worldEvent", "name": "Decommissioned War Machines" }]
+  },
+  { "file": "items/gear", "id": "Hero's Mask", "sources": [{ "type": "event", "name": "heroes" }] },
+  {
+    "file": "items/gear",
+    "id": "Hex-Master Anchor",
+    "sources": [{ "type": "caveCompletion", "name": "Hex Keep Gateway" }, { "type": "mobDropRegion", "name": "Hex Keep Gateway" }]
+  },
+  { "file": "items/gear", "id": "Hide of Gregg'r", "sources": [{ "type": "quest", "name": "Blazing Retribution" }] },
+  { "file": "items/gear", "id": "Hillich", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Hinterlands",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Holiday Spirit", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Hollow Virtue", "sources": [{ "type": "worldEvent", "name": "Realmic Antigen" }] },
+  { "file": "items/gear", "id": "Holly", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Hotline", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  { "file": "items/gear", "id": "Howler Hide", "sources": [{ "type": "specificMobDrop", "name": "Howler" }] },
+  { "file": "items/gear", "id": "Hue", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  {
+    "file": "items/gear",
+    "id": "Hungry Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Hydrogen",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Arachnid Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Hydrothermal",
+    "sources": [{ "type": "caveCompletion", "name": "Steamworks" }, { "type": "mobDropRegion", "name": "Steamworks" }]
+  },
+  { "file": "items/gear", "id": "Ice Fishing Spear", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Ice Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Ice Skates", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Ice-cold Robe",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Icicle", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Impossibility Threshold",
+    "sources": [{ "type": "worldEvent", "name": "Incomprehensible Cynosure" }]
+  },
+  { "file": "items/gear", "id": "Impure Morph-Gold", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Inclemency",
+    "sources": [
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Canine Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Inconceivably Deranged Paper Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  { "file": "items/gear", "id": "Indigo Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Infernus Aeterna",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }, { "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  { "file": "items/gear", "id": "Inmate Outfit", "sources": [{ "type": "quest", "name": "The Forbidden Prison" }] },
+  {
+    "file": "items/gear",
+    "id": "Inscrutable Illusion",
+    "sources": [{ "type": "worldEvent", "name": "Incomprehensible Cynosure" }]
+  },
+  { "file": "items/gear", "id": "Insignia", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/gear",
+    "id": "Intestine Lasso",
+    "sources": [{ "type": "worldEvent", "name": "Risen Return" }, { "type": "worldEvent", "name": "Encroaching Misery" }]
+  },
+  { "file": "items/gear", "id": "Iron Will", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  { "file": "items/gear", "id": "Isostasis", "sources": [{ "type": "worldEvent", "name": "Abandoned Sentinels" }] },
+  { "file": "items/gear", "id": "Isostatic Rebound", "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }] },
+  {
+    "file": "items/gear",
+    "id": "Jagged Bone Necklace",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  { "file": "items/gear", "id": "Jinxed Coif", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Joyous", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Jungle Rogue",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  { "file": "items/gear", "id": "Kaerynn's Body", "sources": [{ "type": "quest", "name": "Aldorei's Secret Part II" }] },
+  { "file": "items/gear", "id": "Kaerynn's Mind", "sources": [{ "type": "quest", "name": "Aldorei's Secret Part II" }] },
+  { "file": "items/gear", "id": "Kal Hei", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  { "file": "items/gear", "id": "Krampus", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Labyrinth", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  { "file": "items/gear", "id": "Lazarus' Brace", "sources": [{ "type": "quest", "name": "Lazarus Pit" }] },
+  {
+    "file": "items/gear",
+    "id": "Lingering Twilight",
+    "sources": [{ "type": "caveCompletion", "name": "Raiders' Hideout" }, { "type": "mobDropRegion", "name": "Raiders' Hideout" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Living Slime",
+    "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }, { "type": "worldEvent", "name": "A Burning Memory" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Lost Tales",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Lurking Peril", "sources": [{ "type": "worldEvent", "name": "Canine Ambush" }] },
+  {
+    "file": "items/gear",
+    "id": "Malevolent Urge",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Malicious Maw",
+    "sources": [{ "type": "worldEvent", "name": "Pestilential Downpour" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Mama Zomble's Memory",
+    "sources": [{ "type": "specificMobDrop", "name": "Mama Zomble" }]
+  },
+  { "file": "items/gear", "id": "Marrow-Tinted Necklace", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  {
+    "file": "items/gear",
+    "id": "Mask of the Dark Curse",
+    "sources": [{ "type": "specificMobDrop", "name": "Cursed Cultist" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Mask of the Dark Vexations",
+    "sources": [{ "type": "miniboss", "name": "Sacrificial Altar" }]
+  },
+  { "file": "items/gear", "id": "Mask of the Spirits", "sources": [{ "type": "event", "name": "spirits" }] },
+  { "file": "items/gear", "id": "Masterwork Aftershock", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Apocalypse", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Archangel", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Az", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Cataclysm", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Divzer", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Epoch", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Fatal", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Grandmother", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Grimtrap", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Guardian", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Idol", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Immolation", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Inferno", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Lament", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Nirvana", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Oblivion", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Olympic", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Pure", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Masterwork Singularity", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  {
+    "file": "items/gear",
+    "id": "Masterwork Stratiformis",
+    "sources": [{ "type": "merchant", "name": "Item Upgrader" }]
+  },
+  { "file": "items/gear", "id": "Masterwork Sunstar", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  {
+    "file": "items/gear",
+    "id": "Masterwork Thrundacrack",
+    "sources": [{ "type": "merchant", "name": "Item Upgrader" }]
+  },
+  { "file": "items/gear", "id": "Masterwork Warp", "sources": [{ "type": "merchant", "name": "Item Upgrader" }] },
+  { "file": "items/gear", "id": "Matryoshka Shell", "sources": [{ "type": "miniboss", "name": "Matryoshka Idol" }] },
+  { "file": "items/gear", "id": "Mazeweaver", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/gear", "id": "Mech Core", "sources": [{ "type": "quest", "name": "Desperate Metal" }] },
+  { "file": "items/gear", "id": "Megalophobia", "sources": [{ "type": "worldEvent", "name": "Lonely Islet" }] },
+  {
+    "file": "items/gear",
+    "id": "Mephistophelian",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Mesmerizing Madness",
+    "sources": [{ "type": "worldEvent", "name": "Incomprehensible Cynosure" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Mesoskeleton",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Blazing Combustion" }
+    ]
+  },
+  { "file": "items/gear", "id": "Metal Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Minokawa's Grasp", "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }] },
+  { "file": "items/gear", "id": "Mistletoe", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Molten Fleshmass",
+    "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }, { "type": "worldEvent", "name": "A Burning Memory" }]
+  },
+  { "file": "items/gear", "id": "Monsoon", "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }] },
+  { "file": "items/gear", "id": "Mould Breaker", "sources": [{ "type": "worldEvent", "name": "Rogue Wyrmling" }] },
+  { "file": "items/gear", "id": "Mud Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Mummy's Rag", "sources": [{ "type": "quest", "name": "Wrath of the Mummy" }] },
+  {
+    "file": "items/gear",
+    "id": "Mummy's Talisman",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Improper Burial Rites" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Mutilated Corpse",
+    "sources": [
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Myopia",
+    "sources": [{ "type": "caveCompletion", "name": "Eyeball Gauntlet" }, { "type": "mobDropRegion", "name": "Eyeball Gauntlet" }]
+  },
+  { "file": "items/gear", "id": "Myrrh", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Mystical Tags",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Nativitate", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Necklace of a Thousand Storms",
+    "sources": [{ "type": "discovery", "name": "Necklace Chamber" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Never-Ending Nightmare",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Nevermore",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Blazing Combustion" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Nightmare",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Nitrogen",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Arachnid Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" },
+      { "type": "worldEvent", "name": "Aeon Origin" }
+    ]
+  },
+  { "file": "items/gear", "id": "North Pole", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Nostalgia", "sources": [{ "type": "worldEvent", "name": "Aeon Origin" }] },
+  {
+    "file": "items/gear",
+    "id": "Novarupta",
+    "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }, { "type": "worldEvent", "name": "Infernal Caldera" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Nuclear Emesis",
+    "sources": [{ "type": "worldEvent", "name": "Pestilential Downpour" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Null Plating",
+    "sources": [{ "type": "worldEvent", "name": "Otherworldly Exhibition" }]
+  },
+  { "file": "items/gear", "id": "Oak Wood Bow", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Oak Wood Relik", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Oak Wood Shears", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Oak Wood Spear", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  { "file": "items/gear", "id": "Oak Wood Stick", "sources": [{ "type": "merchant", "name": "Ragni" }] },
+  {
+    "file": "items/gear",
+    "id": "Obsolescent Panoply",
+    "sources": [{ "type": "worldEvent", "name": "Abandoned Sentinels" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Ohms' Rage",
+    "sources": [{ "type": "dungeon", "name": "Undergrowth Ruins" }, { "type": "forgeryChest" }]
+  },
+  { "file": "items/gear", "id": "Olit Vaniek", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  { "file": "items/gear", "id": "Olux's Prized Bow", "sources": [{ "type": "merchant", "name": "Olux" }] },
+  { "file": "items/gear", "id": "Olux's Prized Dagger", "sources": [{ "type": "merchant", "name": "Olux" }] },
+  { "file": "items/gear", "id": "Olux's Prized Relik", "sources": [{ "type": "merchant", "name": "Olux" }] },
+  { "file": "items/gear", "id": "Olux's Prized Spear", "sources": [{ "type": "merchant", "name": "Olux" }] },
+  { "file": "items/gear", "id": "Olux's Prized Wand", "sources": [{ "type": "merchant", "name": "Olux" }] },
+  { "file": "items/gear", "id": "Ominous Wind", "sources": [{ "type": "quest", "name": "One Thousand Meters Under" }] },
+  {
+    "file": "items/gear",
+    "id": "Omnia Mors",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }, { "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Oni Helm",
+    "sources": [{ "type": "caveCompletion", "name": "Half Moon Island" }, { "type": "mobDropRegion", "name": "Half Moon Island" }]
+  },
+  { "file": "items/gear", "id": "Opium", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  { "file": "items/gear", "id": "Orange Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Orc Mask", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Ornate Shadow Cloud", "sources": [{ "type": "merchant", "name": "Lutho" }] },
+  { "file": "items/gear", "id": "Ornate Shadow Cover", "sources": [{ "type": "merchant", "name": "Lutho" }] },
+  { "file": "items/gear", "id": "Ornate Shadow Cowl", "sources": [{ "type": "merchant", "name": "Lutho" }] },
+  {
+    "file": "items/gear",
+    "id": "Outlandish Replica Face Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Pale Sun",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Paracausal",
+    "sources": [{ "type": "caveCompletion", "name": "Weirding Ring" }, { "type": "mobDropRegion", "name": "Weirding Ring" }]
+  },
+  { "file": "items/gear", "id": "Pareidolia", "sources": [{ "type": "worldEvent", "name": "All Eyes on Me" }] },
+  { "file": "items/gear", "id": "Paw", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Pendant of Prosperity", "sources": [{ "type": "quest", "name": "Fantastic Voyage" }] },
+  {
+    "file": "items/gear",
+    "id": "Perch of the Shrouded Sun",
+    "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Permafrosted Saxifrage",
+    "sources": [{ "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Phantasmal Hostage",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Phantasmal Remnants",
+    "sources": [{ "type": "worldEvent", "name": "Visit from Beyond" }]
+  },
+  { "file": "items/gear", "id": "Phlebotomy", "sources": [{ "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }] },
+  {
+    "file": "items/gear",
+    "id": "Phoenix Prince's Crown",
+    "sources": [{ "type": "discovery", "name": "Lost Avos City" }]
+  },
+  { "file": "items/gear", "id": "Photon", "sources": [{ "type": "quest", "name": "Realm of Light II - Taproot" }] },
+  { "file": "items/gear", "id": "Pine Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Pink Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Pirate Luck", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  { "file": "items/gear", "id": "Pirate Queen's Ring of Rubies", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Plain Glass Necklace", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "Poinsettia", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Polar Star", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Prancer", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Price of Life", "sources": [{ "type": "worldEvent", "name": "Visit from Beyond" }] },
+  { "file": "items/gear", "id": "Pride", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  {
+    "file": "items/gear",
+    "id": "Pristine Antiquity",
+    "sources": [{ "type": "worldEvent", "name": "Abandoned Sentinels" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Protector's Parable",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Psychomend Vest", "sources": [{ "type": "quest", "name": "Shattered Minds" }] },
+  {
+    "file": "items/gear",
+    "id": "Psychopomp's Pileus",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Pulse Storm", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Pumpkin Helmet", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Pure Diamond Chestplate",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Pure Iron Boots", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Pure Iron Helmet", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  { "file": "items/gear", "id": "Pure Iron Leggings", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Purified Helmet of the Legends",
+    "sources": [{ "type": "quest", "name": "Temple of the Legends" }]
+  },
+  { "file": "items/gear", "id": "Purity Filter", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Purple Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Pyroclastic Flow",
+    "sources": [
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  { "file": "items/gear", "id": "Quartron's Eye", "sources": [{ "type": "quest", "name": "Rise of the Quartron" }] },
+  {
+    "file": "items/gear",
+    "id": "Quicksand Crossers",
+    "sources": [{ "type": "specificMobDrop", "name": "Quicksand Carvers Bandit" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Quilted Carapace",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Radiation",
+    "sources": [{ "type": "caveCompletion", "name": "Azurite Island" }, { "type": "mobDropRegion", "name": "Azurite Island" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Radium",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Arachnid Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" },
+      { "type": "worldEvent", "name": "Aeon Origin" }
+    ]
+  },
+  { "file": "items/gear", "id": "Raging Wind", "sources": [{ "type": "quest", "name": "Beyond the Grave" }] },
+  { "file": "items/gear", "id": "Ragon's Bracelet", "sources": [{ "type": "quest", "name": "Elemental Exercise" }] },
+  {
+    "file": "items/gear",
+    "id": "Randall's Leg Plating",
+    "sources": [{ "type": "specificMobDrop", "name": "Sandstorm Vandals Leader Randals" }]
+  },
+  { "file": "items/gear", "id": "Rano Raraku", "sources": [{ "type": "worldEvent", "name": "Ahms Monuments" }] },
+  { "file": "items/gear", "id": "Red Ornament", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Red Team Boots", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Red Team Chestplate", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Red Team Helmet", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Red Team Leggings", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Red Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Refined Chainmail Helmet",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Refined Iron Boots", "sources": [{ "type": "unavailable", "name": "Discontinued" }] },
+  {
+    "file": "items/gear",
+    "id": "Refined Iron Chainmail",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Refined Iron Leggings",
+    "sources": [{ "type": "unavailable", "name": "Discontinued" }]
+  },
+  { "file": "items/gear", "id": "Reindeer Paws", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Reinforced Gert Chestplate", "sources": [{ "type": "merchant", "name": "Gert Camp" }] },
+  { "file": "items/gear", "id": "Reliquiae", "sources": [{ "type": "worldEvent", "name": "Abandoned Sentinels" }] },
+  {
+    "file": "items/gear",
+    "id": "Remikas' Authority",
+    "sources": [
+      { "type": "dungeon", "name": "Galleon's Graveyard" },
+      { "type": "dungeon", "name": "Galleon's Graveyard" },
+      { "type": "forgeryChest" }
+    ]
+  },
+  { "file": "items/gear", "id": "Renda Langit", "sources": [{ "type": "quest", "name": "The Order of the Grook" }] },
+  {
+    "file": "items/gear",
+    "id": "Replica Hallowynn Mask",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Repose", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Repurposed Vessels", "sources": [{ "type": "worldEvent", "name": "Ahms Monuments" }] },
+  { "file": "items/gear", "id": "Resolution", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/gear", "id": "Resonance", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  { "file": "items/gear", "id": "Restored Ancient Helmet", "sources": [{ "type": "quest", "name": "Purple and Blue" }] },
+  {
+    "file": "items/gear",
+    "id": "Revered Silver Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Rigor Mortis",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Slimy Schism" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Rime-Webbed Antlers",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Ring of Generosity", "sources": [{ "type": "quest", "name": "Memory Paranoia" }] },
+  { "file": "items/gear", "id": "Ring of Rubies", "sources": [{ "type": "quest", "name": "Flight in Distress" }] },
+  { "file": "items/gear", "id": "Roasted Chestnut", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Rock Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Royal Blazing Amulet", "sources": [{ "type": "merchant", "name": "Cinfras" }] },
+  { "file": "items/gear", "id": "Royal Cyclone Amulet", "sources": [{ "type": "merchant", "name": "Cinfras" }] },
+  { "file": "items/gear", "id": "Royal Dusty Amulet", "sources": [{ "type": "merchant", "name": "Cinfras" }] },
+  { "file": "items/gear", "id": "Royal Shocking Amulet", "sources": [{ "type": "merchant", "name": "Cinfras" }] },
+  { "file": "items/gear", "id": "Royal Stormy Amulet", "sources": [{ "type": "merchant", "name": "Cinfras" }] },
+  {
+    "file": "items/gear",
+    "id": "Runebound Chains",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Rusted Cog",
+    "sources": [
+      { "type": "worldEvent", "name": "Bowels of the Roots" },
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Rusty Sword", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  {
+    "file": "items/gear",
+    "id": "Rycar's Elation",
+    "sources": [{ "type": "dungeon", "name": "Galleon's Graveyard" }, { "type": "forgeryChest" }]
+  },
+  { "file": "items/gear", "id": "Sacred", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  {
+    "file": "items/gear",
+    "id": "Sad Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  { "file": "items/gear", "id": "Sailor's Charm", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Saint's Leggings", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Saint's Sandals", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Saint's Shawl", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Saint's Tunic", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Salt Crag", "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }] },
+  {
+    "file": "items/gear",
+    "id": "Sandshooter",
+    "sources": [{ "type": "specificMobDrop", "name": "Sandstorm Vandals Bandits" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Sandslasher",
+    "sources": [{ "type": "specificMobDrop", "name": "Sandstorm Vandals Bandits" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Sanguine Spaulder",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Bowels of the Roots" }
+    ]
+  },
+  { "file": "items/gear", "id": "Santa Boots", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Santa Earmuffs",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Santa Hat", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Santa's Coat", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Santa's Pants", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Scarab-Shelled Charm", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  {
+    "file": "items/gear",
+    "id": "Scared Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  { "file": "items/gear", "id": "Scarlet Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Schadenfreude", "sources": [{ "type": "worldEvent", "name": "Monument to Loss" }] },
+  { "file": "items/gear", "id": "Sclera Swathe", "sources": [{ "type": "worldEvent", "name": "All Eyes on Me" }] },
+  {
+    "file": "items/gear",
+    "id": "Scorched Antiquity",
+    "sources": [{ "type": "worldEvent", "name": "Infernal Caldera" }]
+  },
+  { "file": "items/gear", "id": "Scorched Feather", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Scrap Amalgam", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Scrooge", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Scumlord", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Sealight Prism", "sources": [{ "type": "worldEvent", "name": "Lonely Islet" }] },
+  { "file": "items/gear", "id": "Sealskin Parka", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Serpentine",
+    "sources": [{ "type": "caveCompletion", "name": "Naga Dugout" }, { "type": "mobDropRegion", "name": "Naga Dugout" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Serrae",
+    "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }, { "type": "worldEvent", "name": "Ahms Monuments" }]
+  },
+  { "file": "items/gear", "id": "Set Dagger", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Set Spear", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Sewer Slugger",
+    "sources": [{ "type": "caveCompletion", "name": "Sewer Herps" }, { "type": "mobDropRegion", "name": "Sewer Herps" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Shadow Spear",
+    "sources": [{ "type": "normalMobDrop" }, { "type": "lootChest", "name": "between level 28 and 36" }]
+  },
+  { "file": "items/gear", "id": "Shameful Greaves", "sources": [{ "type": "quest", "name": "An Iron Heart Part II" }] },
+  { "file": "items/gear", "id": "Shattered Horizon", "sources": [{ "type": "worldEvent", "name": "Colossi Ingrain" }] },
+  { "file": "items/gear", "id": "Sheet Ice", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Shining Spore", "sources": [{ "type": "worldEvent", "name": "Peculiar Grotto" }] },
+  { "file": "items/gear", "id": "Shiny Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Short Cutter", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Shredder Club", "sources": [{ "type": "worldEvent", "name": "Territorial Trolls" }] },
+  { "file": "items/gear", "id": "Silent Night", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Silicon",
+    "sources": [
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Arachnid Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" },
+      { "type": "worldEvent", "name": "Aeon Origin" }
+    ]
+  },
+  { "file": "items/gear", "id": "Silken Slippers", "sources": [{ "type": "worldEvent", "name": "Arachnid Ambush" }] },
+  { "file": "items/gear", "id": "Silver Short Spear", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Singed Regrets", "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }] },
+  { "file": "items/gear", "id": "Skeletal Legs", "sources": [{ "type": "quest", "name": "Pit of the Dead" }] },
+  { "file": "items/gear", "id": "Ski Mask", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Skien Boots", "sources": [{ "type": "mobDropRegion", "name": "Skien's Island" }] },
+  { "file": "items/gear", "id": "Skien Leggings", "sources": [{ "type": "mobDropRegion", "name": "Skien's Island" }] },
+  { "file": "items/gear", "id": "Skien's Fatigues", "sources": [{ "type": "mobDropRegion", "name": "Skien's Island" }] },
+  { "file": "items/gear", "id": "Sky Chef's Apron", "sources": [{ "type": "quest", "name": "Recipe For Disaster" }] },
+  { "file": "items/gear", "id": "Skysquawk", "sources": [{ "type": "worldEvent", "name": "Enraged Eagle" }] },
+  { "file": "items/gear", "id": "Sleet", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Sleigh Bell", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Sleigher", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Slimy Shako", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Sludge Slicer", "sources": [{ "type": "worldEvent", "name": "Slimy Schism" }] },
+  { "file": "items/gear", "id": "Slush Rush", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Smoldering Apron", "sources": [{ "type": "quest", "name": "Recipe For Disaster" }] },
+  { "file": "items/gear", "id": "Snow Shovel", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Snowdrift", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Snowflake", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Snowstorm", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Snowtread Boots",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Sodeta Boots", "sources": [{ "type": "quest", "name": "Lost Soles" }] },
+  {
+    "file": "items/gear",
+    "id": "Solar Sailers",
+    "sources": [{ "type": "caveCompletion", "name": "Sundial Sanctum" }, { "type": "mobDropRegion", "name": "Sundial Sanctum" }]
+  },
+  { "file": "items/gear", "id": "Solid Quartz Chestplate", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  {
+    "file": "items/gear",
+    "id": "Song of Solitude",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Soqueira", "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }] },
+  {
+    "file": "items/gear",
+    "id": "Sorrow",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  { "file": "items/gear", "id": "Sound Proof Earmuff", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Span of the Starfield",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Sparks", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  { "file": "items/gear", "id": "Spearmint", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Spider Leg Suit",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Spiketop", "sources": [{ "type": "discovery", "name": "Far From the Roots" }] },
+  {
+    "file": "items/gear",
+    "id": "Spinal Estoc",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Canine Ambush" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" }
+    ]
+  },
+  { "file": "items/gear", "id": "Splinter", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Splintered Dawn", "sources": [{ "type": "worldEvent", "name": "Colossi Ingrain" }] },
+  {
+    "file": "items/gear",
+    "id": "Spring-Coiled Cataphract",
+    "sources": [{ "type": "worldEvent", "name": "Despermech Occupation" }]
+  },
+  { "file": "items/gear", "id": "Squid's Heart", "sources": [{ "type": "worldEvent", "name": "Lonely Islet" }] },
+  {
+    "file": "items/gear",
+    "id": "Staff of the Dark Vexations",
+    "sources": [{ "type": "miniboss", "name": "Sacrificial Altar" }]
+  },
+  { "file": "items/gear", "id": "Stifling Spores", "sources": [{ "type": "worldEvent", "name": "Peculiar Grotto" }] },
+  { "file": "items/gear", "id": "Sting-Glass Necklace", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "Stonebreaker", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  { "file": "items/gear", "id": "Stronghold", "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }] },
+  {
+    "file": "items/gear",
+    "id": "Substratum",
+    "sources": [
+      { "type": "worldEvent", "name": "Colossi Ingrain" },
+      { "type": "worldEvent", "name": "Enraged Eagle" },
+      { "type": "worldEvent", "name": "Ruff & Tumble" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Sulfur Expulser",
+    "sources": [{ "type": "worldEvent", "name": "Pestilential Downpour" }]
+  },
+  { "file": "items/gear", "id": "Summer Rays", "sources": [{ "type": "event", "name": "bonfire" }] },
+  { "file": "items/gear", "id": "Sunblight Boots", "sources": [{ "type": "quest", "name": "Aldorei's Secret Part I" }] },
+  { "file": "items/gear", "id": "Sunburnt", "sources": [{ "type": "event", "name": "bonfire" }] },
+  {
+    "file": "items/gear",
+    "id": "Surprised Gert Mask",
+    "sources": [{ "type": "quest", "name": "Hunger of the Gerts Part I" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Suspended Soliloquy",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Swashbuckler's Brogues",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Sweeping Majesty",
+    "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }, { "type": "worldEvent", "name": "Ahms Monuments" }]
+  },
+  { "file": "items/gear", "id": "Sweet Memories", "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }] },
+  { "file": "items/gear", "id": "Syncope", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  {
+    "file": "items/gear",
+    "id": "Taciturn",
+    "sources": [
+      { "type": "worldEvent", "name": "Incomprehensible Cynosure" },
+      { "type": "worldEvent", "name": "Shapes in the Dark" },
+      { "type": "worldEvent", "name": "All Eyes on Me" },
+      { "type": "worldEvent", "name": "Pestilential Downpour" },
+      { "type": "worldEvent", "name": "Monument to Loss" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Tainted Ruby",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Failed Hunt" },
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Blazing Combustion" }
+    ]
+  },
+  { "file": "items/gear", "id": "Takeoff", "sources": [{ "type": "worldEvent", "name": "Enraged Eagle" }] },
+  { "file": "items/gear", "id": "Tear of Pirate Cove", "sources": [{ "type": "merchant", "name": "Pirate Cove" }] },
+  { "file": "items/gear", "id": "Tearing Seam", "sources": [{ "type": "merchant", "name": "Goblin Village" }] },
+  { "file": "items/gear", "id": "Tendril Talon", "sources": [{ "type": "worldEvent", "name": "Monument to Loss" }] },
+  { "file": "items/gear", "id": "Tentacle Whip", "sources": [{ "type": "worldEvent", "name": "Lonely Islet" }] },
+  {
+    "file": "items/gear",
+    "id": "Terminal Velocity",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }, { "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Tessera-laden Moccasins",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Thaw", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "The Extinguished",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "The Hearth", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "The Incomprehensible",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "The Juggernaut",
+    "sources": [{ "type": "specificMobDrop", "name": "Shadow Spears Juggernaut" }]
+  },
+  { "file": "items/gear", "id": "The Master's Gi", "sources": [{ "type": "quest", "name": "Enter the Dojo" }] },
+  { "file": "items/gear", "id": "The Queen's Headpiece", "sources": [{ "type": "quest", "name": "Royal Trials" }] },
+  { "file": "items/gear", "id": "The Scavenged", "sources": [{ "type": "worldEvent", "name": "Canine Ambush" }] },
+  { "file": "items/gear", "id": "The Siren's Call", "sources": [{ "type": "quest", "name": "Hollow Serenity" }] },
+  {
+    "file": "items/gear",
+    "id": "The Swarm",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "The Swordfish", "sources": [{ "type": "worldEvent", "name": "Tainted Shoreline" }] },
+  { "file": "items/gear", "id": "Thoracic", "sources": [{ "type": "quest", "name": "The Sewers of Ragni" }] },
+  { "file": "items/gear", "id": "Time Ring", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Timeworn Tassets",
+    "sources": [{ "type": "worldEvent", "name": "Shattered Roosts" }, { "type": "worldEvent", "name": "Ahms Monuments" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Tisaun's Valor",
+    "sources": [
+      { "type": "dungeon", "name": "Corrupted Sand-Swept Tomb" },
+      { "type": "dungeon", "name": "Corrupted Ice Barrows" },
+      { "type": "dungeon", "name": "Fallen Factory" },
+      { "type": "forgeryChest" }
+    ]
+  },
+  {
+    "file": "items/gear",
+    "id": "Titanium Grievers",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Titanomachia", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/gear", "id": "Toy Maker", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Traitor", "sources": [{ "type": "merchant", "name": "Llevigar" }] },
+  { "file": "items/gear", "id": "Trance", "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }] },
+  {
+    "file": "items/gear",
+    "id": "Transplanted Psyche",
+    "sources": [{ "type": "worldEvent", "name": "Otherworldly Exhibition" }]
+  },
+  { "file": "items/gear", "id": "Traumerei", "sources": [{ "type": "worldEvent", "name": "Realmic Antigen" }] },
+  {
+    "file": "items/gear",
+    "id": "Treachery",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Failed Hunt" }
+    ]
+  },
+  { "file": "items/gear", "id": "Treasure Boots", "sources": [{ "type": "quest", "name": "Underwater" }] },
+  {
+    "file": "items/gear",
+    "id": "Treasured Diamond Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  { "file": "items/gear", "id": "Treat", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Trick", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Triple Point", "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }] },
+  { "file": "items/gear", "id": "Troll Toes", "sources": [{ "type": "worldEvent", "name": "Territorial Trolls" }] },
+  { "file": "items/gear", "id": "Troms Kid Badge", "sources": [{ "type": "quest", "name": "Out of my Mind" }] },
+  { "file": "items/gear", "id": "Tungsten", "sources": [{ "type": "merchant", "name": "Maex" }] },
+  { "file": "items/gear", "id": "Ultramarine Belt", "sources": [{ "type": "environment", "name": "Seavale Reef" }] },
+  { "file": "items/gear", "id": "Ultramarine Boots", "sources": [{ "type": "environment", "name": "Seavale Reef" }] },
+  { "file": "items/gear", "id": "Ultramarine Cape", "sources": [{ "type": "environment", "name": "Seavale Reef" }] },
+  { "file": "items/gear", "id": "Ultramarine Crown", "sources": [{ "type": "environment", "name": "Seavale Reef" }] },
+  { "file": "items/gear", "id": "Uncanny Mirage", "sources": [{ "type": "worldEvent", "name": "Aeon Origin" }] },
+  {
+    "file": "items/gear",
+    "id": "Unsung",
+    "sources": [{ "type": "event", "name": "heroes" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Untimely Demise",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Upgraded Orc Mask", "sources": [{ "type": "quest", "name": "All Roads to Peace" }] },
+  {
+    "file": "items/gear",
+    "id": "Valse Vaincue",
+    "sources": [{ "type": "event", "name": "spirits" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Vandalizer",
+    "sources": [{ "type": "specificMobDrop", "name": "Sandstorm Vandals Leader Randall" }]
+  },
+  { "file": "items/gear", "id": "Vapor Fang", "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }] },
+  { "file": "items/gear", "id": "Veekhat's Horns", "sources": [{ "type": "quest", "name": "Cowfusion" }] },
+  { "file": "items/gear", "id": "Veekhat's Udders", "sources": [{ "type": "quest", "name": "Cowfusion" }] },
+  { "file": "items/gear", "id": "Vei Haon", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Venerated Gold Mask of Legendary Victory",
+    "sources": [{ "type": "merchant", "name": "Legendary Island" }]
+  },
+  { "file": "items/gear", "id": "Vindicator", "sources": [{ "type": "quest", "name": "The Mercenary" }] },
+  {
+    "file": "items/gear",
+    "id": "Viscera Burst",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Vixen", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Void",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Void Scavenger's Brace",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Void-Drenched Bauble",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Voidglass Cloak",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Voidglass Crown",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Voidglass Greaves",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Voidglass Striders",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Voidstone Arpes", "sources": [{ "type": "merchant", "name": "Void Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Voidstone Capelet",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Voidstone Elrik", "sources": [{ "type": "merchant", "name": "Void Village" }] },
+  { "file": "items/gear", "id": "Voidstone Esbald", "sources": [{ "type": "merchant", "name": "Void Village" }] },
+  { "file": "items/gear", "id": "Voidstone Lensing", "sources": [{ "type": "merchant", "name": "Void Village" }] },
+  { "file": "items/gear", "id": "Voidstone Recteps", "sources": [{ "type": "merchant", "name": "Void Village" }] },
+  {
+    "file": "items/gear",
+    "id": "Voidwarped Wrappings",
+    "sources": [{ "type": "tinkering", "name": "Scavenger's Workshop" }]
+  },
+  { "file": "items/gear", "id": "Waist Apron", "sources": [{ "type": "quest", "name": "Cook Assistant" }] },
+  {
+    "file": "items/gear",
+    "id": "Wall Breaker",
+    "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Decrepit Sewers" }]
+  },
+  { "file": "items/gear", "id": "Warden", "sources": [{ "type": "worldEvent", "name": "Unsettling Encounters" }] },
+  { "file": "items/gear", "id": "Warming Heart", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Warsong",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/gear", "id": "Watch Bracelet", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/gear",
+    "id": "Watchman's Vendetta",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/gear",
+    "id": "Water Lily",
+    "sources": [{ "type": "caveCompletion", "name": "Lily Pad Parkour" }, { "type": "mobDropRegion", "name": "Lily Pad Parkour" }]
+  },
+  { "file": "items/gear", "id": "Water Mask", "sources": [{ "type": "merchant", "name": "Ravine Village" }] },
+  { "file": "items/gear", "id": "Webbed Glass Charm", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "White Craftmas", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "White Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Widow", "sources": [{ "type": "dungeonMerchant", "name": "Corrupted Infested Pit" }] },
+  { "file": "items/gear", "id": "Windborne", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/gear",
+    "id": "Winter Solstice",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Wipe", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Wishing Star", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Withstand", "sources": [{ "type": "worldEvent", "name": "Monument to Loss" }] },
+  {
+    "file": "items/gear",
+    "id": "Woebegone",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Ablation" }, { "type": "worldEvent", "name": "Canine Ambush" }]
+  },
+  { "file": "items/gear", "id": "Wooly Cap", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Wreathbound Boots",
+    "sources": [{ "type": "event", "name": "blizzard" }, { "type": "merchant", "name": "Isles of Fiction" }]
+  },
+  { "file": "items/gear", "id": "Wybel Paw", "sources": [{ "type": "merchant", "name": "Almuj" }] },
+  { "file": "items/gear", "id": "Wynnter Fair 2016 Souvenir", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Wynnter Fair 2017 Souvenir", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Wynnter Scarf", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Wynnterfest 2016 Souvenir", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Yellow Ornament", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Yellow Wynnter Sweater", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/gear", "id": "Yuletide", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  { "file": "items/gear", "id": "Zawah Jed", "sources": [{ "type": "merchant", "name": "Entamis Village" }] },
+  { "file": "items/gear", "id": "Zenith", "sources": [{ "type": "merchant", "name": "Isles of Fiction" }] },
+  {
+    "file": "items/gear",
+    "id": "Zombie Eye Pendant",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Reanimation" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Amber-Encased Fleris",
+    "sources": [{ "type": "gathering", "name": "Flersisi Tree" }, { "type": "gathering", "name": "Flerisi Trunk" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Ancient Scripture",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Ancient Spring Water",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Angler's Light",
+    "sources": [{ "type": "gathering", "name": "Abyssal Matter" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Antler Fragment",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  { "file": "items/ingredients", "id": "Assorted Seeds", "sources": [{ "type": "environment", "name": "Bird Flock" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Bamboo",
+    "sources": [{ "type": "gathering", "name": "Bamboo" }, { "type": "lootChest" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Big Carapace",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  { "file": "items/ingredients", "id": "Big Jawbreaker", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Bioluminescent Blood",
+    "sources": [{ "type": "gathering", "name": "Abyssal Matter" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Bioluminescent Moss",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Blueshift Beacon",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Broken Fiddle",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  { "file": "items/ingredients", "id": "Candy Button", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Canned Sardines",
+    "sources": [{ "type": "worldEvent", "name": "Swashbuckling Brawl" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Charcoal Lump",
+    "sources": [
+      { "type": "gathering", "name": "Flersisi Tree" },
+      { "type": "gathering", "name": "Flerisi Trunk" },
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Chunky Ash", "sources": [{ "type": "gathering", "name": "Flerisi Tree" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Claw of Demise",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  { "file": "items/ingredients", "id": "Cleaned Saccharum", "sources": [{ "type": "unavailable" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Cloudtwine",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  { "file": "items/ingredients", "id": "Cocoa Caps", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  { "file": "items/ingredients", "id": "Contraband Absinthe", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Contraband Hibiscus", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Contraband Miracle Berry",
+    "sources": [{ "type": "merchant", "name": "Rymek" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Corrupted Metal Scrap",
+    "sources": [
+      { "type": "worldEvent", "name": "Encroaching Conflagration" },
+      { "type": "worldEvent", "name": "Blazing Combustion" },
+      { "type": "worldEvent", "name": "Encroaching Ablation" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Cultist Ashes", "sources": [{ "type": "worldEvent", "name": "Dark Deacons" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Cystic Lard",
+    "sources": [{ "type": "gathering", "name": "Larbonic Geode" }, { "type": "lootChest" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Deepborn Scavenger",
+    "sources": [{ "type": "gathering", "name": "Abyssal Matter" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Dernic Hydroid",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Dernic Sludgebomb",
+    "sources": [{ "type": "worldEvent", "name": "Monument to Loss" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Devilish Delight",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Extinction" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Dizzying Void",
+    "sources": [
+      { "type": "worldEvent", "name": "Incomprehensible Cynosure" },
+      { "type": "worldEvent", "name": "Shapes in the Dark" },
+      { "type": "worldEvent", "name": "Monument to Loss" },
+      { "type": "worldEvent", "name": "Otherworldly Exhibition" }
+    ]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Dogun Alert Sigil",
+    "sources": [{ "type": "raid", "name": "The Canyon Colossus" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Electromagnetic Shield Plating",
+    "sources": [{ "type": "worldEvent", "name": "Decommissioned War Machines" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Epipelagic Eye",
+    "sources": [{ "type": "gathering", "name": "Abyssal Matter" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Essence of Dissolution",
+    "sources": [{ "type": "gathering", "name": "Voidgloom" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Extremely Dense Pebble",
+    "sources": [{ "type": "raid", "name": "The Canyon Colossus" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Extremophile Pelt",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  { "file": "items/ingredients", "id": "Familiar Essence", "sources": [{ "type": "quest", "name": "Deja Vu Quest" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Fathomflooded Flesh",
+    "sources": [{ "type": "gathering", "name": "Abyssal Matter" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Fissured Tablet",
+    "sources": [{ "type": "raid", "name": "The Canyon Colossus" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Flerisi Bark",
+    "sources": [{ "type": "gathering", "name": "Flerisi Tree" }, { "type": "gathering", "name": "Flerisi Trunk" }]
+  },
+  { "file": "items/ingredients", "id": "Fleshbark", "sources": [{ "type": "worldEvent", "name": "All Eyes on Me" }] },
+  { "file": "items/ingredients", "id": "Float Stone", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Fluid Light",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Forsaken Catalyst",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Frenetic Heart",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Generator Chip",
+    "sources": [{ "type": "quest", "name": "Forbidden Prison" }, { "type": "lootChest" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Giant Petal",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Giant Sword Shard",
+    "sources": [{ "type": "raid", "name": "The Canyon Colossus" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Grootslang Fin",
+    "sources": [{ "type": "worldEvent", "name": "Rogue Wyrmling" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Helio Wing",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Ice Cream Sandwich",
+    "sources": [{ "type": "merchant", "name": "Letvus Airbase" }]
+  },
+  { "file": "items/ingredients", "id": "Ice Fishing Bait", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  { "file": "items/ingredients", "id": "Ice Fishing Hook", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  { "file": "items/ingredients", "id": "Ice Fishing Net", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  { "file": "items/ingredients", "id": "Ice Fishing Twine", "sources": [{ "type": "merchant", "name": "Nesaak" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Igneous Thread",
+    "sources": [{ "type": "gathering", "name": "Flerisi Tree" }, { "type": "gathering", "name": "Flerisi Tunk" }]
+  },
+  { "file": "items/ingredients", "id": "Illicit Hemlock", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Illicit Quince", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Illicit Tingflower", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Illicit Whitethorn", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Illicit Yarrow", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Impure Nullity", "sources": [{ "type": "gathering", "name": "Voidgloom" }] },
+  { "file": "items/ingredients", "id": "Inactive Rune", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Infernal Antifreeze",
+    "sources": [{ "type": "worldEvent", "name": "Bubbling Terrace" }, { "type": "worldEvent", "name": "Infernal Caldera" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Inverted Grotesque",
+    "sources": [{ "type": "worldEvent", "name": "Otherworldly Exhibition" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Jagged Icicle",
+    "sources": [{ "type": "worldEvent", "name": "Canine Ambush" }, { "type": "worldEvent", "name": "Encroaching Ablation" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Je Ne Sais Quoi",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  { "file": "items/ingredients", "id": "Jewel of Sin", "sources": [{ "type": "raid", "name": "The Wartorn Palace" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Larbonic Sheddings",
+    "sources": [{ "type": "specificMobDrop", "name": "Larbonic Canker" }, { "type": "lootChest" }]
+  },
+  { "file": "items/ingredients", "id": "Letvus Delight", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  { "file": "items/ingredients", "id": "Licorice Ropes", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Manifestation of Agony",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Marble Statuette",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Memory Dye",
+    "sources": [{ "type": "worldEvent", "name": "Visit from Beyond" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Migratory Coconut",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Moldy Wrapping",
+    "sources": [
+      { "type": "worldEvent", "name": "Improper Burial Rites" },
+      { "type": "worldEvent", "name": "Blood-Encrusted Mastaba" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Moth Antennae", "sources": [{ "type": "raid", "name": "The Wartorn Palace" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Mulched Devil Wurst",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  { "file": "items/ingredients", "id": "Mural Shard", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Negative Rafflesia",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Neon Seawater",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Obsidian Shards",
+    "sources": [
+      { "type": "gathering", "name": "Flerisi Tree" },
+      { "type": "gathering", "name": "Flerisi Trunk" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Parasitic Chitin",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  { "file": "items/ingredients", "id": "Peculiar Oddity", "sources": [{ "type": "gathering", "name": "Voidgloom" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Photophobic Kelp",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Potato",
+    "sources": [
+      { "type": "merchant", "name": "Bremminglar" },
+      { "type": "merchant", "name": "Rymek" },
+      { "type": "merchant", "name": "Thanos" },
+      { "type": "worldEvent", "name": "Haywire Defender" },
+      { "type": "worldEvent", "name": "Approaching Raid" },
+      { "type": "worldEvent", "name": "Skittering Spiders" },
+      { "type": "worldEvent", "name": "Overtaken Farm" },
+      { "type": "worldEvent", "name": "Encroaching Blaze" },
+      { "type": "worldEvent", "name": "Dark Deacons" },
+      { "type": "worldEvent", "name": "Aeon Origin" },
+      { "type": "lootChest" }
+    ]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Pride of the Heights",
+    "sources": [
+      { "type": "merchant", "name": "Maex" },
+      { "type": "worldEvent", "name": "Bubbling Terrace" },
+      { "type": "worldEvent", "name": "Infernal Caldera" },
+      { "type": "worldEvent", "name": "Maar Ashpit" }
+    ]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Prized Feather",
+    "sources": [
+      { "type": "worldEvent", "name": "Territorial Trolls" },
+      { "type": "worldEvent", "name": "Colossi Ingrain" },
+      { "type": "worldEvent", "name": "Enraged Eagle" },
+      { "type": "worldEvent", "name": "Ruff & Tumble" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Psionic Quill", "sources": [{ "type": "gathering", "name": "Voidgloom" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Psych Starfruit",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Purest Prism",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Quality Stackpeak Egg",
+    "sources": [{ "type": "interaction", "name": "Stackpeak Hawk nests" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Radioactive Soil",
+    "sources": [{ "type": "worldEvent", "name": "Biohazardous Bloom World Event" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Rejected Geode",
+    "sources": [{ "type": "gathering", "name": "Larbonic Geode" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Remnant of the Ruined",
+    "sources": [{ "type": "gathering", "name": "Voidgloom" }]
+  },
+  { "file": "items/ingredients", "id": "Rocky Spirit", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Rototilled Soil",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Rusted Operating Scissors",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Scorching Horn",
+    "sources": [{ "type": "worldEvent", "name": "Prelude to Annihilation" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Scoria Pollen",
+    "sources": [{ "type": "worldEvent", "name": "Corrupted Spring" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Searing Heartwood",
+    "sources": [{ "type": "gathering", "name": "Flerisi Tree" }, { "type": "gathering", "name": "Flerisi Trunk" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Secret Herb",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Sentient Magmatic Gem",
+    "sources": [{ "type": "worldEvent", "name": "Encroaching Conflagration" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Shattered Memory Shard",
+    "sources": [{ "type": "quest", "name": "Recover the Past" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Shiny Gravel",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  { "file": "items/ingredients", "id": "Skeleton Key", "sources": [{ "type": "lootChest" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Slate Sheet",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Sliver of Sunrise",
+    "sources": [{ "type": "worldEvent", "name": "Realmic Antigen" }]
+  },
+  { "file": "items/ingredients", "id": "Soft Blue Wool", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Soft Green Wool", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Soft Red Wool", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Soft White Wool", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  { "file": "items/ingredients", "id": "Soft Yellow Wool", "sources": [{ "type": "merchant", "name": "Rymek" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Solid Ultraviolet Ray",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Splintered Greathammer",
+    "sources": [{ "type": "worldEvent", "name": "Abandoned Sentinels" }]
+  },
+  { "file": "items/ingredients", "id": "Stolen Egg", "sources": [{ "type": "worldEvent", "name": "Failed Hunt" }] },
+  { "file": "items/ingredients", "id": "Sugar Stick", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  { "file": "items/ingredients", "id": "Sunken Scales", "sources": [{ "type": "gathering", "name": "Abyssal Matter" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Tacky Goop",
+    "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Tattered Magic Cloth",
+    "sources": [{ "type": "worldEvent", "name": "A Burning Memory" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "The Grootslang's Heart",
+    "sources": [
+      { "type": "specificMobDrop", "name": "Young Grootslang" },
+      { "type": "raid", "name": "Nest of the Grootslangs" },
+      { "type": "lootChest" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Twisted Coral", "sources": [{ "type": "gathering", "name": "Abyssal Matter" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Ultramarine Minnow",
+    "sources": [{ "type": "raid", "name": "The Nameless Anomaly" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Undiscovered Plant",
+    "sources": [{ "type": "raid", "name": "The Canyon Colossus" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Unsettling Void",
+    "sources": [
+      { "type": "worldEvent", "name": "Incomprehensible Cynosure" },
+      { "type": "worldEvent", "name": "Shapes in the Dark" },
+      { "type": "worldEvent", "name": "Monument to Loss" },
+      { "type": "worldEvent", "name": "Otherworldly Exhibition" }
+    ]
+  },
+  { "file": "items/ingredients", "id": "Veil of Hatred", "sources": [{ "type": "raid", "name": "The Wartorn Palace" }] },
+  { "file": "items/ingredients", "id": "Vibrant Augment", "sources": [{ "type": "unavailable" }] },
+  { "file": "items/ingredients", "id": "Vista Mist", "sources": [{ "type": "raid", "name": "The Canyon Colossus" }] },
+  { "file": "items/ingredients", "id": "Voidtossed Memory", "sources": [{ "type": "gathering", "name": "Voidgloom" }] },
+  { "file": "items/ingredients", "id": "Weakening Catalyst", "sources": [{ "type": "quest", "name": "Potion Making" }] },
+  { "file": "items/ingredients", "id": "Withered Root", "sources": [{ "type": "gathering", "name": "Voidgloom" }] },
+  { "file": "items/ingredients", "id": "Worm Sign", "sources": [{ "type": "raid", "name": "Nest of the Grootslangs" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Wrathful Catalyst",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  { "file": "items/ingredients", "id": "Wybel Taffy", "sources": [{ "type": "merchant", "name": "Letvus Airbase" }] },
+  {
+    "file": "items/ingredients",
+    "id": "Zealous Illuminator",
+    "sources": [{ "type": "raid", "name": "Orphion's Nexus of Light" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Coral Piece",
+    "sources": [{ "type": "merchant", "name": "Zhight Island" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Herbal Mix",
+    "sources": [{ "type": "merchant", "name": "Zhight Island" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Shiny Stone",
+    "sources": [{ "type": "merchant", "name": "Zhight Island" }]
+  },
+  {
+    "file": "items/ingredients",
+    "id": "Zhight Weird Magic Rock",
+    "sources": [{ "type": "merchant", "name": "Zhight Island" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Blooming Tome of Defensive Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Clouded Tome of Defensive Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Courageous Tome of Defensive Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Dragon's Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Ephemeral Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Everlasting Tome of Defensive Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Faerie's Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Fleetfooted Tome of the Marathon III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Golem's Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Greedy Tome of Armour Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Harvester's Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Oceanic Tome of Defensive Mastery III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Pegasus' Tome of Mysticism III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  },
+  {
+    "file": "items/tomes",
+    "id": "Surefooted Tome of the Marathon III",
+    "sources": [{ "type": "raid", "name": "The Wartorn Palace" }]
+  }
+]

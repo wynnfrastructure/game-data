@@ -2,11 +2,13 @@
 
 Facts about [Wynncraft](https://wynncraft.com/) as JSON files: items, abilities, the map and loot. Any project can read them, also from a web page. You need no key and don't have to ask anyone.
 
+[Two more files](USING.md#history-of-items) say how each item changed since August 2024, and from 2017 to 2021.
+
 The same address has [history by month](USING.md#history-by-month): captures of territories, how guilds grew, and how many players there were.
 
-The facts come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and [`index.json`](USING.md#addresses) says when each was last checked against it. Where we found a mistake in that API, the files have the right value, and [`corrections.json`](corrections.json) gives the reason and the proof. They also have tables that many projects make by hand: names and units of bonuses, hits per second, major IDs and territories.
+The facts come from [Wynncraft's public API](https://docs.wynncraft.com/welcome), and [`index.json`](USING.md#addresses) says when each was last checked against it. Where we found a mistake in that API, the files have the right value, and [`corrections.json`](corrections.json) gives the reason and the proof. They also have tables that many projects make by hand: names and units of bonuses, hits per second, major IDs and territories. Four small ones are [from Wynntils](USING.md#tables-from-wynntils), such as what a material gives a mount.
 
-The files are [MIT](#licence), but names and texts from the game belong to Wynncraft. This is not an official Wynncraft project. Nothing here is about single players, or who is in a guild.
+The files are [MIT](#licence), except for [two tables with content from the wiki](USING.md#tables-that-are-not-mit): where items come from, and the tasks of lootruns. You can't use those two commercially. Names and texts from the game belong to Wynncraft. This is not an official Wynncraft project. Nothing here is about single players, or who is in a guild.
 
 ## Try it
 
@@ -87,7 +89,7 @@ They can't tell whether you are right, so a person reads the proof.
 
 When Wynncraft fixes the mistake, or changes the value to something new, the next update stops and says so. Then a person takes the correction out or changes it.
 
-A correction is for a single wrong or missing fact of Wynncraft's. Use the form when many rows are wrong in the same way, or when the mistake is in `bonuses.json` or `attack-speeds.json`. Those belong in the scripts.
+A correction is for a single wrong or missing fact of Wynncraft's. Use the form when many rows are wrong in the same way, or when the mistake is in `bonuses.json`, `attack-speeds.json` or a file of `wynntils` or `noncommercial`. Those are fixed in the scripts or at Wynntils.
 
 ## Run it on your own computer
 
@@ -109,7 +111,9 @@ Now use `http://127.0.0.1:8787` in place of `https://data-test.scyu.dev`. Nothin
 
 ## Licence
 
-- The data, [`schemas/`](schemas/) and [`types/`](types/) are MIT, in [LICENSE-DATA](LICENSE-DATA). You can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
+- The data, [`schemas/`](schemas/) and [`types/`](types/) are MIT, in [LICENSE-DATA](LICENSE-DATA), except for the next point. You can copy them into any project, together with that text. The published files have it as `LICENSE.txt`.
+- The files in [`data/noncommercial/`](data/noncommercial/) are not MIT. They are under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): give credit, make no commercial use of them, and share your changes under the same licence. Credit goes to the authors of the [Wynncraft Wiki](https://wynncraft.wiki.gg/) and to [Wynntils](https://github.com/Wynntils/Static-Storage). [Their LICENSE](data/noncommercial/LICENSE) says more.
 - The scripts are AGPL-3.0, in [LICENSE](LICENSE). That doesn't affect you when you only use the files.
 - Names and texts from the game belong to Wynncraft.
-- The numbers in `wynntilsNumber` are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
+- The numbers in `wynntilsNumber`, all files of `wynntils`, and most of the item history before July 2026 are from [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage), which is MIT too, in [LICENSE-WYNNTILS](LICENSE-WYNNTILS). Keep that text when you copy them.
+- The item history from before Wynn 2.0 is made from answers of Wynncraft's API that WynnData kept, and used with its permission.

@@ -56,6 +56,10 @@ const Icon = z
 const Range = z.object({ min: z.number(), max: z.number() }).meta({ id: 'Range' })
 const WholeRange = z.object({ min: z.int(), max: z.int() }).meta({ id: 'WholeRange' })
 const Place = z.object({ x: z.number(), y: z.number(), z: z.number() }).meta({ id: 'Place' })
+const area = describe(
+  z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }).meta({ id: 'TerritoryArea' }),
+  'A rectangle on the map, from its north-west corner to its south-east corner',
+)
 
 const itemId = text("Wynncraft's internal name. It stays the same when the shown name changes")
 const itemName = text('The name shown in the game. Two items can share one')
@@ -401,12 +405,7 @@ export const Territory = z
   .object({
     id: text("The same as `name`, which is what Wynncraft's list of territories and other APIs use"),
     name: z.string(),
-    area: describe(
-      z
-        .object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() })
-        .meta({ id: 'TerritoryArea' }),
-      'A rectangle on the map, from its north-west corner to its south-east corner',
-    ),
+    area,
     neighbours: describe(z.array(z.string()), 'IDs of the territories it is joined to by a trading route'),
     resources: describe(
       z
@@ -562,9 +561,77 @@ export const LootPool = z
       'What a lootrun camp or a raid gives now. The rewards rotate, so an old copy is wrong. `fetchedAt` in manifest.json says how old this one is',
   })
 
+export const MountFood = z
+  .object({
+    id: text('An ID in items/materials.json'),
+    traits: describe(
+      z.record(z.string(), z.number()),
+      'By trait, written as in the `dailyRewards` of map/time-trials.json. Horses and adasaurs show ALTITUDE as Jump Height',
+    ),
+  })
+  .meta({ id: 'MountFood', description: 'What a material gives a mount that eats it' })
+
+const wynntilsNumber = whole('Its number in items shared from Wynntils')
+
+export const MountColour = z
+  .object({
+    id: text("Wynntils' own key. Wynncraft's API doesn't have the colours"),
+    name: z.string(),
+    wynntilsNumber,
+    mounts: describe(
+      z.array(z.object({ mount: text('horse, wyvern or adasaur'), type: text('primary or secondary') }).meta({ id: 'MountColourMount' })),
+      'The mounts that can have it, and as which of their two colours',
+    ),
+  })
+  .meta({ id: 'MountColour' })
+
+export const ShinyStat = z
+  .object({
+    id: text("Wynntils' own key. Wynncraft's API doesn't have these"),
+    label: text('As the game shows it'),
+    wynntilsNumber,
+  })
+  .meta({ id: 'ShinyStat', description: 'Something that a shiny mythic can count, such as "Raids Won"' })
+
+export const SeaskipperDestination = z
+  .object({
+    id: text('The same as `name`'),
+    name: text('As on the boat pass'),
+    level: whole("The combat level that Wynntils shows for it. We don't know whether the game asks for it"),
+    area,
+  })
+  .meta({
+    id: 'SeaskipperDestination',
+    description: 'A place that the V.S.S. Seaskipper sails to. Its dock is the marker called "Seaskipper Fast Travel" inside `area`',
+  })
+
+export const ItemSources = z
+  .object({
+    file: text('The file that has the item, such as "items/gear"'),
+    id: text('Its ID in that file'),
+    sources: z.array(
+      z.object({
+        type: text('Such as "raid" or "merchant". The same words as `types` in `dropSource` of gear, and some more'),
+        name: text('Of the place, enemy, quest or event. Missing when there is no single one').optional(),
+      }).meta({ id: 'ItemSourcesSource' }),
+    ),
+  })
+  .meta({ id: 'ItemSources', description: "An item that has no source in Wynncraft's API, with the places it comes from" })
+
+export const LootrunTask = z
+  .object({
+    id: text('Made from its name and place. It changes when one of them does'),
+    name: z.string(),
+    camp: text('The ID of its lootrun camp in map/camps.json, which is also the one in loot/pools.json'),
+    type: text('What to do there, such as "loot"'),
+    location: Place,
+  })
+  .meta({ id: 'LootrunTask', description: 'A task that a lootrun can lead to' })
+
 const current = text('The newest version, and the name of its folder')
 const gameVersion = text('The newest game version Wynncraft had announced when this was fetched')
 const license = text('The licence of the files. Its text is in /LICENSE.txt')
+const datasetLicense = text('The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit')
 
 export const Manifest = z
   .object({
@@ -572,7 +639,7 @@ export const Manifest = z
     current,
     gameVersion,
     fetchedAt: z.iso.datetime(),
-    license,
+    license: datasetLicense,
     notice: z.string(),
     files: z.array(
       z
@@ -581,7 +648,7 @@ export const Manifest = z
           size: whole('Bytes'),
           sha256: z.string(),
           rows: z.int().optional(),
-          sources: describe(z.array(z.string()), 'The Wynncraft addresses it was made from').optional(),
+          sources: describe(z.array(z.string()), 'The addresses it was made from').optional(),
         })
         .meta({ id: 'ManifestFile' }),
     ),
@@ -601,11 +668,11 @@ export const Index = z
           manifest: text('Where its manifest is, seen from this index'),
           current,
           gameVersion,
-          license,
-          fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched from Wynncraft'),
+          license: datasetLicense,
+          fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched'),
           checkedAt: describe(
             z.iso.datetime(),
-            'When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person',
+            'When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person',
           ),
         })
         .meta({ id: 'IndexDataset' }),
@@ -623,11 +690,37 @@ export const Index = z
 export type Index = z.infer<typeof Index>
 
 const side = z.unknown().optional()
+const ChangedField = z.object({ from: side, to: side }).meta({ id: 'ChangedField' })
+const filled = (description: string) => describe(z.string().regex(/\S/), description)
+/** Setting one of these would change every row, or the scripts themselves. */
+const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
+export const Correction = z
+  .object({
+    file: text('The dataset and the file, such as "items/gear"'),
+    id: text('The ID of the row'),
+    field: describe(
+      z.string().refine((field) => !field.split('.').some((key) => NOT_FIELDS.includes(key)), 'This is not a field of a row'),
+      'Written as in changelog.json, such as "links" or "identifications.rawHealth"',
+    ),
+    wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
+    ours: describe(side, 'The value in our file. Missing when we leave it out'),
+    reason: filled('Why we changed it'),
+    proof: filled('How we know, with links. It says so when nobody has looked in the game'),
+  })
+  .meta({
+    id: 'Correction',
+    description:
+      "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves",
+  })
+export type Correction = z.infer<typeof Correction>
+
 export const Changelog = z
   .object({
     from: describe(z.string().nullable(), 'The version before this one, or null for the first'),
     to: z.string(),
-    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched from Wynncraft'),
+    fetchedAt: describe(z.iso.datetime(), 'When this version was fetched'),
+    checkedAt: describe(z.iso.datetime(), 'When the source was last seen to still give the version before').optional(),
+    corrections: describe(z.array(Correction), 'Those of corrections.json that this version has').optional(),
     files: describe(
       z.record(
         z.string(),
@@ -636,7 +729,7 @@ export const Changelog = z
             added: z.array(z.string()),
             removed: z.array(z.string()),
             changed: describe(
-              z.record(z.string(), z.record(z.string(), z.object({ from: side, to: side }).meta({ id: 'ChangedField' }))),
+              z.record(z.string(), z.record(z.string(), ChangedField)),
               'By ID, then by field. A missing "from" or "to" means the field was not there',
             ),
           })
@@ -647,6 +740,67 @@ export const Changelog = z
   })
   .meta({ id: 'Changelog' })
 export type Changelog = z.infer<typeof Changelog>
+
+const HistoryChange = z
+  .object({
+    what: z.enum(['added', 'removed', 'changed']),
+    after: describe(z.iso.datetime(), 'When we last know that it was still as before. It happened between this time and `seenAt`'),
+    seenAt: describe(z.iso.datetime(), 'When we first saw it like this'),
+    gameVersion: text(
+      'The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further',
+    ).optional(),
+    fields: describe(
+      z.record(z.string(), ChangedField),
+      'By path in the row, as in changelog.json. A missing "from" or "to" means the field was not there. Only for "changed"',
+    ).optional(),
+  })
+  .meta({ id: 'HistoryChange' })
+export type HistoryChange = z.infer<typeof HistoryChange>
+
+const ItemHistory = z
+  .object({
+    file: text('The file that has or had the item, such as "gear" for gear.json'),
+    id: text('The same ID as in that file. Before Wynn 2.0 it is the name, because items had no ID then'),
+    name: text('The name it is shown with now, or was when it went'),
+    firstSeenAt: describe(
+      z.iso.datetime(),
+      'The time of the first copy with this item, when we can\'t tell if it was added then. An older copy had another item with the same shown name, and could only hold one of them',
+    ).optional(),
+    changes: describe(z.array(HistoryChange), 'The oldest first. Empty for an item that is only here because of `firstSeenAt`'),
+  })
+  .meta({ id: 'ItemHistory' })
+export type ItemHistory = z.infer<typeof ItemHistory>
+
+const LeftOut = z
+  .object({
+    files: z.array(z.string()),
+    fields: describe(z.array(z.string()), 'Paths in the row, with everything below them. * stands for any key'),
+    from: describe(z.iso.datetime(), 'Changes seen from this time on are left out. Missing for: from the start').optional(),
+    until: describe(z.iso.datetime(), 'The last time that this counts for. Missing for: until today').optional(),
+    reason: z.string(),
+  })
+  .meta({ id: 'LeftOut' })
+export type LeftOut = z.infer<typeof LeftOut>
+
+export const History = z
+  .object({
+    notice: z.string(),
+    recorded: describe(
+      z.array(
+        z.object({
+          files: z.array(z.string()),
+          from: describe(z.iso.datetime(), 'The first copy. What an item was like before is unknown'),
+          until: describe(z.iso.datetime(), 'The last copy. Missing for the one that goes on').optional(),
+          source: z.string(),
+        }).meta({ id: 'HistoryRecorded' }),
+      ),
+      'The times that we have copies of, and where they are from',
+    ),
+    leftOut: describe(z.array(LeftOut), "What isn't listed, although it differs between two copies, with the reason"),
+    items: describe(z.array(ItemHistory), 'Every item that was added, removed or changed, or that has `firstSeenAt`. One that is not here stayed the same, except for what `leftOut` names'),
+  })
+  .meta({ id: 'History' })
+export type History = z.infer<typeof History>
 
 const time = (description: string) => describe(z.iso.datetime(), description)
 /** Written by our live API and passed on as it is. Old months never change, so a new field has to be optional. */
@@ -696,26 +850,3 @@ export const MonthList = z
   })
   .meta({ id: 'MonthList', description: 'Every finished month that is published here' })
 export type MonthList = z.infer<typeof MonthList>
-
-const filled = (description: string) => describe(z.string().regex(/\S/), description)
-/** Setting one of these would change every row, or the scripts themselves. */
-const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
-export const Correction = z
-  .object({
-    file: text('The dataset and the file, such as "items/gear"'),
-    id: text('The ID of the row'),
-    field: describe(
-      z.string().refine((field) => !field.split('.').some((key) => NOT_FIELDS.includes(key)), 'This is not a field of a row'),
-      'Written as in changelog.json, such as "links" or "identifications.rawHealth"',
-    ),
-    wynncraft: describe(side, "Wynncraft's value, in the form of our files. Missing when it has none"),
-    ours: describe(side, 'The value in our file. Missing when we leave it out'),
-    reason: filled('Why we changed it'),
-    proof: filled('How we know, with links. It says so when nobody has looked in the game'),
-  })
-  .meta({
-    id: 'Correction',
-    description:
-      "A single mistake in Wynncraft's data that is right in our files. When the field is a list, `wynncraft` and `ours` are one entry of it, unless they are lists themselves",
-  })
-export type Correction = z.infer<typeof Correction>

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/ItemSources"
+  },
+  "description": "Where items come from when Wynncraft's API doesn't say it. This data is not MIT. It is under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): give credit, make no commercial use of it, and share your changes under the same licence. Credit goes to the authors of the Wynncraft Wiki (https://wynncraft.wiki.gg/) and to Wynntils (https://github.com/Wynntils/Static-Storage). We changed the form. More is in /noncommercial/LICENSE.txt.",
+  "$defs": {
+    "ItemSources": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The file that has the item, such as \"items/gear\""
+        },
+        "id": {
+          "type": "string",
+          "description": "Its ID in that file"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemSourcesSource"
+          }
+        }
+      },
+      "required": [
+        "file",
+        "id",
+        "sources"
+      ],
+      "description": "An item that has no source in Wynncraft's API, with the places it comes from"
+    },
+    "ItemSourcesSource": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"raid\" or \"merchant\". The same words as `types` in `dropSource` of gear, and some more"
+        },
+        "name": {
+          "type": "string",
+          "description": "Of the place, enemy, quest or event. Missing when there is no single one"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}

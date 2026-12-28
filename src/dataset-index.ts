@@ -45,6 +45,10 @@ export async function indexOf(root: string, datasets: Dataset[], months?: Index[
   return render((await Promise.all(datasets.map((dataset) => describe(root, dataset, kept)))).flat(), months)
 }
 
+/** When Wynncraft was last seen to give what the dataset holds now. */
+export const lastCheckOf = async (root: string, dataset: Dataset) =>
+  (await describe(root, dataset, await keptEntries(root)))[0]?.checkedAt
+
 /** Remembers in the data folder, but not in git, that Wynncraft still gives what the dataset holds. */
 export async function rememberCheck(root: string, dataset: Dataset, checkedAt: string) {
   const kept = await keptEntries(root)

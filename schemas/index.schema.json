@@ -48,19 +48,19 @@
         },
         "license": {
           "type": "string",
-          "description": "The licence of the files. Its text is in /LICENSE.txt"
+          "description": "The SPDX name of the licence of the files. It is not MIT for every dataset. `notice` in manifest.json says who else gets credit"
         },
         "fetchedAt": {
           "type": "string",
           "format": "date-time",
           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-          "description": "When the newest version was fetched from Wynncraft"
+          "description": "When the newest version was fetched"
         },
         "checkedAt": {
           "type": "string",
           "format": "date-time",
           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-          "description": "When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person"
+          "description": "When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person"
         }
       },
       "required": [

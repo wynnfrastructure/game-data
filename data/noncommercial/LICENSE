@@ -1,0 +1,26 @@
+CC BY-NC-SA 4.0
+
+The files of the dataset `noncommercial` are not MIT. They are under the licence
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International:
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode (the full text, which counts)
+
+In short: give credit, make no commercial use of them, and share your changes
+under the same licence.
+
+Credit goes to:
+
+- The authors of the Wynncraft Wiki, https://wynncraft.wiki.gg/. The history of
+  each page there names them.
+- Wynntils, for the tables item_obtain_v2.json and lootrun_tasks_named_v2.json in
+  https://github.com/Wynntils/Static-Storage. Copyright (c) 2026 Wynntils Team.
+  Their own work is MIT, with the text in /LICENSE-WYNNTILS.txt and in
+  https://github.com/Wynntils/Static-Storage/blob/main/LICENSE
+
+What we changed: items and camps have the IDs of our other files, fields have
+other names, and items are left out when Wynncraft's API says itself where they
+come from.
+
+The files come as they are, without any warranty. Names from the game belong to
+Wynncraft.

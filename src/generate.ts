@@ -2,7 +2,7 @@ import { appendFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { brokenReferences, checkShape, unusualChanges } from './checks.ts'
 import { correct, readCorrections } from './corrections.ts'
-import { rememberCheck } from './dataset-index.ts'
+import { lastCheckOf, rememberCheck } from './dataset-index.ts'
 import { DATASETS, lookupIn, type Dataset, type Rows } from './datasets.ts'
 import { wentBackFrom, withEarlierNames } from './earlier-names.ts'
 import type { Correction } from './schemas.ts'
@@ -49,7 +49,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const published = new Map<string, Rows>()
   for (const other of DATASETS) {
     const current = await readCurrent(root, other)
-    if (current) published.set(other.name, current.rows)
+    const isForOthers = !other.license || other.name === dataset.name
+    if (current && isForOthers) published.set(other.name, current.rows)
   }
   const lookupWith = (own: Rows) => lookupIn(new Map(published).set(dataset.name, own))
 
@@ -62,7 +63,7 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   const current = await readCurrent(root, dataset)
   const files = render(dataset, rows)
   const hash = contentHash(files)
-  const newFields = source.newFields.map((field) => `Wynncraft sends a field we don't know: ${field}`)
+  const newFields = source.newFields.map((field) => `There is a field we don't know: ${field}`)
   /** The list has to be right before anything goes in, so accepting doesn't help here. */
   const mustWait = (reasons: string[]) => corrected.outdated.length > 0 || (reasons.length > 0 && !options.accept)
   const asReasons = (found: string[]) => found.map((line) => `- **Look at this:** ${line}`)
@@ -100,6 +101,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
   if (mustWait(waiting))
     return { outcome: 'waiting', text: report(dataset, `${version} waits for a person`, [...summary, ...reasons]) }
 
+  const checkedAt = await lastCheckOf(root, dataset)
+  const corrections = options.corrections?.filter(({ file }) => file.startsWith(`${dataset.name}/`)) ?? []
   await writeVersion(root, dataset, {
     version,
     gameVersion,
@@ -110,6 +113,8 @@ export async function generate(dataset: Dataset, options: Options): Promise<{ ou
       from: current?.manifest.current ?? null,
       to: version,
       fetchedAt: source.fetchedAt(),
+      ...(checkedAt && { checkedAt }),
+      ...(corrections.length > 0 && { corrections }),
       files: Object.fromEntries(Object.entries(changes).map(([name, change]) => [`${name}.json`, change])),
     },
   })

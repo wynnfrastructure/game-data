@@ -22,5 +22,12 @@ SOFTWARE.
 
 ---
 
-This licence covers only the field `wynntilsNumber` in `bonuses.json`. The numbers
-are from Reference/id_keys.json in https://github.com/Wynntils/Static-Storage
+This licence covers only these, which are from
+https://github.com/Wynntils/Static-Storage:
+
+- The field `wynntilsNumber` in `bonuses.json`, from Reference/id_keys.json
+- What `history.json` of the items says about the time before 26 December 2026,
+  from the older versions of Reference/gear_expanded.json, tomes_expanded.json,
+  charms_expanded.json and ingredients_expanded.json
+- The files of the dataset `wynntils`, from mount_food.json, mount_colors.json,
+  shiny_stats.json and seaskipper_destinations.json in Data-Storage

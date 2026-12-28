@@ -39,6 +39,7 @@ test('an ordinary change goes in by itself, and the old version stays', async (c
     from: first,
     to: now?.current,
     fetchedAt: '2026-01-02T03:04:05.000Z',
+    checkedAt: '2026-01-02T03:04:05.000Z',
     files: {
       'pebbles.json': {
         added: ['new'],
