@@ -42,7 +42,7 @@ It begins with "Az, level 74". In any other language it works the same way: get 
 
 ### Tell us
 
-[**Fill in this form**](https://github.com/wynnfrastructure/game-data/issues/new?template=mistake.yml). It asks which item or place it is, what is wrong, and how you know. You need a GitHub account, but no Git.
+[**Fill in this form**](https://github.com/wynnic/game-data/issues/new?template=mistake.yml). It asks which item or place it is, what is wrong, and how you know. You need a GitHub account, but no Git.
 
 ### Or correct it yourself
 
@@ -96,7 +96,7 @@ A correction is for a single wrong or missing fact of Wynncraft's. Use the form 
 You need Git and [Node 26](https://nodejs.org/).
 
 ```sh
-git clone https://github.com/wynnfrastructure/game-data.git
+git clone https://github.com/wynnic/game-data.git
 cd game-data
 npm ci
 npm run check                     # tests, and a look at every file and correction

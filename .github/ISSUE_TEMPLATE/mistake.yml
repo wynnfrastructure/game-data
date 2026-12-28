@@ -3,7 +3,7 @@ description: Something in the data is wrong or missing
 body:
   - type: markdown
     attributes:
-      value: Thank you for helping. Everyone can read what you write here. If you can edit files on GitHub, you can also [correct it yourself](https://github.com/wynnfrastructure/game-data#correct-a-mistake).
+      value: Thank you for helping. Everyone can read what you write here. If you can edit files on GitHub, you can also [correct it yourself](https://github.com/wynnic/game-data#correct-a-mistake).
   - type: input
     id: what
     attributes:

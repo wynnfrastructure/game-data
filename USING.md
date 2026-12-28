@@ -27,7 +27,7 @@ The files are MIT, except for those under `/noncommercial`, which you can't use 
 
 The index gives two times. `fetchedAt` is when that version was fetched, and `checkedAt` is when its source, mostly Wynncraft, was last seen to give the same data. If `checkedAt` is recent, an old `fetchedAt` only means that nothing has changed.
 
-For TypeScript, copy the file you need from [`types/`](https://github.com/wynnfrastructure/game-data/tree/main/types):
+For TypeScript, copy the file you need from [`types/`](https://github.com/wynnic/game-data/tree/main/types):
 
 ```ts
 import type { Gear } from './items-v1.d.ts'
@@ -43,7 +43,7 @@ The address is temporary. When the files move, the old address forwards to the n
 
 ## History of items
 
-`/items/v1/history.json` says how gear, tomes, charms and ingredients changed since 30 August 2024. It is one file for all items: 5.3 MB, or 0.4 MB compressed. This lists what happened to Warp, with `read` from [the example in the README](https://github.com/wynnfrastructure/game-data#try-it):
+`/items/v1/history.json` says how gear, tomes, charms and ingredients changed since 30 August 2024. It is one file for all items: 5.3 MB, or 0.4 MB compressed. This lists what happened to Warp, with `read` from [the example in the README](https://github.com/wynnic/game-data#try-it):
 
 ```js
 const { items } = await read('items/v1/history.json')
@@ -227,7 +227,7 @@ Counted on 2026-12-26.
 
 Labels and units of bonuses come from what others wrote down from the game. We haven't compared them all with the game ourselves.
 
-If you can fill one of these gaps by looking in the game, please [tell us](https://github.com/wynnfrastructure/game-data#correct-a-mistake).
+If you can fill one of these gaps by looking in the game, please [tell us](https://github.com/wynnic/game-data#correct-a-mistake).
 
 ## Versions
 
