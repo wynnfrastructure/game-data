@@ -23,8 +23,9 @@
           "type": "string"
         },
         "level": {
-          "type": "number",
-          "description": "The level of the event itself, which the game shows. The level that a player needs is the \"COMBAT_LEVEL\" in `requirements`, and is mostly lower"
+          "type": "integer",
+          "description": "The level of the event itself, which the game shows. The level that a player needs is the \"COMBAT_LEVEL\" in `requirements`, and is mostly lower",
+          "format": "int64"
         },
         "length": {
           "type": "string"
@@ -51,24 +52,7 @@
         "locations": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "event": {
-                "$ref": "#/$defs/Place"
-              },
-              "spawn": {
-                "$ref": "#/$defs/Place"
-              },
-              "reward": {
-                "$ref": "#/$defs/Place"
-              },
-              "radius": {
-                "type": "number"
-              },
-              "spawnRadius": {
-                "type": "number"
-              }
-            }
+            "$ref": "#/$defs/WorldEventLocation"
           }
         }
       },
@@ -99,6 +83,26 @@
         "value"
       ],
       "description": "Names of quests are written as in items/v1"
+    },
+    "WorldEventLocation": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/Place"
+        },
+        "spawn": {
+          "$ref": "#/$defs/Place"
+        },
+        "reward": {
+          "$ref": "#/$defs/Place"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "spawnRadius": {
+          "type": "number"
+        }
+      }
     },
     "Place": {
       "type": "object",

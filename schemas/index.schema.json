@@ -11,77 +11,11 @@
         "datasets": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "dataset": {
-                "type": "string"
-              },
-              "version": {
-                "type": "string",
-                "description": "The form of the data, such as \"v1\""
-              },
-              "manifest": {
-                "type": "string",
-                "description": "Where its manifest is, seen from this index"
-              },
-              "current": {
-                "type": "string",
-                "description": "The newest version, and the name of its folder"
-              },
-              "gameVersion": {
-                "type": "string",
-                "description": "The newest game version Wynncraft had announced when this was fetched"
-              },
-              "license": {
-                "type": "string",
-                "description": "The licence of the files. Its text is in /LICENSE.txt"
-              },
-              "fetchedAt": {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                "description": "When the newest version was fetched from Wynncraft"
-              },
-              "checkedAt": {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                "description": "When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person"
-              }
-            },
-            "required": [
-              "dataset",
-              "version",
-              "manifest",
-              "current",
-              "gameVersion",
-              "license",
-              "fetchedAt",
-              "checkedAt"
-            ]
+            "$ref": "#/$defs/IndexDataset"
           }
         },
         "months": {
-          "type": "object",
-          "properties": {
-            "list": {
-              "type": "string",
-              "description": "Where the list of all months is, seen from this index"
-            },
-            "newest": {
-              "type": "string",
-              "description": "The newest month, such as \"2026-12\". Missing before there is one"
-            },
-            "license": {
-              "type": "string",
-              "description": "The licence of the files. Its text is in /LICENSE.txt"
-            }
-          },
-          "required": [
-            "list",
-            "license"
-          ],
-          "description": "The history of each finished month"
+          "$ref": "#/$defs/IndexMonths"
         }
       },
       "required": [
@@ -89,6 +23,78 @@
         "datasets"
       ],
       "description": "Every dataset that is published here"
+    },
+    "IndexDataset": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "description": "The form of the data, such as \"v1\""
+        },
+        "manifest": {
+          "type": "string",
+          "description": "Where its manifest is, seen from this index"
+        },
+        "current": {
+          "type": "string",
+          "description": "The newest version, and the name of its folder"
+        },
+        "gameVersion": {
+          "type": "string",
+          "description": "The newest game version Wynncraft had announced when this was fetched"
+        },
+        "license": {
+          "type": "string",
+          "description": "The licence of the files. Its text is in /LICENSE.txt"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "When the newest version was fetched from Wynncraft"
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "When Wynncraft was last seen to give this same data. An old time means that updates have stopped or wait for a person"
+        }
+      },
+      "required": [
+        "dataset",
+        "version",
+        "manifest",
+        "current",
+        "gameVersion",
+        "license",
+        "fetchedAt",
+        "checkedAt"
+      ]
+    },
+    "IndexMonths": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "string",
+          "description": "Where the list of all months is, seen from this index"
+        },
+        "newest": {
+          "type": "string",
+          "description": "The newest month, such as \"2026-12\". Missing before there is one"
+        },
+        "license": {
+          "type": "string",
+          "description": "The licence of the files. Its text is in /LICENSE.txt"
+        }
+      },
+      "required": [
+        "list",
+        "license"
+      ],
+      "description": "The history of each finished month"
     }
   }
 }

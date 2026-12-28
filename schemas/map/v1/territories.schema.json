@@ -17,28 +17,8 @@
           "type": "string"
         },
         "area": {
-          "type": "object",
-          "properties": {
-            "minX": {
-              "type": "number"
-            },
-            "minZ": {
-              "type": "number"
-            },
-            "maxX": {
-              "type": "number"
-            },
-            "maxZ": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "minX",
-            "minZ",
-            "maxX",
-            "maxZ"
-          ],
-          "description": "A rectangle on the map, from its north-west corner to its south-east corner"
+          "description": "A rectangle on the map, from its north-west corner to its south-east corner",
+          "$ref": "#/$defs/TerritoryArea"
         },
         "neighbours": {
           "type": "array",
@@ -51,21 +31,7 @@
           "minItems": 1,
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "type": {
-                "type": "string",
-                "description": "EMERALD, ORE, WOOD, FISH or CROP"
-              },
-              "perHour": {
-                "type": "number",
-                "description": "Before any upgrade of the guild that holds it"
-              }
-            },
-            "required": [
-              "type",
-              "perHour"
-            ]
+            "$ref": "#/$defs/TerritoryResource"
           },
           "description": "What it makes"
         }
@@ -78,6 +44,46 @@
         "resources"
       ],
       "description": "A territory that guilds fight for. Who holds it now is not here"
+    },
+    "TerritoryArea": {
+      "type": "object",
+      "properties": {
+        "minX": {
+          "type": "number"
+        },
+        "minZ": {
+          "type": "number"
+        },
+        "maxX": {
+          "type": "number"
+        },
+        "maxZ": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "minX",
+        "minZ",
+        "maxX",
+        "maxZ"
+      ]
+    },
+    "TerritoryResource": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "EMERALD, ORE, WOOD, FISH or CROP"
+        },
+        "perHour": {
+          "type": "number",
+          "description": "Before any upgrade of the guild that holds it"
+        }
+      },
+      "required": [
+        "type",
+        "perHour"
+      ]
     }
   }
 }

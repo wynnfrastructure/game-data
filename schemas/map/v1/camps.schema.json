@@ -23,7 +23,8 @@
           "type": "string"
         },
         "level": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "length": {
           "type": "string"

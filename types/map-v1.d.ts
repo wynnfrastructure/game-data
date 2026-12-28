@@ -60,11 +60,6 @@ export type Raid = {
   location?: Place
 }
 
-export type Range = {
-  min: number
-  max: number
-}
-
 /** Names of quests are written as in items/v1 */
 export type Requirement = {
   /** Such as "COMBAT_LEVEL" or "QUEST" */
@@ -78,21 +73,25 @@ export type Territory = {
   id: string
   name: string
   /** A rectangle on the map, from its north-west corner to its south-east corner */
-  area: {
-    minX: number
-    minZ: number
-    maxX: number
-    maxZ: number
-  }
+  area: TerritoryArea
   /** IDs of the territories it is joined to by a trading route */
   neighbours: Array<string>
   /** What it makes */
-  resources: Array<{
-    /** EMERALD, ORE, WOOD, FISH or CROP */
-    type: string
-    /** Before any upgrade of the guild that holds it */
-    perHour: number
-  }>
+  resources: Array<TerritoryResource>
+}
+
+export type TerritoryArea = {
+  minX: number
+  minZ: number
+  maxX: number
+  maxZ: number
+}
+
+export type TerritoryResource = {
+  /** EMERALD, ORE, WOOD, FISH or CROP */
+  type: string
+  /** Before any upgrade of the guild that holds it */
+  perHour: number
 }
 
 export type TimeTrial = {
@@ -111,35 +110,50 @@ export type TimeTrial = {
   /** Seconds */
   timeLimit?: number
   checkpoints: number
-  medals: Array<{
-    name: string
-    /** Seconds */
-    requiredTime?: number
-    experience: number
-    emeralds: Range
-    chests: Array<{
-      amount: Range
-      items: Array<{
-        /** The name to show. "Unknown reward" when Wynncraft only gives a code that we can't read */
-        name: string
-        /** What Wynncraft sends when it gives no name, such as "GROOT IngredientBag1". Two rewards can share a name and differ only here, such as the crafter bags of two raids */
-        code?: string
-        type: string
-        tier?: string
-        amount: number
-      }>
-    }>
-  }>
-  dailyRewards: {
-    experience: number
-    emeralds: Range
-    traits: Array<{
-      trait: string
-      limit?: number
-    }>
-  }
+  medals: Array<TimeTrialMedal>
+  dailyRewards: TimeTrialDailyRewards
   /** Reward text from the Content Book */
   rewards: Array<string>
+}
+
+export type TimeTrialDailyRewards = {
+  experience: number
+  emeralds: WholeRange
+  traits: Array<TimeTrialDailyRewardsTrait>
+}
+
+export type TimeTrialDailyRewardsTrait = {
+  trait: string
+  limit?: number
+}
+
+export type TimeTrialMedal = {
+  name: string
+  /** Seconds */
+  requiredTime?: number
+  experience: number
+  emeralds: WholeRange
+  chests: Array<TimeTrialMedalChest>
+}
+
+export type TimeTrialMedalChest = {
+  amount: WholeRange
+  items: Array<TimeTrialMedalChestItem>
+}
+
+export type TimeTrialMedalChestItem = {
+  /** The name to show. "Unknown reward" when Wynncraft only gives a code that we can't read */
+  name: string
+  /** What Wynncraft sends when it gives no name, such as "GROOT IngredientBag1". Two rewards can share a name and differ only here, such as the crafter bags of two raids */
+  code?: string
+  type: string
+  tier?: string
+  amount: number
+}
+
+export type WholeRange = {
+  min: number
+  max: number
 }
 
 export type WorldEvent = {
@@ -154,11 +168,13 @@ export type WorldEvent = {
   requirements: Array<Requirement>
   /** Reward text, by the level from which it applies */
   rewardsByLevel: Record<string, Array<string>>
-  locations: Array<{
-    event?: Place
-    spawn?: Place
-    reward?: Place
-    radius?: number
-    spawnRadius?: number
-  }>
+  locations: Array<WorldEventLocation>
+}
+
+export type WorldEventLocation = {
+  event?: Place
+  spawn?: Place
+  reward?: Place
+  radius?: number
+  spawnRadius?: number
 }

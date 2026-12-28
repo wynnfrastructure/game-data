@@ -46,18 +46,25 @@ export type Charm = {
   icon: Icon
 }
 
+export type CustomModelData = {
+  rangeDispatch: Array<number>
+  select?: Array<string>
+}
+
 export type DropSource = {
   /** Such as "raid" or "merchant" */
   types: Array<string>
   name?: string
   event?: string
   /** Missing when it has no single place, such as for guild rewards */
-  location?: {
-    x: number
-    y: number
-    z: number
-    radius?: number
-  }
+  location?: DropSourceLocation
+}
+
+export type DropSourceLocation = {
+  x: number
+  y: number
+  z: number
+  radius?: number
 }
 
 export type EarlierName = {
@@ -70,12 +77,14 @@ export type EnemyDrop = {
   /** The enemy, without colour codes */
   name: string
   /** Empty when Wynncraft doesn't say where */
-  locations: Array<{
-    x: number
-    y: number
-    z: number
-    radius: number
-  }>
+  locations: Array<EnemyDropLocation>
+}
+
+export type EnemyDropLocation = {
+  x: number
+  y: number
+  z: number
+  radius: number
 }
 
 /** A weapon, a piece of armour or an accessory */
@@ -135,15 +144,14 @@ export type GearMajorId = {
 export type Icon = {
   /** "attribute" for a Minecraft item with model data, "skin" for a player head */
   format: string
-  value: string | {
-    /** The Minecraft item */
-    id: string
-    name: string
-    customModelData: number | {
-      rangeDispatch: Array<number>
-      select?: Array<string>
-    }
-  }
+  value: string | IconItem
+}
+
+export type IconItem = {
+  /** The Minecraft item */
+  id: string
+  name: string
+  customModelData: number | CustomModelData
 }
 
 export type Ingredient = {
@@ -180,11 +188,13 @@ export type ItemSet = {
   /** IDs in gear.json. Empty for sets whose parts Wynncraft doesn't list */
   parts: Array<string>
   /** The total bonus, by how many parts are worn */
-  bonuses: Record<string, {
-    /** IDs in major-ids.json */
-    majorIds: Array<string>
-    identifications: Record<string, number>
-  }>
+  bonuses: Record<string, ItemSetBonus>
+}
+
+export type ItemSetBonus = {
+  /** IDs in major-ids.json */
+  majorIds: Array<string>
+  identifications: Record<string, number>
 }
 
 export type MajorId = {
@@ -227,12 +237,8 @@ export type Recipe = {
   type: string
   /** The profession that crafts it */
   skill: string
-  level: Range
-  materials: Array<{
-    /** An ID in materials.json */
-    material: string
-    amount: number
-  }>
+  level: WholeRange
+  materials: Array<RecipeMaterial>
   /** Missing for rings, bracelets and necklaces */
   healthOrDamage?: Range
   /** In thousandths: 1000 is one point. Only for gear */
@@ -242,6 +248,12 @@ export type Recipe = {
   /** The duration when no ingredient is used */
   basicDuration?: Range
   xp: number
+}
+
+export type RecipeMaterial = {
+  /** An ID in materials.json */
+  material: string
+  amount: number
 }
 
 /** For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies */
@@ -313,4 +325,9 @@ export type Tool = {
   allowCraftsman?: boolean
   emblem: string
   icon: Icon
+}
+
+export type WholeRange = {
+  min: number
+  max: number
 }

@@ -82,6 +82,29 @@ test('a type has the same content as in the published schemas, so no two share a
   assert.ok(seen.size > 20)
 })
 
+test('tools that write code get a name for every object, only one for the same object, and the right kinds of numbers', async (context) => {
+  const { document } = await published(context, true)
+  const { schemas } = document.components
+  for (const { path, get } of operationsIn(document)) {
+    const { content } = get.responses[200]
+    if (path.endsWith('{file}')) {
+      for (const { schema } of Object.values<any>(content)) assert.deepEqual(schema, { type: 'string', format: 'binary' })
+      continue
+    }
+    const { schema } = content['application/json']
+    assert.ok((schema.items ?? schema).$ref, path)
+  }
+  const unnamed = (value: any, path: string): string[] =>
+    value === null || typeof value !== 'object'
+      ? []
+      : [...(value.properties ? [path] : []), ...Object.entries(value).flatMap(([key, one]) => unnamed(one, `${path}/${key}`))]
+  assert.deepEqual(unnamed(schemas, '').filter((path) => path.split('/').length > 2), [], 'these need an `id`')
+  const contents = Object.values(schemas).map((schema) => JSON.stringify(schema))
+  assert.deepEqual(contents.filter((one, index) => contents.indexOf(one) !== index), [])
+  assert.doesNotMatch(JSON.stringify(schemas), new RegExp(String(Number.MAX_SAFE_INTEGER)))
+  assert.deepEqual([schemas.Gear.properties.powderSlots, schemas.Manifest.properties.fetchedAt.format], [{ type: 'integer', format: 'int64' }, 'date-time'])
+})
+
 test('the address comes from the command, and the introduction is the text for people', async (context) => {
   const { document, paths } = await published(context, true)
   assert.deepEqual(document.servers, [{ url: SITE }])

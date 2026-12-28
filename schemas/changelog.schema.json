@@ -27,46 +27,7 @@
             "type": "string"
           },
           "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "added": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "removed": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "changed": {
-                "type": "object",
-                "propertyNames": {
-                  "type": "string"
-                },
-                "additionalProperties": {
-                  "type": "object",
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "additionalProperties": {
-                    "type": "object",
-                    "properties": {
-                      "from": {},
-                      "to": {}
-                    }
-                  }
-                },
-                "description": "By ID, then by field. A missing \"from\" or \"to\" means the field was not there"
-              }
-            },
-            "required": [
-              "added",
-              "removed",
-              "changed"
-            ]
+            "$ref": "#/$defs/ChangelogFile"
           },
           "description": "By file. Files that stayed the same are left out"
         }
@@ -77,6 +38,51 @@
         "fetchedAt",
         "files"
       ]
+    },
+    "ChangelogFile": {
+      "type": "object",
+      "properties": {
+        "added": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "changed": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/ChangedField"
+            }
+          },
+          "description": "By ID, then by field. A missing \"from\" or \"to\" means the field was not there"
+        }
+      },
+      "required": [
+        "added",
+        "removed",
+        "changed"
+      ]
+    },
+    "ChangedField": {
+      "type": "object",
+      "properties": {
+        "from": {},
+        "to": {}
+      }
     }
   }
 }
