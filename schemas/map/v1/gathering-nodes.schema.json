@@ -22,8 +22,9 @@
           "description": "NODE, WALL or CORNER"
         },
         "level": {
-          "type": "number",
-          "description": "The gathering level it needs"
+          "type": "integer",
+          "description": "The gathering level it needs",
+          "format": "int64"
         },
         "x": {
           "type": "number"

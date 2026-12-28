@@ -7,7 +7,16 @@ import { Changelog, Correction, History, Index, Manifest, MonthList } from './sc
 type Schema = z.core.JSONSchema.JSONSchema
 
 /** "input" leaves out additionalProperties: false, because new fields can appear at any time. */
-const jsonSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { io: 'input' }) as Schema
+export const jsonSchema = (schema: z.ZodType) =>
+  z.toJSONSchema(schema, {
+    io: 'input',
+    override({ jsonSchema }) {
+      if (jsonSchema.maximum !== Number.MAX_SAFE_INTEGER) return
+      delete jsonSchema.maximum
+      if (jsonSchema.minimum === Number.MIN_SAFE_INTEGER) delete jsonSchema.minimum
+      jsonSchema.format = 'int64'
+    },
+  }) as Schema
 
 const comment = (schema: Schema, indent: string) => (schema.description ? `${indent}/** ${schema.description} */\n` : '')
 
@@ -28,6 +37,7 @@ export function typeOf(schema: Schema, indent = ''): string {
     return `{\n${fields.join('')}${indent}}`
   }
   if (schema.type === 'object') return `Record<string, ${typeOf(schema.additionalProperties as Schema, indent)}>`
+  if (schema.type === 'integer') return 'number'
   if (schema.type) return [schema.type].flat().join(' | ')
   if (Object.keys(schema).some((key) => key !== 'description')) throw new Error(`No type for ${JSON.stringify(schema)}`)
   return 'unknown'

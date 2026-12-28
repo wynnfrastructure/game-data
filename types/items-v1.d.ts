@@ -23,6 +23,11 @@ export type Bonus = {
   wynntilsNumber?: number
 }
 
+export type ChangedField = {
+  from?: unknown
+  to?: unknown
+}
+
 export type Charm = {
   /** Wynncraft's internal name. It stays the same when the shown name changes */
   id: string
@@ -46,18 +51,25 @@ export type Charm = {
   icon: Icon
 }
 
+export type CustomModelData = {
+  rangeDispatch: Array<number>
+  select?: Array<string>
+}
+
 export type DropSource = {
   /** Such as "raid" or "merchant" */
   types: Array<string>
   name?: string
   event?: string
   /** Missing when it has no single place, such as for guild rewards */
-  location?: {
-    x: number
-    y: number
-    z: number
-    radius?: number
-  }
+  location?: DropSourceLocation
+}
+
+export type DropSourceLocation = {
+  x: number
+  y: number
+  z: number
+  radius?: number
 }
 
 export type EarlierName = {
@@ -70,12 +82,14 @@ export type EnemyDrop = {
   /** The enemy, without colour codes */
   name: string
   /** Empty when Wynncraft doesn't say where */
-  locations: Array<{
-    x: number
-    y: number
-    z: number
-    radius: number
-  }>
+  locations: Array<EnemyDropLocation>
+}
+
+export type EnemyDropLocation = {
+  x: number
+  y: number
+  z: number
+  radius: number
 }
 
 /** A weapon, a piece of armour or an accessory */
@@ -135,14 +149,7 @@ export type GearMajorId = {
 export type History = {
   notice: string
   /** The times that we have copies of, and where they are from */
-  recorded: Array<{
-    files: Array<string>
-    /** The first copy. What an item was like before is unknown */
-    from: string
-    /** The last copy. Missing for the one that goes on */
-    until?: string
-    source: string
-  }>
+  recorded: Array<HistoryRecorded>
   /** What isn't listed, although it differs between two copies, with the reason */
   leftOut: Array<LeftOut>
   /** Every item that was added, removed or changed, or that has `firstSeenAt`. One that is not here stayed the same, except for what `leftOut` names */
@@ -158,24 +165,29 @@ export type HistoryChange = {
   /** The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further */
   gameVersion?: string
   /** By path in the row, as in changelog.json. A missing "from" or "to" means the field was not there. Only for "changed" */
-  fields?: Record<string, {
-    from?: unknown
-    to?: unknown
-  }>
+  fields?: Record<string, ChangedField>
+}
+
+export type HistoryRecorded = {
+  files: Array<string>
+  /** The first copy. What an item was like before is unknown */
+  from: string
+  /** The last copy. Missing for the one that goes on */
+  until?: string
+  source: string
 }
 
 export type Icon = {
   /** "attribute" for a Minecraft item with model data, "skin" for a player head */
   format: string
-  value: string | {
-    /** The Minecraft item */
-    id: string
-    name: string
-    customModelData: number | {
-      rangeDispatch: Array<number>
-      select?: Array<string>
-    }
-  }
+  value: string | IconItem
+}
+
+export type IconItem = {
+  /** The Minecraft item */
+  id: string
+  name: string
+  customModelData: number | CustomModelData
 }
 
 export type Ingredient = {
@@ -225,11 +237,13 @@ export type ItemSet = {
   /** IDs in gear.json. Empty for sets whose parts Wynncraft doesn't list */
   parts: Array<string>
   /** The total bonus, by how many parts are worn */
-  bonuses: Record<string, {
-    /** IDs in major-ids.json */
-    majorIds: Array<string>
-    identifications: Record<string, number>
-  }>
+  bonuses: Record<string, ItemSetBonus>
+}
+
+export type ItemSetBonus = {
+  /** IDs in major-ids.json */
+  majorIds: Array<string>
+  identifications: Record<string, number>
 }
 
 export type LeftOut = {
@@ -283,12 +297,8 @@ export type Recipe = {
   type: string
   /** The profession that crafts it */
   skill: string
-  level: Range
-  materials: Array<{
-    /** An ID in materials.json */
-    material: string
-    amount: number
-  }>
+  level: WholeRange
+  materials: Array<RecipeMaterial>
   /** Missing for rings, bracelets and necklaces */
   healthOrDamage?: Range
   /** In thousandths: 1000 is one point. Only for gear */
@@ -298,6 +308,12 @@ export type Recipe = {
   /** The duration when no ingredient is used */
   basicDuration?: Range
   xp: number
+}
+
+export type RecipeMaterial = {
+  /** An ID in materials.json */
+  material: string
+  amount: number
 }
 
 /** For a bonus, min is the worst roll, max the best and raw the value before rolling. A cost has a higher min than max. For weapon damage and for ingredients, min and max are the range, and raw is only the same as min. All three are equal when the value never varies */
@@ -369,4 +385,9 @@ export type Tool = {
   allowCraftsman?: boolean
   emblem: string
   icon: Icon
+}
+
+export type WholeRange = {
+  min: number
+  max: number
 }

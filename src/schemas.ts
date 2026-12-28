@@ -4,6 +4,8 @@ const describe = <Schema extends z.ZodType>(schema: Schema, description: string)
   schema.describe(description) as Schema
 const text = (description: string) => describe(z.string(), description)
 const number = (description: string) => describe(z.number(), description)
+/** Only for what is counted, so that an update never waits for a fraction that makes sense. */
+const whole = (description: string) => describe(z.int(), description)
 
 const Text = z
   .object({
@@ -35,22 +37,27 @@ const Icon = z
     format: text('"attribute" for a Minecraft item with model data, "skin" for a player head'),
     value: z.union([
       text('The skin ID of a player head'),
-      z.object({
-        id: text('The Minecraft item'),
-        name: z.string(),
-        customModelData: z.union([
-          z.number(),
-          z.object({ rangeDispatch: z.array(z.number()), select: z.array(z.string()).optional() }),
-        ]),
-      }),
+      z
+        .object({
+          id: text('The Minecraft item'),
+          name: z.string(),
+          customModelData: z.union([
+            z.number(),
+            z
+              .object({ rangeDispatch: z.array(z.number()), select: z.array(z.string()).optional() })
+              .meta({ id: 'CustomModelData' }),
+          ]),
+        })
+        .meta({ id: 'IconItem' }),
     ]),
   })
   .meta({ id: 'Icon' })
 
 const Range = z.object({ min: z.number(), max: z.number() }).meta({ id: 'Range' })
+const WholeRange = z.object({ min: z.int(), max: z.int() }).meta({ id: 'WholeRange' })
 const Place = z.object({ x: z.number(), y: z.number(), z: z.number() }).meta({ id: 'Place' })
 const area = describe(
-  z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }),
+  z.object({ minX: z.number(), minZ: z.number(), maxX: z.number(), maxZ: z.number() }).meta({ id: 'TerritoryArea' }),
   'A rectangle on the map, from its north-west corner to its south-east corner',
 )
 
@@ -67,7 +74,7 @@ const earlierNames = describe(
     'So look for an item by its present name first',
 )
 const icon = Icon
-const level = number('The combat level it needs')
+const level = whole('The combat level it needs')
 const restriction = text('Such as "untradable". Missing when there is none').optional()
 const dropRestriction = text('Where it drops, such as "normal", "lootchest" or "never"')
 const allowCraftsman = z.boolean().optional()
@@ -79,7 +86,7 @@ const DropSource = z
     name: z.string().optional(),
     event: z.string().optional(),
     location: describe(
-      Place.extend({ radius: z.number().optional() }),
+      Place.extend({ radius: z.number().optional() }).meta({ id: 'DropSourceLocation' }),
       'Missing when it has no single place, such as for guild rewards',
     ).optional(),
   })
@@ -104,10 +111,10 @@ export const Gear = z
     level,
     class: text('The only class that can use it').optional(),
     quest: text('The quest it needs, written as in the requirements in map/v1').optional(),
-    skillPoints: describe(z.record(z.string(), z.number()), 'The skill points it needs'),
+    skillPoints: describe(z.record(z.string(), z.int()), 'The skill points it needs'),
     attackSpeed: z.string().optional(),
     averageDps: z.number().optional(),
-    powderSlots: z.number().optional(),
+    powderSlots: z.int().optional(),
     elements: z.array(z.string()),
     base: stats('Damage, health and defences before any bonus'),
     identifications,
@@ -138,7 +145,7 @@ export const Tool = z
     earlierNames,
     subType: text('axe, pickaxe, rod or scythe'),
     tier: z.string(),
-    level: number('The gathering level it needs'),
+    level: whole('The gathering level it needs'),
     gatheringSpeed: z.number(),
     durability: number('In points, not in thousandths as for recipes and ingredients'),
     restriction,
@@ -153,7 +160,7 @@ const EnemyDrop = z
   .object({
     name: text('The enemy, without colour codes'),
     locations: describe(
-      z.array(Place.extend({ radius: z.number() })),
+      z.array(Place.extend({ radius: z.number() }).meta({ id: 'EnemyDropLocation' })),
       "Empty when Wynncraft doesn't say where",
     ),
   })
@@ -165,7 +172,7 @@ export const Ingredient = z
     name: itemName,
     earlierNames,
     tier: text('TIER_0 to TIER_3, the stars it has'),
-    level: number('The crafting level it needs'),
+    level: whole('The crafting level it needs'),
     skills: describe(z.array(z.string()), 'The professions that can use it'),
     identifications,
     itemOnly: describe(
@@ -189,7 +196,7 @@ export const Material = z
     name: itemName,
     earlierNames,
     subType: text('The profession that gathers it'),
-    level: number('The gathering level it needs'),
+    level: whole('The gathering level it needs'),
     chances: describe(z.record(z.string(), z.number()), 'The chance of each tier, as Wynncraft gives it'),
     lore: z.array(Text),
     emblem: z.string(),
@@ -202,8 +209,10 @@ export const Recipe = z
     id: itemId,
     type: text('What it makes, such as "boots" or "food"'),
     skill: text('The profession that crafts it'),
-    level: Range,
-    materials: z.array(z.object({ material: text('An ID in materials.json'), amount: z.number() })),
+    level: WholeRange,
+    materials: z.array(
+      z.object({ material: text('An ID in materials.json'), amount: z.int() }).meta({ id: 'RecipeMaterial' }),
+    ),
     healthOrDamage: describe(Range, 'Missing for rings, bracelets and necklaces').optional(),
     durability: describe(Range, 'In thousandths: 1000 is one point. Only for gear').optional(),
     duration: describe(Range, 'In seconds. Only for food, potions and scrolls').optional(),
@@ -220,10 +229,12 @@ export const ItemSet = z
     bonuses: describe(
       z.record(
         z.string(),
-        z.object({
-          majorIds: describe(z.array(z.string()), 'IDs in major-ids.json'),
-          identifications: z.record(z.string(), z.number()),
-        }),
+        z
+          .object({
+            majorIds: describe(z.array(z.string()), 'IDs in major-ids.json'),
+            identifications: z.record(z.string(), z.number()),
+          })
+          .meta({ id: 'ItemSetBonus' }),
       ),
       'The total bonus, by how many parts are worn',
     ),
@@ -292,8 +303,8 @@ export const Bonus = z
       z.boolean(),
       'True for spell costs and for damage taken from mobs. The best roll of a spell cost is its `max`, and of damage taken its `min`',
     ),
-    order: number('Its place among the lines of an item in the game, from 1'),
-    wynntilsNumber: number('Its number in items shared from Wynntils. Missing when Wynntils has none').optional(),
+    order: whole('Its place among the lines of an item in the game, from 1'),
+    wynntilsNumber: whole('Its number in items shared from Wynntils. Missing when Wynntils has none').optional(),
   })
   .meta({ id: 'Bonus' })
 
@@ -312,16 +323,20 @@ export const Ability = z
     name: z.string(),
     class: className,
     archetype: text('The archetype it counts towards, an ID in archetypes.json').optional(),
-    cost: number('Ability points'),
-    requires: z.object({
-      abilities: describe(z.array(z.string()), 'IDs of abilities that must be unlocked'),
-      archetype: z.object({ id: z.string(), amount: z.number() }).optional(),
-      combatLevel: z.number().optional(),
-    }),
+    cost: whole('Ability points'),
+    requires: z
+      .object({
+        abilities: describe(z.array(z.string()), 'IDs of abilities that must be unlocked'),
+        archetype: z.object({ id: z.string(), amount: z.int() }).meta({ id: 'AbilityRequiresArchetype' }).optional(),
+        combatLevel: z.int().optional(),
+      })
+      .meta({ id: 'AbilityRequires' }),
     links: describe(z.array(z.string()), 'IDs of the abilities it is joined to in the tree'),
     blocks: describe(z.array(z.string()), "IDs of abilities that can't be used together with it. A lock is always on both abilities"),
-    page: z.number(),
-    position: describe(z.object({ x: z.number(), y: z.number() }), 'On its page: x 1 to 9, y 1 to 6'),
+    page: z.int(),
+    position: z
+      .object({ x: z.int(), y: z.int() })
+      .meta({ id: 'AbilityPosition', description: 'On its page: x 1 to 9, y 1 to 6' }),
     description: z.array(Text),
     icon,
   })
@@ -345,10 +360,12 @@ export const Aspect = z
     class: className,
     rarity: z.string(),
     tiers: z.array(
-      z.object({
-        threshold: number('How many of this aspect the tier needs'),
-        description: z.array(Text),
-      }),
+      z
+        .object({
+          threshold: whole('How many of this aspect the tier needs'),
+          description: z.array(Text),
+        })
+        .meta({ id: 'AspectTier' }),
     ),
     icon,
   })
@@ -376,7 +393,7 @@ export const GatheringNode = z
         '"DERNIC" can be all four, and "MOLTEN" can be ore or fish',
     ),
     type: text('NODE, WALL or CORNER'),
-    level: number('The gathering level it needs'),
+    level: whole('The gathering level it needs'),
     x: z.number(),
     y: z.number(),
     z: z.number(),
@@ -393,10 +410,12 @@ export const Territory = z
     resources: describe(
       z
         .array(
-          z.object({
-            type: text('EMERALD, ORE, WOOD, FISH or CROP'),
-            perHour: number('Before any upgrade of the guild that holds it'),
-          }),
+          z
+            .object({
+              type: text('EMERALD, ORE, WOOD, FISH or CROP'),
+              perHour: number('Before any upgrade of the guild that holds it'),
+            })
+            .meta({ id: 'TerritoryResource' }),
         )
         .min(1),
       'What it makes',
@@ -419,7 +438,7 @@ const activity = {
   name: z.string(),
   lore: z.string().optional(),
   difficulty: z.string().optional(),
-  level: z.number().optional(),
+  level: z.int().optional(),
   length: z.string().optional(),
   requirements: z.array(Requirement),
 }
@@ -427,7 +446,7 @@ const activity = {
 export const WorldEvent = z
   .object({
     ...activity,
-    level: number(
+    level: whole(
       'The level of the event itself, which the game shows. The level that a player needs is the "COMBAT_LEVEL" in `requirements`, and is mostly lower',
     ).optional(),
     rewardsByLevel: describe(
@@ -435,13 +454,15 @@ export const WorldEvent = z
       'Reward text, by the level from which it applies',
     ),
     locations: z.array(
-      z.object({
-        event: Place.optional(),
-        spawn: Place.optional(),
-        reward: Place.optional(),
-        radius: z.number().optional(),
-        spawnRadius: z.number().optional(),
-      }),
+      z
+        .object({
+          event: Place.optional(),
+          spawn: Place.optional(),
+          reward: Place.optional(),
+          radius: z.number().optional(),
+          spawnRadius: z.number().optional(),
+        })
+        .meta({ id: 'WorldEventLocation' }),
     ),
   })
   .meta({ id: 'WorldEvent' })
@@ -468,34 +489,44 @@ export const TimeTrial = z
     location: Place.optional(),
     mounts: z.array(z.string()),
     timeLimit: number('Seconds').optional(),
-    checkpoints: z.number(),
+    checkpoints: z.int(),
     medals: z.array(
-      z.object({
-        name: z.string(),
-        requiredTime: number('Seconds').optional(),
-        experience: z.number(),
-        emeralds: Range,
-        chests: z.array(
-          z.object({
-            amount: Range,
-            items: z.array(
-              z.object({
-                name: rewardName,
-                code: rewardCode,
-                type: z.string(),
-                tier: z.string().optional(),
-                amount: z.number(),
-              }),
-            ),
-          }),
-        ),
-      }),
+      z
+        .object({
+          name: z.string(),
+          requiredTime: number('Seconds').optional(),
+          experience: z.number(),
+          emeralds: WholeRange,
+          chests: z.array(
+            z
+              .object({
+                amount: WholeRange,
+                items: z.array(
+                  z
+                    .object({
+                      name: rewardName,
+                      code: rewardCode,
+                      type: z.string(),
+                      tier: z.string().optional(),
+                      amount: z.int(),
+                    })
+                    .meta({ id: 'TimeTrialMedalChestItem' }),
+                ),
+              })
+              .meta({ id: 'TimeTrialMedalChest' }),
+          ),
+        })
+        .meta({ id: 'TimeTrialMedal' }),
     ),
-    dailyRewards: z.object({
-      experience: z.number(),
-      emeralds: Range,
-      traits: z.array(z.object({ trait: z.string(), limit: z.number().optional() })),
-    }),
+    dailyRewards: z
+      .object({
+        experience: z.number(),
+        emeralds: WholeRange,
+        traits: z.array(
+          z.object({ trait: z.string(), limit: z.number().optional() }).meta({ id: 'TimeTrialDailyRewardsTrait' }),
+        ),
+      })
+      .meta({ id: 'TimeTrialDailyRewards' }),
     rewards: describe(z.array(z.string()), 'Reward text from the Content Book'),
   })
   .meta({ id: 'TimeTrial' })
@@ -515,7 +546,7 @@ export const LootPool = z
             file: text('Where the reward is described, such as "items/gear"').optional(),
             id: text("Its ID in that file. Missing for things Wynncraft doesn't list, such as keys").optional(),
             tier: z.string().optional(),
-            amount: z.number(),
+            amount: z.int(),
             always: describe(z.boolean(), 'Given without any luck or choice'),
             shiny: z.boolean().optional(),
           })
@@ -540,7 +571,7 @@ export const MountFood = z
   })
   .meta({ id: 'MountFood', description: 'What a material gives a mount that eats it' })
 
-const wynntilsNumber = number('Its number in items shared from Wynntils')
+const wynntilsNumber = whole('Its number in items shared from Wynntils')
 
 export const MountColour = z
   .object({
@@ -548,7 +579,7 @@ export const MountColour = z
     name: z.string(),
     wynntilsNumber,
     mounts: describe(
-      z.array(z.object({ mount: text('horse, wyvern or adasaur'), type: text('primary or secondary') })),
+      z.array(z.object({ mount: text('horse, wyvern or adasaur'), type: text('primary or secondary') }).meta({ id: 'MountColourMount' })),
       'The mounts that can have it, and as which of their two colours',
     ),
   })
@@ -566,7 +597,7 @@ export const SeaskipperDestination = z
   .object({
     id: text('The same as `name`'),
     name: text('As on the boat pass'),
-    level: number("The combat level that Wynntils shows for it. We don't know whether the game asks for it"),
+    level: whole("The combat level that Wynntils shows for it. We don't know whether the game asks for it"),
     area,
   })
   .meta({
@@ -582,7 +613,7 @@ export const ItemSources = z
       z.object({
         type: text('Such as "raid" or "merchant". The same words as `types` in `dropSource` of gear, and some more'),
         name: text('Of the place, enemy, quest or event. Missing when there is no single one').optional(),
-      }),
+      }).meta({ id: 'ItemSourcesSource' }),
     ),
   })
   .meta({ id: 'ItemSources', description: "An item that has no source in Wynncraft's API, with the places it comes from" })
@@ -607,17 +638,19 @@ export const Manifest = z
     dataset: z.string(),
     current,
     gameVersion,
-    fetchedAt: z.string(),
+    fetchedAt: z.iso.datetime(),
     license: datasetLicense,
     notice: z.string(),
     files: z.array(
-      z.object({
-        path: text('Seen from this manifest'),
-        size: number('Bytes'),
-        sha256: z.string(),
-        rows: z.number().optional(),
-        sources: describe(z.array(z.string()), 'The addresses it was made from').optional(),
-      }),
+      z
+        .object({
+          path: text('Seen from this manifest'),
+          size: whole('Bytes'),
+          sha256: z.string(),
+          rows: z.int().optional(),
+          sources: describe(z.array(z.string()), 'The addresses it was made from').optional(),
+        })
+        .meta({ id: 'ManifestFile' }),
     ),
     versions: describe(z.array(z.string()), 'Every version still served, oldest first'),
   })
@@ -628,19 +661,21 @@ export const Index = z
   .object({
     notice: z.string(),
     datasets: z.array(
-      z.object({
-        dataset: z.string(),
-        version: text('The form of the data, such as "v1"'),
-        manifest: text('Where its manifest is, seen from this index'),
-        current,
-        gameVersion,
-        license: datasetLicense,
-        fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched'),
-        checkedAt: describe(
-          z.iso.datetime(),
-          'When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person',
-        ),
-      }),
+      z
+        .object({
+          dataset: z.string(),
+          version: text('The form of the data, such as "v1"'),
+          manifest: text('Where its manifest is, seen from this index'),
+          current,
+          gameVersion,
+          license: datasetLicense,
+          fetchedAt: describe(z.iso.datetime(), 'When the newest version was fetched'),
+          checkedAt: describe(
+            z.iso.datetime(),
+            'When its source was last seen to give this same data. An old time means that updates have stopped or wait for a person',
+          ),
+        })
+        .meta({ id: 'IndexDataset' }),
     ),
     months: z
       .object({
@@ -648,13 +683,14 @@ export const Index = z
         newest: text('The newest month, such as "2026-12". Missing before there is one').optional(),
         license,
       })
-      .describe('The history of each finished month')
+      .meta({ id: 'IndexMonths', description: 'The history of each finished month' })
       .optional(),
   })
   .meta({ id: 'Index', description: 'Every dataset that is published here' })
 export type Index = z.infer<typeof Index>
 
 const side = z.unknown().optional()
+const ChangedField = z.object({ from: side, to: side }).meta({ id: 'ChangedField' })
 const filled = (description: string) => describe(z.string().regex(/\S/), description)
 /** Setting one of these would change every row, or the scripts themselves. */
 const NOT_FIELDS = ['__proto__', 'constructor', 'prototype']
@@ -688,14 +724,16 @@ export const Changelog = z
     files: describe(
       z.record(
         z.string(),
-        z.object({
-          added: z.array(z.string()),
-          removed: z.array(z.string()),
-          changed: describe(
-            z.record(z.string(), z.record(z.string(), z.object({ from: side, to: side }))),
-            'By ID, then by field. A missing "from" or "to" means the field was not there',
-          ),
-        }),
+        z
+          .object({
+            added: z.array(z.string()),
+            removed: z.array(z.string()),
+            changed: describe(
+              z.record(z.string(), z.record(z.string(), ChangedField)),
+              'By ID, then by field. A missing "from" or "to" means the field was not there',
+            ),
+          })
+          .meta({ id: 'ChangelogFile' }),
       ),
       'By file. Files that stayed the same are left out',
     ),
@@ -712,7 +750,7 @@ const HistoryChange = z
       'The newest version in the Wynncraft news at `seenAt`. Missing before October 2025, because the news goes back no further',
     ).optional(),
     fields: describe(
-      z.record(z.string(), z.object({ from: side, to: side })),
+      z.record(z.string(), ChangedField),
       'By path in the row, as in changelog.json. A missing "from" or "to" means the field was not there. Only for "changed"',
     ).optional(),
   })
@@ -754,7 +792,7 @@ export const History = z
           from: describe(z.iso.datetime(), 'The first copy. What an item was like before is unknown'),
           until: describe(z.iso.datetime(), 'The last copy. Missing for the one that goes on').optional(),
           source: z.string(),
-        }),
+        }).meta({ id: 'HistoryRecorded' }),
       ),
       'The times that we have copies of, and where they are from',
     ),
@@ -770,7 +808,7 @@ export const Month = z
   .object({
     month: describe(z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), 'Such as "2026-12"'),
     revision: describe(
-      z.number().refine((revision) => Number.isInteger(revision) && revision > 0 && revision < 1000),
+      z.int().refine((revision) => revision > 0 && revision < 1000),
       'Goes up when the files are made again to correct something',
     ),
     change: describe(z.string().nullable(), 'What was wrong in the revision before, and is different now. Null for the first'),
@@ -779,23 +817,27 @@ export const Month = z
     endedAt: time('When the month ended'),
     whole: describe(z.boolean(), 'True when nothing of the month is missing. If it is false, `notRecorded` says how much is'),
     notRecorded: describe(
-      z.object({
-        territoryMinutes: number('Minutes in which we may have missed captures'),
-        guildDays: number('Days without guild totals'),
-        raidRankings: number('Rankings of a single raid that we have no numbers of. There are five a day'),
-        worldMinutes: number("Minutes in which we didn't count the players"),
-      }),
+      z
+        .object({
+          territoryMinutes: whole('Minutes in which we may have missed captures'),
+          guildDays: whole('Days without guild totals'),
+          raidRankings: whole('Rankings of a single raid that we have no numbers of. There are five a day'),
+          worldMinutes: whole("Minutes in which we didn't count the players"),
+        })
+        .meta({ id: 'MonthNotRecorded' }),
       'What is missing, counted from the first of the month',
     ),
     license,
     notice: z.string(),
     files: z.array(
-      z.object({
-        path: text('Where to get it, after the address'),
-        size: number('Bytes'),
-        sha256: text('Of the file as you download it, before you unpack it'),
-        rows: number('Without the line that names the columns'),
-      }),
+      z
+        .object({
+          path: text('Where to get it, after the address'),
+          size: whole('Bytes'),
+          sha256: text('Of the file as you download it, before you unpack it'),
+          rows: whole('Without the line that names the columns'),
+        })
+        .meta({ id: 'MonthFile' }),
     ),
   })
   .meta({ id: 'Month' })

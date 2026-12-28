@@ -16,29 +16,22 @@ export type Month = {
   /** True when nothing of the month is missing. If it is false, `notRecorded` says how much is */
   whole: boolean
   /** What is missing, counted from the first of the month */
-  notRecorded: {
-    /** Minutes in which we may have missed captures */
-    territoryMinutes: number
-    /** Days without guild totals */
-    guildDays: number
-    /** Rankings of a single raid that we have no numbers of. There are five a day */
-    raidRankings: number
-    /** Minutes in which we didn't count the players */
-    worldMinutes: number
-  }
+  notRecorded: MonthNotRecorded
   /** The licence of the files. Its text is in /LICENSE.txt */
   license: string
   notice: string
-  files: Array<{
-    /** Where to get it, after the address */
-    path: string
-    /** Bytes */
-    size: number
-    /** Of the file as you download it, before you unpack it */
-    sha256: string
-    /** Without the line that names the columns */
-    rows: number
-  }>
+  files: Array<MonthFile>
+}
+
+export type MonthFile = {
+  /** Where to get it, after the address */
+  path: string
+  /** Bytes */
+  size: number
+  /** Of the file as you download it, before you unpack it */
+  sha256: string
+  /** Without the line that names the columns */
+  rows: number
 }
 
 /** Every finished month that is published here */
@@ -47,4 +40,15 @@ export type MonthList = {
   data: Array<Month>
   /** Older revisions. Their files stay at their address */
   replaced: Array<Month>
+}
+
+export type MonthNotRecorded = {
+  /** Minutes in which we may have missed captures */
+  territoryMinutes: number
+  /** Days without guild totals */
+  guildDays: number
+  /** Rankings of a single raid that we have no numbers of. There are five a day */
+  raidRankings: number
+  /** Minutes in which we didn't count the players */
+  worldMinutes: number
 }

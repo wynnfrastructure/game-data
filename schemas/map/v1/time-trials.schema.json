@@ -23,7 +23,8 @@
           "type": "string"
         },
         "level": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "length": {
           "type": "string"
@@ -54,112 +55,17 @@
           "description": "Seconds"
         },
         "checkpoints": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "medals": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "requiredTime": {
-                "type": "number",
-                "description": "Seconds"
-              },
-              "experience": {
-                "type": "number"
-              },
-              "emeralds": {
-                "$ref": "#/$defs/Range"
-              },
-              "chests": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "amount": {
-                      "$ref": "#/$defs/Range"
-                    },
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "name": {
-                            "type": "string",
-                            "description": "The name to show. \"Unknown reward\" when Wynncraft only gives a code that we can't read"
-                          },
-                          "code": {
-                            "type": "string",
-                            "description": "What Wynncraft sends when it gives no name, such as \"GROOT IngredientBag1\". Two rewards can share a name and differ only here, such as the crafter bags of two raids"
-                          },
-                          "type": {
-                            "type": "string"
-                          },
-                          "tier": {
-                            "type": "string"
-                          },
-                          "amount": {
-                            "type": "number"
-                          }
-                        },
-                        "required": [
-                          "name",
-                          "type",
-                          "amount"
-                        ]
-                      }
-                    }
-                  },
-                  "required": [
-                    "amount",
-                    "items"
-                  ]
-                }
-              }
-            },
-            "required": [
-              "name",
-              "experience",
-              "emeralds",
-              "chests"
-            ]
+            "$ref": "#/$defs/TimeTrialMedal"
           }
         },
         "dailyRewards": {
-          "type": "object",
-          "properties": {
-            "experience": {
-              "type": "number"
-            },
-            "emeralds": {
-              "$ref": "#/$defs/Range"
-            },
-            "traits": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "trait": {
-                    "type": "string"
-                  },
-                  "limit": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "trait"
-                ]
-              }
-            }
-          },
-          "required": [
-            "experience",
-            "emeralds",
-            "traits"
-          ]
+          "$ref": "#/$defs/TimeTrialDailyRewards"
         },
         "rewards": {
           "type": "array",
@@ -219,19 +125,133 @@
         "z"
       ]
     },
-    "Range": {
+    "TimeTrialMedal": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "requiredTime": {
+          "type": "number",
+          "description": "Seconds"
+        },
+        "experience": {
+          "type": "number"
+        },
+        "emeralds": {
+          "$ref": "#/$defs/WholeRange"
+        },
+        "chests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimeTrialMedalChest"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "experience",
+        "emeralds",
+        "chests"
+      ]
+    },
+    "WholeRange": {
       "type": "object",
       "properties": {
         "min": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "max": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         }
       },
       "required": [
         "min",
         "max"
+      ]
+    },
+    "TimeTrialMedalChest": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/WholeRange"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimeTrialMedalChestItem"
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "items"
+      ]
+    },
+    "TimeTrialMedalChestItem": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name to show. \"Unknown reward\" when Wynncraft only gives a code that we can't read"
+        },
+        "code": {
+          "type": "string",
+          "description": "What Wynncraft sends when it gives no name, such as \"GROOT IngredientBag1\". Two rewards can share a name and differ only here, such as the crafter bags of two raids"
+        },
+        "type": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "amount"
+      ]
+    },
+    "TimeTrialDailyRewards": {
+      "type": "object",
+      "properties": {
+        "experience": {
+          "type": "number"
+        },
+        "emeralds": {
+          "$ref": "#/$defs/WholeRange"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimeTrialDailyRewardsTrait"
+          }
+        }
+      },
+      "required": [
+        "experience",
+        "emeralds",
+        "traits"
+      ]
+    },
+    "TimeTrialDailyRewardsTrait": {
+      "type": "object",
+      "properties": {
+        "trait": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "trait"
       ]
     }
   }

@@ -11,12 +11,14 @@ export type MountColour = {
   /** Its number in items shared from Wynntils */
   wynntilsNumber: number
   /** The mounts that can have it, and as which of their two colours */
-  mounts: Array<{
-    /** horse, wyvern or adasaur */
-    mount: string
-    /** primary or secondary */
-    type: string
-  }>
+  mounts: Array<MountColourMount>
+}
+
+export type MountColourMount = {
+  /** horse, wyvern or adasaur */
+  mount: string
+  /** primary or secondary */
+  type: string
 }
 
 /** What a material gives a mount that eats it */
@@ -36,12 +38,7 @@ export type SeaskipperDestination = {
   /** The combat level that Wynntils shows for it. We don't know whether the game asks for it */
   level: number
   /** A rectangle on the map, from its north-west corner to its south-east corner */
-  area: {
-    minX: number
-    minZ: number
-    maxX: number
-    maxZ: number
-  }
+  area: TerritoryArea
 }
 
 /** Something that a shiny mythic can count, such as "Raids Won" */
@@ -52,4 +49,11 @@ export type ShinyStat = {
   label: string
   /** Its number in items shared from Wynntils */
   wynntilsNumber: number
+}
+
+export type TerritoryArea = {
+  minX: number
+  minZ: number
+  maxX: number
+  maxZ: number
 }

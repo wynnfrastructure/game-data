@@ -30,29 +30,7 @@
             "type": "string"
           },
           "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "majorIds": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "IDs in major-ids.json"
-              },
-              "identifications": {
-                "type": "object",
-                "propertyNames": {
-                  "type": "string"
-                },
-                "additionalProperties": {
-                  "type": "number"
-                }
-              }
-            },
-            "required": [
-              "majorIds",
-              "identifications"
-            ]
+            "$ref": "#/$defs/ItemSetBonus"
           },
           "description": "The total bonus, by how many parts are worn"
         }
@@ -62,6 +40,31 @@
         "name",
         "parts",
         "bonuses"
+      ]
+    },
+    "ItemSetBonus": {
+      "type": "object",
+      "properties": {
+        "majorIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs in major-ids.json"
+        },
+        "identifications": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "majorIds",
+        "identifications"
       ]
     }
   }

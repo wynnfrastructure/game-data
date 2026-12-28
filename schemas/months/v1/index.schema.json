@@ -35,8 +35,9 @@
           "description": "Such as \"2026-12\""
         },
         "revision": {
-          "type": "number",
-          "description": "Goes up when the files are made again to correct something"
+          "type": "integer",
+          "description": "Goes up when the files are made again to correct something",
+          "format": "int64"
         },
         "change": {
           "description": "What was wrong in the revision before, and is different now. Null for the first",
@@ -67,32 +68,8 @@
           "description": "True when nothing of the month is missing. If it is false, `notRecorded` says how much is"
         },
         "notRecorded": {
-          "type": "object",
-          "properties": {
-            "territoryMinutes": {
-              "type": "number",
-              "description": "Minutes in which we may have missed captures"
-            },
-            "guildDays": {
-              "type": "number",
-              "description": "Days without guild totals"
-            },
-            "raidRankings": {
-              "type": "number",
-              "description": "Rankings of a single raid that we have no numbers of. There are five a day"
-            },
-            "worldMinutes": {
-              "type": "number",
-              "description": "Minutes in which we didn't count the players"
-            }
-          },
-          "required": [
-            "territoryMinutes",
-            "guildDays",
-            "raidRankings",
-            "worldMinutes"
-          ],
-          "description": "What is missing, counted from the first of the month"
+          "description": "What is missing, counted from the first of the month",
+          "$ref": "#/$defs/MonthNotRecorded"
         },
         "license": {
           "type": "string",
@@ -104,31 +81,7 @@
         "files": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string",
-                "description": "Where to get it, after the address"
-              },
-              "size": {
-                "type": "number",
-                "description": "Bytes"
-              },
-              "sha256": {
-                "type": "string",
-                "description": "Of the file as you download it, before you unpack it"
-              },
-              "rows": {
-                "type": "number",
-                "description": "Without the line that names the columns"
-              }
-            },
-            "required": [
-              "path",
-              "size",
-              "sha256",
-              "rows"
-            ]
+            "$ref": "#/$defs/MonthFile"
           }
         }
       },
@@ -144,6 +97,66 @@
         "license",
         "notice",
         "files"
+      ]
+    },
+    "MonthNotRecorded": {
+      "type": "object",
+      "properties": {
+        "territoryMinutes": {
+          "type": "integer",
+          "description": "Minutes in which we may have missed captures",
+          "format": "int64"
+        },
+        "guildDays": {
+          "type": "integer",
+          "description": "Days without guild totals",
+          "format": "int64"
+        },
+        "raidRankings": {
+          "type": "integer",
+          "description": "Rankings of a single raid that we have no numbers of. There are five a day",
+          "format": "int64"
+        },
+        "worldMinutes": {
+          "type": "integer",
+          "description": "Minutes in which we didn't count the players",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "territoryMinutes",
+        "guildDays",
+        "raidRankings",
+        "worldMinutes"
+      ]
+    },
+    "MonthFile": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Where to get it, after the address"
+        },
+        "size": {
+          "type": "integer",
+          "description": "Bytes",
+          "format": "int64"
+        },
+        "sha256": {
+          "type": "string",
+          "description": "Of the file as you download it, before you unpack it"
+        },
+        "rows": {
+          "type": "integer",
+          "description": "Without the line that names the columns",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256",
+        "rows"
       ]
     }
   }

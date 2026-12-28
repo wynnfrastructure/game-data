@@ -8,6 +8,7 @@ import { HISTORY, historyOf, OLDER, olderHistoryOf } from './history.ts'
 import { API, MONTHS } from './months.ts'
 import { Changelog, Correction, History, Index, Manifest, MonthList } from './schemas.ts'
 import { LICENSE, readCurrent } from './versions.ts'
+import { jsonSchema } from './write-schemas.ts'
 
 export const OPENAPI = 'openapi.json'
 
@@ -21,6 +22,9 @@ interface Entry {
   /** What stands in the path between braces, with an example that works. */
   parts?: Record<string, { about: string; example: string }>
 }
+
+/** The files of a month can have any of these types, and always come as they are. */
+const FILE = { schema: { type: 'string', format: 'binary' } }
 
 const [OF_MONTHS, OTHERS] = ['Months', 'Index and corrections']
 
@@ -121,7 +125,7 @@ export async function openapiOf(
   // All in one, so that Zod refuses two types with one name.
   const all = z.object(Object.fromEntries(entries.flatMap(({ path, schema }) => (schema ? [[path, schema]] : []))))
   const { properties, $defs } = JSON.parse(
-    JSON.stringify(z.toJSONSchema(all, { io: 'input' })).replaceAll('#/$defs/', '#/components/schemas/'),
+    JSON.stringify(jsonSchema(all)).replaceAll('#/$defs/', '#/components/schemas/'),
   )
   const operation = ({ path, tag, about, schema, example, parts = {} }: Entry) => {
     const toTry = path.replaceAll(/\{(\w+)\}/g, (_, part: string) => parts[part]?.example ?? part)
@@ -144,7 +148,7 @@ export async function openapiOf(
           description: 'OK',
           content: schema
             ? { 'application/json': { schema: properties[path], ...(example !== undefined && { example }) } }
-            : { 'application/gzip': {}, 'text/csv': {}, 'application/json': {} },
+            : { 'application/gzip': FILE, 'text/csv': FILE, 'application/json': FILE },
         },
       },
     }

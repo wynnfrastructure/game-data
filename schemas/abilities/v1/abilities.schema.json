@@ -25,41 +25,12 @@
           "description": "The archetype it counts towards, an ID in archetypes.json"
         },
         "cost": {
-          "type": "number",
-          "description": "Ability points"
+          "type": "integer",
+          "description": "Ability points",
+          "format": "int64"
         },
         "requires": {
-          "type": "object",
-          "properties": {
-            "abilities": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "IDs of abilities that must be unlocked"
-            },
-            "archetype": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "amount": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "id",
-                "amount"
-              ]
-            },
-            "combatLevel": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "abilities"
-          ]
+          "$ref": "#/$defs/AbilityRequires"
         },
         "links": {
           "type": "array",
@@ -76,23 +47,11 @@
           "description": "IDs of abilities that can't be used together with it. A lock is always on both abilities"
         },
         "page": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "position": {
-          "type": "object",
-          "properties": {
-            "x": {
-              "type": "number"
-            },
-            "y": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "x",
-            "y"
-          ],
-          "description": "On its page: x 1 to 9, y 1 to 6"
+          "$ref": "#/$defs/AbilityPosition"
         },
         "description": {
           "type": "array",
@@ -118,6 +77,62 @@
         "icon"
       ],
       "description": "One ability in a class tree"
+    },
+    "AbilityRequires": {
+      "type": "object",
+      "properties": {
+        "abilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of abilities that must be unlocked"
+        },
+        "archetype": {
+          "$ref": "#/$defs/AbilityRequiresArchetype"
+        },
+        "combatLevel": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "abilities"
+      ]
+    },
+    "AbilityRequiresArchetype": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "id",
+        "amount"
+      ]
+    },
+    "AbilityPosition": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "y": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "description": "On its page: x 1 to 9, y 1 to 6"
     },
     "Text": {
       "type": "object",
@@ -165,48 +180,7 @@
               "description": "The skin ID of a player head"
             },
             {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The Minecraft item"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "customModelData": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "rangeDispatch": {
-                          "type": "array",
-                          "items": {
-                            "type": "number"
-                          }
-                        },
-                        "select": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      },
-                      "required": [
-                        "rangeDispatch"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "customModelData"
-              ]
+              "$ref": "#/$defs/IconItem"
             }
           ]
         }
@@ -214,6 +188,53 @@
       "required": [
         "format",
         "value"
+      ]
+    },
+    "IconItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The Minecraft item"
+        },
+        "name": {
+          "type": "string"
+        },
+        "customModelData": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/CustomModelData"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "customModelData"
+      ]
+    },
+    "CustomModelData": {
+      "type": "object",
+      "properties": {
+        "rangeDispatch": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "select": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "rangeDispatch"
       ]
     }
   }

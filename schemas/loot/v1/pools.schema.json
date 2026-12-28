@@ -63,7 +63,8 @@
           "type": "string"
         },
         "amount": {
-          "type": "number"
+          "type": "integer",
+          "format": "int64"
         },
         "always": {
           "type": "boolean",

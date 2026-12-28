@@ -18,8 +18,9 @@
           "description": "As the game shows it"
         },
         "wynntilsNumber": {
-          "type": "number",
-          "description": "Its number in items shared from Wynntils"
+          "type": "integer",
+          "description": "Its number in items shared from Wynntils",
+          "format": "int64"
         }
       },
       "required": [

@@ -26,12 +26,14 @@
           "description": "True for spell costs and for damage taken from mobs. The best roll of a spell cost is its `max`, and of damage taken its `min`"
         },
         "order": {
-          "type": "number",
-          "description": "Its place among the lines of an item in the game, from 1"
+          "type": "integer",
+          "description": "Its place among the lines of an item in the game, from 1",
+          "format": "int64"
         },
         "wynntilsNumber": {
-          "type": "number",
-          "description": "Its number in items shared from Wynntils. Missing when Wynntils has none"
+          "type": "integer",
+          "description": "Its number in items shared from Wynntils. Missing when Wynntils has none",
+          "format": "int64"
         }
       },
       "required": [

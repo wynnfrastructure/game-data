@@ -20,20 +20,7 @@
         "sources": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "type": {
-                "type": "string",
-                "description": "Such as \"raid\" or \"merchant\". The same words as `types` in `dropSource` of gear, and some more"
-              },
-              "name": {
-                "type": "string",
-                "description": "Of the place, enemy, quest or event. Missing when there is no single one"
-              }
-            },
-            "required": [
-              "type"
-            ]
+            "$ref": "#/$defs/ItemSourcesSource"
           }
         }
       },
@@ -43,6 +30,22 @@
         "sources"
       ],
       "description": "An item that has no source in Wynncraft's API, with the places it comes from"
+    },
+    "ItemSourcesSource": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Such as \"raid\" or \"merchant\". The same words as `types` in `dropSource` of gear, and some more"
+        },
+        "name": {
+          "type": "string",
+          "description": "Of the place, enemy, quest or event. Missing when there is no single one"
+        }
+      },
+      "required": [
+        "type"
+      ]
     }
   }
 }

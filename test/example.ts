@@ -63,7 +63,7 @@ export async function withPublished(context: TestContext, files: Record<string, 
   for (const [path, rows] of Object.entries(files)) {
     const [dataset = '', file] = path.split('/')
     await mkdir(join(root, dataset, 'v1/1'), { recursive: true })
-    const manifest = { dataset, current: '1', gameVersion: '1', fetchedAt: '', license: '', notice: '', files: [], versions: ['1'] }
+    const manifest = { dataset, current: '1', gameVersion: '1', fetchedAt: '2026-01-02T03:04:05.000Z', license: '', notice: '', files: [], versions: ['1'] }
     await writeFile(join(root, dataset, 'v1/manifest.json'), JSON.stringify(manifest))
     await writeFile(join(root, dataset, `v1/1/${file}.json`), JSON.stringify(rows))
   }

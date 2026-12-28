@@ -17,7 +17,9 @@
           "description": "The newest game version Wynncraft had announced when this was fetched"
         },
         "fetchedAt": {
-          "type": "string"
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
         },
         "license": {
           "type": "string",
@@ -29,35 +31,7 @@
         "files": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string",
-                "description": "Seen from this manifest"
-              },
-              "size": {
-                "type": "number",
-                "description": "Bytes"
-              },
-              "sha256": {
-                "type": "string"
-              },
-              "rows": {
-                "type": "number"
-              },
-              "sources": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "The addresses it was made from"
-              }
-            },
-            "required": [
-              "path",
-              "size",
-              "sha256"
-            ]
+            "$ref": "#/$defs/ManifestFile"
           }
         },
         "versions": {
@@ -77,6 +51,39 @@
         "notice",
         "files",
         "versions"
+      ]
+    },
+    "ManifestFile": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Seen from this manifest"
+        },
+        "size": {
+          "type": "integer",
+          "description": "Bytes",
+          "format": "int64"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The addresses it was made from"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256"
       ]
     }
   }

@@ -18,32 +18,13 @@
           "description": "As on the boat pass"
         },
         "level": {
-          "type": "number",
-          "description": "The combat level that Wynntils shows for it. We don't know whether the game asks for it"
+          "type": "integer",
+          "description": "The combat level that Wynntils shows for it. We don't know whether the game asks for it",
+          "format": "int64"
         },
         "area": {
-          "type": "object",
-          "properties": {
-            "minX": {
-              "type": "number"
-            },
-            "minZ": {
-              "type": "number"
-            },
-            "maxX": {
-              "type": "number"
-            },
-            "maxZ": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "minX",
-            "minZ",
-            "maxX",
-            "maxZ"
-          ],
-          "description": "A rectangle on the map, from its north-west corner to its south-east corner"
+          "description": "A rectangle on the map, from its north-west corner to its south-east corner",
+          "$ref": "#/$defs/TerritoryArea"
         }
       },
       "required": [
@@ -53,6 +34,29 @@
         "area"
       ],
       "description": "A place that the V.S.S. Seaskipper sails to. Its dock is the marker called \"Seaskipper Fast Travel\" inside `area`"
+    },
+    "TerritoryArea": {
+      "type": "object",
+      "properties": {
+        "minX": {
+          "type": "number"
+        },
+        "minZ": {
+          "type": "number"
+        },
+        "maxX": {
+          "type": "number"
+        },
+        "maxZ": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "minX",
+        "minZ",
+        "maxX",
+        "maxZ"
+      ]
     }
   }
 }

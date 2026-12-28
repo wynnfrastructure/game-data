@@ -29,8 +29,9 @@
           "description": "The profession that gathers it"
         },
         "level": {
-          "type": "number",
-          "description": "The gathering level it needs"
+          "type": "integer",
+          "description": "The gathering level it needs",
+          "format": "int64"
         },
         "chances": {
           "type": "object",
@@ -130,48 +131,7 @@
               "description": "The skin ID of a player head"
             },
             {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The Minecraft item"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "customModelData": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "rangeDispatch": {
-                          "type": "array",
-                          "items": {
-                            "type": "number"
-                          }
-                        },
-                        "select": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      },
-                      "required": [
-                        "rangeDispatch"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "customModelData"
-              ]
+              "$ref": "#/$defs/IconItem"
             }
           ]
         }
@@ -179,6 +139,53 @@
       "required": [
         "format",
         "value"
+      ]
+    },
+    "IconItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The Minecraft item"
+        },
+        "name": {
+          "type": "string"
+        },
+        "customModelData": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/CustomModelData"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "customModelData"
+      ]
+    },
+    "CustomModelData": {
+      "type": "object",
+      "properties": {
+        "rangeDispatch": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "select": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "rangeDispatch"
       ]
     }
   }

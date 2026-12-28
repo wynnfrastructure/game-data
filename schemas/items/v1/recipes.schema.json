@@ -22,25 +22,12 @@
           "description": "The profession that crafts it"
         },
         "level": {
-          "$ref": "#/$defs/Range"
+          "$ref": "#/$defs/WholeRange"
         },
         "materials": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "material": {
-                "type": "string",
-                "description": "An ID in materials.json"
-              },
-              "amount": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "material",
-              "amount"
-            ]
+            "$ref": "#/$defs/RecipeMaterial"
           }
         },
         "healthOrDamage": {
@@ -70,6 +57,40 @@
         "level",
         "materials",
         "xp"
+      ]
+    },
+    "WholeRange": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "max": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    },
+    "RecipeMaterial": {
+      "type": "object",
+      "properties": {
+        "material": {
+          "type": "string",
+          "description": "An ID in materials.json"
+        },
+        "amount": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "material",
+        "amount"
       ]
     },
     "Range": {

@@ -10,12 +10,14 @@ export type ItemSources = {
   file: string
   /** Its ID in that file */
   id: string
-  sources: Array<{
-    /** Such as "raid" or "merchant". The same words as `types` in `dropSource` of gear, and some more */
-    type: string
-    /** Of the place, enemy, quest or event. Missing when there is no single one */
-    name?: string
-  }>
+  sources: Array<ItemSourcesSource>
+}
+
+export type ItemSourcesSource = {
+  /** Such as "raid" or "merchant". The same words as `types` in `dropSource` of gear, and some more */
+  type: string
+  /** Of the place, enemy, quest or event. Missing when there is no single one */
+  name?: string
 }
 
 /** A task that a lootrun can lead to */

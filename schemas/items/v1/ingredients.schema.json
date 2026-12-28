@@ -29,8 +29,9 @@
           "description": "TIER_0 to TIER_3, the stars it has"
         },
         "level": {
-          "type": "number",
-          "description": "The crafting level it needs"
+          "type": "integer",
+          "description": "The crafting level it needs",
+          "format": "int64"
         },
         "skills": {
           "type": "array",
@@ -154,27 +155,7 @@
         "locations": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "x": {
-                "type": "number"
-              },
-              "y": {
-                "type": "number"
-              },
-              "z": {
-                "type": "number"
-              },
-              "radius": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "x",
-              "y",
-              "z",
-              "radius"
-            ]
+            "$ref": "#/$defs/EnemyDropLocation"
           },
           "description": "Empty when Wynncraft doesn't say where"
         }
@@ -182,6 +163,29 @@
       "required": [
         "name",
         "locations"
+      ]
+    },
+    "EnemyDropLocation": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "radius"
       ]
     },
     "Icon": {
@@ -198,48 +202,7 @@
               "description": "The skin ID of a player head"
             },
             {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The Minecraft item"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "customModelData": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "rangeDispatch": {
-                          "type": "array",
-                          "items": {
-                            "type": "number"
-                          }
-                        },
-                        "select": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      },
-                      "required": [
-                        "rangeDispatch"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "customModelData"
-              ]
+              "$ref": "#/$defs/IconItem"
             }
           ]
         }
@@ -247,6 +210,53 @@
       "required": [
         "format",
         "value"
+      ]
+    },
+    "IconItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The Minecraft item"
+        },
+        "name": {
+          "type": "string"
+        },
+        "customModelData": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/CustomModelData"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "customModelData"
+      ]
+    },
+    "CustomModelData": {
+      "type": "object",
+      "properties": {
+        "rangeDispatch": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "select": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "rangeDispatch"
       ]
     }
   }

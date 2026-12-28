@@ -26,23 +26,7 @@
         "tiers": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "threshold": {
-                "type": "number",
-                "description": "How many of this aspect the tier needs"
-              },
-              "description": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/Text"
-                }
-              }
-            },
-            "required": [
-              "threshold",
-              "description"
-            ]
+            "$ref": "#/$defs/AspectTier"
           }
         },
         "icon": {
@@ -56,6 +40,26 @@
         "rarity",
         "tiers",
         "icon"
+      ]
+    },
+    "AspectTier": {
+      "type": "object",
+      "properties": {
+        "threshold": {
+          "type": "integer",
+          "description": "How many of this aspect the tier needs",
+          "format": "int64"
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        }
+      },
+      "required": [
+        "threshold",
+        "description"
       ]
     },
     "Text": {
@@ -104,48 +108,7 @@
               "description": "The skin ID of a player head"
             },
             {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The Minecraft item"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "customModelData": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "rangeDispatch": {
-                          "type": "array",
-                          "items": {
-                            "type": "number"
-                          }
-                        },
-                        "select": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      },
-                      "required": [
-                        "rangeDispatch"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "customModelData"
-              ]
+              "$ref": "#/$defs/IconItem"
             }
           ]
         }
@@ -153,6 +116,53 @@
       "required": [
         "format",
         "value"
+      ]
+    },
+    "IconItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The Minecraft item"
+        },
+        "name": {
+          "type": "string"
+        },
+        "customModelData": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/CustomModelData"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "customModelData"
+      ]
+    },
+    "CustomModelData": {
+      "type": "object",
+      "properties": {
+        "rangeDispatch": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "select": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "rangeDispatch"
       ]
     }
   }

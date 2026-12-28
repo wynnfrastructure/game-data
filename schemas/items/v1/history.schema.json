@@ -11,35 +11,7 @@
         "recorded": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "files": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "from": {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                "description": "The first copy. What an item was like before is unknown"
-              },
-              "until": {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                "description": "The last copy. Missing for the one that goes on"
-              },
-              "source": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "files",
-              "from",
-              "source"
-            ]
+            "$ref": "#/$defs/HistoryRecorded"
           },
           "description": "The times that we have copies of, and where they are from"
         },
@@ -63,6 +35,37 @@
         "recorded",
         "leftOut",
         "items"
+      ]
+    },
+    "HistoryRecorded": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "The first copy. What an item was like before is unknown"
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+          "description": "The last copy. Missing for the one that goes on"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "files",
+        "from",
+        "source"
       ]
     },
     "LeftOut": {
@@ -172,11 +175,7 @@
             "type": "string"
           },
           "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "from": {},
-              "to": {}
-            }
+            "$ref": "#/$defs/ChangedField"
           },
           "description": "By path in the row, as in changelog.json. A missing \"from\" or \"to\" means the field was not there. Only for \"changed\""
         }
@@ -186,6 +185,13 @@
         "after",
         "seenAt"
       ]
+    },
+    "ChangedField": {
+      "type": "object",
+      "properties": {
+        "from": {},
+        "to": {}
+      }
     }
   }
 }
