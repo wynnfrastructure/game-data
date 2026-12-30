@@ -311,5 +311,23 @@
     "ours": { "type": "GLOBAL_QUEST", "value": "Beyond the Grave" },
     "reason": "The quest is written with a small \"the\" everywhere else, so the two could not be joined.",
     "proof": "Wynncraft's API itself has \"Beyond the Grave\" in the markers of its map and in what gear needs. So has the game's content book, in Wynntils' copy: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Data-Storage/raw/content/content_book_dump.json"
+  },
+  {
+    "file": "items/gear",
+    "id": "Helm Splitter",
+    "field": "dropSource.location",
+    "wynncraft": { "x": -911, "y": 73, "z": -1068 },
+    "ours": { "x": -911, "y": 23, "z": -624 },
+    "reason": "It drops at the Altar of Sanctification, but Wynncraft's place for it mixes that altar with the Arena of the Legends, which is at -692, 73, -1068. There is no altar where it points.",
+    "proof": "Wynncraft's API itself has the other place for Back-up Plan, which drops at the same altar, and a boss altar at -911, 24, -623 on its map. Wynntils has the altar at -912, 29, -624: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/combat_mapfeatures.json. Nobody has looked in the game."
+  },
+  {
+    "file": "items/gear",
+    "id": "Quick-Strike Leggings",
+    "field": "dropSource.location",
+    "wynncraft": { "x": -911, "y": 73, "z": -1068 },
+    "ours": { "x": -911, "y": 23, "z": -624 },
+    "reason": "It drops at the Altar of Sanctification, but Wynncraft's place for it mixes that altar with the Arena of the Legends, which is at -692, 73, -1068. There is no altar where it points.",
+    "proof": "Wynncraft's API itself has the other place for Back-up Plan, which drops at the same altar, and a boss altar at -911, 24, -623 on its map. Wynntils has the altar at -912, 29, -624: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/combat_mapfeatures.json. Nobody has looked in the game."
   }
 ]

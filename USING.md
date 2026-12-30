@@ -123,7 +123,16 @@ Each month also has a `manifest.json`, which says the same as its entry in the l
 - To find an item by a name, look at `name` and `otherName` first, and only then at `earlierNames`:
   - `otherName` is for ascended mythics. The item with the ID "Masterwork Warp" shows just "Warp" in the game, but items shared from [Wynntils](https://github.com/Wynntils/Wynntils) say "Ascended Warp".
   - `earlierNames` has the names that an item was shown with before, each with the game version in which we first saw another one. They come from the versions here, so the list starts with 2.2.7_5. An earlier name can belong to another item now: "Paradox" is the name of the item with the ID "One For All", and the ID of the one called "Dragon Dance".
-- `֎` at the end of some names and IDs is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it, and are written in one way in every file.
+- `֎` at the end of some names and IDs is Wynncraft's own mark. Leave it out when you show the name. Names of quests never have it.
+- Some quests have two names, and Wynncraft uses both. To compare what an item or a place needs with the quests that a player has finished, use this table:
+
+  | In our files | Among a player's finished quests |
+  |---|---|
+  | "Realm of Light I - The Worm Holes", in `raids.json` and `time-trials.json` | "The Worm Holes" |
+  | "Realm of Light V - The Realm of Light", in `raids.json` and `world-events.json` | "The Realm of Light", as in `gear.json` |
+  | "The Hunger of Gerts Part 1" and "Part 2", in `gear.json` | "Hunger of the Gerts Part I" and "Part II" |
+
+  Five more aren't among the finished quests that we have seen, so we can't say what they are called there: "Grave Digger" in `time-trials.json`, and "Craftmas Chaos", "Eye of the Storm", "Green Skinned Trouble" and "Suspended Flowers" in `gear.json`.
 - Major IDs have an ID such as `PHANTOM_SLIP`, the same on gear, on sets and in `major-ids.json`.
 - Tomes with `oldCopyOf` look like old copies of another tome, and it says which one. Hide them in a list, but keep them for players who own one.
 
@@ -203,9 +212,20 @@ These have no picture there. We tried every name on 2026-12-26, except for ingre
 
 - Armour. For chainmail, iron, gold and diamond there is a small plain one if you turn the name around: `boots.diamond` is `diamond_boots.webp`. For titanium and everything that begins with `pale_` there is none.
 - 35 masks, whose `icon.format` is `skin`. Their `icon.value` is the ID of a player's skin at `https://textures.minecraft.net/texture/<value>`, and the mask is the head on it.
-- Ingredients, abilities, archetypes and aspects. For ingredients we tried 20 of 900 names.
+- Ingredients and archetypes. For ingredients we tried 26 of 900 names.
 - All wood, and the other materials made of Cinnabar, Heather, Jute, Mahseer, Sturgeon and Titanium, and Maple and Redwood Paper.
 - A few more: the four gathering tools of level 13, the five weapons called "Phoenix's", Desert Stalker, and four helmets that are a block or a mob's head.
+
+### Pictures of abilities and aspects
+
+These are in another folder, as PNG. Here too, the name is `icon.value.name`:
+
+```js
+const ability = (one) => `https://cdn.wynncraft.com/nextgen/abilities/2.1/nodes/${one.icon.value.name}.png`
+const aspect = (one) => `https://cdn.wynncraft.com/nextgen/abilities/2.1/aspects/${one.icon.value.name}.png`
+```
+
+With `_active` before the `.png`, you get an ability that is unlocked, such as [`abilityTree.nodeBlue_active.png`](https://cdn.wynncraft.com/nextgen/abilities/2.1/nodes/abilityTree.nodeBlue_active.png). The same goes for these: Wynncraft doesn't document the address, the `2.1` can change, and the pictures aren't MIT.
 
 ## Known gaps
 
@@ -218,7 +238,7 @@ Counted on 2026-12-26.
 | Names of caves and places, quest levels and map pictures. Here every cave is just called "Cave", and not every quest has a marker | [Wynntils' Static-Storage](https://github.com/Wynntils/Static-Storage/tree/main/Reference), under MIT |
 | Where 198 pieces of gear come from. They have `"dropRestriction": "never"` and no `dropSource`, and aren't in `item-sources.json` either | Nobody we know of |
 | Two items that Wynncraft's API leaves out: Inhibitor and Charm of the Corruption | [Inhibitor](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/gear_missing.json) and [the charm](https://github.com/Wynntils/Static-Storage/blob/main/Data-Storage/charm_missing.json) in Static-Storage |
-| What 590 gathering nodes are: ore, a tree, a crop or fish. Wynncraft only says `DERNIC` (251) or `MOLTEN` (339) | Nobody we know of |
+| What 590 gathering nodes are: ore, a tree, a crop or fish. Wynncraft only says `DERNIC` (251) or `MOLTEN` (339). 129 of them must be ore: their `type` is `WALL` or `CORNER`, and among all other nodes only ore has that. That follows from the data, and nobody has looked in the game | For the other 461, nobody we know of |
 | Parts of sets. Builder and gm list none. Black Catalyst, Constellation, Cosmic Foundations, Flashfire, Jester and Silverfish have a bonus for more parts than they list | WynnBuilder has one of them: Dark Matter belongs to Cosmic Foundations |
 | Bonuses of four sets that may be wrong: Corrupted, Snail, Spore and Toxic. Nobody has looked in the game | WynnBuilder has other numbers |
 | Names of 16 major IDs that are only on sets. Wynncraft gives just their ID | WynnBuilder's `majid.json`, except for `DUNERIDER` and `SLEET_SHIELD` |
