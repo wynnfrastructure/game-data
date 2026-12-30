@@ -1,0 +1,9 @@
+[
+  { "id": "fast", "hitsPerSecond": 2.5 },
+  { "id": "normal", "hitsPerSecond": 2.05 },
+  { "id": "slow", "hitsPerSecond": 1.5 },
+  { "id": "superFast", "hitsPerSecond": 4.3 },
+  { "id": "superSlow", "hitsPerSecond": 0.51 },
+  { "id": "veryFast", "hitsPerSecond": 3.1 },
+  { "id": "verySlow", "hitsPerSecond": 0.83 }
+]
