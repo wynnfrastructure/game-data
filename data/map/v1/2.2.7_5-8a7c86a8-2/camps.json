@@ -1,0 +1,173 @@
+[
+  {
+    "id": "CorkusCamp1",
+    "name": "The Corkus Traversal",
+    "difficulty": "MEDIUM",
+    "level": 90,
+    "length": "MEDIUM",
+    "requirements": [
+      { "type": "QUEST", "value": "The Envoy Part I" },
+      { "type": "QUEST", "value": "The Envoy Part II" },
+      { "type": "CAVE", "value": "Corkus-cave-1" },
+      { "type": "CAVE", "value": "Corkus-cave-2" },
+      { "type": "CAVE", "value": "Corkus-cave-3" },
+      { "type": "CAVE", "value": "Corkus-cave-4" },
+      { "type": "CAVE", "value": "Corkus-cave-5" },
+      { "type": "CAVE", "value": "Corkus-cave-6" },
+      { "type": "CAVE", "value": "Corkus-cave-7" },
+      { "type": "CAVE", "value": "Corkus-cave-8" }
+    ],
+    "location": { "x": -1553.5, "y": 98, "z": -2674 }
+  },
+  {
+    "id": "EFrumaCamp1",
+    "name": "The Fruma Foray (East)",
+    "difficulty": "HARD",
+    "level": 115,
+    "length": "LONG",
+    "requirements": [
+      { "type": "GLOBAL_QUEST", "value": "True Colours" },
+      { "type": "CAVE", "value": "RedWood-cave-1" },
+      { "type": "CAVE", "value": "RedWood-cave-2" },
+      { "type": "CAVE", "value": "RedWood-cave-3" },
+      { "type": "CAVE", "value": "HIG-cave-1" },
+      { "type": "CAVE", "value": "HIG-cave-2" },
+      { "type": "CAVE", "value": "HIG-cave-3" },
+      { "type": "CAVE", "value": "HIG-cave-4" },
+      { "type": "CAVE", "value": "HIG-cave-5" },
+      { "type": "CAVE", "value": "HIG-cave-6" },
+      { "type": "CAVE", "value": "HIG-cave-7" }
+    ],
+    "location": { "x": -1279, "y": 76, "z": -1155 }
+  },
+  {
+    "id": "MHCamp1",
+    "name": "Molten Heights Hike",
+    "difficulty": "MEDIUM",
+    "level": 95,
+    "length": "MEDIUM",
+    "requirements": [
+      { "type": "GLOBAL_QUEST", "value": "Dwarves and Doguns Part IV" },
+      { "type": "CAVE", "value": "MH-cave-5" },
+      { "type": "CAVE", "value": "MH-cave-6" },
+      { "type": "CAVE", "value": "MH-cave-2" },
+      { "type": "CAVE", "value": "MH-cave-8" },
+      { "type": "CAVE", "value": "MH-cave-1" },
+      { "type": "CAVE", "value": "MH-cave-7" }
+    ],
+    "location": { "x": 1270, "y": 11, "z": -5127 }
+  },
+  {
+    "id": "NCotlCamp1",
+    "name": "Canyon of the Lost Excursion (North)",
+    "difficulty": "MEDIUM",
+    "level": 89,
+    "length": "LONG",
+    "requirements": [
+      { "type": "GLOBAL_QUEST", "value": "Enter the Dojo" },
+      { "type": "QUEST", "value": "The Hidden City" },
+      { "type": "QUEST", "value": "The Canary Calls" },
+      { "type": "CAVE", "value": "Cotl-cave-1" },
+      { "type": "CAVE", "value": "Cotl-cave-2" },
+      { "type": "CAVE", "value": "Cotl-cave-3" },
+      { "type": "CAVE", "value": "Cotl-cave-6" },
+      { "type": "CAVE", "value": "Cotl-cave-9" },
+      { "type": "CAVE", "value": "Cotl-cave-11" },
+      { "type": "CAVE", "value": "Cotl-cave-15" },
+      { "type": "CAVE", "value": "Cotl-cave-17" },
+      { "type": "CAVE", "value": "Cotl-cave-18" }
+    ],
+    "location": { "x": 565, "y": 80, "z": -5023 }
+  },
+  {
+    "id": "SCotlCamp1",
+    "name": "Canyon of the Lost Excursion (South)",
+    "difficulty": "MEDIUM",
+    "level": 85,
+    "length": "LONG",
+    "requirements": [
+      { "type": "QUEST", "value": "A Marauder's Dues" },
+      { "type": "GLOBAL_QUEST", "value": "The Canyon Guides" },
+      { "type": "GLOBAL_QUEST", "value": "The Lost" },
+      { "type": "GLOBAL_QUEST", "value": "Beyond the Grave" },
+      { "type": "CAVE", "value": "Cotl-cave-16" },
+      { "type": "CAVE", "value": "Cotl-cave-12" },
+      { "type": "CAVE", "value": "Cotl-cave-14" },
+      { "type": "CAVE", "value": "Cotl-cave-5" },
+      { "type": "CAVE", "value": "Cotl-cave-8" },
+      { "type": "CAVE", "value": "Cotl-cave-4" },
+      { "type": "CAVE", "value": "Cotl-cave-13" }
+    ],
+    "location": { "x": 587, "y": 80, "z": -5022 }
+  },
+  {
+    "id": "SICamp1",
+    "name": "Silent Expanse Expedition",
+    "difficulty": "MEDIUM",
+    "level": 101,
+    "length": "MEDIUM",
+    "requirements": [
+      { "type": "QUEST", "value": "A Journey Beyond" },
+      { "type": "QUEST", "value": "A Journey Further" },
+      { "type": "CAVE", "value": "RTD-cave-1" },
+      { "type": "CAVE", "value": "RTD-cave-2" },
+      { "type": "CAVE", "value": "RTD-cave-3" },
+      { "type": "CAVE", "value": "RTD-cave-4" },
+      { "type": "CAVE", "value": "RTD-cave-5" },
+      { "type": "CAVE", "value": "RTD-cave-6" },
+      { "type": "CAVE", "value": "RTD-cave-7" },
+      { "type": "CAVE", "value": "RTD-cave-8" },
+      { "type": "CAVE", "value": "RTD-cave-9" },
+      { "type": "CAVE", "value": "RTD-cave-10" },
+      { "type": "CAVE", "value": "RTD-cave-11" },
+      { "type": "CAVE", "value": "RTD-cave-12" },
+      { "type": "CAVE", "value": "RTD-cave-14" },
+      { "type": "CAVE", "value": "RTD-cave-15" },
+      { "type": "CAVE", "value": "RTD-cave-16" }
+    ],
+    "location": { "x": 997, "y": 78, "z": -789 }
+  },
+  {
+    "id": "SKYCamp1",
+    "name": "Sky Islands Exploration",
+    "difficulty": "MEDIUM",
+    "level": 96,
+    "length": "MEDIUM",
+    "requirements": [
+      { "type": "GLOBAL_QUEST", "value": "Recipe For Disaster" },
+      { "type": "GLOBAL_QUEST", "value": "One Thousand Meters Under" },
+      { "type": "CAVE", "value": "SKY-cave-3" },
+      { "type": "CAVE", "value": "SKY-cave-2" },
+      { "type": "CAVE", "value": "SKY-cave-5" },
+      { "type": "CAVE", "value": "SKY-cave-1" },
+      { "type": "CAVE", "value": "SKY-cave-6" },
+      { "type": "CAVE", "value": "SKY-cave-4" },
+      { "type": "CAVE", "value": "SKY-cave-7" },
+      { "type": "CAVE", "value": "SKY-cave-8" },
+      { "type": "CAVE", "value": "SKY-cave-9" },
+      { "type": "CAVE", "value": "SKY-cave-10" },
+      { "type": "CAVE", "value": "SKY-cave-11" }
+    ],
+    "location": { "x": 1034.5, "y": 135, "z": -4414.5 }
+  },
+  {
+    "id": "WFrumaCamp1",
+    "name": "The Fruma Foray (West)",
+    "difficulty": "HARD",
+    "level": 110,
+    "length": "LONG",
+    "requirements": [
+      { "type": "GLOBAL_QUEST", "value": "Revelations in Fall" },
+      { "type": "CAVE", "value": "AUB-cave-4" },
+      { "type": "CAVE", "value": "Agri-cave-1" },
+      { "type": "CAVE", "value": "TheFlush" },
+      { "type": "CAVE", "value": "AUB-cave-1" },
+      { "type": "CAVE", "value": "FreightInterchange" },
+      { "type": "CAVE", "value": "Roughworks-cave-1" },
+      { "type": "CAVE", "value": "Roughworks-cave-2" },
+      { "type": "CAVE", "value": "AUB-cave-2" },
+      { "type": "CAVE", "value": "AUB-cave-3" }
+    ],
+    "location": { "x": -2026, "y": 5, "z": -770 }
+  }
+]

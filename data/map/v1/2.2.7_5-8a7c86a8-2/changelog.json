@@ -1,0 +1,24 @@
+{
+  "from": "2.2.7_5-5c576974",
+  "to": "2.2.7_5-8a7c86a8-2",
+  "fetchedAt": "2026-12-30T08:41:56.236Z",
+  "checkedAt": "2026-12-30T01:40:54.628Z",
+  "corrections": [
+    {
+      "file": "map/camps",
+      "id": "SCotlCamp1",
+      "field": "requirements",
+      "wynncraft": { "type": "GLOBAL_QUEST", "value": "Beyond The Grave" },
+      "ours": { "type": "GLOBAL_QUEST", "value": "Beyond the Grave" },
+      "reason": "The quest is written with a small \"the\" everywhere else, so the two could not be joined.",
+      "proof": "Wynncraft's API itself has \"Beyond the Grave\" in the markers of its map and in what gear needs. So has the game's content book, in Wynntils' copy: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Data-Storage/raw/content/content_book_dump.json"
+    }
+  ],
+  "files": {
+    "markers.json": {
+      "added": ["Jeweling Station Profession_Jeweling.png -823,66,-1497"],
+      "removed": ["Scribing Station Profession_Scribing.png -823,66,-1497"],
+      "changed": {}
+    }
+  }
+}
