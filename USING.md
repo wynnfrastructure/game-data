@@ -35,7 +35,7 @@ import type { Gear } from './items-v1.d.ts'
 
 ### Keep your own copy
 
-The address is temporary. When the files move, the old address forwards to the new one for at least 90 days. So keep the address in one place in your code, and let your program follow redirects.
+Keep the address in one place in your code, and let your program follow redirects.
 
 - Your tool should also work when the address doesn't. Keep the last files you read, and ship a copy with anything that people install, such as a mod.
 - To keep a copy up to date, read the manifest now and then. When `current` is new, download the files, compare their SHA-256, and only then replace yours. Keep the old copy if anything fails.

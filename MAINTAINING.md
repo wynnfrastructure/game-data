@@ -118,13 +118,12 @@ GitHub has to be allowed to open pull requests: Settings, Actions, General, "All
 |---|---|---|
 | `COMMIT_PASSING_DATA` | Variable | `true` lets data that passes every check go to `main` by itself |
 | `DATA_ADDRESS` | Variable | The public address, with `https://` and without a slash at the end. Without it, nothing is published. Set it only when the address exists |
-| `CLOUDFLARE_API_TOKEN` | Secret | A token of the Cloudflare account with the role Editor for the Worker `game-data`, and for nothing else |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret | The account of that Worker. As a secret, it stays out of the public logs |
-| `WYNNIC_CLOUDFLARE_API_TOKEN`, `WYNNIC_CLOUDFLARE_ACCOUNT_ID` | Secret | The same two for the account that serves `data.wynnic.com`. Every run sends the same folder to both |
+| `WYNNIC_CLOUDFLARE_API_TOKEN` | Secret | A token of the Cloudflare account with the role Editor for the Worker `game-data`, and for nothing else |
+| `WYNNIC_CLOUDFLARE_ACCOUNT_ID` | Secret | The account of that Worker. As a secret, it stays out of the public logs |
 | `GAME_DATA_CHECK_URL` | Secret | The address of the check for the game data at [Healthchecks.io](https://healthchecks.io/). Whoever has it can fake a success |
 | `MONTHS_CHECK_URL` | Secret | Optional. The address of a second check, for [the months](#the-months). Without it, only a warning on the page of the run says that something is wrong with them |
 
-Only the two steps that publish read the tokens. GitHub gives no secrets to pull requests from forks, as long as no workflow uses `pull_request_target`.
+Only the step that publishes reads the token. GitHub gives no secrets to pull requests from forks, as long as no workflow uses `pull_request_target`.
 
 A run that worked sends an empty report to Healthchecks.io, without logs. Data that waits for a person counts as worked. Data that is blocked and a failed publish don't, so an alert comes when that goes on for too long. The months have a check of their own, which hears nothing while there is a problem with them. GitHub can leave out runs for hours, so let both checks wait for a day before they warn.
 

@@ -131,7 +131,6 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 2 ]
       - name: Put all versions of main in one folder
-        id: folder
         env:
           INDEX: ${{ needs.generate.outputs.index }}
           DATA_ADDRESS: ${{ vars.DATA_ADDRESS }}
@@ -139,13 +138,6 @@ jobs:
           printf '%s' "$INDEX" > data/index.json
           npm run publish-to -- public "$DATA_ADDRESS"
       - name: Send the folder to Cloudflare
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --no wrangler deploy
-      - name: Send it to data.wynnic.com too
-        # Each address gets the new folder even when the other one could not be reached.
-        if: ${{ !cancelled() && steps.folder.outcome == 'success' }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.WYNNIC_CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.WYNNIC_CLOUDFLARE_API_TOKEN }}
