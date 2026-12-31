@@ -1,0 +1,500 @@
+[
+  {
+    "id": "1stSpellCost",
+    "label": "1st Spell Cost",
+    "unit": "%",
+    "lowerIsBetter": true,
+    "order": 85,
+    "wynntilsNumber": 0
+  },
+  {
+    "id": "2ndSpellCost",
+    "label": "2nd Spell Cost",
+    "unit": "%",
+    "lowerIsBetter": true,
+    "order": 87,
+    "wynntilsNumber": 1
+  },
+  {
+    "id": "3rdSpellCost",
+    "label": "3rd Spell Cost",
+    "unit": "%",
+    "lowerIsBetter": true,
+    "order": 89,
+    "wynntilsNumber": 2
+  },
+  {
+    "id": "4thSpellCost",
+    "label": "4th Spell Cost",
+    "unit": "%",
+    "lowerIsBetter": true,
+    "order": 91,
+    "wynntilsNumber": 3
+  },
+  { "id": "airDamage", "label": "Air Damage", "unit": "%", "lowerIsBetter": false, "order": 40, "wynntilsNumber": 4 },
+  { "id": "airDefence", "label": "Air Defence", "unit": "%", "lowerIsBetter": false, "order": 80, "wynntilsNumber": 5 },
+  {
+    "id": "airMainAttackDamage",
+    "label": "Air Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 72,
+    "wynntilsNumber": 6
+  },
+  {
+    "id": "airSpellDamage",
+    "label": "Air Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 56,
+    "wynntilsNumber": 7
+  },
+  {
+    "id": "combatExperience",
+    "label": "Combat Experience",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 6,
+    "wynntilsNumber": 121
+  },
+  {
+    "id": "criticalDamageBonus",
+    "label": "Critical Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 74,
+    "wynntilsNumber": 119
+  },
+  { "id": "damage", "label": "Damage", "unit": "%", "lowerIsBetter": false, "order": 26, "wynntilsNumber": 102 },
+  {
+    "id": "damageFromMobs",
+    "label": "Damage taken from mobs",
+    "unit": "%",
+    "lowerIsBetter": true,
+    "order": 99,
+    "wynntilsNumber": 8
+  },
+  {
+    "id": "earthDamage",
+    "label": "Earth Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 32,
+    "wynntilsNumber": 9
+  },
+  {
+    "id": "earthDefence",
+    "label": "Earth Defence",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 76,
+    "wynntilsNumber": 10
+  },
+  {
+    "id": "earthMainAttackDamage",
+    "label": "Earth Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 64,
+    "wynntilsNumber": 11
+  },
+  {
+    "id": "earthSpellDamage",
+    "label": "Earth Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 48,
+    "wynntilsNumber": 12
+  },
+  {
+    "id": "elementalDamage",
+    "label": "Elemental Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 30,
+    "wynntilsNumber": 13
+  },
+  {
+    "id": "elementalDefence",
+    "label": "Elemental Defence",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 75,
+    "wynntilsNumber": 14
+  },
+  {
+    "id": "elementalMainAttackDamage",
+    "label": "Elemental Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 62,
+    "wynntilsNumber": 105
+  },
+  {
+    "id": "elementalSpellDamage",
+    "label": "Elemental Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 46,
+    "wynntilsNumber": 16
+  },
+  { "id": "exploding", "label": "Exploding", "unit": "%", "lowerIsBetter": false, "order": 19, "wynntilsNumber": 17 },
+  { "id": "fireDamage", "label": "Fire Damage", "unit": "%", "lowerIsBetter": false, "order": 38, "wynntilsNumber": 18 },
+  {
+    "id": "fireDefence",
+    "label": "Fire Defence",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 79,
+    "wynntilsNumber": 19
+  },
+  {
+    "id": "fireMainAttackDamage",
+    "label": "Fire Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 70,
+    "wynntilsNumber": 106
+  },
+  {
+    "id": "fireSpellDamage",
+    "label": "Fire Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 54,
+    "wynntilsNumber": 20
+  },
+  {
+    "id": "gatherSpeed",
+    "label": "Gathering Speed",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 94,
+    "wynntilsNumber": 21
+  },
+  {
+    "id": "gatherXpBonus",
+    "label": "Gathering Experience",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 93,
+    "wynntilsNumber": 22
+  },
+  {
+    "id": "gatheringExperience",
+    "label": "Gathering Experience",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 96,
+    "wynntilsNumber": 122
+  },
+  {
+    "id": "healingEfficiency",
+    "label": "Healing Efficiency",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 25,
+    "wynntilsNumber": 23
+  },
+  {
+    "id": "healthRegen",
+    "label": "Health Regen",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 23,
+    "wynntilsNumber": 24
+  },
+  { "id": "healthRegenRaw", "label": "Health Regen", "lowerIsBetter": false, "order": 24, "wynntilsNumber": 25 },
+  { "id": "jumpHeight", "label": "Jump Height", "lowerIsBetter": false, "order": 82, "wynntilsNumber": 26 },
+  { "id": "knockback", "label": "Knockback", "unit": "%", "lowerIsBetter": false, "order": 14, "wynntilsNumber": 27 },
+  {
+    "id": "leveledLootBonus",
+    "label": "Loot from Lv. X-Y content",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 98,
+    "wynntilsNumber": 28
+  },
+  {
+    "id": "leveledXpBonus",
+    "label": "XP from Lv. X-Y content",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 97,
+    "wynntilsNumber": 29
+  },
+  { "id": "lifeSteal", "label": "Life Steal", "unit": "/3s", "lowerIsBetter": false, "order": 9, "wynntilsNumber": 30 },
+  { "id": "lootBonus", "label": "Loot", "unit": "%", "lowerIsBetter": false, "order": 7, "wynntilsNumber": 31 },
+  {
+    "id": "lootQuality",
+    "label": "Loot Quality",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 95,
+    "wynntilsNumber": 32
+  },
+  {
+    "id": "mainAttackDamage",
+    "label": "Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 58,
+    "wynntilsNumber": 33
+  },
+  {
+    "id": "mainAttackRange",
+    "label": "Main Attack Range",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 13,
+    "wynntilsNumber": 118
+  },
+  { "id": "manaRegen", "label": "Mana Regen", "unit": "/5s", "lowerIsBetter": false, "order": 21, "wynntilsNumber": 34 },
+  { "id": "manaSteal", "label": "Mana Steal", "unit": "/3s", "lowerIsBetter": false, "order": 10, "wynntilsNumber": 35 },
+  {
+    "id": "neutralDamage",
+    "label": "Neutral Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 28,
+    "wynntilsNumber": 108
+  },
+  {
+    "id": "neutralMainAttackDamage",
+    "label": "Neutral Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 60,
+    "wynntilsNumber": 109
+  },
+  {
+    "id": "neutralSpellDamage",
+    "label": "Neutral Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 44,
+    "wynntilsNumber": 116
+  },
+  { "id": "poison", "label": "Poison", "unit": "/3s", "lowerIsBetter": false, "order": 20, "wynntilsNumber": 36 },
+  { "id": "raw1stSpellCost", "label": "1st Spell Cost", "lowerIsBetter": true, "order": 86, "wynntilsNumber": 37 },
+  { "id": "raw2ndSpellCost", "label": "2nd Spell Cost", "lowerIsBetter": true, "order": 88, "wynntilsNumber": 38 },
+  { "id": "raw3rdSpellCost", "label": "3rd Spell Cost", "lowerIsBetter": true, "order": 90, "wynntilsNumber": 39 },
+  { "id": "raw4thSpellCost", "label": "4th Spell Cost", "lowerIsBetter": true, "order": 92, "wynntilsNumber": 40 },
+  { "id": "rawAgility", "label": "Agility", "lowerIsBetter": false, "order": 5, "wynntilsNumber": 41 },
+  { "id": "rawAirDamage", "label": "Air Damage", "lowerIsBetter": false, "order": 41, "wynntilsNumber": 42 },
+  {
+    "id": "rawAirMainAttackDamage",
+    "label": "Air Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 73,
+    "wynntilsNumber": 43
+  },
+  { "id": "rawAirSpellDamage", "label": "Air Spell Damage", "lowerIsBetter": false, "order": 57, "wynntilsNumber": 44 },
+  {
+    "id": "rawAttackSpeed",
+    "label": "Attack Speed",
+    "unit": " tier",
+    "lowerIsBetter": false,
+    "order": 12,
+    "wynntilsNumber": 45
+  },
+  { "id": "rawDamage", "label": "Damage", "lowerIsBetter": false, "order": 27, "wynntilsNumber": 110 },
+  { "id": "rawDefence", "label": "Defence", "lowerIsBetter": false, "order": 4, "wynntilsNumber": 46 },
+  { "id": "rawDexterity", "label": "Dexterity", "lowerIsBetter": false, "order": 2, "wynntilsNumber": 47 },
+  { "id": "rawEarthDamage", "label": "Earth Damage", "lowerIsBetter": false, "order": 33, "wynntilsNumber": 48 },
+  {
+    "id": "rawEarthMainAttackDamage",
+    "label": "Earth Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 65,
+    "wynntilsNumber": 88
+  },
+  {
+    "id": "rawEarthSpellDamage",
+    "label": "Earth Spell Damage",
+    "lowerIsBetter": false,
+    "order": 49,
+    "wynntilsNumber": 49
+  },
+  { "id": "rawElementalDamage", "label": "Elemental Damage", "lowerIsBetter": false, "order": 31, "wynntilsNumber": 50 },
+  {
+    "id": "rawElementalMainAttackDamage",
+    "label": "Elemental Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 63,
+    "wynntilsNumber": 51
+  },
+  {
+    "id": "rawElementalSpellDamage",
+    "label": "Elemental Spell Damage",
+    "lowerIsBetter": false,
+    "order": 47,
+    "wynntilsNumber": 52
+  },
+  { "id": "rawFireDamage", "label": "Fire Damage", "lowerIsBetter": false, "order": 39, "wynntilsNumber": 53 },
+  {
+    "id": "rawFireMainAttackDamage",
+    "label": "Fire Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 71,
+    "wynntilsNumber": 54
+  },
+  {
+    "id": "rawFireSpellDamage",
+    "label": "Fire Spell Damage",
+    "lowerIsBetter": false,
+    "order": 55,
+    "wynntilsNumber": 55
+  },
+  { "id": "rawHealth", "label": "Health", "lowerIsBetter": false, "order": 22, "wynntilsNumber": 56 },
+  { "id": "rawIntelligence", "label": "Intelligence", "lowerIsBetter": false, "order": 3, "wynntilsNumber": 57 },
+  {
+    "id": "rawMainAttackDamage",
+    "label": "Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 59,
+    "wynntilsNumber": 58
+  },
+  { "id": "rawMaxMana", "label": "Max Mana", "lowerIsBetter": false, "order": 8, "wynntilsNumber": 117 },
+  { "id": "rawNeutralDamage", "label": "Neutral Damage", "lowerIsBetter": false, "order": 29, "wynntilsNumber": 59 },
+  {
+    "id": "rawNeutralMainAttackDamage",
+    "label": "Neutral Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 61,
+    "wynntilsNumber": 111
+  },
+  {
+    "id": "rawNeutralSpellDamage",
+    "label": "Neutral Spell Damage",
+    "lowerIsBetter": false,
+    "order": 45,
+    "wynntilsNumber": 60
+  },
+  { "id": "rawSpellDamage", "label": "Spell Damage", "lowerIsBetter": false, "order": 43, "wynntilsNumber": 61 },
+  { "id": "rawStrength", "label": "Strength", "lowerIsBetter": false, "order": 1, "wynntilsNumber": 62 },
+  { "id": "rawThunderDamage", "label": "Thunder Damage", "lowerIsBetter": false, "order": 35, "wynntilsNumber": 63 },
+  {
+    "id": "rawThunderMainAttackDamage",
+    "label": "Thunder Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 67,
+    "wynntilsNumber": 64
+  },
+  {
+    "id": "rawThunderSpellDamage",
+    "label": "Thunder Spell Damage",
+    "lowerIsBetter": false,
+    "order": 51,
+    "wynntilsNumber": 65
+  },
+  { "id": "rawWaterDamage", "label": "Water Damage", "lowerIsBetter": false, "order": 37, "wynntilsNumber": 66 },
+  {
+    "id": "rawWaterMainAttackDamage",
+    "label": "Water Main Attack Damage",
+    "lowerIsBetter": false,
+    "order": 69,
+    "wynntilsNumber": 67
+  },
+  {
+    "id": "rawWaterSpellDamage",
+    "label": "Water Spell Damage",
+    "lowerIsBetter": false,
+    "order": 53,
+    "wynntilsNumber": 68
+  },
+  { "id": "reflection", "label": "Reflection", "unit": "%", "lowerIsBetter": false, "order": 17, "wynntilsNumber": 69 },
+  { "id": "slowEnemy", "label": "Slow Enemy", "unit": "%", "lowerIsBetter": false, "order": 15, "wynntilsNumber": 70 },
+  {
+    "id": "spellDamage",
+    "label": "Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 42,
+    "wynntilsNumber": 72
+  },
+  { "id": "sprint", "label": "Sprint", "unit": "%", "lowerIsBetter": false, "order": 83, "wynntilsNumber": 73 },
+  {
+    "id": "sprintRegen",
+    "label": "Sprint Regen",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 84,
+    "wynntilsNumber": 74
+  },
+  { "id": "stealing", "label": "Stealing", "unit": "%", "lowerIsBetter": false, "order": 11, "wynntilsNumber": 75 },
+  { "id": "thorns", "label": "Thorns", "unit": "%", "lowerIsBetter": false, "order": 18, "wynntilsNumber": 76 },
+  {
+    "id": "thunderDamage",
+    "label": "Thunder Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 34,
+    "wynntilsNumber": 77
+  },
+  {
+    "id": "thunderDefence",
+    "label": "Thunder Defence",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 77,
+    "wynntilsNumber": 78
+  },
+  {
+    "id": "thunderMainAttackDamage",
+    "label": "Thunder Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 66,
+    "wynntilsNumber": 79
+  },
+  {
+    "id": "thunderSpellDamage",
+    "label": "Thunder Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 50,
+    "wynntilsNumber": 80
+  },
+  { "id": "walkSpeed", "label": "Walk Speed", "unit": "%", "lowerIsBetter": false, "order": 81, "wynntilsNumber": 81 },
+  {
+    "id": "waterDamage",
+    "label": "Water Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 36,
+    "wynntilsNumber": 82
+  },
+  {
+    "id": "waterDefence",
+    "label": "Water Defence",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 78,
+    "wynntilsNumber": 83
+  },
+  {
+    "id": "waterMainAttackDamage",
+    "label": "Water Main Attack Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 68,
+    "wynntilsNumber": 123
+  },
+  {
+    "id": "waterSpellDamage",
+    "label": "Water Spell Damage",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 52,
+    "wynntilsNumber": 84
+  },
+  {
+    "id": "weakenEnemy",
+    "label": "Weaken Enemy",
+    "unit": "%",
+    "lowerIsBetter": false,
+    "order": 16,
+    "wynntilsNumber": 85
+  }
+]

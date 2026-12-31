@@ -1,93 +1,93 @@
 {
   "dataset": "items",
-  "current": "2.2.7_5-e4f1ba48",
-  "gameVersion": "2.2.7_5",
-  "fetchedAt": "2026-12-30T14:10:57.674Z",
+  "current": "2.2.7_6-3fcde142",
+  "gameVersion": "2.2.7_6",
+  "fetchedAt": "2026-12-31T18:15:36.405Z",
   "license": "MIT",
   "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file.",
   "files": [
     {
-      "path": "2.2.7_5-e4f1ba48/gear.json",
-      "size": 6507176,
-      "sha256": "a4161dd07c9f62ab29bbc3effdbce183ccc275a28ba5fa106a5176341a502923",
-      "rows": 5502,
+      "path": "2.2.7_6-3fcde142/gear.json",
+      "size": 6508184,
+      "sha256": "0a2a8f533409ca261dca8dc1311c22690a83c9118d8ad29be36e52ddb945f253",
+      "rows": 5503,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/tools.json",
+      "path": "2.2.7_6-3fcde142/tools.json",
       "size": 24139,
       "sha256": "e5a5167cae81a8857ae2c41809f540e59dc777aec1ddeda35ed1fbd698cc7f39",
       "rows": 52,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/ingredients.json",
+      "path": "2.2.7_6-3fcde142/ingredients.json",
       "size": 1724750,
       "sha256": "73d5b11417c95f56c1f935232b5f8cab6e20be659f83617d67334ce8d807dd4d",
       "rows": 973,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/materials.json",
+      "path": "2.2.7_6-3fcde142/materials.json",
       "size": 165589,
       "sha256": "e946c62710b4393dcd1df77f08977bb4c95fadb368c35a6eab83df8d577677f2",
       "rows": 112,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/recipes.json",
+      "path": "2.2.7_6-3fcde142/recipes.json",
       "size": 258340,
       "sha256": "070e50ec9f13be367eb997648fc21c11f46be2817c93cb8249b0dd69c1fbb629",
       "rows": 720,
       "sources": ["https://api.wynncraft.com/v3/item/recipe/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/sets.json",
+      "path": "2.2.7_6-3fcde142/sets.json",
       "size": 48197,
       "sha256": "1f8436aeb547bbae57e82d50d246a013f495760439afa379fae1f5ed1d97b202",
       "rows": 73,
       "sources": ["https://api.wynncraft.com/v3/item/sets"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/tomes.json",
+      "path": "2.2.7_6-3fcde142/tomes.json",
       "size": 122872,
       "sha256": "3b35459a6dd427c8ce9046f034d0acf8094d14e9412a599ccac94049d943eaec",
       "rows": 172,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/charms.json",
+      "path": "2.2.7_6-3fcde142/charms.json",
       "size": 2546,
       "sha256": "9e4e967b9443c5132bc709a89707a7cc12ce4ceb5f85edb8c4cb9c7713a5a858",
       "rows": 4,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/major-ids.json",
+      "path": "2.2.7_6-3fcde142/major-ids.json",
       "size": 54595,
       "sha256": "883c96bf5742758cf5401f69539fbde6438d5ee68fd42fbbe4b1117dd6b50727",
       "rows": 198,
       "sources": ["https://api.wynncraft.com/v3/item/database?fullResult", "https://api.wynncraft.com/v3/item/sets"]
     },
     {
-      "path": "2.2.7_5-e4f1ba48/bonuses.json",
+      "path": "2.2.7_6-3fcde142/bonuses.json",
       "size": 13932,
       "sha256": "82aa9f64f7e01c1d14cf5c1b05de45992c620c4aeb445e8f26b2ea7b75a15ae0",
       "rows": 99,
       "sources": []
     },
     {
-      "path": "2.2.7_5-e4f1ba48/attack-speeds.json",
+      "path": "2.2.7_6-3fcde142/attack-speeds.json",
       "size": 320,
       "sha256": "cbfc018b541d5ef1858c67cb3d43e1f93bcaa4ab796e6db967637e9b33827195",
       "rows": 7,
       "sources": []
     },
     {
-      "path": "2.2.7_5-e4f1ba48/changelog.json",
-      "size": 16059,
-      "sha256": "2797daf6169452af724d7e9e384588bd7bed7add8965a5b07bb546411767fa0d"
+      "path": "2.2.7_6-3fcde142/changelog.json",
+      "size": 15772,
+      "sha256": "d4c310001f825f7c663b13b885c0be99dfc981076153e6f5e8de2fde17ee65c9"
     }
   ],
-  "versions": ["2.2.7_5-13e00303", "2.2.7_5-e4f1ba48"]
+  "versions": ["2.2.7_5-13e00303", "2.2.7_5-e4f1ba48", "2.2.7_6-3fcde142"]
 }

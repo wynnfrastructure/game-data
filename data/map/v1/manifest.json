@@ -1,65 +1,65 @@
 {
   "dataset": "map",
-  "current": "2.2.7_5-8a7c86a8-2",
-  "gameVersion": "2.2.7_5",
-  "fetchedAt": "2026-12-30T08:41:56.236Z",
+  "current": "2.2.7_6-a71e012b",
+  "gameVersion": "2.2.7_6",
+  "fetchedAt": "2026-12-31T18:16:00.481Z",
   "license": "MIT",
   "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file.",
   "files": [
     {
-      "path": "2.2.7_5-8a7c86a8-2/markers.json",
+      "path": "2.2.7_6-a71e012b/markers.json",
       "size": 254908,
-      "sha256": "3371927df781f02df4b3188a964c0955ec9a1e92f93c1906846eb2ccec2c2c2d",
+      "sha256": "5793476c92a83d9b17db53b7169087caed26e59630c5c973e02b670af3f2101e",
       "rows": 1395,
       "sources": ["https://api.wynncraft.com/v3/map/locations/markers"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/gathering-nodes.json",
+      "path": "2.2.7_6-a71e012b/gathering-nodes.json",
       "size": 2815346,
       "sha256": "4cb43453f32475d03836cb6b49df7680115765af26c140fbd5ccab2e0d933e73",
       "rows": 16787,
       "sources": ["https://api.wynncraft.com/v3/map/gathering-nodes"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/world-events.json",
+      "path": "2.2.7_6-a71e012b/world-events.json",
       "size": 58158,
       "sha256": "be0101ef944e77611ce073883fe6fe6f5091b44fe0fc0c2f58222f8b11761e03",
       "rows": 70,
       "sources": ["https://api.wynncraft.com/v3/map/world-events"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/time-trials.json",
-      "size": 27298,
-      "sha256": "0912633e7e31f4bb172d7179108ef87484bd9610a9a497f7d02940c40ca059f7",
+      "path": "2.2.7_6-a71e012b/time-trials.json",
+      "size": 27301,
+      "sha256": "6dc4f5aa90c0283ce8b36565d38a677c600fed2bb7fe4b23f05655b81b666469",
       "rows": 19,
       "sources": ["https://api.wynncraft.com/v3/map/time-trials"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/camps.json",
+      "path": "2.2.7_6-a71e012b/camps.json",
       "size": 6503,
       "sha256": "e38dc8a1dcaf1a4e37f1f282f6f3e1d7bcb25e1e01e73597194183864ec42781",
       "rows": 8,
       "sources": ["https://api.wynncraft.com/v3/map/camps"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/raids.json",
+      "path": "2.2.7_6-a71e012b/raids.json",
       "size": 2737,
       "sha256": "1cc20018c8d3fd78c2d8b2c9a69df580d1afd2012dd2d035571f0805eda188fa",
       "rows": 5,
       "sources": ["https://api.wynncraft.com/v3/map/raids"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/territories.json",
+      "path": "2.2.7_6-a71e012b/territories.json",
       "size": 140323,
       "sha256": "36d73367f8526d99503cc4a00c8acbc842453fc91c10a3b01e161b0cadb7d41b",
       "rows": 437,
       "sources": ["https://api.wynncraft.com/v3/guild/list/territory"]
     },
     {
-      "path": "2.2.7_5-8a7c86a8-2/changelog.json",
-      "size": 1047,
-      "sha256": "bb4b8aa76d5f00a26ed13054742de11646d17f1b619468e9f212a120ddbe177e"
+      "path": "2.2.7_6-a71e012b/changelog.json",
+      "size": 2857,
+      "sha256": "982f104f400c73a8eb526f8b9f134634c88b1da7e6bc198980897138265edbe1"
     }
   ],
-  "versions": ["2.2.7_5-8a7c86a8", "2.2.7_5-5c576974", "2.2.7_5-8a7c86a8-2"]
+  "versions": ["2.2.7_5-8a7c86a8", "2.2.7_5-5c576974", "2.2.7_5-8a7c86a8-2", "2.2.7_6-a71e012b"]
 }

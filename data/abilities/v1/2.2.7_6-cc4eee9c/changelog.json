@@ -1,0 +1,184 @@
+{
+  "from": "2.2.7_5-bb78a7a9",
+  "to": "2.2.7_6-cc4eee9c",
+  "fetchedAt": "2026-12-31T18:15:41.804Z",
+  "checkedAt": "2026-12-31T10:40:56.519Z",
+  "corrections": [
+    {
+      "file": "abilities/abilities",
+      "id": "arcaneOverflow",
+      "field": "links",
+      "ours": "rewind",
+      "reason": "Arcane Overflow and Paradox are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "rewind",
+      "field": "links",
+      "ours": "arcaneOverflow",
+      "reason": "Arcane Overflow and Paradox are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "uprootCost1",
+      "field": "links",
+      "ours": "zealotsBolts",
+      "reason": "Cheaper Uproot and Zealot's Bolts are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). WynnBuilder calls it \"Cheaper Uproot I\". Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "zealotsBolts",
+      "field": "links",
+      "ours": "uprootCost1",
+      "reason": "Cheaper Uproot and Zealot's Bolts are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). WynnBuilder calls it \"Cheaper Uproot I\". Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "bafflingBlows",
+      "field": "links",
+      "ours": "monkUlt",
+      "reason": "Baffling Blows and Zenith Stance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "monkUlt",
+      "field": "links",
+      "ours": "bafflingBlows",
+      "reason": "Baffling Blows and Zenith Stance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "bloodlust",
+      "field": "links",
+      "ours": "betterEnragedBlow",
+      "reason": "Bloodlust and Overwhelming Rage are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "betterEnragedBlow",
+      "field": "links",
+      "ours": "bloodlust",
+      "reason": "Bloodlust and Overwhelming Rage are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "uppercutCost2",
+      "field": "links",
+      "ours": "malcontentDissonance",
+      "reason": "Cheaper Uppercut II and Reverberance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    },
+    {
+      "file": "abilities/abilities",
+      "id": "malcontentDissonance",
+      "field": "links",
+      "ours": "uppercutCost2",
+      "reason": "Cheaper Uppercut II and Reverberance are linked in the ability tree, but Wynncraft's API has the link on neither of them.",
+      "proof": "Two sources agree: WynnBuilder's ability tree (https://github.com/wynnbuilder/wynnbuilder.github.io/blob/9e72f82584577ca3e896318699ee7a0e5b9841c4/data/2.2.7.0/atree.json) and Wynntils' copy of the game's tree (https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/abilities_v2.json). Nobody has looked in the game."
+    }
+  ],
+  "files": {
+    "aspects.json": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "606c4dd8": {
+          "tiers": {
+            "from": [
+              {
+                "threshold": 1,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+8% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 5,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+13% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 30,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+17.5% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 150,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+20% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              }
+            ],
+            "to": [
+              {
+                "threshold": 1,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+8% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 5,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+13% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 30,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+17% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              },
+              {
+                "threshold": 150,
+                "description": [
+                  { "text": "Fortified Formation", "color": "#aaaaaa", "underline": true },
+                  { "text": " grants ", "color": "#aaaaaa" },
+                  { "text": "+20% ", "color": "#ffffff" },
+                  { "text": "❁ ", "color": "#55ff55" },
+                  { "text": "Resistance.", "color": "#aaaaaa" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

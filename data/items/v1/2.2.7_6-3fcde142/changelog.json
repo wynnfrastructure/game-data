@@ -1,0 +1,251 @@
+{
+  "from": "2.2.7_5-e4f1ba48",
+  "to": "2.2.7_6-3fcde142",
+  "fetchedAt": "2026-12-31T18:15:36.405Z",
+  "checkedAt": "2026-12-31T10:40:51.241Z",
+  "corrections": [
+    {
+      "file": "items/ingredients",
+      "id": "Bamboo",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it is gathered from bamboo trees: https://wynncraft.wiki.gg/wiki/Bamboo. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Bloodstained Remains",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs around the Olux Swamp drop it: https://wynncraft.wiki.gg/wiki/Bloodstained_Remains. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Cleaned Saccharum",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it was a reward from an old form of the quest Infested Plants, and nothing gives it now: https://wynncraft.wiki.gg/wiki/Cleaned_Saccharum. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Familiar Essence",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that only the quest Deja Vu gives it: https://wynncraft.wiki.gg/wiki/Familiar_Essence. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Metal Scraps",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Swamp Ogres drop it: https://wynncraft.wiki.gg/wiki/Metal_Scraps. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Panda King's Crown",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Giant Panda Kings drop it: https://wynncraft.wiki.gg/wiki/Panda_King%27s_Crown. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Potato",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Potato Merchants sell it: https://wynncraft.wiki.gg/wiki/Potato. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Rusty Axe Head",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the Olux Swamp drop it: https://wynncraft.wiki.gg/wiki/Rusty_Axe_Head. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Shattered Memory Shard",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the quest Recover the Past gives it: https://wynncraft.wiki.gg/wiki/Shattered_Memory_Shard. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Soft Blue Wool",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Blue_Wool. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Soft Green Wool",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Green_Wool. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Soft Red Wool",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Red_Wool. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Soft White Wool",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_White_Wool. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Soft Yellow Wool",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Fabrics Merchant in Rymek sells it: https://wynncraft.wiki.gg/wiki/Soft_Yellow_Wool. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "The Grootslang's Heart",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Young Grootslangs and the raid Nest of the Grootslangs give it: https://wynncraft.wiki.gg/wiki/The_Grootslang%27s_Heart. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Vibrant Augment",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that it was a reward from the quest Elemental Exercise, and nothing gives it now: https://wynncraft.wiki.gg/wiki/Vibrant_Augment. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Weakening Catalyst",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the quest Potion Making gives it, and mobs don't drop it: https://wynncraft.wiki.gg/wiki/Weakening_Catalyst. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Zhight Coral Piece",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Coral_Piece. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Zhight Herbal Mix",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Brew-it-Yourself Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Herbal_Mix. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Zhight Shiny Stone",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Shiny_Stone. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Zhight Weird Magic Rock",
+      "field": "droppedBy",
+      "wynncraft": { "name": "Ingredient Dummy", "locations": [] },
+      "reason": "\"Ingredient Dummy\" is a stand-in and not an enemy. Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that the Treasure Prize Merchant on Zhight Island sells it: https://wynncraft.wiki.gg/wiki/Zhight_Weird_Magic_Rock. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Bat Ear",
+      "field": "droppedBy",
+      "wynncraft": { "name": "null", "locations": [] },
+      "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that bats near Ragni and Detlas drop it: https://wynncraft.wiki.gg/wiki/Bat_Ear. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Earthly Aura",
+      "field": "droppedBy",
+      "wynncraft": { "name": "null", "locations": [] },
+      "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the cave Seismic Bore Hole drop it: https://wynncraft.wiki.gg/wiki/Earthly_Aura. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Pigman Meat",
+      "field": "droppedBy",
+      "wynncraft": { "name": "null", "locations": [] },
+      "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that Zombie Pigmen near Ragni and in the Pigmen's Ravine drop it: https://wynncraft.wiki.gg/wiki/Pigman_Meat. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Rotten Flesh",
+      "field": "droppedBy",
+      "wynncraft": { "name": "null", "locations": [] },
+      "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that low-level zombies drop it: https://wynncraft.wiki.gg/wiki/Rotten_Flesh. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Watery Aura",
+      "field": "droppedBy",
+      "wynncraft": { "name": "null", "locations": [] },
+      "reason": "\"null\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that mobs in the cave Abyssal Shine drop it: https://wynncraft.wiki.gg/wiki/Watery_Aura. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Rotten Flesh",
+      "field": "droppedBy",
+      "wynncraft": { "name": "ERROR", "locations": [] },
+      "reason": "\"ERROR\" is what a program writes when it has no name. It is not an enemy, and Wynncraft gives it no place.",
+      "proof": "The Wynncraft wiki has no enemy with this name. About this ingredient it says that low-level zombies drop it: https://wynncraft.wiki.gg/wiki/Rotten_Flesh. Nobody has looked in the game."
+    },
+    {
+      "file": "items/ingredients",
+      "id": "Unholy Water",
+      "field": "droppedBy",
+      "wynncraft": { "name": "", "locations": [] },
+      "reason": "An enemy without a name. Wynncraft gives it no place either.",
+      "proof": "The Wynncraft wiki names only the Spectral Fairy, which stays in the list: https://wynncraft.wiki.gg/wiki/Unholy_Water. Nobody has looked in the game."
+    },
+    {
+      "file": "items/gear",
+      "id": "Helm Splitter",
+      "field": "dropSource.location",
+      "wynncraft": { "x": -911, "y": 73, "z": -1068 },
+      "ours": { "x": -911, "y": 23, "z": -624 },
+      "reason": "It drops at the Altar of Sanctification, but Wynncraft's place for it mixes that altar with the Arena of the Legends, which is at -692, 73, -1068. There is no altar where it points.",
+      "proof": "Wynncraft's API itself has the other place for Back-up Plan, which drops at the same altar, and a boss altar at -911, 24, -623 on its map. Wynntils has the altar at -912, 29, -624: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/combat_mapfeatures.json. Nobody has looked in the game."
+    },
+    {
+      "file": "items/gear",
+      "id": "Quick-Strike Leggings",
+      "field": "dropSource.location",
+      "wynncraft": { "x": -911, "y": 73, "z": -1068 },
+      "ours": { "x": -911, "y": 23, "z": -624 },
+      "reason": "It drops at the Altar of Sanctification, but Wynncraft's place for it mixes that altar with the Arena of the Legends, which is at -692, 73, -1068. There is no altar where it points.",
+      "proof": "Wynncraft's API itself has the other place for Back-up Plan, which drops at the same altar, and a boss altar at -911, 24, -623 on its map. Wynntils has the altar at -912, 29, -624: https://github.com/Wynntils/Static-Storage/blob/ae770b6d02c4cff3ac70c7d635d58a15fd198df6/Reference/combat_mapfeatures.json. Nobody has looked in the game."
+    }
+  ],
+  "files": { "gear.json": { "added": ["Explosive Wynnter Sweater"], "removed": [], "changed": {} } }
+}

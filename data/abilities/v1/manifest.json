@@ -1,13 +1,13 @@
 {
   "dataset": "abilities",
-  "current": "2.2.7_5-bb78a7a9",
-  "gameVersion": "2.2.7_5",
-  "fetchedAt": "2026-12-26T10:39:13.794Z",
+  "current": "2.2.7_6-cc4eee9c",
+  "gameVersion": "2.2.7_6",
+  "fetchedAt": "2026-12-31T18:15:41.804Z",
   "license": "MIT",
   "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file.",
   "files": [
     {
-      "path": "2.2.7_5-bb78a7a9/abilities.json",
+      "path": "2.2.7_6-cc4eee9c/abilities.json",
       "size": 881177,
       "sha256": "05fcccdff4334bc539170e7df5322a1d9a050074e83017423ce855c558e1ac34",
       "rows": 470,
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "path": "2.2.7_5-bb78a7a9/archetypes.json",
+      "path": "2.2.7_6-cc4eee9c/archetypes.json",
       "size": 7954,
       "sha256": "2194d76705151a28d01b548eb8f2fe7ba3cc613439cd371d93fe8b45f5db216d",
       "rows": 15,
@@ -33,9 +33,9 @@
       ]
     },
     {
-      "path": "2.2.7_5-bb78a7a9/aspects.json",
-      "size": 276467,
-      "sha256": "5333a25e8dcd85b3b99fb84fdb6a9a7afec4492bbfd5449801bf90b5da693474",
+      "path": "2.2.7_6-cc4eee9c/aspects.json",
+      "size": 276465,
+      "sha256": "1bd065d7fddb0525e05bd0dc7bd0eba8f322110223fc4a6452c13d009fb4bead",
       "rows": 128,
       "sources": [
         "https://api.wynncraft.com/v3/aspects/archer",
@@ -46,10 +46,10 @@
       ]
     },
     {
-      "path": "2.2.7_5-bb78a7a9/changelog.json",
-      "size": 105,
-      "sha256": "6c0e41d129cfb81f69ffa088df65397785eb9852f65f0c64bf26e9c5ef3fb829"
+      "path": "2.2.7_6-cc4eee9c/changelog.json",
+      "size": 10579,
+      "sha256": "31c1f134146d6cdd2fa10ab0175514d2e11d0b4bec88728e8ff404853e9e2c25"
     }
   ],
-  "versions": ["2.2.7_5-bb78a7a9"]
+  "versions": ["2.2.7_5-bb78a7a9", "2.2.7_6-cc4eee9c"]
 }

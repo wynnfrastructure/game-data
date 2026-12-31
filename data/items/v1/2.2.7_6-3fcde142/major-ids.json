@@ -1,0 +1,1665 @@
+[
+  {
+    "id": "ACCRETION_CHAIN",
+    "name": "Accretion Chain",
+    "description": [
+      {
+        "text": "Chain Lightning hits slower, rebounds, adds 6 chains, and pulls mobs closer for a ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "9999%", "color": "#ffaa00" },
+      { "text": " explosion spell. ", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "ALTER_EGO",
+    "name": "Alter Ego",
+    "description": [
+      {
+        "text": "Mantra will charge Masks 150% faster, but decays them 100% faster and halves their grace period.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ALTRUISM",
+    "name": "Altruism",
+    "description": [
+      {
+        "text": "Whenever you gain health from your Life Steal and Health Regen IDs, allies within 16 blocks will receive the same amount.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ASTROBLEME",
+    "name": "Astrobleme",
+    "description": [
+      {
+        "text": "Final Crush further delays Bash's last hit, but increases its radius by an additional +50%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "AUBRIS_TEARS",
+    "name": "Aubri's Tears",
+    "description": [
+      {
+        "text": "Pool of Rejuvenation's range and duration are doubled, but Frog Dance deals no damage.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "BACKSTEP",
+    "name": "Backstep",
+    "description": [{ "text": "Charge and Teleport will travel backwards.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "BATTLEFIELD_BRILLIANCE",
+    "name": "Battlefield Brilliance",
+    "description": [
+      {
+        "text": "Generalist instead makes your next Main Attack deal quadruple damage, followed by a tactical retreat.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "BLAZING_DENOUEMENT" },
+  {
+    "id": "BLAZING_EFFIGY",
+    "name": "Blazing Effigy",
+    "description": [
+      { "text": "Regeneration increases Totem's damage by ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+8%", "color": "#ffaa00" },
+      { "text": " ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+6%", "color": "#ff5555" },
+      { "text": " instead of restoring health.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "BLINDING_LIGHTS",
+    "name": "Blinding Lights",
+    "description": [
+      {
+        "text": "All Ophanim orbs deal 250% damage, gain +5 Crystallize per hit, and instead orbit around you. Using Main Attack causes all orbs to travel faster.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "BOUND_BY_BLOOD",
+    "name": "Bound by Blood",
+    "description": [{ "text": "Shadow Projection's teleport range, duration, and launch strength is doubled.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "BRACHIATE",
+    "name": "Brachiate",
+    "description": [{ "text": "Grappling Hook has 50% increased range and increased velocity.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "BRUTAL_BLOW",
+    "name": "Brutal Blow",
+    "description": [
+      {
+        "text": "Armour Breaker now gives an extra +10% damage and has its cooldown reduced by 5s, but lasts half as long.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "BURNT_SHADOWS",
+    "name": "Burnt Shadows",
+    "description": [
+      {
+        "text": "Buried Light has faster travel speed and damage, and is controlled by the direction you face. Enemies in the light instead take ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "120%", "color": "#ff5555" },
+      { "text": " and recieve 10% more damage.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "CANNULATE",
+    "name": "Cannulate",
+    "description": [{ "text": "Sacrificial Shrine costs -5 Blood Pool to cast and health drain is halved.", "color": "#aaaaaa" }]
+  },
+  { "id": "CAUSTIC_DENOUEMENT" },
+  {
+    "id": "CHAIN_REACTION",
+    "name": "Chain Reaction",
+    "description": [{ "text": "Basaltic Traps arm twice as fast and detonate immediately after arming.", "color": "#aaaaaa" }]
+  },
+  { "id": "CHAIN_ROCKET" },
+  {
+    "id": "CHAOS_REACH",
+    "name": "Chaos Reach",
+    "description": [
+      {
+        "text": "Blood Sorrow spends 20 less points of Blood Pool and inflicts enemies with 0.3 seconds of Bleeding per hit, but no longer grants overhealth.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "CHERRY_BOMBS",
+    "name": "Cherry Bombs",
+    "description": [
+      { "text": "Turns Smoke Bomb into firecrackers that fly farther, tighter, and deal ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "100%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "30%", "color": "#00aa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "30%", "color": "#ff5555" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffffff", "font": "common" },
+      { "text": "30%", "color": "#ffffff" },
+      { "text": " instantly.", "color": "#aaaaaa" }
+    ]
+  },
+  { "id": "CINDERCURSE" },
+  {
+    "id": "CLAMBER",
+    "name": "Clamber",
+    "description": [{ "text": "Wall Jump becomes a sheer vertical climb.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "COAGULATE",
+    "name": "Coagulate",
+    "description": [{ "text": "Blood Connection and Eldritch Call's teleports launch you further and higher.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "COMBO_STOMP",
+    "name": "Combo Stomp",
+    "description": [
+      {
+        "text": "Landing directly on an enemy with Fierce Stomp sends you back into the air and resets Escape.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "CORPSE_ARTISTRY" },
+  {
+    "id": "COSMIC_CAPTURE",
+    "name": "Cosmic Capture",
+    "description": [{ "text": "Meteor falls twice as fast, has +3 blast radius, and pulls enemies upon impact.", "color": "#aaaaaa" }]
+  },
+  { "id": "CRACKLINGSMITE" },
+  {
+    "id": "CULICIDAE_CREED",
+    "name": "Culicidae Creed",
+    "description": [{ "text": "Leap becomes fully vertical, and Spectral Hover lasts twice as long.", "color": "#aaaaaa" }]
+  },
+  { "id": "CYCLONICSMITE" },
+  {
+    "id": "DAUNTLESS_INFERNO",
+    "name": "Dauntless Inferno",
+    "description": [
+      { "text": "Courage casts a series of 5 infernos that expand after the last, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "150%", "color": "#ff5555" },
+      { "text": " each, and grants 25% resistance instead of a damage boost.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "DEAD_WEIGHT",
+    "name": "Dead Weight",
+    "description": [
+      {
+        "text": "Totem's horizontal velocity is greatly increased at the cost of vertical movement.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "DEATH_SENTENCE",
+    "name": "Death Sentence",
+    "description": [
+      { "text": "Courage will immediately combust Guardian Angels, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "4000%", "color": "#ffaa00" },
+      { "text": " and enkindling Buckshot's arrows with ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "20%", "color": "#ffaa00" },
+      { "text": " Main Attack damage.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "DESPERATE_MEASURES",
+    "name": "Desperate Measures",
+    "description": [
+      {
+        "text": "Walk Speed increases by 1% and Jump Height increases by 2% for every 1% hp missing.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "DISASSOCIATE",
+    "name": "Disassociate",
+    "description": [
+      {
+        "text": "You can now have twice the Nightcloak Knives, but they each deal 30% less damage.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "DISPLACE",
+    "name": "Displace",
+    "description": [{ "text": "Etheric Slash deals massive knockback to enemies hit by Teleport.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "DIVINE_HONOR",
+    "name": "Divine Honor",
+    "description": [
+      { "text": "Increases the bonus from Radiance by 5%. Bash deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "-15%", "color": "#00aa00" },
+      { "text": " per hit.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "DIVINE_RIGHT",
+    "name": "Divine Right",
+    "description": [
+      {
+        "text": "Your Maximum Health is reduced by 75%. For every 100 HP lost, Sacred Surge's damage is increased by 2%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "DUNERIDER" },
+  {
+    "id": "DUST_TO_DUST",
+    "name": "Dust to Dust",
+    "description": [
+      {
+        "text": "Feedback Loop causes Arrow Storm to fire 2 waves of arrows, but can grant up to 100% more arrows.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "EARTHEN_SPLINTER",
+    "name": "Earthen Splinter",
+    "description": [
+      {
+        "text": "Quake channels nature energy into a powerful root, travelling underground and emerging under the nearest mob for ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "1200%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "EFFLORESCENCE",
+    "name": "Efflorescence",
+    "description": [
+      {
+        "text": "Serpent's Garden now centers to where you land with Swan Dive. Damage of Swan Dive, Serpent's Garden and Jasmine Bloom are distributed across ",
+        "color": "#aaaaaa"
+      },
+      { "text": "all elements", "color": "#00f000" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "ELVEN_CURRENT",
+    "name": "Elven Current",
+    "description": [{ "text": "Escape can be re-cast twice in mid-air.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "ENLIGHTENMENT",
+    "name": "Enlightenment",
+    "description": [
+      {
+        "text": "25% chance for spells to cost no mana and instead refund 25% of their original cost.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ENTROPY",
+    "name": "Entropy",
+    "description": [{ "text": "Meteor's speed is increased by 50%.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "ERGOSPHERE",
+    "name": "Ergosphere",
+    "description": [
+      {
+        "text": "Storm Dance instead lets your Totems pull enemies within their radius. Totem duration is decreased.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ESCAPE_ROUTE",
+    "name": "Escape Route",
+    "description": [{ "text": "Frenzy and Time Dilation charge twice as fast but also decay twice as fast.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "EVERSHOT",
+    "name": "Evershot",
+    "description": [
+      {
+        "text": "Arrow Hurricane becomes a consistent, straight stream of arrows with a slower fire rate, dealing greater knockback and triple damage per arrow. Additionally, Arsenal Synergy requires 10 less arrows for each flint arrow.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "EXPLOSIVE_IMPACT",
+    "name": "Explosive Impact",
+    "description": [
+      { "text": "Exploding gives an additional chance to deal ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "300%", "color": "#ffaa00" },
+      { "text": " Main Attack damage in a radius of 5 blocks upon killing an enemy.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "EXPUNGE",
+    "name": "Expunge",
+    "description": [{ "text": "When using Heal, cast one instant pulse that heals 15% of your max health.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FALLOUT",
+    "name": "Fallout",
+    "description": [
+      { "text": "Bomb Arrow gains +7.5 area, ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+50%", "color": "#ff5555" },
+      { "text": ", severely increased recoil, and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "25%", "color": "#ffaa00" },
+      { "text": " self-damage.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FAN_THE_HAMMER",
+    "name": "Fan the Hammer",
+    "description": [
+      { "text": "Arrow Storm becomes a single stream of 6 high-powered arrows that deal ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "90%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "35%", "color": "#ffff55" },
+      { "text": ". ", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FAUSTIAN_GAMBIT",
+    "name": "Faustian Gambit",
+    "description": [
+      { "text": "Frog Dance's bounce triggers instantly, and deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "+400%", "color": "#ffff55" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FESTIVE_SPIRIT",
+    "name": "Festive Spirit",
+    "description": [{ "text": "Plays wintery tunes.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FINAL_GAMBIT",
+    "name": "Final Gambit",
+    "description": [
+      {
+        "text": "When Second Chance activates, all allies within 10 blocks of you get a 20% damage boost for 15s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "FIND_THYSELF",
+    "name": "Find Thyself",
+    "description": [{ "text": "Mystic Masks grant 10 Mana after switching between Masks 3 times.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FISSION",
+    "name": "Fission",
+    "description": [{ "text": "Explosions from your Exploding ID are twice as big and twice as strong.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FISSURE",
+    "name": "Fissure",
+    "description": [
+      { "text": "Ice Snake moves much more slowly, but deals massive knockback, ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+500%", "color": "#ffaa00" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "+350%", "color": "#55ffff" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FIXATE",
+    "name": "Fixate",
+    "description": [
+      {
+        "text": "Distortion decays at a halved rate and Devitalize effects are doubled. However, Distortion effects on abilities are reduced by 30% and Meteor Shower now requires +30% Distortion per Meteor.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "FLAIN_REMNANTS",
+    "name": "Flain Remnants",
+    "description": [
+      {
+        "text": "Destroying a Puppet with Friendly Fire calls forth a Remnant. (Max 5) Each Remnant lasts for 20 seconds, fires an explosive tracking projectile every second that deals ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "95%", "color": "#ffaa00" },
+      { "text": ", and increases your Main Attack damage by 15%.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FLASHFREEZE",
+    "name": "Flashfreeze",
+    "description": [{ "text": "Ice Snake travels instantly.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FLIGHT_BURST",
+    "name": "Flight Burst",
+    "description": [{ "text": "Arrow Storm recoil is increased and activates while grounded.", "color": "#aaaaaa" }]
+  },
+  { "id": "FLORAL_DENOUEMENT" },
+  {
+    "id": "FLURRY_OF_BLOWS",
+    "name": "Flurry of Blows",
+    "description": [{ "text": "Turn Double Slice into a 10-hit pummeling of 16% damage per hit.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FORESTS_BLESSING",
+    "name": "Forest's Blessing",
+    "description": [
+      {
+        "text": "Call of the Hound gains 50% movement speed, attack speed and vision at the cost of a ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "-30%", "color": "#ffaa00" },
+      { "text": " damage penalty on Arrow Bomb.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "FRACTURED_HALO",
+    "name": "Fractured Halo",
+    "description": [
+      {
+        "text": "Ophanim gains +4 orbs, no longer increases mana cost and has increased fire speed, but shatters immediately upon contact.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "FRACTURINGSMITE" },
+  {
+    "id": "FREERUNNER",
+    "name": "Freerunner",
+    "description": [{ "text": "When your sprint bar is under 30% full, increase your sprint speed by +150%.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FRENETIC_SPIRIT",
+    "name": "Frenetic Spirit",
+    "description": [
+      {
+        "text": "Guardian Angels damage is set to 10%, but shoot 40% faster and last 5 times longer. Frenzy's cap is increased by 55.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "FRIGHT_OR_FLIGHT",
+    "name": "Fright or Flight",
+    "description": [{ "text": "Plays spooky tunes.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "FURIOUS_EFFIGY",
+    "name": "Furious Effigy",
+    "description": [{ "text": "Totem effects are twice as fast, but duration is halved.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GALVANIZED",
+    "name": "Galvanized",
+    "description": [
+      {
+        "text": "While Eldritch Call is active, Blood Connection can be used much further from your Totem.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "GENTLE_GLOW",
+    "name": "Gentle Glow",
+    "description": [
+      {
+        "text": "Orphion's Pulse restores 10% more max health per pulse, but heals at a slower rate.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "GEOCENTRISM",
+    "name": "Geocentrism",
+    "description": [{ "text": "Aura radiates from you instead of your Totem and can be cast any time.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GRAND_INFLUENCE",
+    "name": "Grand Influence",
+    "description": [
+      {
+        "text": "While above 80% maximum health, allies within 12 blocks gain 15% increased health gain from all sources and 25% Walk Speed.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "GRAVITIC_DEFIANCE",
+    "name": "Gravitic Defiance",
+    "description": [{ "text": "Gravity's hold on you is weakened, allowing unrestrained movement.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GRAVITY_WELL",
+    "name": "Gravity Well",
+    "description": [{ "text": "Meteor has increased blast radius and pulls enemies instead.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GREED",
+    "name": "Greed",
+    "description": [{ "text": "Picking up emeralds heals you and nearby players for 8% max health.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GRUESOME_KNOTS",
+    "name": "Gruesome Knots",
+    "description": [
+      {
+        "text": "Bleeding and Twisted Tether deal double the damage, but Bleeding duration is reduced.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "GUARDIAN",
+    "name": "Guardian",
+    "description": [{ "text": "Devout Union gains +20% damage redirection and +4 radius.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "GUNK_SHOT",
+    "name": "Gunk Shot",
+    "description": [{ "text": "Arrow Bomb's velocity is doubled but loses -66% radius and -20% damage.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "HAWKEYE",
+    "name": "Hawkeye",
+    "description": [
+      { "text": "Arrow Hurricane becomes a condensed stream of 25 arrows, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "45%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "6%", "color": "#ffff55" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffffff", "font": "common" },
+      { "text": "6%", "color": "#ffffff" },
+      { "text": " each. Feedback loop arrow cap is reduced by 50%.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "HEARTBEAT",
+    "name": "Heartbeat",
+    "description": [
+      {
+        "text": "Arrow Shield is set to 2 charges but deals doubled damage. Arrow Wall instead triples Arrow Shield damage and doubles Guardian Angels ammo.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "HEAT_SHIMMER",
+    "name": "Heat Shimmer",
+    "description": [
+      {
+        "text": "Mirror Clone count is reduced to 1. Foul Play will no longer slay a Mirror Clone while still providing its effects.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "HELLFIRE",
+    "name": "Hellfire",
+    "description": [
+      { "text": "Bash is replaced by a single hit, gaining +3 radius and dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+85%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "+10%", "color": "#00aa00" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+60%", "color": "#ff5555" },
+      { "text": ", but further delays Final Crush. Boiling Blood's cooldown is set to 2s, deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+40%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+50%", "color": "#ff5555" },
+      { "text": ", and burns twice as fast for 1s.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "HEROINES_BLESSING",
+    "name": "Heroine's Blessing",
+    "description": [
+      {
+        "text": "Devout Union gains +25% damage redirection and +8 radius. Additionally, Mantles given by Enlightenment have +20% damage reduction.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "HURRICANES_EYE",
+    "name": "Hurricane's Eye",
+    "description": [{ "text": "Violent Vortex applies 2 marks to every enemy it hits.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "ICE_STORM",
+    "name": "Ice Storm",
+    "description": [
+      {
+        "text": "Arrow Shield's radius is increased by 6 blocks, and enemies in range will be slowed by 40%. Arrow Shield's charges are doubled, but no longer give defense.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "IGNITION_WHIRLWIND",
+    "name": "Ignition Whirlwind",
+    "description": [{ "text": "Blazing Powder adds +8 rotations to spin attack, but lowers the damage by 75%.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "IMMORTAL_ROT",
+    "name": "Immortal Rot",
+    "description": [{ "text": "For every 1% of health missing, dodging with agility ignores 0.2% more damage.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "INCISION_ELEGY",
+    "name": "Incision Elegy",
+    "description": [{ "text": "Lacerate becomes a forward-moving projectile, but no longer lunges.", "color": "#aaaaaa" }]
+  },
+  { "id": "INFERNALSMITE" },
+  {
+    "id": "INSOLUBLE",
+    "name": "Insoluble",
+    "description": [{ "text": "Dissolution now lasts 2.5 seconds, but grants only 35% resistance.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "INTANGIBLE",
+    "name": "Intangible",
+    "description": [
+      {
+        "text": "The knockback you take is drastically reduced, and reflected damage deals large knockback.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "INVERSION",
+    "name": "Inversion",
+    "description": [{ "text": "Teleport will grant you 3 seconds of levitation.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "JUGGLE",
+    "name": "Juggle",
+    "description": [
+      { "text": "Mutilate adds an additional 12 hits. All hits are reduced by ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "-8%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "-2%", "color": "#55ffff" },
+      { "text": ", and Finality's damage scaling is halved.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "LASSO",
+    "name": "Lasso",
+    "description": [{ "text": "All abilities with pull effects pull with greater force.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "LAST_RESORT",
+    "name": "Last Resort",
+    "description": [
+      { "text": "Bloodlust has doubled corrupted scaling and knockback, but deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "-100%", "color": "#ffaa00" },
+      { "text": " ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "-60%", "color": "#ff5555" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "LIFESTREAM",
+    "name": "Lifestream",
+    "description": [
+      {
+        "text": "Blood Sorrow has 4 times the damage and overhealth, but its duration is shortened by 75%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "LIGHTNING_CRASH",
+    "name": "Lightning Crash",
+    "description": [
+      { "text": "Dash becomes a downward dive. Ripple has doubled height amplification and deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "250%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "100%", "color": "#ffff55" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "LIGHTWEIGHT",
+    "name": "Lightweight",
+    "description": [{ "text": "You no longer take fall damage.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "LIT_FUSE",
+    "name": "Lit Fuse",
+    "description": [
+      {
+        "text": "Friendly Fire now works on Totem as well. When Totem's timer runs out, it explodes, firing 11 beams in all directions, each dealing ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "550%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "LIVING_MUSEUM",
+    "name": "Living Museum",
+    "description": [
+      {
+        "text": "Players within 10 blocks of Mirage, Shadow, or Another Self clones will get 20% resistance, and be healed 8%, 15%, or 50% max health when the respective clone is destroyed.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "LOCKDOWN",
+    "name": "Lockdown",
+    "description": [{ "text": "Meteor will snap onto a target in range, regardless of aim.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "LUNGE",
+    "name": "Lunge",
+    "description": [{ "text": "Hop and Leap's horizontal velocity is greatly increased.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "LUSTRATE",
+    "name": "Lustrate",
+    "description": [
+      { "text": "Heal restores health at a slower rate, but Searing Light deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "+250%", "color": "#55ffff" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "MADNESS",
+    "name": "Madness",
+    "description": [{ "text": "Casts a random spell of your class every 3 seconds.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "MAGNET",
+    "name": "Magnet",
+    "description": [{ "text": "Pulls items dropped by mobs towards you.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "MANA_SURGE",
+    "name": "Mana Surge",
+    "description": [
+      {
+        "text": "Curse instead releases a calming wave with a radius of 8 blocks. Allies affected will have their Mana Regen and Mana Steal increased by 25% for 6s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "MANGLE", "name": "Mangle", "description": [{ "text": "Lacerate will deal +1 slash.", "color": "#aaaaaa" }] },
+  {
+    "id": "MANIC_EDGE",
+    "name": "Manic Edge",
+    "description": [
+      {
+        "text": "While vanished, lose 5% of your max mana per second. Surprise Strike further increases your damage by 3% per mana lost from this effect, up to 70%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "MAYDAY",
+    "name": "Mayday",
+    "description": [
+      {
+        "text": "Jasmine Bloom deals no damage but makes enemies 10% more vulnerable, and causes Swan Dive to only activate at max Momentum, dealing ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+400%", "color": "#ff5555" },
+      { "text": ". ", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "METEOR_CRASH",
+    "name": "Meteor Crash",
+    "description": [{ "text": "Burning Sigil gains +6 radius and deals 4x the damage, but lasts half as long.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "METHODICAL",
+    "name": "Methodical",
+    "description": [
+      {
+        "text": "Initiator's reset time is reduced by 75%. Arrow Bomb area damage is halved, but direct hit damage is doubled.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "MOB_MENTALITY",
+    "name": "Mob Mentality",
+    "description": [{ "text": "Commander places puppets ahead of where you are facing.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "MOLTEN_REBIRTH",
+    "name": "Molten Rebirth",
+    "description": [
+      {
+        "text": "Harvester additionally restores 1% health per mark, increasing to 2% with devour.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "MYRIAD_SALVO",
+    "name": "Myriad Salvo",
+    "description": [
+      {
+        "text": "Mirror Image gains +1 clone and casts all damage spells with Last Laugh, but losing a Mirror Clone slays all Mirror Clones simultaneously.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "NAPALM",
+    "name": "Napalm",
+    "description": [
+      { "text": "Fire Creep increases Arrow Bomb damage by ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+15%", "color": "#ff5555" },
+      {
+        "text": ", but deals 15 times the self-damage and lowers velocity. Scorched Earth radius is increased and deals ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+65%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "NEGATION",
+    "name": "Negation",
+    "description": [
+      {
+        "text": "Whatever spell you use to exit Vanish will have no mana cost (2 second cooldown).",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "NET_SHOT",
+    "name": "Net Shot",
+    "description": [
+      {
+        "text": "Bryophyte Roots is now triggered from Buckshot, doubling its slowness and damage.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "OLD_SPARK",
+    "name": "Old Spark",
+    "description": [
+      { "text": "Whirlwind transforms into a travelling projectile, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "+60%", "color": "#ffff55" },
+      { "text": " and doubled ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": " damage against airborne enemies. Crouch to rise with them.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "ONESELF_UNTO_ALL",
+    "name": "Oneself Unto All",
+    "description": [
+      {
+        "text": "Radiance's radius extends 4 blocks beyond Bash and buffs allies with your stats instead of theirs.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ORBITAL_CHAIN",
+    "name": "Orbital Chain",
+    "description": [
+      {
+        "text": "Chain Lightning hits slower, rebounds, adds 6 chains, and pulls mobs closer for a ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "8000%", "color": "#ffaa00" },
+      { "text": " explosion spell. ", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "ORBWALK",
+    "name": "Orbwalk",
+    "description": [
+      { "text": "Lightweaver Orbs gain +1 area of effect, ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "20%", "color": "#ffaa00" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffffff", "font": "common" },
+      { "text": "20%", "color": "#ffffff" },
+      { "text": ", but move slower.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "OUTBREAK",
+    "name": "Outbreak",
+    "description": [
+      {
+        "text": "When you are within Totem range, the Totem becomes Primed, adding 8% of your Poison ID every 0.1s. Hitting a Primed totem with Uproot will create a 6 block wide poison cloud instantly dealing the stored Poison.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "OVERWHELM", "name": "Overwhelm", "description": [{ "text": "Bash will hit +2 times.", "color": "#aaaaaa" }] },
+  {
+    "id": "PANDEMIC",
+    "name": "Pandemic",
+    "description": [
+      {
+        "text": "When you are within Totem range, the Totem becomes Primed, adding 12% of your Poison ID every 0.1s. Hitting a Primed totem with Uproot will create a 10 block wide poison cloud instantly dealing the stored Poison.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "PARAGON",
+    "name": "Paragon",
+    "description": [
+      { "text": "Shield Strike deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "600%", "color": "#ffaa00" },
+      {
+        "text": " damage. Mantle of the Bovemist's cooldown is reduced by 15s, but is limited to one shield charge.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "PASTICHE_DENOUEMENT" },
+  {
+    "id": "PEACEFUL_EFFIGY",
+    "name": "Peaceful Effigy",
+    "description": [{ "text": "Your Totem will last twice as long.", "color": "#aaaaaa" }]
+  },
+  { "id": "PELAGICSMITE" },
+  {
+    "id": "PERFECT_RECALL",
+    "name": "Perfect Recall",
+    "description": [
+      {
+        "text": "Memory Recollection speeds up Chaos Explosion by 0.1s per spell but increases Chaos Explosion's mana bank requirement by 30.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "PERILOUS_FLARE",
+    "name": "Perilous Flare",
+    "description": [
+      { "text": "Pyrokinesis moves much slower, but has an increased Area of Effect and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": " +50%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "PHANTOM_SLIP",
+    "name": "Phantom Slip",
+    "description": [{ "text": "Activating Life Steal or Mana Steal will grant +60% speed bonus for 0.7 seconds.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "PHASE_VECTOR",
+    "name": "Phase Vector",
+    "description": [{ "text": "Shocking Bomb and Arrow Storm become lightning fast with reduced spread.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "PHOENIX_BORN",
+    "name": "Phoenix-Born",
+    "description": [{ "text": "Health Regeneration is increased by 0.75% for every 1% Health missing.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "PIONEERS_ECHO",
+    "name": "Pioneer's Echo",
+    "description": [
+      {
+        "text": "Phantom Ray deals 7x damage, but only hits twice over 1 second. Decimator's increase and cap are raised to 140% and Quick Draw's activation threshold is decreased to 2.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "PIROUETTE",
+    "name": "Pirouette",
+    "description": [
+      {
+        "text": "Dashing into an enemy now vaults you upwards and resets dash as if you touched the ground.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "PLAGUE",
+    "name": "Plague",
+    "description": [{ "text": "10% of Poison's damage is dealt in a 5 block radius around each Poisoned enemy.", "color": "#aaaaaa" }]
+  },
+  { "id": "POLARITY" },
+  {
+    "id": "POUNCE",
+    "name": "Pounce",
+    "description": [{ "text": "Escape becomes a forward lunge.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "POWER_FIST",
+    "name": "Power Fist",
+    "description": [{ "text": "Striking enemies with an empty hand greatly knocks them back.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "PUNISHMENT",
+    "name": "Punishment",
+    "description": [
+      {
+        "text": "Reflected damage blinds enemies for 1s and makes them 10% more vulnerable to attacks for 3s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "RALLY",
+    "name": "Rally",
+    "description": [
+      {
+        "text": "Cleansing Breeze heals you for 15% and allies for 20%, but Charge becomes harmless.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "REALITY_REVISION",
+    "name": "Reality Revision",
+    "description": [
+      {
+        "text": "Phasing Beam instead makes Twain's Arc explode upon hitting an enemy, dealing its damage in a 5 block radius. Twain's Arc now has extreme recoil.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "RECKLESS_ABANDON",
+    "name": "Reckless Abandon",
+    "description": [
+      { "text": "Sacrifice War Scream's defense bonus to give Tempest ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "+5%", "color": "#00aa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+15%", "color": "#ff5555" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffffff", "font": "common" },
+      { "text": "5%", "color": "#ffffff" },
+      { "text": " and 3 extra hits.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "REGICIDE",
+    "name": "Regicide",
+    "description": [
+      {
+        "text": "You deal 2.5% more damage for every block you are away from your target (Max 150%).",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "REQUIEM",
+    "name": "Requiem",
+    "description": [{ "text": "Sunflare regenerates twice the health and mana.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "RIVER_OF_SOULS",
+    "name": "River of Souls",
+    "description": [{ "text": "Phantom Ray gains massive radius, but reduced damage by 20%.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "ROCK_SHIELD",
+    "name": "Rock Shield",
+    "description": [
+      {
+        "text": "Arrow Shield's defense is increased by 10%, but its number of charges is reduced by 1.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "ROVING_ASSASSIN",
+    "name": "Roving Assassin",
+    "description": [{ "text": "Vanish will no longer block mana and health regeneration.", "color": "#aaaaaa" }]
+  },
+  { "id": "ROYAL_DENOUEMENT" },
+  {
+    "id": "RUNIC_SYMPHONY",
+    "name": "Runic Symphony",
+    "description": [
+      { "text": "\nArrow Bomb gains rotating effects with each cast: \n", "color": "#aaaaaa" },
+      { "text": "", "color": "#a5f0eb", "font": "common" },
+      { "text": ": Direct hits deal ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "+100%", "color": "#55ffff" },
+      { "text": " damage and freezes for 1s \n", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffc363", "font": "common" },
+      { "text": ": Becomes a piercing arrow with increased velocity. \n", "color": "#aaaaaa" },
+      { "text": "", "color": "#d6a5f0", "font": "common" },
+      { "text": ": Gains +7 area and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+50%", "color": "#ff5555" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "RUSTED_ICHOR",
+    "name": "Rusted Ichor",
+    "description": [
+      {
+        "text": "Boiling Blood cooldown is reduced by 0.5s and inflicts 40% slowness, but deals no damage.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SAVIOURS_SACRIFICE",
+    "name": "Saviour's Sacrifice",
+    "description": [
+      {
+        "text": "While under 50% maximum health, allies within 8 blocks gain 15% bonus damage and defence.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SCARCE_COMFORT",
+    "name": "Scarce Comfort",
+    "description": [{ "text": "Freestream Flow becomes slightly stronger and lasts indefinitely.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SEEKING_MODULE",
+    "name": "Seeking Module",
+    "description": [{ "text": "Homing Shots track towards nearby enemies much more aggressively.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SEEKING_TOTEM",
+    "name": "Seeking Totem",
+    "description": [{ "text": "Totem moves towards you when wearing Mask of the Heretic.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SELF_SUFFICIENT",
+    "name": "Self-sufficient",
+    "description": [
+      {
+        "text": "Powder Specials can no longer be charged manually, but accumulate 8% charge every second.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SERRATED_ROOT",
+    "name": "Serrated Root",
+    "description": [
+      {
+        "text": "Quake channels nature energy into a powerful root, travelling rapidly underground and emerging under the nearest mob for ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "1600%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "SIGIL_OF_DETERMINATION",
+    "name": "Sigil Of Determination",
+    "description": [
+      {
+        "text": "Casting Arrow Shield creates a sigil on the ground for 6s (6s cooldown). Allies within the sigil are healed for 20% of your total Health Regen ID every 0.5s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SIGIL_OF_UNDYING",
+    "name": "Sigil Of Undying",
+    "description": [
+      {
+        "text": "Casting Arrow Shield creates a sigil on the ground for 6s (6s cooldown). Allies within the sigil gain 10% resistance and are healed for 30% of your total Health Regen ID every 0.5s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  { "id": "SLEET_SHIELD" },
+  {
+    "id": "SLOW_BOIL",
+    "name": "Slow Boil",
+    "description": [
+      {
+        "text": "Bakal's Grasp and Enraged Blow grant 40% less damage, but have their caps increased by 50%. Corrupted lasts twice as long and can go up to 200%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SNOWY_STEPS",
+    "name": "Snowy Steps",
+    "description": [{ "text": "Leaves a trail of snow behind you.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SOLAR_FRACTURE",
+    "name": "Solar Fracture",
+    "description": [{ "text": "Hand of the Shaman gains +1 beam.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SOLAR_WIND",
+    "name": "Solar Wind",
+    "description": [
+      {
+        "text": "Thunderstorm disables Meteor, grants +2 mana bank per hit, +2 thunderbolts, +3 radius, and deals ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "130%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "150%", "color": "#ffff55" },
+      { "text": " each. Unstable now activates on Thunderstorm for 300% bonus damage.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "SORCERY",
+    "name": "Sorcery",
+    "description": [{ "text": "25% chance for spells and attacks to cast a second time at no additional cost.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SOULBINDER",
+    "name": "Soulbinder",
+    "description": [
+      {
+        "text": "Hit enemies become Soulbound for 8s, causing them to take damage whenever you take damage or lose health in any way - equal to 20x the health lost.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SOUL_EATER",
+    "name": "Soul Eater",
+    "description": [{ "text": "Devour and Harvester grant double mana. Decreases maximum marks by 1.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "SPACE_GLIDE",
+    "name": "Space Glide",
+    "description": [
+      { "text": "Lacerate performs a single horizontal jump and slash, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "500%", "color": "#ffaa00" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "SPECTRAL_MEMORY",
+    "name": "Spectral Memory",
+    "description": [
+      {
+        "text": "Ghostly Trigger lasts until landing, but no longer increases attack speed. Its cooldown is reduced by 33%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SPLIT_SECOND",
+    "name": "Split Second",
+    "description": [
+      {
+        "text": "Aura now travels 0.4 seconds faster with Invigorating Wave unlocked, but no longer gives mana.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "STAGNANT_AIR",
+    "name": "Stagnant Air",
+    "description": [
+      {
+        "text": "Air Shout gains doubled area and damage, but is delayed with decreased velocity and hit rate.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "STARCROSSED",
+    "name": "Starcrossed",
+    "description": [
+      {
+        "text": "Haunting Memory links up to 8 enemies together. While linked, enemies take +50% damage from Malediction and share this damage with every other linked enemy.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "STRINGS_OF_FATE",
+    "name": "Strings of Fate",
+    "description": [
+      {
+        "text": "Your puppets have a lifetime of 3 seconds and deal 50% increased damage with attacks and explosions.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SUBLIMATION",
+    "name": "Sublimation",
+    "description": [
+      {
+        "text": "Totemic Shatter heals 75% of Regeneration's usual amount at the cost of 2 blocks of radius.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SUN_EATER",
+    "name": "Sun Eater",
+    "description": [
+      {
+        "text": "Failing to backstab an enemy from behind blinds them for 0.5s and slows them by 20% for 5s.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "SUPERCONDUCTOR",
+    "name": "Superconductor",
+    "description": [
+      {
+        "text": "Chain Lightning channels three massive lightning bolts through you, arcing to enemies within 8 blocks for ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "270%", "color": "#ffff55" },
+      { "text": " and stunning them for 1s. You take 10% more damage for 4s.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "TACKLE",
+    "name": "Tackle",
+    "description": [
+      {
+        "text": "Flying Kick deals much more knockback and increases Collide damage by an additional ",
+        "color": "#aaaaaa"
+      },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "150%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "60%", "color": "#ffff55" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "10%", "color": "#ff5555" },
+      { "text": ".", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "TAUNT",
+    "name": "Taunt",
+    "description": [{ "text": "Provoke's cooldown and duration are doubled", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "TEMBLOR",
+    "name": "Temblor",
+    "description": [{ "text": "Bash gains +1 Area of Effect and is 0.05s faster.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "THREE_BODIES",
+    "name": "Three Bodies",
+    "description": [
+      { "text": "Pressure grants additional effects: Bash gains +4 radius, Uppercut gains ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "+75%", "color": "#55ffff" },
+      { "text": ", and War Scream's buff gains +12s duration.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "THUNDEROUS_STRIKE",
+    "name": "Thunderous Strike",
+    "description": [
+      { "text": "Fireworks additionally summons a lightning bolt, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "80%", "color": "#ffff55" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "40%", "color": "#55ffff" },
+      { "text": " while stunning enemies for 0.8s.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "TIDAL_DRIFT",
+    "name": "Tidal Drift",
+    "description": [
+      {
+        "text": "Flying Kick will instead send you forwards. This effect is limited to once per Charge cast.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "TORMENT_LITURGY",
+    "name": "Torment Liturgy",
+    "description": [
+      {
+        "text": "Shadow Siphon now immediately refreshes Vanish when triggered, but reduces Surprise Strike's multiplier by -30%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "TOTEMIC_FUSE",
+    "name": "Totemic Fuse",
+    "description": [
+      { "text": "Totemic Smash deals ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "+150%", "color": "#ffaa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "+150%", "color": "#00aa00" },
+      { "text": ", ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffff55", "font": "common" },
+      { "text": "+150%", "color": "#ffff55" },
+      { "text": ", and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ff5555", "font": "common" },
+      { "text": "+120%", "color": "#ff5555" },
+      { "text": " but totemic smash loses 30% radius.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "TRANSCENDENCE",
+    "name": "Transcendence",
+    "description": [{ "text": "25% chance for spells to cost no mana when casted.", "color": "#aaaaaa" }]
+  },
+  {
+    "id": "TROLL_BARGE",
+    "name": "Troll Barge",
+    "description": [
+      { "text": "Quake allows you to charge forth, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "96%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "24%", "color": "#00aa00" },
+      { "text": " to any mobs hit, and ending with a powerful stomp for ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "480%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#00aa00", "font": "common" },
+      { "text": "180%", "color": "#00aa00" },
+      { "text": ". This will leave you vulnerable.", "color": "#aaaaaa" }
+    ]
+  },
+  {
+    "id": "TWISTING_THREADS",
+    "name": "Twisting Threads",
+    "description": [
+      {
+        "text": "Barbed wires from Tangled Traps gain +1 range, can overlap up to 3 times, and linger for +2s. Patient Hunter grants an additional +12 traps.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "UNCERTAINTY_PRINCIPLE",
+    "name": "Uncertainty Principle",
+    "description": [
+      {
+        "text": "\nArrow and Grape Bombs gain +1 radius and phase through enemies. Bouncing Bomb has decreased velocity and gains +1 bounces, and Grape Bombs gain increased randomness and +2 projectiles.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "UNSTABLE_REACTION",
+    "name": "Unstable Reaction",
+    "description": [
+      {
+        "text": "Judrajim no longer ramps in damage after each hit. When it expires, it releases 115% of its potential in an explosion of 20 blocks.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "VEDETTE",
+    "name": "Vedette",
+    "description": [
+      {
+        "text": "Focus gets +10% damage per stack, but caps at 2. Crepuscular Ray can be cast at 2 Focus with decreased Focus drain, launching you into the air and immobilizing you.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "VITRIOL",
+    "name": "Vitriol",
+    "description": [
+      {
+        "text": "Uncontainable Corruption decreases Corrupted duration by 75% and gives drastically more damage, but disables Enraged Blow. Massacre adds 5 times as much corruption.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "VIVID_DREAMSCAPES",
+    "name": "Vivid Dreamscapes",
+    "description": [
+      {
+        "text": "Your maximum Mana Bank is increased by 50, and Judrajim Mana cost and damage ramping is increased to 30%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "WAVEBREAK",
+    "name": "Wavebreak",
+    "description": [
+      { "text": "Psychokinesis can bounce up to 5 times, dealing ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "100%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "50%", "color": "#55ffff" },
+      { "text": " area damage, as well as ", "color": "#aaaaaa" },
+      { "text": "", "color": "#ffaa00", "font": "common" },
+      { "text": "200%", "color": "#ffaa00" },
+      { "text": " and ", "color": "#aaaaaa" },
+      { "text": "", "color": "#55ffff", "font": "common" },
+      { "text": "100%", "color": "#55ffff" },
+      {
+        "text": " direct hit damage, increasing by 10% after each bounce. Mana Bank gains 3 less mana from Meteor.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "WINDSURF",
+    "name": "Windsurf",
+    "description": [
+      {
+        "text": "Righting Reflex has 75% reduced fall speed, lasts twice as long, and is affected stronger by movement speed.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "WOES_EPITHET",
+    "name": "Woe's Epithet",
+    "description": [
+      {
+        "text": "Shadow Dance's cooldown is reduced by 0.5s when vanishing and Shadow Siphon immediately refreshes Vanish. Surprise Strike's multiplier is reduced by -30%.",
+        "color": "#aaaaaa"
+      }
+    ]
+  },
+  {
+    "id": "WORMHOLE",
+    "name": "Wormhole",
+    "description": [
+      {
+        "text": "Clones instead cast Meteor with Last Laugh. Malicious Mockery causes Meteor to apply 13 Trick stacks.",
+        "color": "#aaaaaa"
+      }
+    ]
+  }
+]

@@ -1,0 +1,3200 @@
+[
+  {
+    "id": "Abandoned Farm",
+    "name": "Abandoned Farm",
+    "area": { "minX": -577, "minZ": -1395, "maxX": -478, "maxZ": -1335 },
+    "neighbours": ["Pigmen Ravines", "Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Abandoned Lumberyard",
+    "name": "Abandoned Lumberyard",
+    "area": { "minX": -180, "minZ": -980, "maxX": -140, "maxZ": -860 },
+    "neighbours": ["Frosty Spikes", "Frozen Homestead"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Abandoned Mines",
+    "name": "Abandoned Mines",
+    "area": { "minX": 670, "minZ": -1225, "maxX": 870, "maxZ": -1130 },
+    "neighbours": ["Mine Base Plains", "Mining Base Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Abandoned Mines Entrance",
+    "name": "Abandoned Mines Entrance",
+    "area": { "minX": 655, "minZ": -1430, "maxX": 880, "maxZ": -1330 },
+    "neighbours": ["Abandoned Pass", "Black Road", "Mine Base Plains", "Mining Base Camp", "Ternaves"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Abandoned Pass",
+    "name": "Abandoned Pass",
+    "area": { "minX": 881, "minZ": -1380, "maxX": 1019, "maxZ": -1225 },
+    "neighbours": ["Abandoned Mines Entrance", "Mining Base Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Accursed Dunes",
+    "name": "Accursed Dunes",
+    "area": { "minX": 1270, "minZ": -2020, "maxX": 1450, "maxZ": -1785 },
+    "neighbours": ["Barren Sands", "Eagle Tribe", "Ruined Villa"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Aerial Descent",
+    "name": "Aerial Descent",
+    "area": { "minX": 779, "minZ": -4639, "maxX": 885, "maxZ": -4571 },
+    "neighbours": ["Ahmsord", "Kandon Ridge", "Path to Ahmsord"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Agricultural Sector",
+    "name": "Agricultural Sector",
+    "area": { "minX": -2291, "minZ": -934, "maxX": -1976, "maxZ": -768 },
+    "neighbours": ["Espren", "Industrial Sector", "Residence Sector", "Water Processing Sector"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ahmsord",
+    "name": "Ahmsord",
+    "area": { "minX": 942, "minZ": -4604, "maxX": 1163, "maxZ": -4462 },
+    "neighbours": ["Aerial Descent", "Central Islands", "Path to Ahmsord", "Sky Island Ascent", "Temple Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Ahmsord Outskirts",
+    "name": "Ahmsord Outskirts",
+    "area": { "minX": 1179, "minZ": -4893, "maxX": 1336, "maxZ": -4730 },
+    "neighbours": ["Angel Refuge", "Central Islands", "Swamp Island", "Wybel Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Akias Ruins",
+    "name": "Akias Ruins",
+    "area": { "minX": 29, "minZ": -1657, "maxX": 188, "maxZ": -1500 },
+    "neighbours": ["Corrupted Orchard", "Corrupted Road", "Corrupted Tower", "Corrupted Warfront", "Nivla Woods Exit"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Alder Understory",
+    "name": "Alder Understory",
+    "area": { "minX": -1267, "minZ": -948, "maxX": -1044, "maxZ": -792 },
+    "neighbours": ["Aldwell", "Fort Hegea", "Fort Tericen", "Highlands Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldorei Cliffside Waterfalls",
+    "name": "Aldorei Cliffside Waterfalls",
+    "area": { "minX": -321, "minZ": -4648, "maxX": -237, "maxZ": -4514 },
+    "neighbours": ["Aldorei Valley", "Big Mushroom Cave", "Felroc Fields"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldorei River",
+    "name": "Aldorei River",
+    "area": { "minX": -437, "minZ": -4756, "maxX": -338, "maxZ": -4656 },
+    "neighbours": ["Cinfras", "Felroc Fields"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldorei Springs",
+    "name": "Aldorei Springs",
+    "area": { "minX": -714, "minZ": -4499, "maxX": -559, "maxZ": -4395 },
+    "neighbours": ["Aldorei Valley Outskirts", "Mantis Nest", "Outer Aldorei Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldorei Valley",
+    "name": "Aldorei Valley",
+    "area": { "minX": -557, "minZ": -4656, "maxX": -322, "maxZ": -4501 },
+    "neighbours": ["Aldorei Cliffside Waterfalls", "Outer Aldorei Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldorei Valley Outskirts",
+    "name": "Aldorei Valley Outskirts",
+    "area": { "minX": -802, "minZ": -4553, "maxX": -736, "maxZ": -4428 },
+    "neighbours": ["Aldorei Springs", "Mantis Nest", "The Shiar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Aldwell",
+    "name": "Aldwell",
+    "area": { "minX": -1356, "minZ": -791, "maxX": -1194, "maxZ": -646 },
+    "neighbours": ["Alder Understory", "Deforested Ecotone", "Fort Hegea", "Verdant Grove"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Alekin",
+    "name": "Alekin",
+    "area": { "minX": -175, "minZ": -1630, "maxX": -105, "maxZ": -1514 },
+    "neighbours": ["Arachnid Woods", "Blooming Boulders", "Nivla Woods", "Nivla Woods Exit"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Almuj",
+    "name": "Almuj",
+    "area": { "minX": 840, "minZ": -2060, "maxX": 1050, "maxZ": -1900 },
+    "neighbours": ["Almuj Slums", "Dusty Pit", "Entrance to Almuj", "Gloopy Cave", "Ruined Villa"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Almuj Slums",
+    "name": "Almuj Slums",
+    "area": { "minX": 900, "minZ": -1870, "maxX": 1040, "maxZ": -1681 },
+    "neighbours": ["Almuj", "Ancient Excavation", "Owl Tribe", "Ruined Villa"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ancient Excavation",
+    "name": "Ancient Excavation",
+    "area": { "minX": 1040, "minZ": -1810, "maxX": 1210, "maxZ": -1680 },
+    "neighbours": ["Almuj Slums", "Owl Tribe", "Ruined Villa"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ancient Nemract",
+    "name": "Ancient Nemract",
+    "area": { "minX": 152, "minZ": -1999, "maxX": 290, "maxZ": -1832 },
+    "neighbours": ["Cathedral Harbour", "Corrupted Tower", "Mount Wynn Inn", "Nemract Cathedral", "Scorched Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ancient Waterworks",
+    "name": "Ancient Waterworks",
+    "area": { "minX": -472, "minZ": -1944, "maxX": -255, "maxZ": -1887 },
+    "neighbours": ["Farmers Settlement", "Jagged Foothills", "Maltic", "Maltic Coast", "Nomads' Refuge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Angel Refuge",
+    "name": "Angel Refuge",
+    "area": { "minX": 1354, "minZ": -4877, "maxX": 1484, "maxZ": -4727 },
+    "neighbours": ["Ahmsord Outskirts", "Molten Reach"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Apprentice Huts",
+    "name": "Apprentice Huts",
+    "area": { "minX": -670, "minZ": -780, "maxX": -600, "maxZ": -610 },
+    "neighbours": ["Iboju Village", "Monte's Village", "Troms Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Arachnid Woods",
+    "name": "Arachnid Woods",
+    "area": { "minX": -194, "minZ": -1800, "maxX": -86, "maxZ": -1632 },
+    "neighbours": ["Alekin", "Nivla Woods Exit", "Nomads' Refuge", "Webbed Fracture"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Astraulus' Tower",
+    "name": "Astraulus' Tower",
+    "area": { "minX": 1102, "minZ": -5016, "maxX": 1250, "maxZ": -4916 },
+    "neighbours": ["Dragonling Nests", "Swamp Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Ava's Workshop",
+    "name": "Ava's Workshop",
+    "area": { "minX": -1888, "minZ": -3375, "maxX": -1681, "maxZ": -3178 },
+    "neighbours": ["Avos Temple"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Avos Temple",
+    "name": "Avos Temple",
+    "area": { "minX": -1526, "minZ": -3426, "maxX": -1378, "maxZ": -3225 },
+    "neighbours": ["Ava's Workshop", "Bloody Beach", "Retrofitted Manufactory"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Avos Territory",
+    "name": "Avos Territory",
+    "area": { "minX": -1888, "minZ": -3175, "maxX": -1683, "maxZ": -2997 },
+    "neighbours": ["Overrun Docks", "Picnic Pond", "Retrofitted Manufactory"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Azure Frontier",
+    "name": "Azure Frontier",
+    "area": { "minX": -894, "minZ": -6313, "maxX": -684, "maxZ": -6164 },
+    "neighbours": ["Field of Life", "Nexus of Light", "Otherworldly Monolith", "Path to Light"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Balloon Airbase",
+    "name": "Balloon Airbase",
+    "area": { "minX": -1633, "minZ": -2306, "maxX": -1445, "maxZ": -2162 },
+    "neighbours": ["Lighthouse Lookout", "Relos", "Southern Outpost"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Bandit Cave",
+    "name": "Bandit Cave",
+    "area": { "minX": 111, "minZ": -4956, "maxX": 194, "maxZ": -4872 },
+    "neighbours": ["Burning Airship"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Bandit's Toll",
+    "name": "Bandit's Toll",
+    "area": { "minX": 345, "minZ": -5181, "maxX": 439, "maxZ": -5038 },
+    "neighbours": ["Canyon Walkway", "Illuminant Path", "Wizard Tower", "Workshop Glade"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Bantisu Air Temple",
+    "name": "Bantisu Air Temple",
+    "area": { "minX": 445, "minZ": -4833, "maxX": 570, "maxZ": -4692 },
+    "neighbours": ["Bantisu Approach"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Bantisu Approach",
+    "name": "Bantisu Approach",
+    "area": { "minX": 445, "minZ": -4972, "maxX": 563, "maxZ": -4835 },
+    "neighbours": ["Bantisu Air Temple", "Krolton's Cave", "Workshop Glade"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Barren Sands",
+    "name": "Barren Sands",
+    "area": { "minX": 1260, "minZ": -2170, "maxX": 1450, "maxZ": -2020 },
+    "neighbours": ["Accursed Dunes", "Gloopy Cave", "Invaded Barracks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Bear Zoo",
+    "name": "Bear Zoo",
+    "area": { "minX": -409, "minZ": -2539, "maxX": -283, "maxZ": -2414 },
+    "neighbours": ["Rooster Island", "Zhight Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Big Mushroom Cave",
+    "name": "Big Mushroom Cave",
+    "area": { "minX": -222, "minZ": -4641, "maxX": -130, "maxZ": -4509 },
+    "neighbours": ["Aldorei Cliffside Waterfalls", "Cinfras's Small Farm", "Waterfall Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Bizarre Passage",
+    "name": "Bizarre Passage",
+    "area": { "minX": 1187, "minZ": -680, "maxX": 1388, "maxZ": -530 },
+    "neighbours": ["Final Step", "The Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Black Road",
+    "name": "Black Road",
+    "area": { "minX": 655, "minZ": -1675, "maxX": 770, "maxZ": -1430 },
+    "neighbours": ["Abandoned Mines Entrance", "Essren's Hut", "Lava Springs", "Ternaves"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Blackstring Den",
+    "name": "Blackstring Den",
+    "area": { "minX": -105, "minZ": -2069, "maxX": 20, "maxZ": -1960 },
+    "neighbours": ["Mount Wynn Inn", "Nested Cliffside", "Rocky Shore"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Bloody Beach",
+    "name": "Bloody Beach",
+    "area": { "minX": -1376, "minZ": -3426, "maxX": -1097, "maxZ": -3225 },
+    "neighbours": ["Avos Temple", "Corkus Outskirts", "Pirate Town", "Volcanic Excavation"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Bloody Trail",
+    "name": "Bloody Trail",
+    "area": { "minX": -1631, "minZ": -5288, "maxX": -1519, "maxZ": -5134 },
+    "neighbours": ["Entrance to Olux", "Forgotten Path", "Lizardman Camp", "Lizardman Lake", "Mangled Lake", "Overtaken Outpost"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Blooming Boulders",
+    "name": "Blooming Boulders",
+    "area": { "minX": -350, "minZ": -1440, "maxX": -99, "maxZ": -1330 },
+    "neighbours": ["Alekin", "Nivla Woods", "Road to Elkurn", "Road to Time Valley", "Tempo Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Bob's Tomb",
+    "name": "Bob's Tomb",
+    "area": { "minX": 246, "minZ": -867, "maxX": 380, "maxZ": -747 },
+    "neighbours": ["Florist's Hut", "Nesaak", "Wolves' Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Bremminglar",
+    "name": "Bremminglar",
+    "area": { "minX": 615, "minZ": -2120, "maxX": 760, "maxZ": -2070 },
+    "neighbours": ["Lion Lair", "Savannah Plains"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Brigand Outpost",
+    "name": "Brigand Outpost",
+    "area": { "minX": -2171, "minZ": -5000, "maxX": -2060, "maxZ": -4912 },
+    "neighbours": ["Collapsed Emerald Mine", "Meteor Trail", "Stonecave Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Broken Road",
+    "name": "Broken Road",
+    "area": { "minX": 493, "minZ": -923, "maxX": 686, "maxZ": -783 },
+    "neighbours": ["Silent Road", "Worm Tunnel"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Bucie Waterfall",
+    "name": "Bucie Waterfall",
+    "area": { "minX": -1607, "minZ": -4664, "maxX": -1391, "maxZ": -4526 },
+    "neighbours": ["Entrance to Bucie", "Harnort Compound", "Llevigar Farm", "Shineridge Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Burning Airship",
+    "name": "Burning Airship",
+    "area": { "minX": 35, "minZ": -4955, "maxX": 107, "maxZ": -4859 },
+    "neighbours": ["Bandit Cave", "Burning Farm", "Secluded Ponds"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Burning Farm",
+    "name": "Burning Farm",
+    "area": { "minX": 35, "minZ": -4857, "maxX": 107, "maxZ": -4755 },
+    "neighbours": ["Burning Airship", "Evergreen Outbreak"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Canyon Dropoff",
+    "name": "Canyon Dropoff",
+    "area": { "minX": 269, "minZ": -4518, "maxX": 334, "maxZ": -4395 },
+    "neighbours": ["Featherfall Cliffs", "Rocky Bend"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Canyon High Path",
+    "name": "Canyon High Path",
+    "area": { "minX": 440, "minZ": -5313, "maxX": 562, "maxZ": -5191 },
+    "neighbours": ["Illuminant Path", "Path to the Dojo", "Wanderer's Way"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Canyon Walkway",
+    "name": "Canyon Walkway",
+    "area": { "minX": 271, "minZ": -5165, "maxX": 338, "maxZ": -5041 },
+    "neighbours": ["Bandit's Toll", "Molten Passage", "Wizard's Warning"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Caritat Mansion",
+    "name": "Caritat Mansion",
+    "area": { "minX": -1237, "minZ": -5268, "maxX": -1144, "maxZ": -5116 },
+    "neighbours": ["Mangled Lake", "Overtaken Outpost", "Twisted Housing"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Cascading Basins",
+    "name": "Cascading Basins",
+    "area": { "minX": 110, "minZ": -4869, "maxX": 194, "maxZ": -4741 },
+    "neighbours": ["Cyclospordial Hazard", "Wayward Split"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Cascading Oasis",
+    "name": "Cascading Oasis",
+    "area": { "minX": 990, "minZ": -2270, "maxX": 1195, "maxZ": -2120 },
+    "neighbours": ["Dusty Pit", "Gloopy Cave", "Mummy's Tomb"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Castle Dullahan",
+    "name": "Castle Dullahan",
+    "area": { "minX": -1180, "minZ": -5600, "maxX": -1027, "maxZ": -5470 },
+    "neighbours": ["Fading Forest", "Gelibord Watermill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cathedral Harbour",
+    "name": "Cathedral Harbour",
+    "area": { "minX": 385, "minZ": -2180, "maxX": 570, "maxZ": -1950 },
+    "neighbours": ["Ancient Nemract", "Durum Malt Islet", "Durum Oat Islet", "Nemract Cathedral", "Savannah Plains", "Scorched Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Celestial Impact",
+    "name": "Celestial Impact",
+    "area": { "minX": -127, "minZ": -5050, "maxX": 3, "maxZ": -4896 },
+    "neighbours": ["Gylia Fisherman Camp", "Secluded Ponds", "Silverbull Headquarters"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Centerworld Fortress",
+    "name": "Centerworld Fortress",
+    "area": { "minX": -1403, "minZ": -4869, "maxX": -1284, "maxZ": -4748 },
+    "neighbours": ["Entrance to Bucie", "Orc Battlegrounds", "Road to Light Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Central Islands",
+    "name": "Central Islands",
+    "area": { "minX": 1183, "minZ": -4718, "maxX": 1250, "maxZ": -4535 },
+    "neighbours": ["Ahmsord", "Ahmsord Outskirts", "Sky Island Ascent", "Temple Island", "Wybel Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Chasm Chokepoint",
+    "name": "Chasm Chokepoint",
+    "area": { "minX": -733, "minZ": -4848, "maxX": -654, "maxZ": -4707 },
+    "neighbours": ["Chasm Overlook", "Entrance to Cinfras", "Myconid Descent"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Chasm Overlook",
+    "name": "Chasm Overlook",
+    "area": { "minX": -818, "minZ": -4840, "maxX": -738, "maxZ": -4708 },
+    "neighbours": ["Chasm Chokepoint", "Collapsed Bridge", "Mantis Nest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cherry Blossom Grove",
+    "name": "Cherry Blossom Grove",
+    "area": { "minX": 575, "minZ": -5551, "maxX": 699, "maxZ": -5378 },
+    "neighbours": ["Displaced Housing", "Path to the Dojo", "Ranol's Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cinfras",
+    "name": "Cinfras",
+    "area": { "minX": -534, "minZ": -5088, "maxX": -375, "maxZ": -4807 },
+    "neighbours": ["Aldorei River", "Cinfras Outskirts", "Entrance to Cinfras", "Guild Hall"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cinfras Outskirts",
+    "name": "Cinfras Outskirts",
+    "area": { "minX": -534, "minZ": -5278, "maxX": -392, "maxZ": -5116 },
+    "neighbours": ["Cinfras", "Dark Forest Village", "Fallen Village", "Fungal Grove", "Talor Cemetery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cinfras's Small Farm",
+    "name": "Cinfras's Small Farm",
+    "area": { "minX": -224, "minZ": -4793, "maxX": -130, "maxZ": -4643 },
+    "neighbours": ["Big Mushroom Cave", "Felroc Fields", "Paper Trail", "Silverbull Headquarters"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Citadel's Shadow",
+    "name": "Citadel's Shadow",
+    "area": { "minX": -1612, "minZ": -1109, "maxX": -1341, "maxZ": -1004 },
+    "neighbours": ["Fort Tericen", "Gates to Aelumia", "Lake Gitephe"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Cliffhearth Orc Camp",
+    "name": "Cliffhearth Orc Camp",
+    "area": { "minX": -2171, "minZ": -4828, "maxX": -2060, "maxZ": -4746 },
+    "neighbours": ["Llevigar Stables", "Meteor Trail", "Sanguine Spider Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Cliffside Passage North",
+    "name": "Cliffside Passage North",
+    "area": { "minX": 572, "minZ": -4933, "maxX": 700, "maxZ": -4818 },
+    "neighbours": ["Cliffside Passage South", "Thesead Underpass"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cliffside Passage South",
+    "name": "Cliffside Passage South",
+    "area": { "minX": 572, "minZ": -4817, "maxX": 699, "maxZ": -4691 },
+    "neighbours": ["Cliffside Passage North", "Elephelk Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Coastal Trail",
+    "name": "Coastal Trail",
+    "area": { "minX": -747, "minZ": -2059, "maxX": -565, "maxZ": -1946 },
+    "neighbours": ["Maltic", "Maltic Coast", "Ragni Countryside North"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Collapsed Bridge",
+    "name": "Collapsed Bridge",
+    "area": { "minX": -926, "minZ": -4839, "maxX": -834, "maxZ": -4708 },
+    "neighbours": ["Chasm Overlook", "Mycelial Expanse", "Unicorn Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Collapsed Emerald Mine",
+    "name": "Collapsed Emerald Mine",
+    "area": { "minX": -2171, "minZ": -5075, "maxX": -2060, "maxZ": -5003 },
+    "neighbours": ["Brigand Outpost", "Mudspring Orc Camp", "Ogre Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 7200 }]
+  },
+  {
+    "id": "Colourful Mountaintop",
+    "name": "Colourful Mountaintop",
+    "area": { "minX": 168, "minZ": -5518, "maxX": 250, "maxZ": -5408 },
+    "neighbours": ["Kitrios Barracks", "Troll's Challenge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Contested District",
+    "name": "Contested District",
+    "area": { "minX": -1624, "minZ": -834, "maxX": -1471, "maxZ": -665 },
+    "neighbours": ["Gates to Aelumia", "University Campus", "Verdant Grove"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus Castle",
+    "name": "Corkus Castle",
+    "area": { "minX": -1555, "minZ": -2968, "maxX": -1452, "maxZ": -2835 },
+    "neighbours": ["Corkus City"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus City",
+    "name": "Corkus City",
+    "area": { "minX": -1680, "minZ": -3010, "maxX": -1557, "maxZ": -2835 },
+    "neighbours": ["Corkus Castle", "Corkus City Crossroads", "Corkus Forest", "Picnic Pond", "Retrofitted Manufactory"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus City Crossroads",
+    "name": "Corkus City Crossroads",
+    "area": { "minX": -1679, "minZ": -2833, "maxX": -1559, "maxZ": -2662 },
+    "neighbours": ["Corkus City", "Corkus Forest", "Fallen Factory", "Industrial Clearing", "Road to Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus City Mine",
+    "name": "Corkus City Mine",
+    "area": { "minX": -1466, "minZ": -2831, "maxX": -1394, "maxZ": -2750 },
+    "neighbours": ["Corkus Sea Cove", "Founder's Statue", "Road to Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus Forest",
+    "name": "Corkus Forest",
+    "area": { "minX": -1883, "minZ": -2861, "maxX": -1681, "maxZ": -2732 },
+    "neighbours": ["Corkus City", "Corkus City Crossroads", "Industrial Clearing", "Picnic Pond"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus Outskirts",
+    "name": "Corkus Outskirts",
+    "area": { "minX": -1502, "minZ": -3224, "maxX": -1230, "maxZ": -2976 },
+    "neighbours": ["Bloody Beach", "Founder's Statue", "Retrofitted Manufactory"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Corkus Sea Cove",
+    "name": "Corkus Sea Cove",
+    "area": { "minX": -1578, "minZ": -2662, "maxX": -1330, "maxZ": -2513 },
+    "neighbours": ["Corkus City Mine", "Fallen Factory", "Relos", "Road to Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Corrupted Orchard",
+    "name": "Corrupted Orchard",
+    "area": { "minX": 188, "minZ": -1657, "maxX": 300, "maxZ": -1500 },
+    "neighbours": ["Akias Ruins", "Corrupted Tower", "Corrupted Warfront", "Detlas Suburbs", "Scorched Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Corrupted River",
+    "name": "Corrupted River",
+    "area": { "minX": 75, "minZ": -1210, "maxX": 325, "maxZ": -1145 },
+    "neighbours": ["Desolate Valley", "Elkurn", "Nesaak Transition", "Roots of Corruption"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Corrupted Road",
+    "name": "Corrupted Road",
+    "area": { "minX": 22, "minZ": -1479, "maxX": 96, "maxZ": -1261 },
+    "neighbours": ["Akias Ruins", "Corrupted Warfront", "Elkurn", "Roots of Corruption"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Corrupted Tower",
+    "name": "Corrupted Tower",
+    "area": { "minX": 25, "minZ": -1800, "maxX": 200, "maxZ": -1660 },
+    "neighbours": ["Akias Ruins", "Ancient Nemract", "Corrupted Orchard", "Razed Inn"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Corrupted Warfront",
+    "name": "Corrupted Warfront",
+    "area": { "minX": 115, "minZ": -1495, "maxX": 390, "maxZ": -1360 },
+    "neighbours": ["Akias Ruins", "Corrupted Orchard", "Corrupted Road", "Detlas Suburbs", "Plains Lake", "Roots of Corruption"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Cosmic Fissures",
+    "name": "Cosmic Fissures",
+    "area": { "minX": -127, "minZ": -5271, "maxX": 30, "maxZ": -5157 },
+    "neighbours": ["Gylia Fisherman Camp", "Gylia Research Cabin", "Gylia Watchtower", "Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Crater Descent",
+    "name": "Crater Descent",
+    "area": { "minX": 1230, "minZ": -5238, "maxX": 1383, "maxZ": -5067 },
+    "neighbours": ["Dogun Ritual Site", "Lava Lakes", "Rodoroc"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Cyclospordial Hazard",
+    "name": "Cyclospordial Hazard",
+    "area": { "minX": 110, "minZ": -4736, "maxX": 194, "maxZ": -4651 },
+    "neighbours": ["Cascading Basins", "Turncoat Turnabout", "Winding Waters"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Dark Forest Village",
+    "name": "Dark Forest Village",
+    "area": { "minX": -723, "minZ": -5229, "maxX": -574, "maxZ": -5147 },
+    "neighbours": ["Cinfras Outskirts", "Kander Mines", "Path to Talor", "Talor Cemetery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Decayed Basin",
+    "name": "Decayed Basin",
+    "area": { "minX": -549, "minZ": -5512, "maxX": -471, "maxZ": -5405 },
+    "neighbours": ["Fungal Grove", "Heart of Decay", "Lexdale", "Mushroom Hill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Deforested Ecotone",
+    "name": "Deforested Ecotone",
+    "area": { "minX": -1631, "minZ": -646, "maxX": -1316, "maxZ": -500 },
+    "neighbours": ["Aldwell", "Timasca", "Verdant Grove"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Delnar Manor",
+    "name": "Delnar Manor",
+    "area": { "minX": -970, "minZ": -795, "maxX": -900, "maxZ": -547 },
+    "neighbours": ["Fountain of Youth"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 7200 }]
+  },
+  {
+    "id": "Derelict Mansion",
+    "name": "Derelict Mansion",
+    "area": { "minX": 745, "minZ": -4040, "maxX": 870, "maxZ": -3920 },
+    "neighbours": ["Dreary Docks", "Lifeless Forest"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Desolate Valley",
+    "name": "Desolate Valley",
+    "area": { "minX": 330, "minZ": -1170, "maxX": 450, "maxZ": -1040 },
+    "neighbours": ["Corrupted River", "Nesaak Transition", "Plains Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Detlas",
+    "name": "Detlas",
+    "area": { "minX": 402, "minZ": -1657, "maxX": 536, "maxZ": -1518 },
+    "neighbours": ["Detlas Suburbs", "Essren's Hut", "Scorched Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Detlas Suburbs",
+    "name": "Detlas Suburbs",
+    "area": { "minX": 300, "minZ": -1657, "maxX": 389, "maxZ": -1500 },
+    "neighbours": ["Corrupted Orchard", "Corrupted Warfront", "Detlas", "Scorched Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Displaced Housing",
+    "name": "Displaced Housing",
+    "area": { "minX": 574, "minZ": -5375, "maxX": 699, "maxZ": -5242 },
+    "neighbours": ["Cherry Blossom Grove", "Entrance to Thesead", "Path to the Dojo", "Thesead Suburbs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Disturbed Crypt",
+    "name": "Disturbed Crypt",
+    "area": { "minX": 870, "minZ": -3920, "maxX": 1000, "maxZ": -3810 },
+    "neighbours": ["Dreary Docks", "Dujgon Nation", "Lifeless Forest", "Regular Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Dodegar's Forge",
+    "name": "Dodegar's Forge",
+    "area": { "minX": -1014, "minZ": -4706, "maxX": -929, "maxZ": -4552 },
+    "neighbours": ["Luxuriant Pond", "Mycelial Expanse", "Unicorn Trail", "Wood Sprite Hideaway"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Dogun Ritual Site",
+    "name": "Dogun Ritual Site",
+    "area": { "minX": 1387, "minZ": -5366, "maxX": 1535, "maxZ": -5067 },
+    "neighbours": ["Crater Descent", "Freezing Heights", "Lava Lakes", "Molten Reach"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Dragonbone Graveyard",
+    "name": "Dragonbone Graveyard",
+    "area": { "minX": 1221, "minZ": -5637, "maxX": 1531, "maxZ": -5555 },
+    "neighbours": ["Freezing Heights", "Pyroclastic Flow"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Dragonling Nests",
+    "name": "Dragonling Nests",
+    "area": { "minX": 925, "minZ": -5016, "maxX": 1101, "maxZ": -4916 },
+    "neighbours": ["Astraulus' Tower", "Snail Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 7200 }]
+  },
+  {
+    "id": "Dreary Docks",
+    "name": "Dreary Docks",
+    "area": { "minX": 745, "minZ": -3920, "maxX": 870, "maxZ": -3810 },
+    "neighbours": ["Derelict Mansion", "Disturbed Crypt", "Dujgon Nation", "Skien's Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Dujgon Nation",
+    "name": "Dujgon Nation",
+    "area": { "minX": 925, "minZ": -3550, "maxX": 1000, "maxZ": -3380 },
+    "neighbours": ["Disturbed Crypt", "Dreary Docks", "Icy Island", "Nodguj Nation", "Regular Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Durum Barley Islet",
+    "name": "Durum Barley Islet",
+    "area": { "minX": 537, "minZ": -2994, "maxX": 595, "maxZ": -2924 },
+    "neighbours": ["Durum Isles Barn", "Mage Island", "Nodguj Nation", "Selchar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Durum Isles Barn",
+    "name": "Durum Isles Barn",
+    "area": { "minX": 405, "minZ": -2972, "maxX": 504, "maxZ": -2846 },
+    "neighbours": ["Durum Barley Islet", "Durum Malt Islet", "Durum Oat Islet", "Selchar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Durum Malt Islet",
+    "name": "Durum Malt Islet",
+    "area": { "minX": 347, "minZ": -2851, "maxX": 390, "maxZ": -2791 },
+    "neighbours": ["Cathedral Harbour", "Durum Isles Barn", "Rooster Island", "Selchar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Durum Oat Islet",
+    "name": "Durum Oat Islet",
+    "area": { "minX": 482, "minZ": -2841, "maxX": 548, "maxZ": -2785 },
+    "neighbours": ["Cathedral Harbour", "Durum Isles Barn", "Mage Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Dusty Pit",
+    "name": "Dusty Pit",
+    "area": { "minX": 895, "minZ": -2270, "maxX": 990, "maxZ": -2140 },
+    "neighbours": ["Almuj", "Cascading Oasis"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Eagle Tribe",
+    "name": "Eagle Tribe",
+    "area": { "minX": 1210, "minZ": -1780, "maxX": 1479, "maxZ": -1579 },
+    "neighbours": ["Accursed Dunes", "Owl Tribe", "Sunrise Plateau"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Efilim",
+    "name": "Efilim",
+    "area": { "minX": -1134, "minZ": -5078, "maxX": -1020, "maxZ": -4943 },
+    "neighbours": ["Efilim Crossroads", "Minotaur Barbecue", "Twisted Housing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Efilim Crossroads",
+    "name": "Efilim Crossroads",
+    "area": { "minX": -1134, "minZ": -4940, "maxX": -1030, "maxZ": -4847 },
+    "neighbours": ["Efilim", "Guardian of the Forest", "Path to the Forgery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Elefolk Stomping Grounds",
+    "name": "Elefolk Stomping Grounds",
+    "area": { "minX": 341, "minZ": -4670, "maxX": 435, "maxZ": -4511 },
+    "neighbours": ["Featherfall Cliffs", "Fleris Cranny", "Hobgoblin's Hoard", "Protector's Pathway"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Elephelk Trail",
+    "name": "Elephelk Trail",
+    "area": { "minX": 445, "minZ": -4689, "maxX": 570, "maxZ": -4568 },
+    "neighbours": ["Cliffside Passage South", "Protector's Pathway"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Elkurn",
+    "name": "Elkurn",
+    "area": { "minX": -98, "minZ": -1250, "maxX": 62, "maxZ": -1080 },
+    "neighbours": ["Corrupted River", "Corrupted Road", "Frosty Spikes", "Nesaak Transition", "Road to Elkurn", "Tempo Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Eltom",
+    "name": "Eltom",
+    "area": { "minX": 828, "minZ": -5581, "maxX": 1029, "maxZ": -5376 },
+    "neighbours": ["Entrance to Molten Heights", "Ranol's Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Emerald Trail",
+    "name": "Emerald Trail",
+    "area": { "minX": -615, "minZ": -1652, "maxX": -436, "maxZ": -1530 },
+    "neighbours": ["Entrance to Nivla Woods", "Farmers Settlement", "Ragni Main Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Enchanted River",
+    "name": "Enchanted River",
+    "area": { "minX": -1050, "minZ": -5227, "maxX": -942, "maxZ": -5116 },
+    "neighbours": ["Faltach Manor", "Gelibord", "Twisted Housing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Entamis Village",
+    "name": "Entamis Village",
+    "area": { "minX": -737, "minZ": -530, "maxX": -502, "maxZ": -317 },
+    "neighbours": ["Fountain of Youth", "Monte's Village"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Almuj",
+    "name": "Entrance to Almuj",
+    "area": { "minX": 750, "minZ": -2060, "maxX": 820, "maxZ": -1895 },
+    "neighbours": ["Almuj", "Savannah Plains", "Ternaves Tunnel"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Bucie",
+    "name": "Entrance to Bucie",
+    "area": { "minX": -1553, "minZ": -4850, "maxX": -1476, "maxZ": -4719 },
+    "neighbours": ["Bucie Waterfall", "Centerworld Fortress", "Goblin Plains East", "Llevigar Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Cinfras",
+    "name": "Entrance to Cinfras",
+    "area": { "minX": -717, "minZ": -4996, "maxX": -555, "maxZ": -4868 },
+    "neighbours": ["Chasm Chokepoint", "Cinfras", "Mesquis Tower", "Path to Cinfras"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Gavel",
+    "name": "Entrance to Gavel",
+    "area": { "minX": -2048, "minZ": -4403, "maxX": -1932, "maxZ": -4250 },
+    "neighbours": ["Llevigar", "Volcanic Excavation"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Kander",
+    "name": "Entrance to Kander",
+    "area": { "minX": -896, "minZ": -5408, "maxX": -792, "maxZ": -5233 },
+    "neighbours": ["Faltach Manor", "Gelibord", "Path to Talor", "Path to the Penitentiary", "Twisted Ridge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Molten Heights",
+    "name": "Entrance to Molten Heights",
+    "area": { "minX": 854, "minZ": -5367, "maxX": 1113, "maxZ": -5257 },
+    "neighbours": ["Eltom", "Rodoroc", "Thesead Suburbs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Nivla Woods",
+    "name": "Entrance to Nivla Woods",
+    "area": { "minX": -435, "minZ": -1652, "maxX": -372, "maxZ": -1530 },
+    "neighbours": ["Emerald Trail", "Nivla Woods", "Nomads' Refuge", "Road to Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Olux",
+    "name": "Entrance to Olux",
+    "area": { "minX": -1764, "minZ": -5396, "maxX": -1649, "maxZ": -5246 },
+    "neighbours": ["Bloody Trail", "Lizardman Camp", "Lizardman Lake", "Olux", "Shady Shack"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Entrance to Thesead",
+    "name": "Entrance to Thesead",
+    "area": { "minX": 574, "minZ": -5181, "maxX": 700, "maxZ": -5030 },
+    "neighbours": ["Displaced Housing", "Thesead", "Thesead Underpass", "Workshop Glade"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Espren",
+    "name": "Espren",
+    "area": { "minX": -2154, "minZ": -1134, "maxX": -1938, "maxZ": -934 },
+    "neighbours": ["Agricultural Sector", "Festival Grounds", "Forts in Fall", "The Lumbermill"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Essren's Hut",
+    "name": "Essren's Hut",
+    "area": { "minX": 545, "minZ": -1670, "maxX": 650, "maxZ": -1520 },
+    "neighbours": ["Black Road", "Detlas", "Lava Springs", "Mine Base Plains"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Evergreen Outbreak",
+    "name": "Evergreen Outbreak",
+    "area": { "minX": 35, "minZ": -4753, "maxX": 107, "maxZ": -4643 },
+    "neighbours": ["Burning Farm", "Pine Pillar Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Fading Forest",
+    "name": "Fading Forest",
+    "area": { "minX": -1425, "minZ": -5589, "maxX": -1194, "maxZ": -5407 },
+    "neighbours": ["Castle Dullahan", "Gelibord Watermill", "Lizardman Lake", "Olux Lumberyard", "Overtaken Outpost"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Fallen Factory",
+    "name": "Fallen Factory",
+    "area": { "minX": -1681, "minZ": -2662, "maxX": -1579, "maxZ": -2518 },
+    "neighbours": ["Corkus City Crossroads", "Corkus Sea Cove", "Industrial Clearing", "Relos", "Ruined Houses"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Fallen Village",
+    "name": "Fallen Village",
+    "area": { "minX": -392, "minZ": -5292, "maxX": -290, "maxZ": -5116 },
+    "neighbours": ["Cinfras Outskirts", "Gylia Research Cabin", "Weird Clearing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Faltach Manor",
+    "name": "Faltach Manor",
+    "area": { "minX": -896, "minZ": -5232, "maxX": -802, "maxZ": -5102 },
+    "neighbours": ["Enchanted River", "Entrance to Kander", "Kander Mines", "Mesquis Tower"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Farmers Settlement",
+    "name": "Farmers Settlement",
+    "area": { "minX": -564, "minZ": -1883, "maxX": -436, "maxZ": -1653 },
+    "neighbours": ["Ancient Waterworks", "Emerald Trail", "Maltic", "Nomads' Refuge", "Ragni Countryside South"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Featherfall Cliffs",
+    "name": "Featherfall Cliffs",
+    "area": { "minX": 340, "minZ": -4508, "maxX": 437, "maxZ": -4395 },
+    "neighbours": ["Canyon Dropoff", "Elefolk Stomping Grounds", "Housing Crisis", "Protector's Pathway", "Troll Tower"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Felroc Fields",
+    "name": "Felroc Fields",
+    "area": { "minX": -337, "minZ": -4756, "maxX": -225, "maxZ": -4657 },
+    "neighbours": ["Aldorei Cliffside Waterfalls", "Aldorei River", "Cinfras's Small Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Festival Grounds",
+    "name": "Festival Grounds",
+    "area": { "minX": -2300, "minZ": -1310, "maxX": -2154, "maxZ": -969 },
+    "neighbours": ["Espren", "The Frog Bog"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Feuding Houses",
+    "name": "Feuding Houses",
+    "area": { "minX": -1153, "minZ": -1249, "maxX": -946, "maxZ": -1035 },
+    "neighbours": ["Fort Tericen", "Frosty Outpost"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Field of Life",
+    "name": "Field of Life",
+    "area": { "minX": -894, "minZ": -6164, "maxX": -827, "maxZ": -6010 },
+    "neighbours": ["Azure Frontier", "Heavenly Ingress", "Luminous Plateau", "Primal Fen"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Final Step",
+    "name": "Final Step",
+    "area": { "minX": 1254, "minZ": -932, "maxX": 1388, "maxZ": -869 },
+    "neighbours": ["Bizarre Passage", "Gateway to Nothing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Fleris Cranny",
+    "name": "Fleris Cranny",
+    "area": { "minX": 271, "minZ": -4739, "maxX": 338, "maxZ": -4630 },
+    "neighbours": ["Elefolk Stomping Grounds", "Harpy's Haunt South"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Fleris Trail",
+    "name": "Fleris Trail",
+    "area": { "minX": -1390, "minZ": -4594, "maxX": -1254, "maxZ": -4351 },
+    "neighbours": ["Road to Light Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 7200 }]
+  },
+  {
+    "id": "Floral Peaks",
+    "name": "Floral Peaks",
+    "area": { "minX": -2059, "minZ": -5186, "maxX": -1955, "maxZ": -5081 },
+    "neighbours": ["Maiden Tower", "Mudspring Orc Camp", "Ogre Den", "Swamp Mountain Arch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Florist's Hut",
+    "name": "Florist's Hut",
+    "area": { "minX": 110, "minZ": -1035, "maxX": 240, "maxZ": -873 },
+    "neighbours": ["Bob's Tomb", "Frosty Spikes", "Frozen Homestead", "Nesaak", "Nesaak Transition"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Forest of Eyes",
+    "name": "Forest of Eyes",
+    "area": { "minX": 813, "minZ": -504, "maxX": 1043, "maxZ": -333 },
+    "neighbours": ["Forgotten Town", "Sinister Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Forgotten Burrows",
+    "name": "Forgotten Burrows",
+    "area": { "minX": -2059, "minZ": -5419, "maxX": -1955, "maxZ": -5311 },
+    "neighbours": ["Infested Sinkhole", "Maiden Tower", "Naga Lake", "Path to the Grootslangs", "Shady Shack"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Forgotten Path",
+    "name": "Forgotten Path",
+    "area": { "minX": -1603, "minZ": -5100, "maxX": -1529, "maxZ": -4969 },
+    "neighbours": ["Bloody Trail", "Goblin Plains East", "Iron Road"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Forgotten Town",
+    "name": "Forgotten Town",
+    "area": { "minX": 480, "minZ": -493, "maxX": 734, "maxZ": -355 },
+    "neighbours": ["Forest of Eyes", "Grey Ruins"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Fort Hegea",
+    "name": "Fort Hegea",
+    "area": { "minX": -1194, "minZ": -792, "maxX": -1040, "maxZ": -579 },
+    "neighbours": ["Alder Understory", "Aldwell"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Fort Tericen",
+    "name": "Fort Tericen",
+    "area": { "minX": -1341, "minZ": -1176, "maxX": -1153, "maxZ": -948 },
+    "neighbours": ["Alder Understory", "Citadel's Shadow", "Feuding Houses", "Hyloch", "Lake Rieke"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Fort Torann",
+    "name": "Fort Torann",
+    "area": { "minX": -2022, "minZ": -1675, "maxX": -1812, "maxZ": -1500 },
+    "neighbours": ["Forts in Fall", "Royal Gate", "Wellspring of Eternity", "Xima Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Forts in Fall",
+    "name": "Forts in Fall",
+    "area": { "minX": -2039, "minZ": -1500, "maxX": -1780, "maxZ": -1134 },
+    "neighbours": ["Espren", "Fort Torann", "Royal Dam", "The Frog Bog", "The Lumbermill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Founder's Statue",
+    "name": "Founder's Statue",
+    "area": { "minX": -1393, "minZ": -2917, "maxX": -1322, "maxZ": -2836 },
+    "neighbours": ["Corkus City Mine", "Corkus Outskirts"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Fountain of Youth",
+    "name": "Fountain of Youth",
+    "area": { "minX": -965, "minZ": -528, "maxX": -744, "maxZ": -264 },
+    "neighbours": ["Delnar Manor", "Entamis Village", "Iboju Village"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Freezing Heights",
+    "name": "Freezing Heights",
+    "area": { "minX": 1387, "minZ": -5553, "maxX": 1531, "maxZ": -5369 },
+    "neighbours": ["Dogun Ritual Site", "Dragonbone Graveyard", "Pyroclastic Flow"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Frigid Crossroads",
+    "name": "Frigid Crossroads",
+    "area": { "minX": -110, "minZ": -820, "maxX": 70, "maxZ": -625 },
+    "neighbours": ["Frozen Homestead", "Icy Descent", "Icy Vigil", "Nesaak", "Twain Lake", "Wolves' Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Frosty Outpost",
+    "name": "Frosty Outpost",
+    "area": { "minX": -1153, "minZ": -1481, "maxX": -971, "maxZ": -1249 },
+    "neighbours": ["Feuding Houses", "Lake Rieke"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Frosty Spikes",
+    "name": "Frosty Spikes",
+    "area": { "minX": -140, "minZ": -1060, "maxX": 70, "maxZ": -950 },
+    "neighbours": ["Abandoned Lumberyard", "Elkurn", "Florist's Hut", "Frozen Homestead", "Sanctuary Bridge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Frozen Fort",
+    "name": "Frozen Fort",
+    "area": { "minX": 1501, "minZ": -4789, "maxX": 1586, "maxZ": -4513 },
+    "neighbours": ["Sky Falls"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Frozen Homestead",
+    "name": "Frozen Homestead",
+    "area": { "minX": -120, "minZ": -910, "maxX": 70, "maxZ": -834 },
+    "neighbours": ["Abandoned Lumberyard", "Florist's Hut", "Frigid Crossroads", "Frosty Spikes", "Nesaak"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Fungal Grove",
+    "name": "Fungal Grove",
+    "area": { "minX": -549, "minZ": -5398, "maxX": -489, "maxZ": -5279 },
+    "neighbours": ["Cinfras Outskirts", "Decayed Basin", "Old Crossroads", "Talor Cemetery", "Weird Clearing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Gates to Aelumia",
+    "name": "Gates to Aelumia",
+    "area": { "minX": -1624, "minZ": -1004, "maxX": -1471, "maxZ": -835 },
+    "neighbours": ["Citadel's Shadow", "Contested District", "Royal Barracks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Gateway to Nothing",
+    "name": "Gateway to Nothing",
+    "area": { "minX": 1120, "minZ": -1058, "maxX": 1244, "maxZ": -882 },
+    "neighbours": ["Final Step", "Toxic Drip", "Void Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Gelibord",
+    "name": "Gelibord",
+    "area": { "minX": -1050, "minZ": -5342, "maxX": -958, "maxZ": -5244 },
+    "neighbours": ["Enchanted River", "Entrance to Kander", "Gelibord Watermill", "Twisted Housing"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Gelibord Watermill",
+    "name": "Gelibord Watermill",
+    "area": { "minX": -1179, "minZ": -5448, "maxX": -1056, "maxZ": -5355 },
+    "neighbours": ["Castle Dullahan", "Fading Forest", "Gelibord", "Twisted Housing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Gert Camp",
+    "name": "Gert Camp",
+    "area": { "minX": -83, "minZ": -5605, "maxX": 30, "maxZ": -5447 },
+    "neighbours": ["Gylia Watchtower", "Jitak's Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Gloopy Cave",
+    "name": "Gloopy Cave",
+    "area": { "minX": 1060, "minZ": -2120, "maxX": 1195, "maxZ": -1935 },
+    "neighbours": ["Almuj", "Barren Sands", "Cascading Oasis", "Ruined Villa"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Goblin Plains East",
+    "name": "Goblin Plains East",
+    "area": { "minX": -1603, "minZ": -4963, "maxX": -1527, "maxZ": -4853 },
+    "neighbours": ["Entrance to Bucie", "Forgotten Path", "Goblin Plains West", "Llevigar Farm"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Goblin Plains West",
+    "name": "Goblin Plains West",
+    "area": { "minX": -1688, "minZ": -4962, "maxX": -1611, "maxZ": -4854 },
+    "neighbours": ["Goblin Plains East", "Iron Road", "Llevigar Farm", "Sablestone Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Great Bridge",
+    "name": "Great Bridge",
+    "area": { "minX": -390, "minZ": -790, "maxX": -275, "maxZ": -620 },
+    "neighbours": ["Icy Vigil", "Jungle Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Grey Ruins",
+    "name": "Grey Ruins",
+    "area": { "minX": 462, "minZ": -619, "maxX": 683, "maxZ": -515 },
+    "neighbours": ["Forgotten Town", "Worm Tunnel"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Guardian of the Forest",
+    "name": "Guardian of the Forest",
+    "area": { "minX": -1134, "minZ": -4845, "maxX": -1030, "maxZ": -4708 },
+    "neighbours": ["Efilim Crossroads", "Unicorn Trail", "Wood Sprite Hideaway"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Guild Hall",
+    "name": "Guild Hall",
+    "area": { "minX": -349, "minZ": -5093, "maxX": -137, "maxZ": -4814 },
+    "neighbours": ["Cinfras"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Gylia Fisherman Camp",
+    "name": "Gylia Fisherman Camp",
+    "area": { "minX": -127, "minZ": -5155, "maxX": 3, "maxZ": -5051 },
+    "neighbours": ["Celestial Impact", "Cosmic Fissures", "Path to Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Gylia Lakehouse",
+    "name": "Gylia Lakehouse",
+    "area": { "minX": -218, "minZ": -5427, "maxX": -130, "maxZ": -5273 },
+    "neighbours": ["Gylia Research Cabin", "Gylia Watchtower", "Jitak's Farm", "Weird Clearing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Gylia Research Cabin",
+    "name": "Gylia Research Cabin",
+    "area": { "minX": -241, "minZ": -5271, "maxX": -130, "maxZ": -5173 },
+    "neighbours": ["Cosmic Fissures", "Fallen Village", "Gylia Lakehouse"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Gylia Watchtower",
+    "name": "Gylia Watchtower",
+    "area": { "minX": -128, "minZ": -5416, "maxX": 21, "maxZ": -5273 },
+    "neighbours": ["Cosmic Fissures", "Gert Camp", "Gylia Lakehouse", "Kitrios Barracks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Half Moon Island",
+    "name": "Half Moon Island",
+    "area": { "minX": 900, "minZ": -2660, "maxX": 1100, "maxZ": -2480 },
+    "neighbours": ["Mage Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 7200 }]
+  },
+  {
+    "id": "Harnort Compound",
+    "name": "Harnort Compound",
+    "area": { "minX": -1607, "minZ": -4524, "maxX": -1391, "maxZ": -4352 },
+    "neighbours": ["Bucie Waterfall", "Karoc Quarry"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Harpy's Haunt North",
+    "name": "Harpy's Haunt North",
+    "area": { "minX": 271, "minZ": -4946, "maxX": 337, "maxZ": -4857 },
+    "neighbours": ["Harpy's Haunt South", "Krolton's Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Harpy's Haunt South",
+    "name": "Harpy's Haunt South",
+    "area": { "minX": 271, "minZ": -4855, "maxX": 337, "maxZ": -4741 },
+    "neighbours": ["Fleris Cranny", "Harpy's Haunt North", "Wayward Split"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Heart of Decay",
+    "name": "Heart of Decay",
+    "area": { "minX": -598, "minZ": -5580, "maxX": -454, "maxZ": -5518 },
+    "neighbours": ["Decayed Basin", "Lexdale", "Mushroom Hill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Heavenly Ingress",
+    "name": "Heavenly Ingress",
+    "area": { "minX": -894, "minZ": -6015, "maxX": -814, "maxZ": -5928 },
+    "neighbours": ["Field of Life", "Path to Light's Secret"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Herb Cave",
+    "name": "Herb Cave",
+    "area": { "minX": -557, "minZ": -876, "maxX": -448, "maxZ": -813 },
+    "neighbours": ["Jungle Entrance", "Troms Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Highlands Gate",
+    "name": "Highlands Gate",
+    "area": { "minX": -1471, "minZ": -948, "maxX": -1267, "maxZ": -803 },
+    "neighbours": ["Alder Understory", "Verdant Grove"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Hobgoblin's Hoard",
+    "name": "Hobgoblin's Hoard",
+    "area": { "minX": 341, "minZ": -4838, "maxX": 440, "maxZ": -4672 },
+    "neighbours": ["Elefolk Stomping Grounds", "Krolton's Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Housing Crisis",
+    "name": "Housing Crisis",
+    "area": { "minX": 336, "minZ": -4392, "maxX": 437, "maxZ": -4314 },
+    "neighbours": ["Featherfall Cliffs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Hyloch",
+    "name": "Hyloch",
+    "area": { "minX": -1456, "minZ": -1334, "maxX": -1281, "maxZ": -1176 },
+    "neighbours": ["Fort Tericen", "Lake Gitephe", "Lake Rieke"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Iboju Village",
+    "name": "Iboju Village",
+    "area": { "minX": -810, "minZ": -779, "maxX": -671, "maxZ": -630 },
+    "neighbours": ["Apprentice Huts", "Fountain of Youth"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Icy Descent",
+    "name": "Icy Descent",
+    "area": { "minX": -311, "minZ": -496, "maxX": -104, "maxZ": -358 },
+    "neighbours": ["Frigid Crossroads", "Lusuco", "Tower of Ascension"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Icy Island",
+    "name": "Icy Island",
+    "area": { "minX": 1001, "minZ": -3430, "maxX": 1172, "maxZ": -3274 },
+    "neighbours": ["Dujgon Nation", "Nodguj Nation", "Regular Island", "Santa's Hideout"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Icy Vigil",
+    "name": "Icy Vigil",
+    "area": { "minX": -240, "minZ": -780, "maxX": -115, "maxZ": -630 },
+    "neighbours": ["Frigid Crossroads", "Great Bridge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Illuminant Path",
+    "name": "Illuminant Path",
+    "area": { "minX": 347, "minZ": -5313, "maxX": 438, "maxZ": -5183 },
+    "neighbours": ["Bandit's Toll", "Canyon High Path", "Path to the Dojo", "Thanos Exit", "The Hive"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Industrial Clearing",
+    "name": "Industrial Clearing",
+    "area": { "minX": -1798, "minZ": -2730, "maxX": -1683, "maxZ": -2571 },
+    "neighbours": ["Corkus City Crossroads", "Corkus Forest", "Fallen Factory", "Ruined Houses"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Industrial Sector",
+    "name": "Industrial Sector",
+    "area": { "minX": -2113, "minZ": -768, "maxX": -1856, "maxZ": -515 },
+    "neighbours": ["Agricultural Sector", "Timasca", "Water Processing Sector"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Infested Sinkhole",
+    "name": "Infested Sinkhole",
+    "area": { "minX": -2171, "minZ": -5419, "maxX": -2060, "maxZ": -5312 },
+    "neighbours": ["Forgotten Burrows", "Naga Lake", "Secluded Workshop", "Witching Road"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Inhospitable Mountain",
+    "name": "Inhospitable Mountain",
+    "area": { "minX": 111, "minZ": -5043, "maxX": 194, "maxZ": -4958 },
+    "neighbours": ["Path to Ozoth's Spire", "Perilous Grotto"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Invaded Barracks",
+    "name": "Invaded Barracks",
+    "area": { "minX": 1260, "minZ": -2370, "maxX": 1450, "maxZ": -2170 },
+    "neighbours": ["Barren Sands"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Iron Road",
+    "name": "Iron Road",
+    "area": { "minX": -1688, "minZ": -5099, "maxX": -1608, "maxZ": -4969 },
+    "neighbours": ["Forgotten Path", "Goblin Plains West", "Lizardman Camp", "Meteor Crater"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Jagged Foothills",
+    "name": "Jagged Foothills",
+    "area": { "minX": -348, "minZ": -2060, "maxX": -254, "maxZ": -1954 },
+    "neighbours": ["Ancient Waterworks", "Maltic Coast", "Rocky Shore"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Jitak's Farm",
+    "name": "Jitak's Farm",
+    "area": { "minX": -218, "minZ": -5567, "maxX": -122, "maxZ": -5430 },
+    "neighbours": ["Gert Camp", "Gylia Lakehouse", "Mushroom Hill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Jofash Docks",
+    "name": "Jofash Docks",
+    "area": { "minX": 1178, "minZ": -4175, "maxX": 1445, "maxZ": -4012 },
+    "neighbours": ["Jofash Tunnel", "Lifeless Forest", "Regular Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Jofash Tunnel",
+    "name": "Jofash Tunnel",
+    "area": { "minX": 1126, "minZ": -4354, "maxX": 1304, "maxZ": -4176 },
+    "neighbours": ["Jofash Docks", "Sky Island Ascent"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Jungle Entrance",
+    "name": "Jungle Entrance",
+    "area": { "minX": -515, "minZ": -790, "maxX": -395, "maxZ": -610 },
+    "neighbours": ["Great Bridge", "Herb Cave", "Monte's Village"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Kander Mines",
+    "name": "Kander Mines",
+    "area": { "minX": -785, "minZ": -5229, "maxX": -725, "maxZ": -5102 },
+    "neighbours": ["Dark Forest Village", "Faltach Manor", "Mesquis Tower", "Path to Talor"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Kandon Farm",
+    "name": "Kandon Farm",
+    "area": { "minX": 614, "minZ": -4682, "maxX": 710, "maxZ": -4587 },
+    "neighbours": ["Kandon Ridge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Kandon Ridge",
+    "name": "Kandon Ridge",
+    "area": { "minX": 719, "minZ": -4777, "maxX": 885, "maxZ": -4640 },
+    "neighbours": ["Aerial Descent", "Kandon Farm", "Old Coal Mine", "Temple Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Kandon-Beda",
+    "name": "Kandon-Beda",
+    "area": { "minX": 607, "minZ": -4579, "maxX": 760, "maxZ": -4372 },
+    "neighbours": ["Protector's Pathway"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Karoc Quarry",
+    "name": "Karoc Quarry",
+    "area": { "minX": -1776, "minZ": -4524, "maxX": -1609, "maxZ": -4352 },
+    "neighbours": ["Harnort Compound", "Llevigar", "Shineridge Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Katoa Ranch",
+    "name": "Katoa Ranch",
+    "area": { "minX": -914, "minZ": -1955, "maxX": -748, "maxZ": -1860 },
+    "neighbours": ["Ragni North Entrance", "Riverbank Knoll"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 7200 }]
+  },
+  {
+    "id": "Kitrios Armory",
+    "name": "Kitrios Armory",
+    "area": { "minX": 51, "minZ": -5391, "maxX": 166, "maxZ": -5297 },
+    "neighbours": ["Kitrios Barracks", "Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Kitrios Barracks",
+    "name": "Kitrios Barracks",
+    "area": { "minX": 104, "minZ": -5518, "maxX": 166, "maxZ": -5393 },
+    "neighbours": ["Colourful Mountaintop", "Gylia Watchtower", "Kitrios Armory"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Krolton's Cave",
+    "name": "Krolton's Cave",
+    "area": { "minX": 341, "minZ": -4962, "maxX": 438, "maxZ": -4841 },
+    "neighbours": ["Bantisu Approach", "Harpy's Haunt North", "Hobgoblin's Hoard", "Wizard Tower"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Lake Gitephe",
+    "name": "Lake Gitephe",
+    "area": { "minX": -1612, "minZ": -1437, "maxX": -1456, "maxZ": -1109 },
+    "neighbours": ["Citadel's Shadow", "Hyloch", "Royal Dam"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Lake Rieke",
+    "name": "Lake Rieke",
+    "area": { "minX": -1281, "minZ": -1460, "maxX": -1153, "maxZ": -1176 },
+    "neighbours": ["Fort Tericen", "Frosty Outpost", "Hyloch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Lava Lakes",
+    "name": "Lava Lakes",
+    "area": { "minX": 1230, "minZ": -5366, "maxX": 1379, "maxZ": -5240 },
+    "neighbours": ["Crater Descent", "Dogun Ritual Site", "Pyroclastic Flow"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Lava Springs",
+    "name": "Lava Springs",
+    "area": { "minX": 630, "minZ": -1830, "maxX": 775, "maxZ": -1675 },
+    "neighbours": ["Black Road", "Essren's Hut", "Savannah Plains", "Ternaves Tunnel"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Legendary Island",
+    "name": "Legendary Island",
+    "area": { "minX": -1212, "minZ": -2576, "maxX": -1001, "maxZ": -2342 },
+    "neighbours": ["Southern Outpost", "Zhight Island"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Lexdale",
+    "name": "Lexdale",
+    "area": { "minX": -650, "minZ": -5511, "maxX": -562, "maxZ": -5406 },
+    "neighbours": ["Decayed Basin", "Heart of Decay", "Old Crossroads", "Viscera Pits"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Lexdale Penitentiary",
+    "name": "Lexdale Penitentiary",
+    "area": { "minX": -873, "minZ": -5585, "maxX": -772, "maxZ": -5518 },
+    "neighbours": ["Path to the Penitentiary", "Twisted Ridge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 7200 }]
+  },
+  {
+    "id": "Lifeless Forest",
+    "name": "Lifeless Forest",
+    "area": { "minX": 870, "minZ": -4040, "maxX": 1000, "maxZ": -3920 },
+    "neighbours": ["Derelict Mansion", "Disturbed Crypt", "Jofash Docks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Light Peninsula",
+    "name": "Light Peninsula",
+    "area": { "minX": -951, "minZ": -4421, "maxX": -802, "maxZ": -4108 },
+    "neighbours": ["The Shiar", "Tree Island", "Volcanic Excavation", "Volcanic Isles"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Lighthouse Lookout",
+    "name": "Lighthouse Lookout",
+    "area": { "minX": -1842, "minZ": -2162, "maxX": -1633, "maxZ": -2058 },
+    "neighbours": ["Balloon Airbase", "Royal Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Lion Lair",
+    "name": "Lion Lair",
+    "area": { "minX": 790, "minZ": -2320, "maxX": 890, "maxZ": -2140 },
+    "neighbours": ["Bremminglar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Little Wood",
+    "name": "Little Wood",
+    "area": { "minX": -812, "minZ": -1177, "maxX": -636, "maxZ": -1094 },
+    "neighbours": ["Sulphuric Hollow", "Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Lizardman Camp",
+    "name": "Lizardman Camp",
+    "area": { "minX": -1763, "minZ": -5241, "maxX": -1649, "maxZ": -5134 },
+    "neighbours": ["Bloody Trail", "Entrance to Olux", "Iron Road", "Swamp Mountain Arch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Lizardman Lake",
+    "name": "Lizardman Lake",
+    "area": { "minX": -1626, "minZ": -5492, "maxX": -1519, "maxZ": -5291 },
+    "neighbours": ["Bloody Trail", "Entrance to Olux", "Fading Forest", "Olux", "Olux Lumberyard"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Llevigar",
+    "name": "Llevigar",
+    "area": { "minX": -2171, "minZ": -4643, "maxX": -1800, "maxZ": -4405 },
+    "neighbours": ["Entrance to Gavel", "Karoc Quarry", "Llevigar Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Llevigar Farm",
+    "name": "Llevigar Farm",
+    "area": { "minX": -1663, "minZ": -4849, "maxX": -1556, "maxZ": -4714 },
+    "neighbours": [
+      "Bucie Waterfall",
+      "Entrance to Bucie",
+      "Goblin Plains East",
+      "Goblin Plains West",
+      "Loamsprout Orc Camp",
+      "Shineridge Orc Camp"
+    ],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Llevigar Gate",
+    "name": "Llevigar Gate",
+    "area": { "minX": -2059, "minZ": -4746, "maxX": -1932, "maxZ": -4648 },
+    "neighbours": ["Llevigar", "Llevigar Stables", "Orc Road", "Sanguine Spider Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Llevigar Stables",
+    "name": "Llevigar Stables",
+    "area": { "minX": -2059, "minZ": -4828, "maxX": -1931, "maxZ": -4747 },
+    "neighbours": ["Cliffhearth Orc Camp", "Llevigar Gate", "Orc Road", "Trunkstump Goblin Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Loamsprout Orc Camp",
+    "name": "Loamsprout Orc Camp",
+    "area": { "minX": -1800, "minZ": -4852, "maxX": -1670, "maxZ": -4684 },
+    "neighbours": ["Llevigar Farm", "Orc Road", "Sablestone Orc Camp", "Shineridge Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Lost Atoll",
+    "name": "Lost Atoll",
+    "area": { "minX": -688, "minZ": -3590, "maxX": -472, "maxZ": -3385 },
+    "neighbours": ["Pirate Town", "Tree Island", "Volcanic Isles"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 7200 }]
+  },
+  {
+    "id": "Luminous Plateau",
+    "name": "Luminous Plateau",
+    "area": { "minX": -962, "minZ": -6066, "maxX": -894, "maxZ": -5957 },
+    "neighbours": ["Field of Life"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Lusuco",
+    "name": "Lusuco",
+    "area": { "minX": -267, "minZ": -348, "maxX": -91, "maxZ": -250 },
+    "neighbours": ["Icy Descent"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Lutho",
+    "name": "Lutho",
+    "area": { "minX": 936, "minZ": -754, "maxX": 1027, "maxZ": -654 },
+    "neighbours": ["Paths of Sludge", "Sinister Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Luxuriant Pond",
+    "name": "Luxuriant Pond",
+    "area": { "minX": -1014, "minZ": -4549, "maxX": -929, "maxZ": -4428 },
+    "neighbours": ["Dodegar's Forge", "Path to Light's Secret", "The Shiar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Mage Island",
+    "name": "Mage Island",
+    "area": { "minX": 805, "minZ": -2960, "maxX": 983, "maxZ": -2787 },
+    "neighbours": ["Durum Barley Islet", "Durum Oat Islet", "Half Moon Island", "Nodguj Nation", "Santa's Hideout"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Maiden Tower",
+    "name": "Maiden Tower",
+    "area": { "minX": -2059, "minZ": -5309, "maxX": -1955, "maxZ": -5188 },
+    "neighbours": ["Floral Peaks", "Forgotten Burrows", "Shady Shack", "Witching Road"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Maltic",
+    "name": "Maltic",
+    "area": { "minX": -604, "minZ": -1945, "maxX": -475, "maxZ": -1884 },
+    "neighbours": ["Ancient Waterworks", "Coastal Trail", "Farmers Settlement", "Maltic Coast", "Ragni Countryside North"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Maltic Coast",
+    "name": "Maltic Coast",
+    "area": { "minX": -564, "minZ": -2059, "maxX": -400, "maxZ": -1946 },
+    "neighbours": ["Ancient Waterworks", "Coastal Trail", "Jagged Foothills", "Maltic"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Mangled Lake",
+    "name": "Mangled Lake",
+    "area": { "minX": -1460, "minZ": -5210, "maxX": -1272, "maxZ": -5025 },
+    "neighbours": ["Bloody Trail", "Caritat Mansion", "Orc Battlegrounds", "Overtaken Outpost"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Mantis Nest",
+    "name": "Mantis Nest",
+    "area": { "minX": -802, "minZ": -4698, "maxX": -736, "maxZ": -4559 },
+    "neighbours": ["Aldorei Springs", "Aldorei Valley Outskirts", "Chasm Overlook", "Mycelial Expanse", "Myconid Descent"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Maro Peaks",
+    "name": "Maro Peaks",
+    "area": { "minX": -41, "minZ": -4174, "maxX": 453, "maxZ": -3793 },
+    "neighbours": ["Skien's Island", "Tree Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Mesquis Tower",
+    "name": "Mesquis Tower",
+    "area": { "minX": -834, "minZ": -5078, "maxX": -727, "maxZ": -4999 },
+    "neighbours": ["Entrance to Cinfras", "Faltach Manor", "Kander Mines", "Path to Cinfras"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Meteor Crater",
+    "name": "Meteor Crater",
+    "area": { "minX": -1800, "minZ": -5099, "maxX": -1690, "maxZ": -4969 },
+    "neighbours": ["Iron Road", "Sablestone Orc Camp", "Sunspark Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Meteor Trail",
+    "name": "Meteor Trail",
+    "area": { "minX": -2171, "minZ": -4909, "maxX": -2060, "maxZ": -4831 },
+    "neighbours": ["Brigand Outpost", "Cliffhearth Orc Camp", "Trunkstump Goblin Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Mine Base Plains",
+    "name": "Mine Base Plains",
+    "area": { "minX": 550, "minZ": -1430, "maxX": 650, "maxZ": -1190 },
+    "neighbours": ["Abandoned Mines", "Abandoned Mines Entrance", "Essren's Hut", "Mining Base Camp", "Plains Lake", "Silent Road"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Mining Base Camp",
+    "name": "Mining Base Camp",
+    "area": { "minX": 670, "minZ": -1330, "maxX": 880, "maxZ": -1225 },
+    "neighbours": ["Abandoned Mines", "Abandoned Mines Entrance", "Abandoned Pass", "Mine Base Plains"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Minotaur Barbecue",
+    "name": "Minotaur Barbecue",
+    "area": { "minX": -1014, "minZ": -5079, "maxX": -949, "maxZ": -4944 },
+    "neighbours": ["Efilim", "Path to the Forgery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Molten Passage",
+    "name": "Molten Passage",
+    "area": { "minX": 199, "minZ": -5164, "maxX": 260, "maxZ": -5042 },
+    "neighbours": ["Canyon Walkway", "Path to Ozoth's Spire"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Molten Reach",
+    "name": "Molten Reach",
+    "area": { "minX": 1251, "minZ": -4964, "maxX": 1500, "maxZ": -4894 },
+    "neighbours": ["Angel Refuge", "Dogun Ritual Site"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Monte's Village",
+    "name": "Monte's Village",
+    "area": { "minX": -600, "minZ": -790, "maxX": -515, "maxZ": -610 },
+    "neighbours": ["Apprentice Huts", "Entamis Village", "Jungle Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Mount Wynn Inn",
+    "name": "Mount Wynn Inn",
+    "area": { "minX": 20, "minZ": -2065, "maxX": 151, "maxZ": -1871 },
+    "neighbours": ["Ancient Nemract", "Blackstring Den", "Nemract", "Nemract Cathedral", "Nested Cliffside", "Razed Inn"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Mudspring Orc Camp",
+    "name": "Mudspring Orc Camp",
+    "area": { "minX": -2059, "minZ": -5074, "maxX": -1956, "maxZ": -5003 },
+    "neighbours": ["Collapsed Emerald Mine", "Floral Peaks", "Stonecave Orc Camp", "Sunspark Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Mummy's Tomb",
+    "name": "Mummy's Tomb",
+    "area": { "minX": 990, "minZ": -2400, "maxX": 1120, "maxZ": -2270 },
+    "neighbours": ["Cascading Oasis"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 7200 }]
+  },
+  {
+    "id": "Mushroom Hill",
+    "name": "Mushroom Hill",
+    "area": { "minX": -392, "minZ": -5601, "maxX": -288, "maxZ": -5411 },
+    "neighbours": ["Decayed Basin", "Heart of Decay", "Jitak's Farm", "Weird Clearing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Mycelial Expanse",
+    "name": "Mycelial Expanse",
+    "area": { "minX": -926, "minZ": -4700, "maxX": -805, "maxZ": -4552 },
+    "neighbours": ["Collapsed Bridge", "Dodegar's Forge", "Mantis Nest", "The Shiar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Myconid Descent",
+    "name": "Myconid Descent",
+    "area": { "minX": -733, "minZ": -4699, "maxX": -646, "maxZ": -4559 },
+    "neighbours": ["Chasm Chokepoint", "Mantis Nest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Naga Lake",
+    "name": "Naga Lake",
+    "area": { "minX": -2065, "minZ": -5603, "maxX": -1982, "maxZ": -5466 },
+    "neighbours": ["Forgotten Burrows", "Infested Sinkhole", "Path to the Grootslangs", "Secluded Workshop"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Nemract",
+    "name": "Nemract",
+    "area": { "minX": 10, "minZ": -2270, "maxX": 210, "maxZ": -2070 },
+    "neighbours": ["Mount Wynn Inn", "Nemract Cathedral", "Rocky Shore", "Rooster Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Nemract Cathedral",
+    "name": "Nemract Cathedral",
+    "area": { "minX": 270, "minZ": -2180, "maxX": 385, "maxZ": -2030 },
+    "neighbours": ["Ancient Nemract", "Cathedral Harbour", "Mount Wynn Inn", "Nemract"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Nesaak",
+    "name": "Nesaak",
+    "area": { "minX": 75, "minZ": -850, "maxX": 160, "maxZ": -760 },
+    "neighbours": ["Bob's Tomb", "Florist's Hut", "Frigid Crossroads", "Frozen Homestead", "Wolves' Den"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Nesaak Transition",
+    "name": "Nesaak Transition",
+    "area": { "minX": 75, "minZ": -1145, "maxX": 330, "maxZ": -1040 },
+    "neighbours": ["Corrupted River", "Desolate Valley", "Elkurn", "Florist's Hut"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Nested Cliffside",
+    "name": "Nested Cliffside",
+    "area": { "minX": -100, "minZ": -1960, "maxX": 5, "maxZ": -1810 },
+    "neighbours": ["Blackstring Den", "Mount Wynn Inn", "Nivla Woods Exit", "Webbed Fracture"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Nexus of Light",
+    "name": "Nexus of Light",
+    "area": { "minX": -855, "minZ": -6561, "maxX": -645, "maxZ": -6384 },
+    "neighbours": ["Azure Frontier"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Nivla Woods",
+    "name": "Nivla Woods",
+    "area": { "minX": -325, "minZ": -1624, "maxX": -196, "maxZ": -1460 },
+    "neighbours": ["Alekin", "Blooming Boulders", "Entrance to Nivla Woods", "Road to Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Nivla Woods Exit",
+    "name": "Nivla Woods Exit",
+    "area": { "minX": -74, "minZ": -1777, "maxX": -3, "maxZ": -1485 },
+    "neighbours": ["Akias Ruins", "Alekin", "Arachnid Woods", "Nested Cliffside", "Road to Elkurn"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Nodguj Nation",
+    "name": "Nodguj Nation",
+    "area": { "minX": 695, "minZ": -3440, "maxX": 880, "maxZ": -3210 },
+    "neighbours": ["Dujgon Nation", "Durum Barley Islet", "Icy Island", "Mage Island", "Santa's Hideout", "Skien's Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Nomads' Refuge",
+    "name": "Nomads' Refuge",
+    "area": { "minX": -435, "minZ": -1883, "maxX": -270, "maxZ": -1653 },
+    "neighbours": ["Ancient Waterworks", "Arachnid Woods", "Entrance to Nivla Woods", "Farmers Settlement", "Webbed Fracture"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Ogre Den",
+    "name": "Ogre Den",
+    "area": { "minX": -2171, "minZ": -5186, "maxX": -2060, "maxZ": -5082 },
+    "neighbours": ["Collapsed Emerald Mine", "Floral Peaks", "Witching Road"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Old Coal Mine",
+    "name": "Old Coal Mine",
+    "area": { "minX": 719, "minZ": -4915, "maxX": 885, "maxZ": -4778 },
+    "neighbours": ["Kandon Ridge"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Old Crossroads",
+    "name": "Old Crossroads",
+    "area": { "minX": -648, "minZ": -5400, "maxX": -567, "maxZ": -5314 },
+    "neighbours": ["Fungal Grove", "Lexdale", "Path to Talor", "Talor Cemetery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Olux",
+    "name": "Olux",
+    "area": { "minX": -1810, "minZ": -5597, "maxX": -1668, "maxZ": -5397 },
+    "neighbours": ["Entrance to Olux", "Lizardman Lake", "Olux Lumberyard", "Path to the Grootslangs"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Olux Lumberyard",
+    "name": "Olux Lumberyard",
+    "area": { "minX": -1626, "minZ": -5607, "maxX": -1519, "maxZ": -5492 },
+    "neighbours": ["Fading Forest", "Lizardman Lake", "Olux"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Orc Battlegrounds",
+    "name": "Orc Battlegrounds",
+    "area": { "minX": -1460, "minZ": -5024, "maxX": -1282, "maxZ": -4870 },
+    "neighbours": ["Centerworld Fortress", "Mangled Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Orc Lake",
+    "name": "Orc Lake",
+    "area": { "minX": -1933, "minZ": -4962, "maxX": -1816, "maxZ": -4854 },
+    "neighbours": ["Orc Road", "Sablestone Orc Camp", "Stonecave Orc Camp", "Sunspark Orc Camp", "Trunkstump Goblin Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Orc Road",
+    "name": "Orc Road",
+    "area": { "minX": -1927, "minZ": -4852, "maxX": -1815, "maxZ": -4700 },
+    "neighbours": ["Llevigar Gate", "Llevigar Stables", "Loamsprout Orc Camp", "Orc Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Otherworldly Monolith",
+    "name": "Otherworldly Monolith",
+    "area": { "minX": -775, "minZ": -6164, "maxX": -662, "maxZ": -6003 },
+    "neighbours": ["Azure Frontier", "Path to Light"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Outer Aldorei Town",
+    "name": "Outer Aldorei Town",
+    "area": { "minX": -557, "minZ": -4499, "maxX": -322, "maxZ": -4395 },
+    "neighbours": ["Aldorei Springs", "Aldorei Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Overrun Docks",
+    "name": "Overrun Docks",
+    "area": { "minX": -2022, "minZ": -3274, "maxX": -1891, "maxZ": -2997 },
+    "neighbours": ["Avos Territory"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Overtaken Outpost",
+    "name": "Overtaken Outpost",
+    "area": { "minX": -1452, "minZ": -5395, "maxX": -1272, "maxZ": -5211 },
+    "neighbours": ["Bloody Trail", "Caritat Mansion", "Fading Forest", "Mangled Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Owl Tribe",
+    "name": "Owl Tribe",
+    "area": { "minX": 975, "minZ": -1665, "maxX": 1190, "maxZ": -1540 },
+    "neighbours": ["Almuj Slums", "Ancient Excavation", "Eagle Tribe", "Sunset Plateau"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Panda Kingdom",
+    "name": "Panda Kingdom",
+    "area": { "minX": 200, "minZ": -4518, "maxX": 265, "maxZ": -4380 },
+    "neighbours": ["Panda Path", "Parasitic Slime Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Panda Path",
+    "name": "Panda Path",
+    "area": { "minX": 115, "minZ": -4518, "maxX": 194, "maxZ": -4380 },
+    "neighbours": ["Panda Kingdom", "Timeworn Arch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Paper Trail",
+    "name": "Paper Trail",
+    "area": { "minX": -127, "minZ": -4760, "maxX": 3, "maxZ": -4640 },
+    "neighbours": ["Cinfras's Small Farm", "Silverbull Headquarters", "Waterfall Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Parasitic Slime Mine",
+    "name": "Parasitic Slime Mine",
+    "area": { "minX": 199, "minZ": -4649, "maxX": 265, "maxZ": -4521 },
+    "neighbours": ["Panda Kingdom", "Troll Tower", "Turncoat Turnabout", "Winding Waters"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Ahmsord",
+    "name": "Path to Ahmsord",
+    "area": { "minX": 779, "minZ": -4570, "maxX": 885, "maxZ": -4480 },
+    "neighbours": ["Aerial Descent", "Ahmsord", "Sky Castle"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Cinfras",
+    "name": "Path to Cinfras",
+    "area": { "minX": -818, "minZ": -4953, "maxX": -734, "maxZ": -4842 },
+    "neighbours": ["Entrance to Cinfras", "Mesquis Tower", "The Forgery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Light",
+    "name": "Path to Light",
+    "area": { "minX": -827, "minZ": -6164, "maxX": -775, "maxZ": -6010 },
+    "neighbours": ["Azure Frontier", "Otherworldly Monolith"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Light's Secret",
+    "name": "Path to Light's Secret",
+    "area": { "minX": -1134, "minZ": -4548, "maxX": -1038, "maxZ": -4426 },
+    "neighbours": ["Heavenly Ingress", "Luxuriant Pond", "Wood Sprite Hideaway"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Path to Ozoth's Spire",
+    "name": "Path to Ozoth's Spire",
+    "area": { "minX": 111, "minZ": -5165, "maxX": 194, "maxZ": -5045 },
+    "neighbours": ["Inhospitable Mountain", "Molten Passage", "Path to Thanos", "Secluded Ponds"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Talor",
+    "name": "Path to Talor",
+    "area": { "minX": -785, "minZ": -5401, "maxX": -653, "maxZ": -5231 },
+    "neighbours": ["Dark Forest Village", "Entrance to Kander", "Kander Mines", "Old Crossroads", "Talor Cemetery", "Viscera Pits"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to Thanos",
+    "name": "Path to Thanos",
+    "area": { "minX": 35, "minZ": -5149, "maxX": 98, "maxZ": -5049 },
+    "neighbours": ["Gylia Fisherman Camp", "Path to Ozoth's Spire", "Secluded Ponds", "Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to the Dojo",
+    "name": "Path to the Dojo",
+    "area": { "minX": 440, "minZ": -5449, "maxX": 560, "maxZ": -5315 },
+    "neighbours": ["Canyon High Path", "Cherry Blossom Grove", "Displaced Housing", "Illuminant Path", "The Hive"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to the Forgery",
+    "name": "Path to the Forgery",
+    "area": { "minX": -1014, "minZ": -4942, "maxX": -949, "maxZ": -4847 },
+    "neighbours": ["Efilim Crossroads", "Minotaur Barbecue", "The Forgery", "Unicorn Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to the Grootslangs",
+    "name": "Path to the Grootslangs",
+    "area": { "minX": -1981, "minZ": -5603, "maxX": -1889, "maxZ": -5466 },
+    "neighbours": ["Forgotten Burrows", "Naga Lake", "Olux"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Path to the Penitentiary",
+    "name": "Path to the Penitentiary",
+    "area": { "minX": -899, "minZ": -5504, "maxX": -771, "maxZ": -5412 },
+    "neighbours": ["Entrance to Kander", "Lexdale Penitentiary", "Twisted Ridge", "Viscera Pits"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Paths of Sludge",
+    "name": "Paths of Sludge",
+    "area": { "minX": 892, "minZ": -870, "maxX": 1040, "maxZ": -767 },
+    "neighbours": ["Lutho", "Toxic Drip"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Perilous Grotto",
+    "name": "Perilous Grotto",
+    "area": { "minX": 199, "minZ": -5035, "maxX": 263, "maxZ": -4973 },
+    "neighbours": ["Inhospitable Mountain", "Perilous Passage", "Wizard's Warning"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Perilous Passage",
+    "name": "Perilous Passage",
+    "area": { "minX": 203, "minZ": -4971, "maxX": 264, "maxZ": -4877 },
+    "neighbours": ["Perilous Grotto", "Wayward Split"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Picnic Pond",
+    "name": "Picnic Pond",
+    "area": { "minX": -1888, "minZ": -2995, "maxX": -1682, "maxZ": -2862 },
+    "neighbours": ["Avos Territory", "Corkus City", "Corkus Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Pigmen Ravines",
+    "name": "Pigmen Ravines",
+    "area": { "minX": -784, "minZ": -1398, "maxX": -617, "maxZ": -1317 },
+    "neighbours": ["Abandoned Farm", "Ragni South Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Pine Pillar Forest",
+    "name": "Pine Pillar Forest",
+    "area": { "minX": 35, "minZ": -4641, "maxX": 107, "maxZ": -4521 },
+    "neighbours": ["Evergreen Outbreak", "Timeworn Arch", "Waterfall Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Pirate Town",
+    "name": "Pirate Town",
+    "area": { "minX": -750, "minZ": -3251, "maxX": -580, "maxZ": -3006 },
+    "neighbours": ["Bloody Beach", "Lost Atoll", "Volcanic Isles", "Zhight Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Plains Lake",
+    "name": "Plains Lake",
+    "area": { "minX": 395, "minZ": -1365, "maxX": 550, "maxZ": -1190 },
+    "neighbours": ["Corrupted Warfront", "Desolate Valley", "Mine Base Plains", "Roots of Corruption"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Primal Fen",
+    "name": "Primal Fen",
+    "area": { "minX": -1026, "minZ": -6244, "maxX": -894, "maxZ": -6066 },
+    "neighbours": ["Field of Life"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Protector's Pathway",
+    "name": "Protector's Pathway",
+    "area": { "minX": 443, "minZ": -4566, "maxX": 570, "maxZ": -4392 },
+    "neighbours": ["Elefolk Stomping Grounds", "Elephelk Trail", "Featherfall Cliffs", "Kandon-Beda"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Pyroclastic Flow",
+    "name": "Pyroclastic Flow",
+    "area": { "minX": 1233, "minZ": -5553, "maxX": 1379, "maxZ": -5369 },
+    "neighbours": ["Dragonbone Graveyard", "Freezing Heights", "Lava Lakes"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni",
+    "name": "Ragni",
+    "area": { "minX": -955, "minZ": -1748, "maxX": -756, "maxZ": -1415 },
+    "neighbours": ["Ragni Main Entrance", "Ragni North Entrance", "Ragni South Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni Countryside North",
+    "name": "Ragni Countryside North",
+    "area": { "minX": -747, "minZ": -1945, "maxX": -605, "maxZ": -1776 },
+    "neighbours": ["Coastal Trail", "Maltic", "Ragni Countryside South", "Riverbank Knoll"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni Countryside South",
+    "name": "Ragni Countryside South",
+    "area": { "minX": -747, "minZ": -1776, "maxX": -616, "maxZ": -1653 },
+    "neighbours": ["Farmers Settlement", "Ragni Countryside North", "Ragni Main Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni Main Entrance",
+    "name": "Ragni Main Entrance",
+    "area": { "minX": -747, "minZ": -1652, "maxX": -616, "maxZ": -1530 },
+    "neighbours": ["Emerald Trail", "Ragni", "Ragni Countryside South"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni North Entrance",
+    "name": "Ragni North Entrance",
+    "area": { "minX": -944, "minZ": -1859, "maxX": -818, "maxZ": -1761 },
+    "neighbours": ["Katoa Ranch", "Ragni", "Riverbank Knoll"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ragni South Entrance",
+    "name": "Ragni South Entrance",
+    "area": { "minX": -924, "minZ": -1398, "maxX": -784, "maxZ": -1307 },
+    "neighbours": ["Pigmen Ravines", "Ragni", "Sulphuric Hollow"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Raiders' Airbase",
+    "name": "Raiders' Airbase",
+    "area": { "minX": 1305, "minZ": -4316, "maxX": 1558, "maxZ": -4253 },
+    "neighbours": ["Raiders' Stronghold"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Raiders' Stronghold",
+    "name": "Raiders' Stronghold",
+    "area": { "minX": 1380, "minZ": -4457, "maxX": 1551, "maxZ": -4316 },
+    "neighbours": ["Raiders' Airbase", "Sky Island Ascent"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Ranol's Farm",
+    "name": "Ranol's Farm",
+    "area": { "minX": 701, "minZ": -5551, "maxX": 810, "maxZ": -5377 },
+    "neighbours": ["Cherry Blossom Grove", "Eltom", "Thesead Suburbs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Razed Inn",
+    "name": "Razed Inn",
+    "area": { "minX": 20, "minZ": -1870, "maxX": 151, "maxZ": -1810 },
+    "neighbours": ["Corrupted Tower", "Mount Wynn Inn"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Regular Island",
+    "name": "Regular Island",
+    "area": { "minX": 1202, "minZ": -3764, "maxX": 1458, "maxZ": -3597 },
+    "neighbours": ["Disturbed Crypt", "Dujgon Nation", "Icy Island", "Jofash Docks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Relos",
+    "name": "Relos",
+    "area": { "minX": -1680, "minZ": -2512, "maxX": -1437, "maxZ": -2307 },
+    "neighbours": ["Balloon Airbase", "Corkus Sea Cove", "Fallen Factory", "Ruined Houses"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Residence Sector",
+    "name": "Residence Sector",
+    "area": { "minX": -1976, "minZ": -917, "maxX": -1805, "maxZ": -768 },
+    "neighbours": ["Agricultural Sector", "Timasca"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Retrofitted Manufactory",
+    "name": "Retrofitted Manufactory",
+    "area": { "minX": -1680, "minZ": -3191, "maxX": -1503, "maxZ": -3012 },
+    "neighbours": ["Avos Temple", "Avos Territory", "Corkus City", "Corkus Outskirts"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Riverbank Knoll",
+    "name": "Riverbank Knoll",
+    "area": { "minX": -817, "minZ": -1859, "maxX": -762, "maxZ": -1761 },
+    "neighbours": ["Katoa Ranch", "Ragni Countryside North", "Ragni North Entrance"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Road to Elkurn",
+    "name": "Road to Elkurn",
+    "area": { "minX": -89, "minZ": -1481, "maxX": 2, "maxZ": -1267 },
+    "neighbours": ["Blooming Boulders", "Elkurn", "Nivla Woods Exit", "Tempo Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Road to Light Forest",
+    "name": "Road to Light Forest",
+    "area": { "minX": -1387, "minZ": -4713, "maxX": -1252, "maxZ": -4595 },
+    "neighbours": ["Centerworld Fortress", "Fleris Trail", "Wood Sprite Hideaway"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Road to Mine",
+    "name": "Road to Mine",
+    "area": { "minX": -1557, "minZ": -2834, "maxX": -1467, "maxZ": -2691 },
+    "neighbours": ["Corkus City Crossroads", "Corkus City Mine", "Corkus Sea Cove"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Road to Time Valley",
+    "name": "Road to Time Valley",
+    "area": { "minX": -461, "minZ": -1525, "maxX": -359, "maxZ": -1412 },
+    "neighbours": ["Blooming Boulders", "Entrance to Nivla Woods", "Nivla Woods"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Rocky Bend",
+    "name": "Rocky Bend",
+    "area": { "minX": 276, "minZ": -4393, "maxX": 334, "maxZ": -4314 },
+    "neighbours": ["Canyon Dropoff"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 7200 }]
+  },
+  {
+    "id": "Rocky Shore",
+    "name": "Rocky Shore",
+    "area": { "minX": -320, "minZ": -2270, "maxX": 5, "maxZ": -2090 },
+    "neighbours": ["Blackstring Den", "Jagged Foothills", "Nemract"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Rodoroc",
+    "name": "Rodoroc",
+    "area": { "minX": 965, "minZ": -5238, "maxX": 1200, "maxZ": -5067 },
+    "neighbours": ["Crater Descent", "Entrance to Molten Heights"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Rooster Island",
+    "name": "Rooster Island",
+    "area": { "minX": -128, "minZ": -2538, "maxX": -30, "maxZ": -2448 },
+    "neighbours": ["Bear Zoo", "Durum Malt Islet", "Nemract", "Selchar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Roots of Corruption",
+    "name": "Roots of Corruption",
+    "area": { "minX": 106, "minZ": -1341, "maxX": 260, "maxZ": -1222 },
+    "neighbours": ["Corrupted River", "Corrupted Road", "Corrupted Warfront", "Plains Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Royal Barracks",
+    "name": "Royal Barracks",
+    "area": { "minX": -1780, "minZ": -1004, "maxX": -1625, "maxZ": -835 },
+    "neighbours": ["Gates to Aelumia", "The Lumbermill", "University Campus"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Royal Dam",
+    "name": "Royal Dam",
+    "area": { "minX": -1780, "minZ": -1500, "maxX": -1612, "maxZ": -1004 },
+    "neighbours": ["Forts in Fall", "Lake Gitephe"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Royal Gate",
+    "name": "Royal Gate",
+    "area": { "minX": -2015, "minZ": -1995, "maxX": -1822, "maxZ": -1725 },
+    "neighbours": ["Fort Torann", "Lighthouse Lookout"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 7200 }]
+  },
+  {
+    "id": "Ruined Houses",
+    "name": "Ruined Houses",
+    "area": { "minX": -1793, "minZ": -2569, "maxX": -1684, "maxZ": -2453 },
+    "neighbours": ["Fallen Factory", "Industrial Clearing", "Relos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Ruined Prospect",
+    "name": "Ruined Prospect",
+    "area": { "minX": 1020, "minZ": -1380, "maxX": 1209, "maxZ": -1269 },
+    "neighbours": ["Rymek", "Sunset Plateau"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Ruined Villa",
+    "name": "Ruined Villa",
+    "area": { "minX": 1060, "minZ": -1935, "maxX": 1210, "maxZ": -1810 },
+    "neighbours": ["Accursed Dunes", "Almuj", "Almuj Slums", "Ancient Excavation", "Gloopy Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Rymek",
+    "name": "Rymek",
+    "area": { "minX": 1210, "minZ": -1390, "maxX": 1400, "maxZ": -1270 },
+    "neighbours": ["Ruined Prospect", "Sunrise Plateau"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sablestone Orc Camp",
+    "name": "Sablestone Orc Camp",
+    "area": { "minX": -1800, "minZ": -4962, "maxX": -1695, "maxZ": -4854 },
+    "neighbours": ["Goblin Plains West", "Loamsprout Orc Camp", "Meteor Crater", "Orc Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sanctuary Bridge",
+    "name": "Sanctuary Bridge",
+    "area": { "minX": -324, "minZ": -1130, "maxX": -192, "maxZ": -993 },
+    "neighbours": ["Frosty Spikes", "Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Sanguine Spider Den",
+    "name": "Sanguine Spider Den",
+    "area": { "minX": -2171, "minZ": -4746, "maxX": -2060, "maxZ": -4644 },
+    "neighbours": ["Cliffhearth Orc Camp", "Llevigar Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Santa's Hideout",
+    "name": "Santa's Hideout",
+    "area": { "minX": 1057, "minZ": -3209, "maxX": 1221, "maxZ": -3077 },
+    "neighbours": ["Icy Island", "Mage Island", "Nodguj Nation"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Savannah Plains",
+    "name": "Savannah Plains",
+    "area": { "minX": 570, "minZ": -2060, "maxX": 750, "maxZ": -1870 },
+    "neighbours": ["Bremminglar", "Cathedral Harbour", "Entrance to Almuj", "Lava Springs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Scorched Trail",
+    "name": "Scorched Trail",
+    "area": { "minX": 200, "minZ": -1820, "maxX": 510, "maxZ": -1675 },
+    "neighbours": ["Ancient Nemract", "Cathedral Harbour", "Corrupted Orchard", "Detlas", "Detlas Suburbs"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Scorpion Nest",
+    "name": "Scorpion Nest",
+    "area": { "minX": -2173, "minZ": -5603, "maxX": -2128, "maxZ": -5466 },
+    "neighbours": ["Secluded Workshop"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Secluded Ponds",
+    "name": "Secluded Ponds",
+    "area": { "minX": 35, "minZ": -5046, "maxX": 98, "maxZ": -4957 },
+    "neighbours": ["Burning Airship", "Celestial Impact", "Path to Ozoth's Spire", "Path to Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Secluded Workshop",
+    "name": "Secluded Workshop",
+    "area": { "minX": -2127, "minZ": -5603, "maxX": -2066, "maxZ": -5466 },
+    "neighbours": ["Infested Sinkhole", "Naga Lake", "Scorpion Nest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Selchar",
+    "name": "Selchar",
+    "area": { "minX": -100, "minZ": -3270, "maxX": 210, "maxZ": -3070 },
+    "neighbours": ["Durum Barley Islet", "Durum Isles Barn", "Durum Malt Islet", "Rooster Island", "Skien's Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Shady Shack",
+    "name": "Shady Shack",
+    "area": { "minX": -1898, "minZ": -5396, "maxX": -1776, "maxZ": -5246 },
+    "neighbours": ["Entrance to Olux", "Forgotten Burrows", "Maiden Tower", "Swamp Mountain Arch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Shineridge Orc Camp",
+    "name": "Shineridge Orc Camp",
+    "area": { "minX": -1776, "minZ": -4664, "maxX": -1609, "maxZ": -4526 },
+    "neighbours": ["Bucie Waterfall", "Karoc Quarry", "Llevigar Farm", "Loamsprout Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Silent Road",
+    "name": "Silent Road",
+    "area": { "minX": 540, "minZ": -1088, "maxX": 704, "maxZ": -961 },
+    "neighbours": ["Broken Road", "Mine Base Plains"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Silverbull Headquarters",
+    "name": "Silverbull Headquarters",
+    "area": { "minX": -127, "minZ": -4895, "maxX": 3, "maxZ": -4761 },
+    "neighbours": ["Celestial Impact", "Cinfras's Small Farm", "Paper Trail"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Sinister Forest",
+    "name": "Sinister Forest",
+    "area": { "minX": 815, "minZ": -629, "maxX": 1059, "maxZ": -506 },
+    "neighbours": ["Forest of Eyes", "Lutho"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Skien's Island",
+    "name": "Skien's Island",
+    "area": { "minX": 297, "minZ": -3644, "maxX": 527, "maxZ": -3386 },
+    "neighbours": ["Dreary Docks", "Maro Peaks", "Nodguj Nation", "Selchar"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sky Castle",
+    "name": "Sky Castle",
+    "area": { "minX": 854, "minZ": -4425, "maxX": 954, "maxZ": -4340 },
+    "neighbours": ["Path to Ahmsord"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Sky Falls",
+    "name": "Sky Falls",
+    "area": { "minX": 1380, "minZ": -4653, "maxX": 1466, "maxZ": -4458 },
+    "neighbours": ["Frozen Fort", "Sky Island Ascent", "Wybel Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sky Island Ascent",
+    "name": "Sky Island Ascent",
+    "area": { "minX": 1180, "minZ": -4524, "maxX": 1379, "maxZ": -4355 },
+    "neighbours": ["Ahmsord", "Central Islands", "Jofash Tunnel", "Raiders' Stronghold", "Sky Falls"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Snail Island",
+    "name": "Snail Island",
+    "area": { "minX": 949, "minZ": -4885, "maxX": 1057, "maxZ": -4804 },
+    "neighbours": ["Dragonling Nests", "Temple Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Southern Outpost",
+    "name": "Southern Outpost",
+    "area": { "minX": -1444, "minZ": -2306, "maxX": -1258, "maxZ": -2204 },
+    "neighbours": ["Balloon Airbase", "Legendary Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Stonecave Orc Camp",
+    "name": "Stonecave Orc Camp",
+    "area": { "minX": -2059, "minZ": -5000, "maxX": -1940, "maxZ": -4912 },
+    "neighbours": ["Brigand Outpost", "Mudspring Orc Camp", "Orc Lake", "Sunspark Orc Camp", "Trunkstump Goblin Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sulphuric Hollow",
+    "name": "Sulphuric Hollow",
+    "area": { "minX": -898, "minZ": -1298, "maxX": -678, "maxZ": -1221 },
+    "neighbours": ["Little Wood", "Ragni South Entrance", "Troms"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Sunrise Plateau",
+    "name": "Sunrise Plateau",
+    "area": { "minX": 1211, "minZ": -1578, "maxX": 1480, "maxZ": -1410 },
+    "neighbours": ["Eagle Tribe", "Rymek", "Sunset Plateau"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Sunset Plateau",
+    "name": "Sunset Plateau",
+    "area": { "minX": 1000, "minZ": -1530, "maxX": 1211, "maxZ": -1410 },
+    "neighbours": ["Owl Tribe", "Ruined Prospect", "Sunrise Plateau"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Sunspark Orc Camp",
+    "name": "Sunspark Orc Camp",
+    "area": { "minX": -1930, "minZ": -5099, "maxX": -1816, "maxZ": -4968 },
+    "neighbours": ["Meteor Crater", "Mudspring Orc Camp", "Orc Lake", "Stonecave Orc Camp", "Swamp Mountain Arch"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Swamp Island",
+    "name": "Swamp Island",
+    "area": { "minX": 1101, "minZ": -4915, "maxX": 1178, "maxZ": -4754 },
+    "neighbours": ["Ahmsord Outskirts", "Astraulus' Tower", "Temple Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Swamp Mountain Arch",
+    "name": "Swamp Mountain Arch",
+    "area": { "minX": -1898, "minZ": -5240, "maxX": -1776, "maxZ": -5134 },
+    "neighbours": ["Floral Peaks", "Lizardman Camp", "Shady Shack", "Sunspark Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Talor Cemetery",
+    "name": "Talor Cemetery",
+    "area": { "minX": -648, "minZ": -5311, "maxX": -567, "maxZ": -5234 },
+    "neighbours": ["Cinfras Outskirts", "Dark Forest Village", "Fungal Grove", "Old Crossroads", "Path to Talor"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Temple Island",
+    "name": "Temple Island",
+    "area": { "minX": 991, "minZ": -4750, "maxX": 1124, "maxZ": -4643 },
+    "neighbours": ["Ahmsord", "Central Islands", "Kandon Ridge", "Snail Island", "Swamp Island"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Temple of Legends",
+    "name": "Temple of Legends",
+    "area": { "minX": -745, "minZ": -1093, "maxX": -631, "maxZ": -973 },
+    "neighbours": ["Troms", "Troms Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Tempo Town",
+    "name": "Tempo Town",
+    "area": { "minX": -357, "minZ": -1325, "maxX": -99, "maxZ": -1141 },
+    "neighbours": ["Blooming Boulders", "Elkurn", "Road to Elkurn", "Time Valley"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ternaves",
+    "name": "Ternaves",
+    "area": { "minX": 770, "minZ": -1675, "maxX": 880, "maxZ": -1540 },
+    "neighbours": ["Abandoned Mines Entrance", "Black Road", "Ternaves Tunnel"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Ternaves Tunnel",
+    "name": "Ternaves Tunnel",
+    "area": { "minX": 775, "minZ": -1860, "maxX": 890, "maxZ": -1675 },
+    "neighbours": ["Entrance to Almuj", "Lava Springs", "Ternaves"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Thanos",
+    "name": "Thanos",
+    "area": { "minX": 51, "minZ": -5295, "maxX": 194, "maxZ": -5189 },
+    "neighbours": ["Cosmic Fissures", "Kitrios Armory", "Path to Thanos", "Upper Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Thanos Exit",
+    "name": "Thanos Exit",
+    "area": { "minX": 262, "minZ": -5310, "maxX": 338, "maxZ": -5168 },
+    "neighbours": ["Illuminant Path"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Thanos Underpass",
+    "name": "Thanos Underpass",
+    "area": { "minX": 250, "minZ": -5401, "maxX": 311, "maxZ": -5315 },
+    "neighbours": ["Troll's Challenge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "The Forgery",
+    "name": "The Forgery",
+    "area": { "minX": -926, "minZ": -4945, "maxX": -831, "maxZ": -4842 },
+    "neighbours": ["Path to Cinfras", "Path to the Forgery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "The Frog Bog",
+    "name": "The Frog Bog",
+    "area": { "minX": -2253, "minZ": -1515, "maxX": -2039, "maxZ": -1310 },
+    "neighbours": ["Festival Grounds", "Forts in Fall", "Wellspring of Eternity"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "The Gate",
+    "name": "The Gate",
+    "area": { "minX": 1265, "minZ": -520, "maxX": 1350, "maxZ": -410 },
+    "neighbours": ["Bizarre Passage"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 7200 }]
+  },
+  {
+    "id": "The Hive",
+    "name": "The Hive",
+    "area": { "minX": 286, "minZ": -5593, "maxX": 381, "maxZ": -5413 },
+    "neighbours": ["Illuminant Path", "Path to the Dojo"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "The Lumbermill",
+    "name": "The Lumbermill",
+    "area": { "minX": -1938, "minZ": -1134, "maxX": -1780, "maxZ": -917 },
+    "neighbours": ["Espren", "Forts in Fall", "Royal Barracks"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "The Shiar",
+    "name": "The Shiar",
+    "area": { "minX": -926, "minZ": -4550, "maxX": -806, "maxZ": -4428 },
+    "neighbours": ["Aldorei Valley Outskirts", "Light Peninsula", "Luxuriant Pond", "Mycelial Expanse"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Thesead",
+    "name": "Thesead",
+    "area": { "minX": 747, "minZ": -5104, "maxX": 872, "maxZ": -4964 },
+    "neighbours": ["Entrance to Thesead", "Thesead Suburbs"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Thesead Suburbs",
+    "name": "Thesead Suburbs",
+    "area": { "minX": 703, "minZ": -5374, "maxX": 810, "maxZ": -5216 },
+    "neighbours": ["Displaced Housing", "Entrance to Molten Heights", "Ranol's Farm", "Thesead"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Thesead Underpass",
+    "name": "Thesead Underpass",
+    "area": { "minX": 572, "minZ": -5028, "maxX": 700, "maxZ": -4935 },
+    "neighbours": ["Cliffside Passage North", "Entrance to Thesead", "Workshop Glade"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Timasca",
+    "name": "Timasca",
+    "area": { "minX": -1856, "minZ": -665, "maxX": -1631, "maxZ": -433 },
+    "neighbours": ["Deforested Ecotone", "Industrial Sector", "Residence Sector", "University Campus"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Time Valley",
+    "name": "Time Valley",
+    "area": { "minX": -563, "minZ": -1261, "maxX": -406, "maxZ": -1006 },
+    "neighbours": ["Abandoned Farm", "Little Wood", "Sanctuary Bridge", "Tempo Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Timeworn Arch",
+    "name": "Timeworn Arch",
+    "area": { "minX": 33, "minZ": -4519, "maxX": 107, "maxZ": -4367 },
+    "neighbours": ["Panda Path", "Pine Pillar Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Tower of Ascension",
+    "name": "Tower of Ascension",
+    "area": { "minX": -400, "minZ": -450, "maxX": -315, "maxZ": -330 },
+    "neighbours": ["Icy Descent"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Toxic Caves",
+    "name": "Toxic Caves",
+    "area": { "minX": 844, "minZ": -1146, "maxX": 1017, "maxZ": -993 },
+    "neighbours": ["Toxic Drip"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Toxic Drip",
+    "name": "Toxic Drip",
+    "area": { "minX": 893, "minZ": -992, "maxX": 1086, "maxZ": -876 },
+    "neighbours": ["Gateway to Nothing", "Paths of Sludge", "Toxic Caves"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Tree Island",
+    "name": "Tree Island",
+    "area": { "minX": -454, "minZ": -3905, "maxX": -323, "maxZ": -3766 },
+    "neighbours": ["Light Peninsula", "Lost Atoll", "Maro Peaks", "Volcanic Isles"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Troll Tower",
+    "name": "Troll Tower",
+    "area": { "minX": 269, "minZ": -4628, "maxX": 338, "maxZ": -4522 },
+    "neighbours": ["Featherfall Cliffs", "Parasitic Slime Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Troll's Challenge",
+    "name": "Troll's Challenge",
+    "area": { "minX": 168, "minZ": -5407, "maxX": 244, "maxZ": -5315 },
+    "neighbours": ["Colourful Mountaintop", "Thanos Underpass", "Upper Thanos"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Troms",
+    "name": "Troms",
+    "area": { "minX": -899, "minZ": -970, "maxX": -726, "maxZ": -826 },
+    "neighbours": ["Sulphuric Hollow", "Temple of Legends", "Troms Lake"],
+    "resources": [{ "type": "EMERALD", "perHour": 18000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Troms Lake",
+    "name": "Troms Lake",
+    "area": { "minX": -680, "minZ": -940, "maxX": -601, "maxZ": -791 },
+    "neighbours": ["Apprentice Huts", "Herb Cave", "Temple of Legends", "Troms"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Trunkstump Goblin Camp",
+    "name": "Trunkstump Goblin Camp",
+    "area": { "minX": -2059, "minZ": -4909, "maxX": -1937, "maxZ": -4831 },
+    "neighbours": ["Llevigar Stables", "Meteor Trail", "Orc Lake", "Stonecave Orc Camp"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Turncoat Turnabout",
+    "name": "Turncoat Turnabout",
+    "area": { "minX": 200, "minZ": -4741, "maxX": 265, "maxZ": -4652 },
+    "neighbours": ["Cyclospordial Hazard", "Parasitic Slime Mine", "Wayward Split"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Twain Lake",
+    "name": "Twain Lake",
+    "area": { "minX": 0, "minZ": -530, "maxX": 80, "maxZ": -330 },
+    "neighbours": ["Frigid Crossroads", "Twain Mansion"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Twain Mansion",
+    "name": "Twain Mansion",
+    "area": { "minX": 95, "minZ": -407, "maxX": 140, "maxZ": -310 },
+    "neighbours": ["Twain Lake"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Twisted Housing",
+    "name": "Twisted Housing",
+    "area": { "minX": -1133, "minZ": -5272, "maxX": -1053, "maxZ": -5116 },
+    "neighbours": ["Caritat Mansion", "Efilim", "Enchanted River", "Gelibord", "Gelibord Watermill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Twisted Ridge",
+    "name": "Twisted Ridge",
+    "area": { "minX": -1020, "minZ": -5603, "maxX": -910, "maxZ": -5343 },
+    "neighbours": ["Entrance to Kander", "Lexdale Penitentiary", "Path to the Penitentiary"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Unicorn Trail",
+    "name": "Unicorn Trail",
+    "area": { "minX": -1014, "minZ": -4845, "maxX": -935, "maxZ": -4708 },
+    "neighbours": ["Collapsed Bridge", "Dodegar's Forge", "Guardian of the Forest", "Path to the Forgery"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "University Campus",
+    "name": "University Campus",
+    "area": { "minX": -1780, "minZ": -834, "maxX": -1625, "maxZ": -665 },
+    "neighbours": ["Contested District", "Royal Barracks", "Timasca"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Upper Thanos",
+    "name": "Upper Thanos",
+    "area": { "minX": 199, "minZ": -5298, "maxX": 260, "maxZ": -5169 },
+    "neighbours": ["Thanos", "Troll's Challenge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Verdant Grove",
+    "name": "Verdant Grove",
+    "area": { "minX": -1471, "minZ": -803, "maxX": -1356, "maxZ": -646 },
+    "neighbours": ["Aldwell", "Contested District", "Deforested Ecotone", "Highlands Gate"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Viscera Pits",
+    "name": "Viscera Pits",
+    "area": { "minX": -766, "minZ": -5508, "maxX": -659, "maxZ": -5424 },
+    "neighbours": ["Lexdale", "Path to Talor", "Path to the Penitentiary"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Void Valley",
+    "name": "Void Valley",
+    "area": { "minX": 1082, "minZ": -1161, "maxX": 1250, "maxZ": -1078 },
+    "neighbours": ["Gateway to Nothing"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Volcanic Excavation",
+    "name": "Volcanic Excavation",
+    "area": { "minX": -1164, "minZ": -3831, "maxX": -930, "maxZ": -3530 },
+    "neighbours": ["Bloody Beach", "Entrance to Gavel", "Light Peninsula", "Volcanic Isles"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Volcanic Isles",
+    "name": "Volcanic Isles",
+    "area": { "minX": -929, "minZ": -3831, "maxX": -722, "maxZ": -3530 },
+    "neighbours": ["Light Peninsula", "Lost Atoll", "Pirate Town", "Tree Island", "Volcanic Excavation"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Wanderer's Way",
+    "name": "Wanderer's Way",
+    "area": { "minX": 440, "minZ": -5183, "maxX": 563, "maxZ": -5080 },
+    "neighbours": ["Canyon High Path"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Water Processing Sector",
+    "name": "Water Processing Sector",
+    "area": { "minX": -2291, "minZ": -768, "maxX": -2113, "maxZ": -501 },
+    "neighbours": ["Agricultural Sector", "Industrial Sector"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Waterfall Cave",
+    "name": "Waterfall Cave",
+    "area": { "minX": -127, "minZ": -4639, "maxX": 3, "maxZ": -4509 },
+    "neighbours": ["Big Mushroom Cave", "Paper Trail", "Pine Pillar Forest"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Wayward Split",
+    "name": "Wayward Split",
+    "area": { "minX": 200, "minZ": -4875, "maxX": 264, "maxZ": -4743 },
+    "neighbours": ["Cascading Basins", "Harpy's Haunt South", "Perilous Passage", "Turncoat Turnabout"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Webbed Fracture",
+    "name": "Webbed Fracture",
+    "area": { "minX": -261, "minZ": -1881, "maxX": -109, "maxZ": -1808 },
+    "neighbours": ["Arachnid Woods", "Nested Cliffside", "Nomads' Refuge"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Weird Clearing",
+    "name": "Weird Clearing",
+    "area": { "minX": -392, "minZ": -5409, "maxX": -288, "maxZ": -5294 },
+    "neighbours": ["Fallen Village", "Fungal Grove", "Gylia Lakehouse", "Mushroom Hill"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Wellspring of Eternity",
+    "name": "Wellspring of Eternity",
+    "area": { "minX": -2291, "minZ": -1752, "maxX": -2022, "maxZ": -1515 },
+    "neighbours": ["Fort Torann", "The Frog Bog"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Winding Waters",
+    "name": "Winding Waters",
+    "area": { "minX": 115, "minZ": -4649, "maxX": 194, "maxZ": -4521 },
+    "neighbours": ["Cyclospordial Hazard", "Parasitic Slime Mine"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Witching Road",
+    "name": "Witching Road",
+    "area": { "minX": -2171, "minZ": -5309, "maxX": -2060, "maxZ": -5190 },
+    "neighbours": ["Infested Sinkhole", "Maiden Tower", "Ogre Den"],
+    "resources": [
+      { "type": "EMERALD", "perHour": 1800 },
+      { "type": "ORE", "perHour": 900 },
+      { "type": "WOOD", "perHour": 900 },
+      { "type": "FISH", "perHour": 900 },
+      { "type": "CROP", "perHour": 900 }
+    ]
+  },
+  {
+    "id": "Wizard Tower",
+    "name": "Wizard Tower",
+    "area": { "minX": 345, "minZ": -5037, "maxX": 438, "maxZ": -4966 },
+    "neighbours": ["Bandit's Toll", "Krolton's Cave"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Wizard's Warning",
+    "name": "Wizard's Warning",
+    "area": { "minX": 271, "minZ": -5039, "maxX": 337, "maxZ": -4948 },
+    "neighbours": ["Canyon Walkway", "Perilous Grotto"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 7200 }]
+  },
+  {
+    "id": "Wolves' Den",
+    "name": "Wolves' Den",
+    "area": { "minX": 76, "minZ": -757, "maxX": 230, "maxZ": -660 },
+    "neighbours": ["Bob's Tomb", "Frigid Crossroads", "Nesaak"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Wood Sprite Hideaway",
+    "name": "Wood Sprite Hideaway",
+    "area": { "minX": -1134, "minZ": -4706, "maxX": -1040, "maxZ": -4552 },
+    "neighbours": ["Dodegar's Forge", "Guardian of the Forest", "Path to Light's Secret", "Road to Light Forest"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Workshop Glade",
+    "name": "Workshop Glade",
+    "area": { "minX": 440, "minZ": -5079, "maxX": 563, "maxZ": -4975 },
+    "neighbours": ["Bandit's Toll", "Bantisu Approach", "Entrance to Thesead", "Thesead Underpass"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "ORE", "perHour": 3600 }]
+  },
+  {
+    "id": "Worm Tunnel",
+    "name": "Worm Tunnel",
+    "area": { "minX": 543, "minZ": -767, "maxX": 641, "maxZ": -640 },
+    "neighbours": ["Broken Road", "Grey Ruins"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "CROP", "perHour": 3600 }]
+  },
+  {
+    "id": "Wybel Island",
+    "name": "Wybel Island",
+    "area": { "minX": 1253, "minZ": -4700, "maxX": 1355, "maxZ": -4595 },
+    "neighbours": ["Ahmsord Outskirts", "Central Islands", "Sky Falls"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "WOOD", "perHour": 3600 }]
+  },
+  {
+    "id": "Xima Valley",
+    "name": "Xima Valley",
+    "area": { "minX": -1812, "minZ": -1750, "maxX": -1635, "maxZ": -1500 },
+    "neighbours": ["Fort Torann"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  },
+  {
+    "id": "Zhight Island",
+    "name": "Zhight Island",
+    "area": { "minX": -727, "minZ": -2846, "maxX": -440, "maxZ": -2629 },
+    "neighbours": ["Bear Zoo", "Legendary Island", "Pirate Town"],
+    "resources": [{ "type": "EMERALD", "perHour": 9000 }, { "type": "FISH", "perHour": 3600 }]
+  }
+]
