@@ -1,23 +1,23 @@
 {
   "dataset": "loot",
-  "current": "2026-12-26-53e3956e",
-  "gameVersion": "2.2.7_5",
-  "fetchedAt": "2026-12-26T10:39:46.580Z",
+  "current": "2027-01-01-636419a3",
+  "gameVersion": "2.2.7_6",
+  "fetchedAt": "2027-01-01T20:32:20.229Z",
   "license": "MIT",
   "notice": "Names and texts belong to Wynncraft. This is not an official Wynncraft file.",
   "files": [
     {
-      "path": "2026-12-26-53e3956e/pools.json",
-      "size": 122868,
-      "sha256": "e63ac619b1d1f28b642a04f6ab7922f01cdcac5968cba0bb35bd52b46e850b26",
+      "path": "2027-01-01-636419a3/pools.json",
+      "size": 122952,
+      "sha256": "35209b2f32d47aa158fb69a3c217098022487bc915096dda2285bd1227b77c36",
       "rows": 13,
       "sources": ["https://api.wynncraft.com/v3/map/loot-pools?level=1000"]
     },
     {
-      "path": "2026-12-26-53e3956e/changelog.json",
-      "size": 108,
-      "sha256": "962e908c7fc993c638fee0348e1827f9bb064baa2d879c80cb4c7a89f2824c63"
+      "path": "2027-01-01-636419a3/changelog.json",
+      "size": 323685,
+      "sha256": "7f84cc3aa8a1fb76dfa22133c1c09559898ccf22a8eb5ae755f8eee7d444692b"
     }
   ],
-  "versions": ["2026-12-26-53e3956e"]
+  "versions": ["2026-12-26-53e3956e", "2027-01-01-636419a3"]
 }
