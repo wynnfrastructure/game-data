@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Row } from '../src/datasets.ts'
 import { ENDPOINTS, type Endpoint } from '../src/wynncraft.ts'
-import { generateFrom, temporaryFolder } from './example.ts'
+import { generateFrom, temporaryFolder, withPublished } from './example.ts'
 
 type Reward = { name: string; code?: string }
 const shown = (rewards: Reward[]) => rewards.map(({ name, code }) => (code ? [name, code] : [name]))
@@ -63,6 +63,24 @@ test('a reward loses its colour codes, and one that has a name gets no code', as
   assert.equal(outcome, 'written')
   assert.deepEqual(shown(lootRewards(rows)).flat().sort(), [
     'Ability Shard', 'Blue Ward', 'Broken Ice Barrows Key', 'Emerald Block', 'Tol Rune',
+  ])
+})
+
+test('gear that Wynncraft sends as a currency points at the gear, and real currency points nowhere', async (context) => {
+  const gear = [{ id: 'Emerald Spoon', name: 'Emerald Spoon', tier: 'unique' }]
+  const root = await withPublished(context, { 'items/gear': gear })
+  const { outcome, rows } = await generateFrom(
+    root,
+    'loot',
+    loot([
+      { name: 'Emerald Block', type: 'CURRENCY' },
+      { name: 'Emerald Spoon', type: 'CURRENCY', tier: 'UNIQUE' },
+    ]),
+  )
+  assert.equal(outcome, 'written')
+  assert.deepEqual(rows?.pools?.[0]?.rewards, [
+    { ...reward, type: 'CURRENCY', name: 'Emerald Spoon', tier: 'UNIQUE', file: 'items/gear', id: 'Emerald Spoon' },
+    { ...reward, type: 'CURRENCY', name: 'Emerald Block' },
   ])
 })
 

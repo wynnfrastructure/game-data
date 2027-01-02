@@ -613,6 +613,7 @@ const REWARD_FILES: Record<string, string[]> = {
   TOME: ['items/tomes'],
   ASPECT: ['abilities/aspects'],
   INGREDIENT: ['items/ingredients'],
+  CURRENCY: ['items/gear'],
 }
 
 /** Rewards that Wynncraft's lists of items don't have, so nothing is wrong when they point nowhere. */
